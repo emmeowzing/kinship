@@ -84,8 +84,8 @@
   ],
   "inputs": {
     "family.json": "767f0490f5c9cc8bb18b6b9c80eb6f3a0f534f85db1afefcb08f1fa192cecd2a",
-    "research/people.json": "b8fbb2ddd7f2e30e662a61893f566592eb3aedc5ae82576af4991218ba359034",
-    "sources/README.md": "0df05a52d0bba3370d7b39634b58485daab8bc9128e426d794486587b3be8ebb",
+    "research/people.json": "e7739b87e01f5ed746775d25fad65a9b744e90e14fc8dab9b0889f209c2003ec",
+    "sources/README.md": "6d3b1ae3402d6b0b03bccb20969d062c5c30504f09d764ba8aae390e883a3f55",
     "studies/fackler-leads/relationships.json": "7c0e7230640a83516401146cc8580ac74269c8ab8cdb236a077f7729ba3d7a55",
     "studies/network-overrides.json": "e6ba86751bb693dd4560f1fc4a0748efba6d1a6ad1546b8d283c43f9dcfc6dc6"
   },

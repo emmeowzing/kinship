@@ -57,12 +57,14 @@ Research remains open; this is not an exhausted trail.
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Abijah M. Lewis, 1870-1947, carpenter and husband of Harriet Emma Blissett. Cemetery names Walter Lewis and Ann Elizabeth Hile as parents; the 1915 household also names father Walter. A brief personal death notice survives in transcription. | [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm), [S66](https://orleans.nygenweb.net/cemeteries/lynhl.htm), [S67](https://orleans.nygenweb.net/obits/obitl.htm#LEWIS), [S71](https://orleans.nygenweb.net/census/ya1915l.htm); Census, cemetery or newspaper transcription; uncertainties retained in the event. |
+| Date not stated | Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L150 G1. | [S66](https://orleans.nygenweb.net/cemeteries/lynhl.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 
 ### Harriet Emma Blissett
 
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Yates-born Harriet Emma Blissett, 1876-1942, wife of Abijah; her personal notice names children Pauline, Marjorie and Laverne and siblings Fred, Arthur, Frank, Louise Cain and a sister married to William Mahnke. The Emma in Charles and Hannah's 1892 household is a plausible but still provisional parentage bridge. | [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm), [S66](https://orleans.nygenweb.net/cemeteries/lynhl.htm), [S67](https://orleans.nygenweb.net/obits/obitl.htm#LEWIS), [S71](https://orleans.nygenweb.net/census/ya1915l.htm), [S73](https://orleans.nygenweb.net/census/ca1892b.htm); Census, cemetery or newspaper transcription; uncertainties retained in the event. |
+| Date not stated | Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L150 G2. | [S66](https://orleans.nygenweb.net/cemeteries/lynhl.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

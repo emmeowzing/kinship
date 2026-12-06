@@ -40,6 +40,7 @@ Research remains open; this is not an exhausted trail.
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Cemetery identifies John and Frances's twin daughter, born May 1932 and died December 26, 1932. | [S69](https://orleans.nygenweb.net/cemeteries/mtalbd2.htm); Compiled cemetery, newspaper or census transcription; original remains to inspect. |
+| Date not stated | Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: MAPLEVIEW 422. | [S69](https://orleans.nygenweb.net/cemeteries/mtalbd2.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

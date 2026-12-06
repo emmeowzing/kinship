@@ -182,3 +182,25 @@ The reviewed [deployment work graph](work-graph.md) is generated from
 input and Markdown were checked together. This repository does not yet install
 that exporter in CI; automatic work-graph freshness remains a tooling adoption
 gap. The separate source-intent graph client also remains unavailable.
+
+## Burial research and navigation follow-up
+
+The December 6 burial pass records 75 cemetery locations or qualified leads,
+including 46 printed plot references. Another 78 eligible identities remain
+unresolved, and 130 retain the approved name-and-relationship restriction.
+Transcriptions, reported interments, four planned burials and one candidate
+location retain their distinct evidence status. No exact grave coordinates are
+claimed. All current identities received a current burial-question disposition;
+the broader research completion gate remains incomplete.
+
+The merged event history now contains 867 observations: 559 dated and 308
+unplaced. Archive contracts, generated history, navigation and research output
+freshness checks pass after regeneration. All 23 repository hooks pass, including
+the full Python suite and synthetic GitHub event replay. The production website
+build and 12 real Chrome tests pass across desktop and mobile. These exercise
+shareable detail tabs, tree controls, exact timeline observations, browser
+history, reloads and scrolling. Household midpoint and adjacency regressions
+preserve source identities and relationships. No new plot inspection is claimed.
+
+Release-signing secret names were checked through GitHub on December 6 and were
+absent. Signing setup remains required before triggering an artifact release.

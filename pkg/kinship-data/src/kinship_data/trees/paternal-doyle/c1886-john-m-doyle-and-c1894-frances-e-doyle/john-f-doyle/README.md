@@ -40,6 +40,7 @@ Research remains open; this is not an exhausted trail.
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Cemetery names John M. Doyle and Frances E. Pratt as parents and gives death in 1928. Printed birth 1817 is incompatible with that relationship and is not accepted. | [S69](https://orleans.nygenweb.net/cemeteries/mtalbd2.htm); Compiled cemetery, newspaper or census transcription; original remains to inspect. |
+| Date not stated | Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: ARBUTIS 234. | [S69](https://orleans.nygenweb.net/cemeteries/mtalbd2.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. The printed 1817 birth year conflicts with the named parents and is not corrected here. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

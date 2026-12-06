@@ -40,6 +40,7 @@ Research remains open; this is not an exhausted trail.
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Cemetery names Wesley and Jeanette as parents and reports 1873-1947. The 1875 household has Louis J., ten months, so the date/initial conflict remains open. | [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm), [S72](https://orleans.nygenweb.net/census/ya1875b.htm); Compiled cemetery, newspaper or census transcription; original remains to inspect. |
+| Date not stated | Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied. | [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

@@ -43,6 +43,7 @@ Research remains open; this is not an exhausted trail.
 | 1950 | Recorded in the same family household in Albion. | [S06](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156621%2F43290879-New_York-156621-0011.jpg/full/2500,/0/default.jpg) |
 | 2004 | Named in Jay’s death notice as a sibling who predeceased him. | [S08](https://westsidenewsny.com/pastarchives/OldSite/westside/news/2004/1107/deaths.html); [Jay B. Doyle](../jay-doyle/README.md) |
 | 1994-07-14 \* | Death reported in the cited record. | [S69](https://orleans.nygenweb.net/cemeteries/mtalbd2.htm); Cemetery names both parents; original death record remains to inspect. |
+| Date not stated | Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: GREENBANK 1128. | [S69](https://orleans.nygenweb.net/cemeteries/mtalbd2.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

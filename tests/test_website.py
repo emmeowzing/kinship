@@ -19,6 +19,8 @@ from kinship.validation.outputs import maintained_markdown, markdown_links
 
 from scripts.ci.events import route
 from scripts.website.export import export_archive, registered_sources, source_edges
+from scripts.website.layout import align_households
+from scripts.website.models import Point
 
 
 def test_source_links_respect_markdown_destination_syntax() -> None:
@@ -119,6 +121,45 @@ def test_export_retains_every_identity_and_excludes_restricted_life_details(tmp_
         assert exported.read_bytes() == (root / document.path).read_bytes()
     assert {source.id for source in payload.sources} >= {source for edge in payload.edges for source in edge.sources}
     assert {"S06", "L01", "L02", "L03"} <= {source.id for source in payload.sources}
+    assert {event.person_id for event in payload.history} == {person.id for person in topology.people}
+    assert len({event.id for event in payload.history}) == len(payload.history)
+    restricted = {row.person.id for row in payload.people if not row.profile.search_allowed}
+    for person_id in restricted:
+        entries = [event for event in payload.history if event.person_id == person_id]
+        assert len(entries) == 1
+        assert entries[0].window.anchor is None
+        assert not entries[0].record.sources and not entries[0].record.related and not entries[0].record.basis
+        assert not entries[0].input
+        assert entries[0].record.event == "Only approved names and recorded relationships are shown for this person."
+    points = {row.person.id: row.position for row in payload.people}
+    for group in payload.households:
+        left, right = (points[member] for member in group.members)
+        assert group.position.x == pytest.approx((left.x + right.x) / 2)
+        assert group.position.y == left.y == right.y
+        assert not any(
+            min(left.x, right.x) < point.x < max(left.x, right.x) and point.y == left.y
+            for person_id, point in points.items()
+            if person_id not in group.members
+        )
+
+
+def test_household_layout_keeps_interleaved_people_outside_the_couple() -> None:
+    """
+    Reproduce a connector on the wrong side with an unrelated person between partners.
+
+    Returns:
+        None: Partners and midpoint remain adjacent without changing inputs or generations.
+    """
+    people = tuple(Person(identity, identity.upper(), "both", "", "unresolved") for identity in ("a", "b", "c"))
+    topology = Topology(people, (Household("home", ("a", "b"), "family.json#/household"),), (), ())
+    original = {"a": Point(0, 10), "c": Point(250, 10), "b": Point(500, 10), "home": Point(750, 10)}
+    result = align_households(topology, original)
+    assert original["home"] == Point(750, 10)
+    assert result["a"].x < result["home"].x < result["b"].x
+    assert result["home"].x == (result["a"].x + result["b"].x) / 2
+    assert not result["a"].x < result["c"].x < result["b"].x
+    assert {point.y for point in result.values()} == {10}
+    assert result == align_households(topology, dict(reversed(list(original.items()))))
 
 
 @pytest.mark.parametrize("register", ["| S1 | malformed |", "| S1 | [Record](https://example.org) | Note |\n" * 2])

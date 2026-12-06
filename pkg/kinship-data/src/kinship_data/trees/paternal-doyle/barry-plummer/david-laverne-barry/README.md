@@ -40,6 +40,7 @@ Research remains open; this is not an exhausted trail.
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Laverne in the 1915 household; the cemetery names his parents and reports 1913-1938. | [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm), [S70](https://orleans.nygenweb.net/census/ya1915b.htm); Compiled cemetery, newspaper or census transcription; original remains to inspect. |
+| Date not stated | Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied. | [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

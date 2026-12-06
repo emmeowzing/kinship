@@ -55,12 +55,14 @@ Research remains open; this is not an exhausted trail.
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | John Philip, also Jonathan Phillip, married Mary Cook in Shelby in 1903 and farmed in 1915/1930. Census/compiler birth near 1858 conflicts with the 1862 marriage/cemetery dates. John Philip Sr. and Elizabeth are named parents. | [S32](https://orleans.nygenweb.net/marriages/marrf.htm), [S48](https://orleans.nygenweb.net/census/sh1930f.htm), [S50](https://orleans.nygenweb.net/census/sh1915f.htm), [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm); Transcription-supported identity and relationships; original records remain to verify. |
+| Date not stated | Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS. | [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 
 ### Mary A. Cook
 
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Mary A. Cook, also Koch, was born in Barre around 1878. Her 1903 marriage transcription names William Cook and Augusta Lindke. She appears with four children in 1915; the cemetery reports death November 26, 1923. | [S50](https://orleans.nygenweb.net/census/sh1915f.htm), [S51](https://orleans.nygenweb.net/marriages/marrc2.htm), [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm); Transcription-supported identity and relationships; original records remain to verify. |
+| Date not stated | Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS. | [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

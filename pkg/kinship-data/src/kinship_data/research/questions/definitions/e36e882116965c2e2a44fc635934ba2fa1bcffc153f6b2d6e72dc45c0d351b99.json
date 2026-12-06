@@ -1,0 +1,7 @@
+{
+  "id": "joseph-piazza-sr.s04-identity",
+  "topic": "Joseph Piazza: source-led identity research",
+  "prompt": "Which marriage, household, burial or obituary records establish the identity and life dates of Anna Misso's husband Joseph?",
+  "criteria": "Locate the marriage reported for 1946 and compare the Brooklyn household and three named children in S04. Anna's scheduled Woodbridge Memorial Gardens burial is a locator lead, not proof of Joseph's burial there. Require identifying family evidence before adopting a military-index namesake's dates or service. Extract any parents, siblings, employers and other relevant people from each matched document into their own records and follow-up questions, retaining uncertainty and current privacy exclusions.",
+  "scope": "historical"
+}

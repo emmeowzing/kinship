@@ -42,6 +42,7 @@ Research remains open; this is not an exhausted trail.
 | 1930 | Recorded as a child in the linked Allis household. | [S16](https://orleans.nygenweb.net/census/ba1930a.htm), [S25](https://archive.org/details/newyorkcensus00reel1634/page/n702/mode/1up); Original on NARA microfilm, corroborating the transcription; no exact dates inferred.; [Clement Coy Allis](../README.md), [Ida Pearl Mead](../README.md) |
 | 1921-11-08 \* | Birth reported in the cited record. | [S95](https://orleans.nygenweb.net/cemeteries/batee.htm); Cemetery compilation names Clement and Ida Mead as parents; original vital records remain to inspect. |
 | 2005-04-12 \* | Death reported in the cited record. | [S95](https://orleans.nygenweb.net/cemeteries/batee.htm); Cemetery compilation names Clement and Ida Mead as parents; original vital records remain to inspect. |
+| Date not stated | Cemetery transcription lists burial at Bates Road Cemetery, Ridgeway, Orleans County, New York, USA. Exact plot not supplied. | [S95](https://orleans.nygenweb.net/cemeteries/batee.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

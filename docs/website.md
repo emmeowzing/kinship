@@ -10,9 +10,16 @@ Drag to pan, scroll or pinch to zoom, and use Fit tree to recover the current vi
 The people directory provides the same selection path for keyboard users.
 
 The records library serves the archive's Markdown documents. Source links open the
-original archive or a retained file at the site's exact Git revision. Shared links
-use URL fragments, so direct person and document links work on GitHub Pages without
-a routing server. A household diamond is a navigation connector, not a person or
+original archive or a retained file's GitHub raw URL at the site's exact Git revision.
+
+The [grave-location register](../pkg/kinship-data/src/kinship_data/research/burials.md)
+is available in the records library. Individual timelines include cemetery and
+plot findings with their sources, including explicit planned or unverified
+locations. Unknown plots and unresolved people remain visible in the register.
+Scans, book pages, magazines, PDFs and full-size figures remain outside the frontend
+build and load only when their links are opened. Shared links use URL fragments,
+so views and records work on GitHub Pages without a routing server. Each household
+diamond stays between its couple. It is a navigation connector, not a person or
 an independently proved marriage. Provisional and family-reported links are dotted;
 open circles mark unresolved identities. Evidence classifications remain attached
 to each statement in the details panel.
@@ -23,6 +30,31 @@ Existing Markdown links and code examples keep their original behavior. Generate
 navigation comments are hidden while their table-of-contents links remain usable.
 The lower-right GitHub icon opens the repository; the adjacent source revision
 link opens the precise version used for the site.
+
+## Share a view or observation
+
+Main tabs, people and record directories, person-information tabs and tree-scope
+controls are links. Copy a link, open it in another tab, or use **Copy view link**.
+Reload and browser Back/Forward restore the person, detail tab, tree scope, family
+branch, relationship reach, name visibility and search. Typing updates the current
+history entry rather than adding one per letter. Zoom, panning and opening the
+mobile directory remain local reading controls.
+
+- [Roger's timeline](https://tree.aperiodicity.com/#view=tree&person=roger&tab=timeline).
+- [Complete family timeline](https://tree.aperiodicity.com/#view=timeline).
+- [Observations around 1950](https://tree.aperiodicity.com/#view=timeline&year=1950).
+
+The **Timeline** tab combines every permitted detailed timeline, lifespan-register
+and travel observation. Each card has its own link, original date expression,
+evidence status, citations and related-person links. Search and branch filters are
+retained in the URL. Undated evidence appears separately; name-only profiles get
+one undated placeholder without life details.
+
+Cards run newest first around a shared spine, using the tree's branch colors.
+Spacing follows the text, not elapsed time. Ranges and open bounds retain their
+wording and are grouped by calendar anchors, which do not assert exact event dates.
+The linked full-size study retains the linear calendar scale. Repeated observations
+remain distinct source records.
 
 ## Local development
 
@@ -71,6 +103,8 @@ lineage and membership statement, and places nodes using the existing relative
 generation rules and Graphviz. Layout coordinates are navigation geometry, not
 dates or newly established kinship. Parallel source statements are retained even
 when they draw over one another; the details panel exposes them separately.
+Household chains are packed as contiguous units after Graphviz supplies the initial
+order. Neighborhood compaction preserves each complete couple's midpoint.
 
 The exporter writes `web/public/data/archive.json`, its generated JSON Schema and
 allowlisted Markdown documents. TypeScript declarations are generated from that

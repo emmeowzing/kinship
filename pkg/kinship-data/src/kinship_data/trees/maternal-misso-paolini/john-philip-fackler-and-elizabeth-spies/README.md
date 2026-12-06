@@ -55,12 +55,14 @@ Research remains open; this is not an exhausted trail.
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Bavaria-born husband of Elizabeth; 1900 records farming and 1854 immigration. The cemetery gives 1830-1910. His parents and German municipality remain unknown; the proposed 1854 passenger is unverified. | [S47](https://orleans.nygenweb.net/census/al1892f.htm), [S49](https://orleans.nygenweb.net/census/al1900f.htm), [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm); Transcription-supported identity and relationships; original records remain to verify. |
+| Date not stated | Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS. | [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 
 ### Elizabeth Spies
 
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Elizabeth Spies is named as the older John Philip's wife in the cemetery compilation. Census transcriptions give Bavaria/Germany. Birth year differs: 1825 in the cemetery, September 1826 in 1900; death is reported November 27, 1914. | [S47](https://orleans.nygenweb.net/census/al1892f.htm), [S49](https://orleans.nygenweb.net/census/al1900f.htm), [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm); Transcription-supported identity and relationships; original records remain to verify. |
+| Date not stated | Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS. | [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

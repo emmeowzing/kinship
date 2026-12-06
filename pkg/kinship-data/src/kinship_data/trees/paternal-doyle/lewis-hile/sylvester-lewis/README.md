@@ -40,6 +40,7 @@ Research remains open; this is not an exhausted trail.
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Indiana-born son of Walter and Ann, reported 1880-1956; husband of Anna Marie Long. | [S66](https://orleans.nygenweb.net/cemeteries/lynhl.htm), [S77](https://orleans.nygenweb.net/census/ya1900l.htm); Compiled cemetery, newspaper or census transcription; original remains to inspect. |
+| Date not stated | Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S2 L024 G2. | [S66](https://orleans.nygenweb.net/cemeteries/lynhl.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

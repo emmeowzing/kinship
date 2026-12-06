@@ -292,6 +292,33 @@
     "input": "timelines.json#pauline-lewis/1"
   },
   {
+    "id": "timeline:anna:4",
+    "person": {
+      "id": "anna",
+      "name": "Anna Bernice Misso Piazza",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/anna-bernice-misso-piazza",
+      "status": "documented"
+    },
+    "record": {
+      "date": "2020-11-13 (planned)",
+      "event": "Obituary announces planned burial at Woodbridge Memorial Gardens, Woodbridge, Middlesex County, New Jersey, USA. Exact plot not supplied.",
+      "status": "inferred",
+      "sources": [
+        "S04",
+        "S143"
+      ],
+      "basis": "The obituary schedules a private burial; no register confirms completion or crypt. The operator describes a mausoleum complex (S143). Joseph is not assigned this location from his wife alone.",
+      "related": []
+    },
+    "window": {
+      "start": 2020.8661202185792,
+      "end": 2020.8661202185792,
+      "kind": "exact"
+    },
+    "input": "timelines.json#anna/4"
+  },
+  {
     "id": "timeline:anna:3",
     "person": {
       "id": "anna",
@@ -15416,6 +15443,32 @@
     "input": "timelines.json#abijah-lewis/0"
   },
   {
+    "id": "timeline:abijah-lewis:1",
+    "person": {
+      "id": "abijah-lewis",
+      "name": "Abijah M. Lewis",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/lewis-blissett",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L150 G1.",
+      "status": "recorded",
+      "sources": [
+        "S66"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#abijah-lewis/1"
+  },
+  {
     "id": "timeline:alan-miller:0",
     "person": {
       "id": "alan-miller",
@@ -15677,6 +15730,32 @@
     "input": "timelines.json#ann-hile/0"
   },
   {
+    "id": "timeline:ann-hile:1",
+    "person": {
+      "id": "ann-hile",
+      "name": "Ann Elizabeth Hile",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/lewis-hile",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L150 G5.",
+      "status": "recorded",
+      "sources": [
+        "S66"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#ann-hile/1"
+  },
+  {
     "id": "timeline:anna-richard-grandchild:0",
     "person": {
       "id": "anna-richard-grandchild",
@@ -15753,6 +15832,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#anna-polak/0"
+  },
+  {
+    "id": "timeline:antina-paolini:7",
+    "person": {
+      "id": "antina-paolini",
+      "name": "Antina Paolini",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at St. Mary's Cemetery, Medina, town of Ridgeway, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S100"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#antina-paolini/7"
   },
   {
     "id": "timeline:augusta-lindke:0",
@@ -16096,6 +16201,32 @@
     "input": "timelines.json#carl-fackler/0"
   },
   {
+    "id": "timeline:carl-fackler:1",
+    "person": {
+      "id": "carl-fackler",
+      "name": "Carl Fackler",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker/carl-fackler",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#carl-fackler/1"
+  },
+  {
     "id": "timeline:carla-miller:0",
     "person": {
       "id": "carla-miller",
@@ -16257,6 +16388,32 @@
     "input": "timelines.json#charles-blissett/0"
   },
   {
+    "id": "timeline:charles-blissett:1",
+    "person": {
+      "id": "charles-blissett",
+      "name": "Charles C. Blissett *",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/blissett-talbot",
+      "status": "unresolved"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Carlton Cemetery, Waterport Road, Carlton, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S75"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#charles-blissett/1"
+  },
+  {
     "id": "timeline:charles-dayworker:0",
     "person": {
       "id": "charles-dayworker",
@@ -16415,6 +16572,32 @@
     "input": "timelines.json#clark-allis/10"
   },
   {
+    "id": "timeline:clark-allis:14",
+    "person": {
+      "id": "clark-allis",
+      "name": "Clark Allis",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/clark-allis",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at West Ridgeway Cemetery, Ridgeway, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S97"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#clark-allis/14"
+  },
+  {
     "id": "timeline:clark-allis:8",
     "person": {
       "id": "clark-allis",
@@ -16440,6 +16623,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#clark-allis/8"
+  },
+  {
+    "id": "timeline:clement-allis:6",
+    "person": {
+      "id": "clement-allis",
+      "name": "Clement Coy Allis",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: GREENBANK 54.",
+      "status": "recorded",
+      "sources": [
+        "S99"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#clement-allis/6"
   },
   {
     "id": "timeline:colleen-lathrop:0",
@@ -16703,6 +16912,32 @@
     "input": "timelines.json#david-laverne-barry/0"
   },
   {
+    "id": "timeline:david-laverne-barry:1",
+    "person": {
+      "id": "david-laverne-barry",
+      "name": "David Laverne Barry",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/barry-plummer/david-laverne-barry",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S64"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#david-laverne-barry/1"
+  },
+  {
     "id": "timeline:delphia-lewis:0",
     "person": {
       "id": "delphia-lewis",
@@ -16836,6 +17071,32 @@
     "input": "timelines.json#dorothy/0"
   },
   {
+    "id": "timeline:dorothy:1",
+    "person": {
+      "id": "dorothy",
+      "name": "Dorothy Elizabeth Fackler",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/dorothy-elizabeth-fackler",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#dorothy/1"
+  },
+  {
     "id": "timeline:dudley-panek:0",
     "person": {
       "id": "dudley-panek",
@@ -16860,6 +17121,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#dudley-panek/0"
+  },
+  {
+    "id": "timeline:ej-allis:3",
+    "person": {
+      "id": "ej-allis",
+      "name": "E. J. Allis",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/ej-allis",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Boxwood Cemetery, Medina, town of Ridgeway, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S98"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#ej-allis/3"
   },
   {
     "id": "timeline:earl-james-doyle:5",
@@ -16914,6 +17201,84 @@
     "input": "timelines.json#earl-james-doyle/6"
   },
   {
+    "id": "timeline:earl-james-doyle:7",
+    "person": {
+      "id": "earl-james-doyle",
+      "name": "Earl James Doyle",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/1926-earl-james-doyle",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 1134 EGLANTINE.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#earl-james-doyle/7"
+  },
+  {
+    "id": "timeline:edna-allis:3",
+    "person": {
+      "id": "edna-allis",
+      "name": "Edna Allis",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/edna-allis",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at St. Joseph's Cemetery (new), Albion, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S96"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#edna-allis/3"
+  },
+  {
+    "id": "timeline:edward-doyle:4",
+    "person": {
+      "id": "edward-doyle",
+      "name": "Edward A. Doyle",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/edward-doyle",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 1134 EGLANTINE.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#edward-doyle/4"
+  },
+  {
     "id": "timeline:edward-barry-infant:0",
     "person": {
       "id": "edward-barry-infant",
@@ -16938,6 +17303,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#edward-barry-infant/0"
+  },
+  {
+    "id": "timeline:edward-barry-infant:1",
+    "person": {
+      "id": "edward-barry-infant",
+      "name": "Edward Barry",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/barry-aber/edward-barry-infant",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L099 G6.",
+      "status": "recorded",
+      "sources": [
+        "S65"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. The compiler assigns S3 L099 G6 to both Jeanette and Edward; verify the shared or duplicated locator with the cemetery.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#edward-barry-infant/1"
   },
   {
     "id": "timeline:edward-fackler-later:0",
@@ -16996,6 +17387,32 @@
     "input": "timelines.json#hannah-talbot/0"
   },
   {
+    "id": "timeline:hannah-talbot:1",
+    "person": {
+      "id": "hannah-talbot",
+      "name": "Elisabeth Hannah Talbot *",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/blissett-talbot",
+      "status": "unresolved"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Carlton Cemetery, Waterport Road, Carlton, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S75"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#hannah-talbot/1"
+  },
+  {
     "id": "timeline:elizabeth-dayworker:0",
     "person": {
       "id": "elizabeth-dayworker",
@@ -17022,6 +17439,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#elizabeth-dayworker/0"
+  },
+  {
+    "id": "timeline:elizabeth-dayworker:1",
+    "person": {
+      "id": "elizabeth-dayworker",
+      "name": "Elizabeth Dayworker",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#elizabeth-dayworker/1"
   },
   {
     "id": "timeline:elizabeth-jayne-klotzbach:0",
@@ -17076,6 +17519,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#elizabeth-older/0"
+  },
+  {
+    "id": "timeline:elizabeth-older:1",
+    "person": {
+      "id": "elizabeth-older",
+      "name": "Elizabeth Spies",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#elizabeth-older/1"
   },
   {
     "id": "timeline:ellie-panek:0",
@@ -17207,6 +17676,32 @@
     "input": "timelines.json#erica-gardner/0"
   },
   {
+    "id": "timeline:erma-allis:3",
+    "person": {
+      "id": "erma-allis",
+      "name": "Erma Allis",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/erma-allis",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Bates Road Cemetery, Ridgeway, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S95"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#erma-allis/3"
+  },
+  {
     "id": "timeline:ethan-stremich:0",
     "person": {
       "id": "ethan-stremich",
@@ -17313,6 +17808,32 @@
     "input": "timelines.json#floyd-barry/0"
   },
   {
+    "id": "timeline:floyd-barry:1",
+    "person": {
+      "id": "floyd-barry",
+      "name": "Floyd W. Barry",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/barry-plummer/floyd-barry",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: SA L023 G8.",
+      "status": "recorded",
+      "sources": [
+        "S65"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#floyd-barry/1"
+  },
+  {
     "id": "timeline:frances-e-doyle:4",
     "person": {
       "id": "frances-e-doyle",
@@ -17340,6 +17861,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#frances-e-doyle/4"
+  },
+  {
+    "id": "timeline:frances-e-doyle:5",
+    "person": {
+      "id": "frances-e-doyle",
+      "name": "Frances Ellen Pratt",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 1134 EGLANTINE.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#frances-e-doyle/5"
   },
   {
     "id": "timeline:francis-blissett:0",
@@ -17421,6 +17968,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#frederick-francis-blissett/2"
+  },
+  {
+    "id": "timeline:frederick-francis-blissett:4",
+    "person": {
+      "id": "frederick-francis-blissett",
+      "name": "Frederick Francis Blissett",
+      "branch": "paternal-doyle",
+      "folder": "",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Carlton Cemetery, Waterport Road, Carlton, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S75"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#frederick-francis-blissett/4"
   },
   {
     "id": "timeline:gary-will:0",
@@ -17691,6 +18264,32 @@
     "input": "timelines.json#harriet-blissett/0"
   },
   {
+    "id": "timeline:harriet-blissett:1",
+    "person": {
+      "id": "harriet-blissett",
+      "name": "Harriet Emma Blissett",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/lewis-blissett",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L150 G2.",
+      "status": "recorded",
+      "sources": [
+        "S66"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#harriet-blissett/1"
+  },
+  {
     "id": "timeline:helen-infant-fackler:0",
     "person": {
       "id": "helen-infant-fackler",
@@ -17715,6 +18314,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#helen-infant-fackler/0"
+  },
+  {
+    "id": "timeline:helen-infant-fackler:1",
+    "person": {
+      "id": "helen-infant-fackler",
+      "name": "Helen Fackler",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker/helen-fackler",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#helen-infant-fackler/1"
   },
   {
     "id": "timeline:helen-m-fackler:0",
@@ -17745,6 +18370,32 @@
     "input": "timelines.json#helen-m-fackler/0"
   },
   {
+    "id": "timeline:helen-m-fackler:1",
+    "person": {
+      "id": "helen-m-fackler",
+      "name": "Helen M. Fackler",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/helen-m-fackler",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#helen-m-fackler/1"
+  },
+  {
     "id": "timeline:henry-bonnie-grandchild:0",
     "person": {
       "id": "henry-bonnie-grandchild",
@@ -17769,6 +18420,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#henry-bonnie-grandchild/0"
+  },
+  {
+    "id": "timeline:herbert-allis:3",
+    "person": {
+      "id": "herbert-allis",
+      "name": "Herbert Coy Allis",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/herbert-allis",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Printed plot locator: SO DIV 71.",
+      "status": "recorded",
+      "sources": [
+        "S19"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#herbert-allis/3"
   },
   {
     "id": "timeline:herbert-fackler:0",
@@ -17797,6 +18474,32 @@
     "input": "timelines.json#herbert-fackler/0"
   },
   {
+    "id": "timeline:hettie-coy:2",
+    "person": {
+      "id": "hettie-coy",
+      "name": "Hettie E. Coy",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Printed plot locator: SO DIV 64.",
+      "status": "recorded",
+      "sources": [
+        "S19"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#hettie-coy/2"
+  },
+  {
     "id": "timeline:hezekiah-bullock:0",
     "person": {
       "id": "hezekiah-bullock",
@@ -17821,6 +18524,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#hezekiah-bullock/0"
+  },
+  {
+    "id": "timeline:ida-mead:6",
+    "person": {
+      "id": "ida-mead",
+      "name": "Ida Pearl Mead",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: GREENBANK 54.",
+      "status": "recorded",
+      "sources": [
+        "S99"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#ida-mead/6"
   },
   {
     "id": "timeline:irene:1",
@@ -17849,6 +18578,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#irene/1"
+  },
+  {
+    "id": "timeline:irvin-allis:3",
+    "person": {
+      "id": "irvin-allis",
+      "name": "Irvin Allis",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/irvin-allis",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at West Ridgeway Cemetery, Ridgeway, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S97"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#irvin-allis/3"
   },
   {
     "id": "timeline:ishiah-lewis:0",
@@ -17904,6 +18659,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#ivan-barry/2"
+  },
+  {
+    "id": "timeline:ivan-barry:3",
+    "person": {
+      "id": "ivan-barry",
+      "name": "Ivan Hugh Barry",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/ivan-barry-and-pauline-lewis",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S64"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#ivan-barry/3"
   },
   {
     "id": "timeline:jack-coffey:0",
@@ -18066,6 +18847,32 @@
     "input": "timelines.json#arthur-barry/0"
   },
   {
+    "id": "timeline:arthur-barry:1",
+    "person": {
+      "id": "arthur-barry",
+      "name": "James Arthur Barry",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/barry-plummer",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S64"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#arthur-barry/1"
+  },
+  {
     "id": "timeline:james-barry-1799:0",
     "person": {
       "id": "james-barry-1799",
@@ -18091,6 +18898,58 @@
       "kind": "undated"
     },
     "input": "timelines.json#james-barry-1799/0"
+  },
+  {
+    "id": "timeline:james-barry-1799:1",
+    "person": {
+      "id": "james-barry-1799",
+      "name": "James Barry",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/barry-bullock",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S65"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#james-barry-1799/1"
+  },
+  {
+    "id": "timeline:james-allis:3",
+    "person": {
+      "id": "james-allis",
+      "name": "James C. Allis",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S19"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#james-allis/3"
   },
   {
     "id": "timeline:doyle-start:0",
@@ -18302,6 +19161,32 @@
     "input": "timelines.json#janet-barry/1"
   },
   {
+    "id": "timeline:janet-barry:4",
+    "person": {
+      "id": "janet-barry",
+      "name": "Janet Barry Doyle Wooldridge",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/ivan-barry-and-pauline-lewis/1935-janet-barry",
+      "status": "documented"
+    },
+    "record": {
+      "date": "2021, exact burial date not stated",
+      "event": "Obituary announces planned burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "inferred",
+      "sources": [
+        "S38"
+      ],
+      "basis": "The obituary announces interment after the August 5 funeral. No plot or completed interment record obtained; do not assign Earl's plot to Janet.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#janet-barry/4"
+  },
+  {
     "id": "timeline:jason-lathrop:0",
     "person": {
       "id": "jason-lathrop",
@@ -18354,6 +19239,32 @@
     "input": "timelines.json#jason-stremich/0"
   },
   {
+    "id": "timeline:jay-doyle:2",
+    "person": {
+      "id": "jay-doyle",
+      "name": "Jay B. Doyle",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jay-doyle",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: GREENBANK 1127.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#jay-doyle/2"
+  },
+  {
     "id": "timeline:jean-catherine-doyle:0",
     "person": {
       "id": "jean-catherine-doyle",
@@ -18378,6 +19289,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#jean-catherine-doyle/0"
+  },
+  {
+    "id": "timeline:jean-catherine-doyle:1",
+    "person": {
+      "id": "jean-catherine-doyle",
+      "name": "Jean Catherine Doyle",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jean-catherine-doyle",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: MAPLEVIEW 422.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#jean-catherine-doyle/1"
   },
   {
     "id": "timeline:jeanette-aber:0",
@@ -18406,6 +19343,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#jeanette-aber/0"
+  },
+  {
+    "id": "timeline:jeanette-aber:1",
+    "person": {
+      "id": "jeanette-aber",
+      "name": "Jeanette Aber",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/barry-aber",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L099 G6.",
+      "status": "recorded",
+      "sources": [
+        "S65"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. The compiler assigns S3 L099 G6 to both Jeanette and Edward; verify the shared or duplicated locator with the cemetery.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#jeanette-aber/1"
   },
   {
     "id": "timeline:jeanette-barry:0",
@@ -18536,6 +19499,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#jerry-vernon-doyle/0"
+  },
+  {
+    "id": "timeline:jerry-vernon-doyle:1",
+    "person": {
+      "id": "jerry-vernon-doyle",
+      "name": "Jerry Vernon Doyle",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jerry-vernon-doyle",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: MAPLEVIEW 423.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#jerry-vernon-doyle/1"
   },
   {
     "id": "timeline:jesse-miller:0",
@@ -18672,6 +19661,32 @@
     "input": "timelines.json#john-doyle-uncle/0"
   },
   {
+    "id": "timeline:john-fackler:5",
+    "person": {
+      "id": "john-fackler",
+      "name": "John Edward Fackler",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 909 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#john-fackler/5"
+  },
+  {
     "id": "timeline:john-f-doyle:0",
     "person": {
       "id": "john-f-doyle",
@@ -18698,6 +19713,32 @@
     "input": "timelines.json#john-f-doyle/0"
   },
   {
+    "id": "timeline:john-f-doyle:1",
+    "person": {
+      "id": "john-f-doyle",
+      "name": "John F. Doyle",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/john-f-doyle",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: ARBUTIS 234.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. The printed 1817 birth year conflicts with the named parents and is not corrected here.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#john-f-doyle/1"
+  },
+  {
     "id": "timeline:john-francis-panek:0",
     "person": {
       "id": "john-francis-panek",
@@ -18722,6 +19763,58 @@
       "kind": "undated"
     },
     "input": "timelines.json#john-francis-panek/0"
+  },
+  {
+    "id": "timeline:john-m-doyle:4",
+    "person": {
+      "id": "john-m-doyle",
+      "name": "John Martin Doyle",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 1134 EGLANTINE.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#john-m-doyle/4"
+  },
+  {
+    "id": "timeline:john-misso:7",
+    "person": {
+      "id": "john-misso",
+      "name": "John Misso",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at St. Mary's Cemetery, Medina, town of Ridgeway, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S100"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#john-misso/7"
   },
   {
     "id": "timeline:john-jr:2",
@@ -18781,6 +19874,32 @@
     "input": "timelines.json#jonathan-jr/0"
   },
   {
+    "id": "timeline:jonathan-jr:1",
+    "person": {
+      "id": "jonathan-jr",
+      "name": "John Philip Fackler Jr.",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#jonathan-jr/1"
+  },
+  {
     "id": "timeline:jonathan-sr:0",
     "person": {
       "id": "jonathan-sr",
@@ -18807,6 +19926,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#jonathan-sr/0"
+  },
+  {
+    "id": "timeline:jonathan-sr:1",
+    "person": {
+      "id": "jonathan-sr",
+      "name": "John Philip Fackler Sr.",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#jonathan-sr/1"
   },
   {
     "id": "timeline:joseph-anna-grandchild:0",
@@ -19337,6 +20482,32 @@
     "input": "timelines.json#laverne-lewis/0"
   },
   {
+    "id": "timeline:laverne-lewis:1",
+    "person": {
+      "id": "laverne-lewis",
+      "name": "Laverne A. Lewis",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/lewis-blissett/laverne-lewis",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: SC L017 G1.",
+      "status": "recorded",
+      "sources": [
+        "S66"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#laverne-lewis/1"
+  },
+  {
     "id": "timeline:lena-richard-grandchild:0",
     "person": {
       "id": "lena-richard-grandchild",
@@ -19393,6 +20564,32 @@
     "input": "timelines.json#leonard/0"
   },
   {
+    "id": "timeline:leonard:2",
+    "person": {
+      "id": "leonard",
+      "name": "Leonard Fackler",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#leonard/2"
+  },
+  {
     "id": "timeline:lillian-plummer:0",
     "person": {
       "id": "lillian-plummer",
@@ -19419,6 +20616,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#lillian-plummer/0"
+  },
+  {
+    "id": "timeline:lillian-plummer:1",
+    "person": {
+      "id": "lillian-plummer",
+      "name": "Lillian F. Plummer",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/barry-plummer",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S64"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#lillian-plummer/1"
   },
   {
     "id": "timeline:lindsey-doyle:0",
@@ -19475,6 +20698,32 @@
     "input": "timelines.json#lizzie-fackler/0"
   },
   {
+    "id": "timeline:lizzie-fackler:1",
+    "person": {
+      "id": "lizzie-fackler",
+      "name": "Lizzie Fackler",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/lizzie-fackler",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#lizzie-fackler/1"
+  },
+  {
     "id": "timeline:lola-barry:0",
     "person": {
       "id": "lola-barry",
@@ -19528,6 +20777,32 @@
     "input": "timelines.json#lorenzo-aber/0"
   },
   {
+    "id": "timeline:lorenzo-aber:1",
+    "person": {
+      "id": "lorenzo-aber",
+      "name": "Lorenzo C. Aber",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/aber-household",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L099 G1.",
+      "status": "recorded",
+      "sources": [
+        "S78"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#lorenzo-aber/1"
+  },
+  {
     "id": "timeline:lorijean-panek:0",
     "person": {
       "id": "lorijean-panek",
@@ -19579,6 +20854,58 @@
       "kind": "undated"
     },
     "input": "timelines.json#louis-lorenzo-barry/0"
+  },
+  {
+    "id": "timeline:louis-lorenzo-barry:1",
+    "person": {
+      "id": "louis-lorenzo-barry",
+      "name": "Louis Lorenzo Barry",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/barry-aber/louis-lorenzo-barry",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S64"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#louis-lorenzo-barry/1"
+  },
+  {
+    "id": "timeline:lucius-allis-1737:1",
+    "person": {
+      "id": "lucius-allis-1737",
+      "name": "Lucius Allis",
+      "branch": "maternal-misso-paolini",
+      "folder": "",
+      "status": "unresolved"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Unverified cemetery lead: South Centre Cemetery, Conway, Franklin County, Massachusetts, USA. Exact plot not supplied.",
+      "status": "inferred",
+      "sources": [
+        "S145"
+      ],
+      "basis": "Secondary tree cites Find a Grave, but no original marker, plot or burial register was inspected. Dates and spouse fit this independent candidate; ancestral connection remains provisional.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#lucius-allis-1737/1"
   },
   {
     "id": "timeline:lydia-richard-grandchild:0",
@@ -19684,6 +21011,33 @@
       "kind": "undated"
     },
     "input": "timelines.json#margie-barry/0"
+  },
+  {
+    "id": "timeline:mariea:3",
+    "person": {
+      "id": "mariea",
+      "name": "Mariea Fackler Draper",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/mariea-fackler-draper",
+      "status": "documented"
+    },
+    "record": {
+      "date": "2013, exact burial date not stated",
+      "event": "Death notice reports burial at Garland Cemetery, 7743 Ridge Road, Clarkson, Monroe County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S127",
+        "S144"
+      ],
+      "basis": "Notice reports interment at Garland after describing the August 2 funeral. Exact burial date and plot are not given. Cemetery address is from S144.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#mariea/3"
   },
   {
     "id": "timeline:marilyn-fackler:0",
@@ -19819,6 +21173,32 @@
     "input": "timelines.json#martha-bullock/0"
   },
   {
+    "id": "timeline:martha-bullock:1",
+    "person": {
+      "id": "martha-bullock",
+      "name": "Martha Bullock",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/barry-bullock",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S65"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#martha-bullock/1"
+  },
+  {
     "id": "timeline:mary-barry:0",
     "person": {
       "id": "mary-barry",
@@ -19871,6 +21251,58 @@
       "kind": "undated"
     },
     "input": "timelines.json#mary-cook/0"
+  },
+  {
+    "id": "timeline:mary-cook:1",
+    "person": {
+      "id": "mary-cook",
+      "name": "Mary A. Cook",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#mary-cook/1"
+  },
+  {
+    "id": "timeline:mary-ann-beach:0",
+    "person": {
+      "id": "mary-ann-beach",
+      "name": "Mary Ann Beach Allis",
+      "branch": "maternal-misso-paolini",
+      "folder": "",
+      "status": "unresolved"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Beechwood Cemetery, Kendall, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S142"
+      ],
+      "basis": "Spouse and death date match S22; original burial register, plot, burial date and grave coordinates remain uninspected. Oliver's 1799 birth differs from 1800 in S22. The proposed ancestral link is unchanged.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#mary-ann-beach/0"
   },
   {
     "id": "timeline:mary-sumeriski:0",
@@ -19949,6 +21381,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#matthew-panek/0"
+  },
+  {
+    "id": "timeline:may-allis:3",
+    "person": {
+      "id": "may-allis",
+      "name": "May Coy Allis",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/may-allis",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Printed plot locator: SO DIV 64.",
+      "status": "recorded",
+      "sources": [
+        "S19"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#may-allis/3"
   },
   {
     "id": "timeline:megan-miller:0",
@@ -20161,6 +21619,33 @@
     "input": "timelines.json#nellie-panek/3"
   },
   {
+    "id": "timeline:nellie-panek:6",
+    "person": {
+      "id": "nellie-panek",
+      "name": "Nellie A. Panek",
+      "branch": "maternal-misso-paolini",
+      "folder": "",
+      "status": "record-named"
+    },
+    "record": {
+      "date": "2014, exact burial date not stated",
+      "event": "Obituary announces planned burial at St. Cecilia's Cemetery, 56 Maple Avenue, Oakfield, Genesee County, New York, USA. Exact plot not supplied.",
+      "status": "inferred",
+      "sources": [
+        "S129",
+        "S146"
+      ],
+      "basis": "The obituary announces burial but gives no plot or separate interment date. S146 supports the cemetery locality; it does not establish her grave.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#nellie-panek/6"
+  },
+  {
     "id": "timeline:nelson:2",
     "person": {
       "id": "nelson",
@@ -20215,6 +21700,84 @@
       "kind": "undated"
     },
     "input": "timelines.json#norman/1"
+  },
+  {
+    "id": "timeline:oliver-graves-allis:1",
+    "person": {
+      "id": "oliver-graves-allis",
+      "name": "Oliver Graves Allis",
+      "branch": "maternal-misso-paolini",
+      "folder": "",
+      "status": "unresolved"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Beechwood Cemetery, Kendall, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S142"
+      ],
+      "basis": "Spouse and death date match S22; original burial register, plot, burial date and grave coordinates remain uninspected. Oliver's 1799 birth differs from 1800 in S22. The proposed ancestral link is unchanged.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#oliver-graves-allis/1"
+  },
+  {
+    "id": "timeline:oliver-allis:4",
+    "person": {
+      "id": "oliver-allis",
+      "name": "Oliver J. Allis",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Printed plot locator: SO DIV 83.",
+      "status": "recorded",
+      "sources": [
+        "S19"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#oliver-allis/4"
+  },
+  {
+    "id": "timeline:otto:5",
+    "person": {
+      "id": "otto",
+      "name": "Otto Misso",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/otto-misso",
+      "status": "documented"
+    },
+    "record": {
+      "date": "1974, exact burial date not stated",
+      "event": "Obituary announces planned burial at Holy Sepulchre Cemetery, Cheektowaga, Erie County, New York, USA. Exact plot not supplied.",
+      "status": "inferred",
+      "sources": [
+        "S45"
+      ],
+      "basis": "The retained original obituary announces burial here. The interment register and plot remain uninspected.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#otto/5"
   },
   {
     "id": "timeline:patience-irons:0",
@@ -20330,6 +21893,58 @@
       "kind": "undated"
     },
     "input": "timelines.json#pauline-lewis/2"
+  },
+  {
+    "id": "timeline:pauline-lewis:3",
+    "person": {
+      "id": "pauline-lewis",
+      "name": "Pauline Lillian Lewis",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/ivan-barry-and-pauline-lewis",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S64"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#pauline-lewis/3"
+  },
+  {
+    "id": "timeline:pearl-allis:5",
+    "person": {
+      "id": "pearl-allis",
+      "name": "Pearl Allis",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 909 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. The entry prints Cora Mead as mother, conflicting with the retained Ida Mead evidence; that name is not adopted.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#pearl-allis/5"
   },
   {
     "id": "timeline:peter-panek:0",
@@ -20568,6 +22183,32 @@
     "input": "timelines.json#robert-fackler/0"
   },
   {
+    "id": "timeline:robert-fackler:1",
+    "person": {
+      "id": "robert-fackler",
+      "name": "Robert P. Fackler",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/robert-p-fackler",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#robert-fackler/1"
+  },
+  {
     "id": "timeline:roger-fackler:0",
     "person": {
       "id": "roger-fackler",
@@ -20619,6 +22260,33 @@
       "kind": "undated"
     },
     "input": "timelines.json#roger/6"
+  },
+  {
+    "id": "timeline:roger:7",
+    "person": {
+      "id": "roger",
+      "name": "Roger L. Misso",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/roger-l-misso",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at St. Joseph's Cemetery (new), 14687 East Avenue, Albion, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S141",
+        "S03"
+      ],
+      "basis": "VA-derived transcription matches the full name and both life dates in S03. Plot and burial date not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#roger/7"
   },
   {
     "id": "timeline:roger-misso-ii:0",
@@ -20726,6 +22394,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#ruth-fackler/0"
+  },
+  {
+    "id": "timeline:ruth-fackler:1",
+    "person": {
+      "id": "ruth-fackler",
+      "name": "Ruth W. Fackler",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/ruth-w-fackler",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#ruth-fackler/1"
   },
   {
     "id": "timeline:ryan-klotzbach:0",
@@ -20886,6 +22580,58 @@
     "input": "timelines.json#sarah-collier/2"
   },
   {
+    "id": "timeline:sarah-collier:4",
+    "person": {
+      "id": "sarah-collier",
+      "name": "Sarah Collier Blissett",
+      "branch": "paternal-doyle",
+      "folder": "",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Carlton Cemetery, Waterport Road, Carlton, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S75"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#sarah-collier/4"
+  },
+  {
+    "id": "timeline:sarah-wheeler:3",
+    "person": {
+      "id": "sarah-wheeler",
+      "name": "Sarah E. Wheeler",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Printed plot locator: SO DIV 83.",
+      "status": "recorded",
+      "sources": [
+        "S19"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#sarah-wheeler/3"
+  },
+  {
     "id": "timeline:scott-miller:0",
     "person": {
       "id": "scott-miller",
@@ -20991,6 +22737,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#serena-doyle/0"
+  },
+  {
+    "id": "timeline:seth-allis:3",
+    "person": {
+      "id": "seth-allis",
+      "name": "Seth A. Allis",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/seth-allis",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Printed plot locator: SO DIV 83.",
+      "status": "recorded",
+      "sources": [
+        "S19"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#seth-allis/3"
   },
   {
     "id": "timeline:shane-janet-grandchild:0",
@@ -21148,6 +22920,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#spence-stremich/0"
+  },
+  {
+    "id": "timeline:stanley-doyle:4",
+    "person": {
+      "id": "stanley-doyle",
+      "name": "Stanley H. Doyle",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/stanley-doyle",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 1134 EGLANTINE.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#stanley-doyle/4"
   },
   {
     "id": "timeline:stephanie-doyle:0",
@@ -21333,6 +23131,58 @@
     "input": "timelines.json#sylvester-lewis/0"
   },
   {
+    "id": "timeline:sylvester-lewis:1",
+    "person": {
+      "id": "sylvester-lewis",
+      "name": "Sylvester S. Lewis",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/lewis-hile/sylvester-lewis",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S2 L024 G2.",
+      "status": "recorded",
+      "sources": [
+        "S66"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#sylvester-lewis/1"
+  },
+  {
+    "id": "timeline:thomas-allis:13",
+    "person": {
+      "id": "thomas-allis",
+      "name": "Thomas W. Allis",
+      "branch": "maternal-misso-paolini",
+      "folder": "trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 227 MAPLE.",
+      "status": "recorded",
+      "sources": [
+        "S99"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. This is the 1798-1875 Thomas, distinct from the older Skaneateles namesake; earlier parentage remains provisional.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#thomas-allis/13"
+  },
+  {
     "id": "timeline:thomas-allis:8",
     "person": {
       "id": "thomas-allis",
@@ -21463,6 +23313,32 @@
     "input": "timelines.json#walter-aber-infant/0"
   },
   {
+    "id": "timeline:walter-aber-infant:1",
+    "person": {
+      "id": "walter-aber-infant",
+      "name": "Walter Aber",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/aber-household/walter-aber-infant",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L099 G4.",
+      "status": "recorded",
+      "sources": [
+        "S78"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#walter-aber-infant/1"
+  },
+  {
     "id": "timeline:walter-lewis:0",
     "person": {
       "id": "walter-lewis",
@@ -21516,6 +23392,32 @@
       "kind": "undated"
     },
     "input": "timelines.json#walter-lewis/2"
+  },
+  {
+    "id": "timeline:walter-lewis:4",
+    "person": {
+      "id": "walter-lewis",
+      "name": "Walter M. Lewis",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/lewis-hile",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L150 G4.",
+      "status": "recorded",
+      "sources": [
+        "S66"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#walter-lewis/4"
   },
   {
     "id": "timeline:wesley-barry:0",
@@ -21573,6 +23475,32 @@
     "input": "timelines.json#wesley-barry/3"
   },
   {
+    "id": "timeline:wesley-barry:6",
+    "person": {
+      "id": "wesley-barry",
+      "name": "Wesley F. Barry",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/barry-aber",
+      "status": "transcription-supported"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L099 G5.",
+      "status": "recorded",
+      "sources": [
+        "S65"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#wesley-barry/6"
+  },
+  {
     "id": "timeline:william-cook:0",
     "person": {
       "id": "william-cook",
@@ -21598,5 +23526,31 @@
       "kind": "undated"
     },
     "input": "timelines.json#william-cook/0"
+  },
+  {
+    "id": "timeline:william-doyle:4",
+    "person": {
+      "id": "william-doyle",
+      "name": "William M. Doyle",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/william-doyle",
+      "status": "documented"
+    },
+    "record": {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: GREENBANK 1128.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied.",
+      "related": []
+    },
+    "window": {
+      "start": null,
+      "end": null,
+      "kind": "undated"
+    },
+    "input": "timelines.json#william-doyle/4"
   }
 ]

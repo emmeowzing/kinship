@@ -42,6 +42,7 @@ Research remains open; this is not an exhausted trail.
 | 1915 | Recorded as a child in the linked Allis household. | [S21](https://orleans.nygenweb.net/census/cl1915a.htm); Published census transcription; no exact dates inferred.; [Clement Coy Allis](../README.md), [Ida Pearl Mead](../README.md) |
 | 1909 \* | Birth reported in the cited record. | [S97](https://orleans.nygenweb.net/cemeteries/wridgea.htm); Irving R. cemetery entry names both parents; census Irvin age five permits 1909-1910. |
 | 1984-12-26 \* | Death reported in the cited record. | [S97](https://orleans.nygenweb.net/cemeteries/wridgea.htm); Irving R. cemetery entry names both parents; census Irvin age five permits 1909-1910. |
+| Date not stated | Cemetery transcription lists burial at West Ridgeway Cemetery, Ridgeway, Orleans County, New York, USA. Exact plot not supplied. | [S97](https://orleans.nygenweb.net/cemeteries/wridgea.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

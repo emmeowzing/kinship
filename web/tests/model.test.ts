@@ -5,6 +5,8 @@ import { indexArchive, lifeLabel, personEdges, plotText, resolveLink, searchPeop
 import type { WebArchive } from '../src/archive.generated';
 import { readableLabels } from '../src/labels.ts';
 import { sourceHref, sourceParts } from '../src/sourceReferences.ts';
+import { readRoute, routeHref } from '../src/routes.ts';
+import { historyGroups, selectHistory } from '../src/history.ts';
 
 const archive: WebArchive = JSON.parse(readFileSync(new URL('../public/data/archive.json', import.meta.url), 'utf8'));
 const index = indexArchive(archive);
@@ -56,12 +58,65 @@ test('source links route documents locally, retain pinned original links and rej
   const source = 'pkg/kinship-data/src/kinship_data/sources/README.md';
   assert.match(resolveLink('photos.md', source, archive) ?? '', /^#doc=/);
   const original = archive.files.find(path => path.startsWith('pkg/kinship-data/src/kinship_data/sources/') && path.endsWith('.jpg'))!;
-  assert.equal(resolveLink(original.split('/').at(-1)!, source, archive), `https://github.com/${archive.repository}/blob/${archive.revision}/${original}`);
+  assert.equal(resolveLink(original.split('/').at(-1)!, source, archive), `https://raw.githubusercontent.com/${archive.repository}/${archive.revision}/${original}`);
   for (const unsafe of ['javascript:alert(1)', 'data:text/html,x', '//other.invalid/x', '../../../../../../../etc/passwd', 'missing.pdf']) {
     assert.equal(resolveLink(unsafe, source, archive), undefined);
   }
   assert.equal(resolveLink('https://example.org/record', source, archive), 'https://example.org/record');
   assert.equal(plotText('<script>&'), '&lt;script&gt;&amp;');
+});
+
+test('deep links round-trip navigation state and retain original person/document URLs', () => {
+  assert.equal(readRoute('#person=roger').person, 'roger');
+  assert.equal(readRoute('#doc=README.md&anchor=people').view, 'library');
+  const state = { ...readRoute('#person=roger'), tab: 'sources' as const, scope: 'all' as const,
+    branch: 'maternal-misso-paolini', depth: 3, labels: false, details: false, query: 'John & Mary' };
+  assert.deepEqual(readRoute(routeHref(state)), state);
+  const timeline = { ...readRoute('#view=timeline'), event: 'timeline:roger:2', year: '1918' };
+  assert.deepEqual(readRoute(routeHref(timeline)), timeline);
+  for (const value of ['0', '-1', '4', 'NaN', '2.5']) assert.equal(readRoute(`#depth=${value}`).depth, 1);
+  assert.equal(readRoute('#tab=invalid&scope=invalid').tab, 'overview');
+  assert.equal(readRoute('#tab=invalid&scope=invalid').scope, 'nearby');
+});
+
+test('all navigation scopes keep each visible couple on opposite sides of its connector', () => {
+  for (const scope of ['nearby', 'ancestors', 'all'] as const) {
+    for (const row of archive.people) {
+      const view = selectView(archive, index, row.person.id, scope, '', 2);
+      const points = new Map(view.people.map(person => [person.person.id, person.position]));
+      for (const group of view.households) {
+        const members = group.members.map(id => points.get(id));
+        if (members.some(point => !point) || members.length !== 2) continue;
+        const [left, right] = members;
+        assert.ok(group.position.x > Math.min(left!.x, right!.x));
+        assert.ok(group.position.x < Math.max(left!.x, right!.x));
+        assert.equal(group.position.x, (left!.x + right!.x) / 2);
+        assert.equal(group.position.y, left!.y);
+        assert.equal(left!.y, right!.y);
+      }
+    }
+  }
+});
+
+test('complete history groups retain every observation, privacy boundary and date qualification', () => {
+  const selected = selectHistory(archive.history, index.people, '', '');
+  const groups = historyGroups(selected);
+  assert.deepEqual(groups.flatMap(group => group.events), archive.history);
+  assert.equal(groups.at(-1)?.key, 'undated');
+  assert.equal(new Set(selected.map(event => event.person_id)).size, archive.people.length);
+  assert.ok(selected.some(event => event.id.startsWith('travel:')));
+  assert.ok(selected.some(event => event.id.startsWith('lifespan:')));
+  assert.ok(selected.some(event => event.window.kind === 'before'));
+  const before = JSON.stringify(archive.history);
+  const filtered = selectHistory(archive.history, index.people, 'Roger', 'maternal-misso-paolini');
+  assert.ok(filtered.length > 0 && filtered.length < selected.length);
+  assert.equal(JSON.stringify(archive.history), before);
+  for (const event of selected.filter(event => !index.people.get(event.person_id)!.profile.search_allowed)) {
+    assert.equal(event.window.start, null);
+    assert.equal(event.window.end, null);
+    assert.equal(event.record.date, 'Undated');
+    assert.deepEqual(event.record.sources ?? [], []);
+  }
 });
 
 test('person selection, scope and branch filters never mutate the full archive', () => {

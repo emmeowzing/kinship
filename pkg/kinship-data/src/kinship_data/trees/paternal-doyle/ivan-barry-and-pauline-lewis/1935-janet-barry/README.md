@@ -45,6 +45,7 @@ Research remains open; this is not an exhausted trail.
 | Date not stated | Worked for many years as a nurse's aide at Orleans County Nursing Home. | [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge) |
 | 2021-08-01 | Died at age 86. | [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge) |
 | Before 2021 | Her first husband Earl predeceased her; the obituary names their son Jim Doyle. | [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge) |
+| 2021, exact burial date not stated \* | Obituary announces planned burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Exact plot not supplied. | [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge); The obituary announces interment after the August 5 funeral. No plot or completed interment record obtained; do not assign Earl's plot to Janet. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

@@ -40,6 +40,7 @@ Research remains open; this is not an exhausted trail.
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Named son of James Arthur Barry and Lillian Plummer; the cemetery reports 1901-1968 and wife Minnie E. Smith. | [S63](https://orleans.nygenweb.net/obits/obitb.htm#BARRY), [S65](https://orleans.nygenweb.net/cemeteries/lynhb.htm), [S70](https://orleans.nygenweb.net/census/ya1915b.htm); Compiled cemetery, newspaper or census transcription; original remains to inspect. |
+| Date not stated | Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: SA L023 G8. | [S65](https://orleans.nygenweb.net/cemeteries/lynhb.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

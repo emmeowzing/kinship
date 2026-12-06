@@ -47,6 +47,7 @@ Research remains open; this is not an exhausted trail.
 | 1923-09-27 | His 1974 obituary reports a Medina birth to John and Antina Misso, independently supporting the earlier state-index match. | [S45](https://www.nyshistoricnewspapers.org/?a=d&d=jnr19740829-01.1.3), [S24](https://archive.org/details/New_York_State_Birth_Index_1923/page/n1127/mode/1up); [John Misso](../README.md), [Antina Paolini](../README.md) |
 | World War II | Reported as a World War II veteran in his obituary; branch, dates and original service record remain unverified. | [S45](https://www.nyshistoricnewspapers.org/?a=d&d=jnr19740829-01.1.3) |
 | 1974-08-28 | Died at Lockport Memorial Hospital, age 50. His obituary identifies Harrison Radiator in Lockport as his employer and Violet Castricone Misso as his widow. | [S45](https://www.nyshistoricnewspapers.org/?a=d&d=jnr19740829-01.1.3) |
+| 1974, exact burial date not stated \* | Obituary announces planned burial at Holy Sepulchre Cemetery, Cheektowaga, Erie County, New York, USA. Exact plot not supplied. | [S45](https://www.nyshistoricnewspapers.org/?a=d&d=jnr19740829-01.1.3); The retained original obituary announces burial here. The interment register and plot remain uninspected. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

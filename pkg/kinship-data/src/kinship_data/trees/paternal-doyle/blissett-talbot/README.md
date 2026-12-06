@@ -57,12 +57,14 @@ Research remains open; this is not an exhausted trail.
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | English-born farmer, reported 1845-1913; husband of Elisabeth Hannah Talbot. Cemetery names Francis Blissett and Hannah Anne Tilling as parents. His link to Harriet Emma remains provisional; 1900 reports immigration in 1875. | [S73](https://orleans.nygenweb.net/census/ca1892b.htm), [S74](https://orleans.nygenweb.net/census/ca1900b.htm), [S75](https://orleans.nygenweb.net/cemeteries/cemcarl.htm), [S76](https://orleans.nygenweb.net/obits/obitb3.htm#BLISSETT); Census, cemetery or newspaper transcription; uncertainties retained in the event. |
+| Date not stated | Cemetery transcription lists burial at Carlton Cemetery, Waterport Road, Carlton, Orleans County, New York, USA. Exact plot not supplied. | [S75](https://orleans.nygenweb.net/cemeteries/cemcarl.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 
 ### Elisabeth Hannah Talbot *
 
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | English-born wife of Charles Blissett, 1853-1916; cemetery and editorial obituary note name father James Talbot. Death is December 12 in the notice and December 13 in the cemetery. Her link to Harriet Emma remains provisional. | [S73](https://orleans.nygenweb.net/census/ca1892b.htm), [S74](https://orleans.nygenweb.net/census/ca1900b.htm), [S75](https://orleans.nygenweb.net/cemeteries/cemcarl.htm), [S76](https://orleans.nygenweb.net/obits/obitb3.htm#BLISSETT); Census, cemetery or newspaper transcription; uncertainties retained in the event. |
+| Date not stated | Cemetery transcription lists burial at Carlton Cemetery, Waterport Road, Carlton, Orleans County, New York, USA. Exact plot not supplied. | [S75](https://orleans.nygenweb.net/cemeteries/cemcarl.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

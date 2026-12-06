@@ -44,6 +44,7 @@ Research remains open; this is not an exhausted trail.
 | 1940 | Age 13 in the John and Antina Misso household in Medina. | [S13](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ny/orleans-county/ed/37-27/m-t0627-02713-00597.jpg); [John Misso](../README.md), [Antina Paolini](../README.md) |
 | 1946 | Married Joseph Piazza. | [S04](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419) |
 | 2020-11-07 | Died at age 93. | [S04](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419) |
+| 2020-11-13 (planned) \* | Obituary announces planned burial at Woodbridge Memorial Gardens, Woodbridge, Middlesex County, New Jersey, USA. Exact plot not supplied. | [S04](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419), [S143](https://memorialplanning.com/location/beth-israel-cemetery-woodbridge-memorial-gardens/); The obituary schedules a private burial; no register confirms completion or crypt. The operator describes a mausoleum complex (S143). Joseph is not assigned this location from his wife alone. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

@@ -66,7 +66,7 @@
     "id": "vital.burial",
     "topic": "vital",
     "prompt": "Where and when was this person buried or memorialized?",
-    "criteria": "Cite burial register, grave or memorial evidence and distinguish interment from commemoration.",
+    "criteria": "Record the cemetery name and town, county, state or province, and country; exact section, lot, row and grave identifiers when supplied; and burial or interment date if documented. Cite the original register, grave marker, cemetery transcription or memorial with a stable URL. Keep cemetery-level locations distinct from exact graves and GPS coordinates; never invent missing coordinates or infer a burial from a funeral plan or family plot. Distinguish confirmed interment, planned burial, cenotaph or commemoration, cremation and unknown disposition. Preserve identity uncertainty and explicit living-person research restrictions.",
     "scope": "historical"
   },
   {
@@ -585,6 +585,13 @@
     "topic": "Organization follow-up questions",
     "prompt": "Which person-specific questions and further organizational or associate leads arise from the records already reviewed?",
     "criteria": "Turn concrete names, roles, dates, collaborators, quotations and source references into additional person-specific questions. Name the triggering evidence and next record for each. Follow the organization and its relevant newspaper coverage recursively, preserving identity confidence, independent people and existing family-expansion exceptions. Shared questions remain mandatory; specific questions add obligations rather than replacing them.",
+    "scope": "historical"
+  },
+  {
+    "id": "research.document-subtraversal",
+    "topic": "research",
+    "prompt": "Has every reviewed document been followed for relevant facts and actionable clues about every person it mentions, including people outside the connected family tree?",
+    "criteria": "Retain the source and inspected locator or coverage, each relevant person's independent ID or unresolved candidate assessment, supported claims, and the target question and next record for every actionable clue. Route military, occupation, institution, migration, marriage, death and relationship clues to the mentioned person's own work, not only the document subject. Follow directly or indirectly connected people, associates and disconnected candidates, and repeat for newly found documents. Reuse existing person/question/source obligations and retain both parent and child work; queuing a lead does not complete its search. Distinguish actual searches, pending work, access failures and identity uncertainty. Preserve source disagreements, namesake separation, living-person limits and the later-life-spouse exception. A document summary alone cannot establish completed recursive coverage.",
     "scope": "historical"
   }
 ]

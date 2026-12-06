@@ -59,6 +59,7 @@ Research remains open; this is not an exhausted trail.
 | 1935 | Identified as Janet's father in her obituary. | [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge) |
 | Before 2021 | Predeceased daughter Janet. | [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge) |
 | See cited records \* | Ivan Hugh Barry, Yates-born carpenter and Yates Baptist Church member, 1899-1950. His own transcribed notice names parents Arthur and Lillian, wife Pauline Lewis, daughter Janet and the sibling cluster. | [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge), [S63](https://orleans.nygenweb.net/obits/obitb.htm#BARRY), [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm), [S79](https://orleans.nygenweb.net/census/ya1915m.htm); Census, cemetery or newspaper transcription; uncertainties retained in the event. |
+| Date not stated | Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied. | [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 
 ### Pauline Lillian Lewis
 
@@ -67,6 +68,7 @@ Research remains open; this is not an exhausted trail.
 | 1935 | Identified as Janet's mother, Pauline (Lewis) Barry, in her obituary. | [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge) |
 | Before 2021 | Predeceased daughter Janet. | [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge) |
 | See cited records \* | Pauline Lillian Lewis, 1907-1963, wife of Ivan. Cemetery and household transcriptions name parents Abijah Lewis and Harriet Emma Blissett; Harriet's own notice corroborates daughter Pauline Barry. | [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge), [S63](https://orleans.nygenweb.net/obits/obitb.htm#BARRY), [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm), [S67](https://orleans.nygenweb.net/obits/obitl.htm#LEWIS), [S71](https://orleans.nygenweb.net/census/ya1915l.htm); Census, cemetery or newspaper transcription; uncertainties retained in the event. |
+| Date not stated | Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied. | [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

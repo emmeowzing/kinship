@@ -62,6 +62,7 @@ Research remains open; this is not an exhausted trail.
 | 1940 | Age 54, lived with spouse and children at 147 McKinstry Street, Albion. | [S14](https://catalog.archives.gov/id/133758767); [Earl James Doyle](1926-earl-james-doyle/README.md) |
 | 1950 | Recorded in the Albion household with spouse and five sons. | [S06](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156621%2F43290879-New_York-156621-0011.jpg/full/2500,/0/default.jpg); [Jay B. Doyle](jay-doyle/README.md) |
 | 1968-04-14 \* | Death reported in the cited record. | [S69](https://orleans.nygenweb.net/cemeteries/mtalbd2.htm); Cemetery compilation matches spouse Frances Ellen Pratt; original death record remains to inspect. |
+| Date not stated | Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 1134 EGLANTINE. | [S69](https://orleans.nygenweb.net/cemeteries/mtalbd2.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 
 ### Frances Ellen Pratt
 
@@ -72,6 +73,7 @@ Research remains open; this is not an exhausted trail.
 | 1950 | Recorded in the Albion household with spouse and five sons. | [S06](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156621%2F43290879-New_York-156621-0011.jpg/full/2500,/0/default.jpg); [Jay B. Doyle](jay-doyle/README.md) |
 | 1950 | Census supplement gives father’s birthplace as England, mother’s as U.S. | [S06](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156621%2F43290879-New_York-156621-0011.jpg/full/2500,/0/default.jpg); This is a birthplace report; the father’s name and town are unknown. |
 | See cited records \* | Frances Ellen Pratt, wife of John Martin Doyle. Cemetery reports 1893-1983. The 1930 compiler supplies Pratt and brother-in-law David G. Pratt; Frances's recorded age is inconsistent. Her English-born father remains unnamed. | [S06](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156621%2F43290879-New_York-156621-0011.jpg/full/2500,/0/default.jpg), [S14](https://catalog.archives.gov/id/133758767), [S68](https://orleans.nygenweb.net/census/al1930d.htm), [S69](https://orleans.nygenweb.net/cemeteries/mtalbd2.htm); Census, cemetery or newspaper transcription; uncertainties retained in the event. |
+| Date not stated | Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 1134 EGLANTINE. | [S69](https://orleans.nygenweb.net/cemeteries/mtalbd2.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

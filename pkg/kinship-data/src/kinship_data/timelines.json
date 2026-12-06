@@ -44,6 +44,15 @@
         "S75"
       ],
       "basis": "Original death certificate and obituary uninspected."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Carlton Cemetery, Waterport Road, Carlton, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S75"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "sarah-collier": [
@@ -91,6 +100,15 @@
         "S75"
       ],
       "basis": "Original death certificate and obituary uninspected."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Carlton Cemetery, Waterport Road, Carlton, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S75"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "john-collier": [
@@ -198,6 +216,15 @@
         "S100"
       ],
       "basis": "Cemetery compilation, not an original birth certificate. Its Naples birthplace is an unverified municipality claim."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at St. Mary's Cemetery, Medina, town of Ridgeway, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S100"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "antina-paolini": [
@@ -274,6 +301,15 @@
         "S100"
       ],
       "basis": "Cemetery compilation, not an original birth certificate. Its Popoli birthplace is an unverified municipality claim."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at St. Mary's Cemetery, Medina, town of Ridgeway, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S100"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "roger": [
@@ -340,6 +376,16 @@
       "sources": [
         "S03"
       ]
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at St. Joseph's Cemetery (new), 14687 East Avenue, Albion, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S141",
+        "S03"
+      ],
+      "basis": "VA-derived transcription matches the full name and both life dates in S03. Plot and burial date not supplied."
     }
   ],
   "celeste": [
@@ -431,6 +477,15 @@
       "sources": [
         "S45"
       ]
+    },
+    {
+      "date": "1974, exact burial date not stated",
+      "event": "Obituary announces planned burial at Holy Sepulchre Cemetery, Cheektowaga, Erie County, New York, USA. Exact plot not supplied.",
+      "status": "inferred",
+      "sources": [
+        "S45"
+      ],
+      "basis": "The retained original obituary announces burial here. The interment register and plot remain uninspected."
     }
   ],
   "irene": [
@@ -499,6 +554,16 @@
       "sources": [
         "S04"
       ]
+    },
+    {
+      "date": "2020-11-13 (planned)",
+      "event": "Obituary announces planned burial at Woodbridge Memorial Gardens, Woodbridge, Middlesex County, New Jersey, USA. Exact plot not supplied.",
+      "status": "inferred",
+      "sources": [
+        "S04",
+        "S143"
+      ],
+      "basis": "The obituary schedules a private burial; no register confirms completion or crypt. The operator describes a mausoleum complex (S143). Joseph is not assigned this location from his wife alone."
     }
   ],
   "mildred": [
@@ -703,6 +768,15 @@
         "S93"
       ],
       "basis": "Family recollection relayed December 5, 2026. Location, camp, unit and assignment dates remain unconfirmed."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 1134 EGLANTINE.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "john-m-doyle": [
@@ -748,6 +822,15 @@
         "S69"
       ],
       "basis": "Cemetery compilation matches spouse Frances Ellen Pratt; original death record remains to inspect."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 1134 EGLANTINE.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "frances-e-doyle": [
@@ -805,6 +888,15 @@
         "S69"
       ],
       "basis": "Census, cemetery or newspaper transcription; uncertainties retained in the event."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 1134 EGLANTINE.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "william-doyle": [
@@ -846,6 +938,15 @@
         "S69"
       ],
       "basis": "Cemetery names both parents; original death record remains to inspect."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: GREENBANK 1128.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "irene-doyle": [
@@ -911,6 +1012,15 @@
         "S69"
       ],
       "basis": "Cemetery names both parents and the nickname Bob."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 1134 EGLANTINE.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "edward-doyle": [
@@ -952,6 +1062,15 @@
         "S69"
       ],
       "basis": "Cemetery compilation names John M. Doyle and Frances E. Pratt as parents."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 1134 EGLANTINE.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "thomas-doyle": [
@@ -1009,6 +1128,15 @@
       "related": [
         "earl-james-doyle"
       ]
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: GREENBANK 1127.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "john-fackler": [
@@ -1070,6 +1198,15 @@
         "S52"
       ],
       "basis": "Husband of Pearl and named parents agree; obituary and certificate not yet read."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 909 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "pearl-allis": [
@@ -1129,6 +1266,15 @@
         "grandmother-link",
         "ida-mead"
       ]
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 909 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. The entry prints Cora Mead as mother, conflicting with the retained Ida Mead evidence; that name is not adopted."
     }
   ],
   "marguerite": [
@@ -1183,6 +1329,16 @@
         "S128"
       ],
       "basis": "The matching sibling list connects the personal notice to the family member; the court index agrees on name and date. No underlying death certificate or estate file has been inspected."
+    },
+    {
+      "date": "2013, exact burial date not stated",
+      "event": "Death notice reports burial at Garland Cemetery, 7743 Ridge Road, Clarkson, Monroe County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S127",
+        "S144"
+      ],
+      "basis": "Notice reports interment at Garland after describing the August 2 funeral. Exact burial date and plot are not given. Cemetery address is from S144."
     }
   ],
   "bonnie": [
@@ -1447,6 +1603,15 @@
         "oliver-graves-allis",
         "lynde-ellis-1815"
       ]
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 227 MAPLE.",
+      "status": "recorded",
+      "sources": [
+        "S99"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. This is the 1798-1875 Thomas, distinct from the older Skaneateles namesake; earlier parentage remains provisional."
     }
   ],
   "elizabeth-allis": [
@@ -1518,6 +1683,15 @@
         "S19"
       ],
       "basis": "Cemetery gives May 2; newspaper index gives May 1."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S19"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "sarah-wheeler": [
@@ -1551,6 +1725,15 @@
         "S19"
       ],
       "basis": "Cemetery identifies wife of James C.; census-age estimate retains lower precision."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Printed plot locator: SO DIV 83.",
+      "status": "recorded",
+      "sources": [
+        "S19"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "oliver-allis": [
@@ -1597,6 +1780,15 @@
         "S19"
       ],
       "basis": "Cemetery names spouse Hettie Coy; census-derived birth estimate is retained."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Printed plot locator: SO DIV 83.",
+      "status": "recorded",
+      "sources": [
+        "S19"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "hettie-coy": [
@@ -1622,6 +1814,15 @@
       "related": [
         "oliver-allis"
       ]
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Printed plot locator: SO DIV 64.",
+      "status": "recorded",
+      "sources": [
+        "S19"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "clement-allis": [
@@ -1690,6 +1891,15 @@
       "sources": [
         "S23"
       ]
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: GREENBANK 54.",
+      "status": "recorded",
+      "sources": [
+        "S99"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "ida-mead": [
@@ -1752,6 +1962,15 @@
         "S26"
       ],
       "basis": "Strong match to Ida Pearl Mead Allis by name, locality and age; underlying certificate not yet obtained."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: GREENBANK 54.",
+      "status": "recorded",
+      "sources": [
+        "S99"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "ruth-allis": [
@@ -1800,6 +2019,15 @@
         "S98"
       ],
       "basis": "Jay E. cemetery entry names James C. and Sarah Wheeler, supporting the E. J. census identity; original records remain to inspect."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Boxwood Cemetery, Medina, town of Ridgeway, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S98"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "seth-allis": [
@@ -1833,6 +2061,15 @@
         "S19"
       ],
       "basis": "Cemetery compilation names James C. Allis and Sarah Wheeler as parents."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Printed plot locator: SO DIV 83.",
+      "status": "recorded",
+      "sources": [
+        "S19"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "clark-allis": [
@@ -1975,6 +2212,15 @@
         "S40"
       ],
       "basis": "Original return establishes candidacy and votes. Identification with the family member uses the matching secondary biography; it does not imply election, lifelong membership or a private voting choice."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at West Ridgeway Cemetery, Ridgeway, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S97"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "herbert-allis": [
@@ -2008,6 +2254,15 @@
         "S19"
       ],
       "basis": "Cemetery compilation names Oliver J. Allis and Hettie Coy as parents."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Printed plot locator: SO DIV 71.",
+      "status": "recorded",
+      "sources": [
+        "S19"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "may-allis": [
@@ -2041,6 +2296,15 @@
         "S19"
       ],
       "basis": "Cemetery names both parents; the census-derived birth estimate is retained as a range."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Printed plot locator: SO DIV 64.",
+      "status": "recorded",
+      "sources": [
+        "S19"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "morris-allis": [
@@ -2089,6 +2353,15 @@
         "S97"
       ],
       "basis": "Irving R. cemetery entry names both parents; census Irvin age five permits 1909-1910."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at West Ridgeway Cemetery, Ridgeway, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S97"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "viola-allis": [
@@ -2170,6 +2443,15 @@
         "S95"
       ],
       "basis": "Cemetery compilation names Clement and Ida Mead as parents; original vital records remain to inspect."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Bates Road Cemetery, Ridgeway, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S95"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "arlene-allis": [
@@ -2220,6 +2502,15 @@
         "S96"
       ],
       "basis": "Cemetery compilation names both parents and spouse; census-derived birth year has lower precision."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at St. Joseph's Cemetery (new), Albion, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S96"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "janet-barry": [
@@ -2255,6 +2546,15 @@
       "sources": [
         "S38"
       ]
+    },
+    {
+      "date": "2021, exact burial date not stated",
+      "event": "Obituary announces planned burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "inferred",
+      "sources": [
+        "S38"
+      ],
+      "basis": "The obituary announces interment after the August 5 funeral. No plot or completed interment record obtained; do not assign Earl's plot to Janet."
     }
   ],
   "ivan-barry": [
@@ -2285,6 +2585,15 @@
         "S79"
       ],
       "basis": "Census, cemetery or newspaper transcription; uncertainties retained in the event."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S64"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "pauline-lewis": [
@@ -2316,6 +2625,15 @@
         "S71"
       ],
       "basis": "Census, cemetery or newspaper transcription; uncertainties retained in the event."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S64"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "jonathan-sr": [
@@ -2329,6 +2647,15 @@
         "S52"
       ],
       "basis": "Transcription-supported identity and relationships; original records remain to verify."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "elizabeth-older": [
@@ -2342,6 +2669,15 @@
         "S52"
       ],
       "basis": "Transcription-supported identity and relationships; original records remain to verify."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "jonathan-jr": [
@@ -2356,6 +2692,15 @@
         "S52"
       ],
       "basis": "Transcription-supported identity and relationships; original records remain to verify."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "mary-cook": [
@@ -2369,6 +2714,15 @@
         "S52"
       ],
       "basis": "Transcription-supported identity and relationships; original records remain to verify."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "william-cook": [
@@ -2417,6 +2771,15 @@
       "sources": [
         "S59"
       ]
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "elizabeth-dayworker": [
@@ -2430,6 +2793,15 @@
         "S52"
       ],
       "basis": "Transcription-supported identity and relationships; original records remain to verify."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "charles-dayworker": [
@@ -2467,6 +2839,15 @@
         "S52"
       ],
       "basis": "Transcription-supported identity and relationships; original records remain to verify."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "ruth-fackler": [
@@ -2479,6 +2860,15 @@
         "S52"
       ],
       "basis": "Transcription-supported identity and relationships; original records remain to verify."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "helen-m-fackler": [
@@ -2492,6 +2882,15 @@
         "S52"
       ],
       "basis": "Transcription-supported identity and relationships; original records remain to verify."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "lizzie-fackler": [
@@ -2503,6 +2902,15 @@
         "S52"
       ],
       "basis": "Transcription-supported identity and relationships; original records remain to verify."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "robert-fackler": [
@@ -2514,6 +2922,15 @@
         "S52"
       ],
       "basis": "Transcription-supported identity and relationships; original records remain to verify."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "carl-fackler": [
@@ -2525,6 +2942,15 @@
         "S52"
       ],
       "basis": "Transcription-supported identity and relationships; original records remain to verify."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "helen-infant-fackler": [
@@ -2536,6 +2962,15 @@
         "S52"
       ],
       "basis": "Transcription-supported identity and relationships; original records remain to verify."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS.",
+      "status": "recorded",
+      "sources": [
+        "S52"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "herbert-fackler": [
@@ -2592,6 +3027,15 @@
         "S70"
       ],
       "basis": "Compiled cemetery, newspaper or census transcription; original remains to inspect."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: SA L023 G8.",
+      "status": "recorded",
+      "sources": [
+        "S65"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "david-laverne-barry": [
@@ -2604,6 +3048,15 @@
         "S70"
       ],
       "basis": "Compiled cemetery, newspaper or census transcription; original remains to inspect."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S64"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "lola-barry": [
@@ -2672,6 +3125,15 @@
         "S72"
       ],
       "basis": "Compiled cemetery, newspaper or census transcription; original remains to inspect."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S64"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "edward-barry-infant": [
@@ -2683,6 +3145,15 @@
         "S65"
       ],
       "basis": "Compiled cemetery, newspaper or census transcription; original remains to inspect."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L099 G6.",
+      "status": "recorded",
+      "sources": [
+        "S65"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. The compiler assigns S3 L099 G6 to both Jeanette and Edward; verify the shared or duplicated locator with the cemetery."
     }
   ],
   "walter-aber-infant": [
@@ -2694,6 +3165,15 @@
         "S78"
       ],
       "basis": "Compiled cemetery, newspaper or census transcription; original remains to inspect."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L099 G4.",
+      "status": "recorded",
+      "sources": [
+        "S78"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "marjorie-lewis": [
@@ -2719,6 +3199,15 @@
         "S71"
       ],
       "basis": "Compiled cemetery, newspaper or census transcription; original remains to inspect."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: SC L017 G1.",
+      "status": "recorded",
+      "sources": [
+        "S66"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "sylvester-lewis": [
@@ -2731,6 +3220,15 @@
         "S77"
       ],
       "basis": "Compiled cemetery, newspaper or census transcription; original remains to inspect."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S2 L024 G2.",
+      "status": "recorded",
+      "sources": [
+        "S66"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "delphia-lewis": [
@@ -2753,6 +3251,15 @@
         "S69"
       ],
       "basis": "Compiled cemetery, newspaper or census transcription; original remains to inspect."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: MAPLEVIEW 422.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "jerry-vernon-doyle": [
@@ -2764,6 +3271,15 @@
         "S69"
       ],
       "basis": "Compiled cemetery, newspaper or census transcription; original remains to inspect."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: MAPLEVIEW 423.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "john-f-doyle": [
@@ -2775,6 +3291,15 @@
         "S69"
       ],
       "basis": "Compiled cemetery, newspaper or census transcription; original remains to inspect."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: ARBUTIS 234.",
+      "status": "recorded",
+      "sources": [
+        "S69"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. The printed 1817 birth year conflicts with the named parents and is not corrected here."
     }
   ],
   "david-g-pratt": [
@@ -2800,6 +3325,15 @@
         "S72"
       ],
       "basis": "Census, cemetery or newspaper transcription; uncertainties retained in the event."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S64"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "lillian-plummer": [
@@ -2813,6 +3347,15 @@
         "S70"
       ],
       "basis": "Census, cemetery or newspaper transcription; uncertainties retained in the event."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S64"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "wesley-barry": [
@@ -2874,6 +3417,15 @@
       ],
       "basis": "Original published register, printed p. 791, visually inspected. Its June 5 transfer from Company A, 8th Artillery matches S91. S89 separately gives July 3 discharge; the administrative distinction or error remains unresolved.",
       "related": []
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L099 G5.",
+      "status": "recorded",
+      "sources": [
+        "S65"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "jeanette-aber": [
@@ -2887,6 +3439,15 @@
         "S72"
       ],
       "basis": "Census, cemetery or newspaper transcription; uncertainties retained in the event."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L099 G6.",
+      "status": "recorded",
+      "sources": [
+        "S65"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. The compiler assigns S3 L099 G6 to both Jeanette and Edward; verify the shared or duplicated locator with the cemetery."
     }
   ],
   "james-barry-1799": [
@@ -2899,6 +3460,15 @@
         "S65"
       ],
       "basis": "Census, cemetery or newspaper transcription; uncertainties retained in the event."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S65"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "martha-bullock": [
@@ -2911,6 +3481,15 @@
         "S65"
       ],
       "basis": "Census, cemetery or newspaper transcription; uncertainties retained in the event."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S65"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "lorenzo-aber": [
@@ -2923,6 +3502,15 @@
         "S78"
       ],
       "basis": "Census, cemetery or newspaper transcription; uncertainties retained in the event."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L099 G1.",
+      "status": "recorded",
+      "sources": [
+        "S78"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "lydia-ann-aber": [
@@ -2949,6 +3537,15 @@
         "S71"
       ],
       "basis": "Census, cemetery or newspaper transcription; uncertainties retained in the event."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L150 G1.",
+      "status": "recorded",
+      "sources": [
+        "S66"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "harriet-blissett": [
@@ -2964,6 +3561,15 @@
         "S73"
       ],
       "basis": "Census, cemetery or newspaper transcription; uncertainties retained in the event."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L150 G2.",
+      "status": "recorded",
+      "sources": [
+        "S66"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "walter-lewis": [
@@ -3007,6 +3613,15 @@
         "S92"
       ],
       "basis": "The official report and regimental roster agree on the date."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L150 G4.",
+      "status": "recorded",
+      "sources": [
+        "S66"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "ann-hile": [
@@ -3019,6 +3634,15 @@
         "S77"
       ],
       "basis": "Census, cemetery or newspaper transcription; uncertainties retained in the event."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L150 G5.",
+      "status": "recorded",
+      "sources": [
+        "S66"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "ishiah-lewis": [
@@ -3077,6 +3701,15 @@
         "S76"
       ],
       "basis": "Census, cemetery or newspaper transcription; uncertainties retained in the event."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Carlton Cemetery, Waterport Road, Carlton, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S75"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "hannah-talbot": [
@@ -3091,6 +3724,15 @@
         "S76"
       ],
       "basis": "Census, cemetery or newspaper transcription; uncertainties retained in the event."
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Carlton Cemetery, Waterport Road, Carlton, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S75"
+      ],
+      "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
     }
   ],
   "francis-blissett": [
@@ -4579,6 +5221,16 @@
         "S129"
       ],
       "basis": "University memorial independently corroborates the institution and class year. Degree level and exact conferral date are not given; the obituary's master's qualification remains a separate claim."
+    },
+    {
+      "date": "2014, exact burial date not stated",
+      "event": "Obituary announces planned burial at St. Cecilia's Cemetery, 56 Maple Avenue, Oakfield, Genesee County, New York, USA. Exact plot not supplied.",
+      "status": "inferred",
+      "sources": [
+        "S129",
+        "S146"
+      ],
+      "basis": "The obituary announces burial but gives no plot or separate interment date. S146 supports the cemetery locality; it does not establish her grave."
     }
   ],
   "mary-sumeriski": [
@@ -4945,6 +5597,15 @@
         "enos-childs",
         "lynde-ellis-1815"
       ]
+    },
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Beechwood Cemetery, Kendall, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S142"
+      ],
+      "basis": "Spouse and death date match S22; original burial register, plot, burial date and grave coordinates remain uninspected. Oliver's 1799 birth differs from 1800 in S22. The proposed ancestral link is unchanged."
     }
   ],
   "lynde-ellis-1815": [
@@ -5025,6 +5686,15 @@
       "related": [
         "mary-wells-allis"
       ]
+    },
+    {
+      "date": "Date not stated",
+      "event": "Unverified cemetery lead: South Centre Cemetery, Conway, Franklin County, Massachusetts, USA. Exact plot not supplied.",
+      "status": "inferred",
+      "sources": [
+        "S145"
+      ],
+      "basis": "Secondary tree cites Find a Grave, but no original marker, plot or burial register was inspected. Dates and spouse fit this independent candidate; ancestral connection remains provisional."
     }
   ],
   "mary-wells-allis": [
@@ -5056,6 +5726,17 @@
         "enos-childs",
         "dimmis-allis-childs"
       ]
+    }
+  ],
+  "mary-ann-beach": [
+    {
+      "date": "Date not stated",
+      "event": "Cemetery transcription lists burial at Beechwood Cemetery, Kendall, Orleans County, New York, USA. Exact plot not supplied.",
+      "status": "recorded",
+      "sources": [
+        "S142"
+      ],
+      "basis": "Spouse and death date match S22; original burial register, plot, burial date and grave coordinates remain uninspected. Oliver's 1799 birth differs from 1800 in S22. The proposed ancestral link is unchanged."
     }
   ]
 }

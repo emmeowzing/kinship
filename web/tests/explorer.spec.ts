@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import type { WebArchive } from '../src/archive.generated';
 
 test('navigation comments stay hidden and citations open exact source entries', async ({ page, request }, testInfo) => {
   const archive = await (await request.get('/data/archive.json')).json();
@@ -18,7 +19,7 @@ test('navigation comments stay hidden and citations open exact source entries', 
   const source = page.locator('#source-S06');
   await expect(source).toContainText('John and Frances household');
   await expect(source).toBeInViewport();
-  await expect(source.getByRole('link', { name: 'Original scan', exact: true })).toHaveAttribute('href', /nara-1950-ny-orleans-37-6-john-doyle\.jpg$/);
+  await expect(source.getByRole('link', { name: 'Original scan', exact: true })).toHaveAttribute('href', /^https:\/\/raw\.githubusercontent\.com\/.+\/nara-1950-ny-orleans-37-6-john-doyle\.jpg$/);
   await page.reload();
   await expect(source).toBeInViewport();
   await expect(page.locator('#source-L01')).toContainText('Ancestry member tree');
@@ -68,11 +69,11 @@ test('search, family records, citations and whole-tree zoom remain usable', asyn
   expect(overlappingLabels).toBe(false);
   await page.screenshot({ path: testInfo.outputPath('explorer.png'), fullPage: true });
   if (testInfo.project.name === 'mobile') {
-    await expect(page.getByRole('button', { name: 'Close details' })).not.toBeVisible();
+    await expect(page.getByRole('link', { name: 'Close details' })).not.toBeVisible();
     await page.getByRole('button', { name: 'People', exact: true }).click();
   }
   await page.getByRole('searchbox', { name: 'Search all people' }).fill('Roger L. Misso');
-  await page.getByRole('button', { name: 'View Roger L. Misso', exact: true }).click();
+  await page.getByRole('link', { name: 'View Roger L. Misso', exact: true }).click();
   await expect(page.locator('.person-heading h2')).toHaveText('Roger L. Misso');
   await expect(page).toHaveURL(/person=roger/);
   await page.getByRole('tab', { name: 'Timeline' }).click();
@@ -80,8 +81,8 @@ test('search, family records, citations and whole-tree zoom remain usable', asyn
   await page.getByRole('tab', { name: 'Sources' }).click();
   await expect(page.locator('#citation-S03')).toContainText('obituary');
   await expect(page.locator('#citation-S03 a').first()).toHaveAttribute('href', /^https:\/\//);
-  await page.getByRole('button', { name: 'Close details' }).click();
-  await page.getByRole('button', { name: 'Whole tree', exact: true }).click();
+  await page.getByRole('link', { name: 'Close details' }).click();
+  await page.getByRole('link', { name: 'Whole tree', exact: true }).click();
   const archive = await (await request.get('/data/archive.json')).json();
   await expect(page.locator('.map-count')).toContainText(`${archive.people.length} people`);
   const mapRange = () => page.locator('.tree-plot').evaluate(element => {
@@ -99,7 +100,7 @@ test('search, family records, citations and whole-tree zoom remain usable', asyn
     await page.mouse.wheel(0, -300);
     await expect.poll(mapRange).toBeLessThan(beforeScroll);
   }
-  await page.getByRole('button', { name: 'Records library' }).click();
+  await page.getByRole('link', { name: 'Records library' }).click();
   await expect(page.locator('.document-reader h1')).toBeVisible();
   await expect(page.locator('.document-reader')).toContainText('research');
   expect(errors).toEqual([]);
@@ -113,7 +114,76 @@ test('direct links and browser history preserve independently selected identitie
   await expect(page.locator('.person-heading .evidence-tag')).toHaveText('unresolved');
   await page.getByRole('tab', { name: 'Family', exact: true }).click();
   await expect(page.locator('.relationship')).not.toHaveCount(0);
-  await page.getByRole('button', { name: 'Close details' }).click();
-  await page.getByRole('button', { name: 'Ancestors', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Ancestors', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('link', { name: 'Close details' }).click();
+  await page.getByRole('link', { name: 'Ancestors', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Ancestors', exact: true })).toHaveAttribute('aria-current', 'true');
+});
+
+test('detail tabs and tree controls survive reload and browser history', async ({ page }) => {
+  await page.goto('/#view=tree&person=roger&tab=sources&scope=all&branch=maternal-misso-paolini&depth=3&labels=0');
+  await expect(page.locator('.person-heading h2')).toHaveText('Roger L. Misso');
+  await expect(page.getByRole('tab', { name: 'Sources', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('link', { name: 'Whole tree', exact: true })).toHaveAttribute('aria-current', 'true');
+  await expect(page.getByRole('combobox', { name: 'Family branch', exact: true })).toHaveValue('maternal-misso-paolini');
+  await expect(page.getByRole('checkbox', { name: 'Names' })).not.toBeChecked();
+  await page.reload();
+  await expect(page.getByRole('tab', { name: 'Sources', exact: true })).toHaveAttribute('aria-selected', 'true');
+  const timeline = page.getByRole('tab', { name: 'Timeline', exact: true });
+  await expect(timeline).toHaveAttribute('href', /tab=timeline/);
+  await timeline.click();
+  await expect(page).toHaveURL(/tab=timeline/);
+  await expect(page.getByRole('tabpanel')).toContainText('Marine Corps');
+  await page.goBack();
+  await expect(page.getByRole('tab', { name: 'Sources', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await page.goForward();
+  await expect(timeline).toHaveAttribute('aria-selected', 'true');
+  await page.getByRole('link', { name: 'Close details', exact: true }).click();
+  await expect(page).toHaveURL(/details=0/);
+  await page.getByRole('link', { name: 'Close family', exact: true }).click();
+  await expect(page.getByRole('combobox', { name: 'Relationship steps', exact: true })).toHaveValue('3');
+  await page.getByRole('combobox', { name: 'Relationship steps', exact: true }).selectOption('2');
+  await expect(page).toHaveURL(/depth=2/);
+  await page.reload();
+  await expect(page.getByRole('combobox', { name: 'Relationship steps', exact: true })).toHaveValue('2');
+  await expect(page.getByRole('link', { name: 'Close details', exact: true })).not.toBeVisible();
+});
+
+test('complete history scrolls and exact observations have shareable URLs', async ({ page, request }, testInfo) => {
+  const archive: WebArchive = await (await request.get('/data/archive.json')).json();
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/#view=timeline');
+  await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Timeline', exact: true })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('heading', { name: 'The family timeline' })).toBeVisible();
+  await expect(page.locator('.history-event')).toHaveCount(archive.history.length);
+  await expect(page.locator('.history-reader')).toContainText('Undated records');
+  await page.screenshot({ path: testInfo.outputPath('complete-timeline.png'), fullPage: true });
+  await page.locator('.history-reader').hover();
+  await page.mouse.wheel(0, 650);
+  await expect.poll(() => page.locator('.history-reader').evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+
+  const event = archive.history.find(item => item.person_id === 'roger' && item.window.start !== null)!;
+  const href = `/#${new URLSearchParams({ view: 'timeline', event: event.id })}`;
+  await page.goto(href);
+  const record = page.locator(`[id=${JSON.stringify(`event-${event.id}`)}]`);
+  await expect(record).toBeInViewport();
+  await expect(record).toHaveClass(/selected-event/);
+  await expect(record).toContainText(event.record.event);
+  await page.reload();
+  await expect(record).toBeInViewport();
+  await record.getByRole('heading', { level: 4 }).getByRole('link').click();
+  await expect(page.locator('.person-heading h2')).toHaveText('Roger L. Misso');
+  await expect(page.getByRole('tab', { name: 'Timeline', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await page.goBack();
+  await expect(record).toBeInViewport();
+
+  if (testInfo.project.name === 'mobile') await page.getByRole('button', { name: 'Years', exact: true }).click();
+  await page.getByRole('searchbox', { name: 'Search timeline', exact: true }).fill('S03');
+  await expect(page).toHaveURL(/q=S03/);
+  await expect.poll(() => page.locator('.history-event').count()).toBeLessThan(archive.history.length);
+  await page.reload();
+  await expect.poll(() => page.locator('.history-event').count()).toBeGreaterThan(0);
+  await expect.poll(() => page.locator('.history-event').count()).toBeLessThan(archive.history.length);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+  expect(errors).toEqual([]);
 });

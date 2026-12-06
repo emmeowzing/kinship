@@ -62,6 +62,7 @@ Research remains open; this is not an exhausted trail.
 | 1915 | Farm laborer in Clarendon; household with Ida and children. | [S21](https://orleans.nygenweb.net/census/cl1915a.htm); Published census transcription. |
 | 1930 | Farm laborer in Barre; enumerated with daughter Pearl. | [S16](https://orleans.nygenweb.net/census/ba1930a.htm), [S25](https://archive.org/details/newyorkcensus00reel1634/page/n702/mode/1up); [Pearl Allis](c1914-john-edward-fackler-and-1919-pearl-allis/README.md) |
 | 1958-03-19 | Death indexed as Clement C. Allis, age 70, file 20974. | [S23](https://health.data.ny.gov/resource/vafa-pf2s.json?decedent_ln=ALLIS&decedent_fn=CLEMENT) |
+| Date not stated | Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: GREENBANK 54. | [S99](https://orleans.nygenweb.net/cemeteries/mtalba.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 
 ### Ida Pearl Mead
 
@@ -73,6 +74,7 @@ Research remains open; this is not an exhausted trail.
 | 1930 | Recorded as born in Ohio, with father born in Vermont and mother in New Hampshire. | [S16](https://orleans.nygenweb.net/census/ba1930a.htm), [S25](https://archive.org/details/newyorkcensus00reel1634/page/n702/mode/1up); Original on NARA microfilm, corroborating the transcription; neither parent is named. |
 | 1930 | Recorded as wife in Barre, with daughter Pearl and other children. | [S16](https://orleans.nygenweb.net/census/ba1930a.htm), [S25](https://archive.org/details/newyorkcensus00reel1634/page/n702/mode/1up); [Pearl Allis](c1914-john-edward-fackler-and-1919-pearl-allis/README.md) |
 | 1954-12-10 | Ida P. Allis is indexed at Albion, age 64, New York state file 77915. | [S26](https://archive.org/details/New_York_State_Death_Index_1954/page/n20/mode/1up); Strong match to Ida Pearl Mead Allis by name, locality and age; underlying certificate not yet obtained. |
+| Date not stated | Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: GREENBANK 54. | [S99](https://orleans.nygenweb.net/cemeteries/mtalba.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

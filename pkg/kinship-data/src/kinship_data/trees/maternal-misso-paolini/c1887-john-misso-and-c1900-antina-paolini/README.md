@@ -71,6 +71,7 @@ Research remains open; this is not an exhausted trail.
 | 1963-05-17 \* | Death indexed at age 76, file 39450. | [S02](https://archive.org/details/New_York_State_Death_Index_-_collected_data_files_-_1880-2017); Strong match on name, age and historical locality; death certificate not obtained. |
 | By 1927 | Daughter Anna reported born in Medina. | [S04](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419); [Anna Bernice Misso Piazza](anna-bernice-misso-piazza/README.md) |
 | 1887-02-22 \* | Birth reported in the cited record. | [S100](https://orleans.nygenweb.net/cemeteries/stmarysm.htm); Cemetery compilation, not an original birth certificate. Its Naples birthplace is an unverified municipality claim. |
+| Date not stated | Cemetery transcription lists burial at St. Mary's Cemetery, Medina, town of Ridgeway, Orleans County, New York, USA. Exact plot not supplied. | [S100](https://orleans.nygenweb.net/cemeteries/stmarysm.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 
 ### Antina Paolini
 
@@ -83,6 +84,7 @@ Research remains open; this is not an exhausted trail.
 | 1950 | Age 49, living with John and family in Medina. | [S01](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156649%2F43290879-New_York-156649-0013.jpg/full/3000,/0/default.jpg); [Roger L. Misso](roger-l-misso/README.md) |
 | 1953-05-08 \* | Death indexed in Medina, age 52, file 32587. | [S02](https://archive.org/details/New_York_State_Death_Index_-_collected_data_files_-_1880-2017); Name, locality and age match; underlying certificate not obtained. |
 | 1900-12-12 \* | Birth reported in the cited record. | [S100](https://orleans.nygenweb.net/cemeteries/stmarysm.htm); Cemetery compilation, not an original birth certificate. Its Popoli birthplace is an unverified municipality claim. |
+| Date not stated | Cemetery transcription lists burial at St. Mary's Cemetery, Medina, town of Ridgeway, Orleans County, New York, USA. Exact plot not supplied. | [S100](https://orleans.nygenweb.net/cemeteries/stmarysm.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

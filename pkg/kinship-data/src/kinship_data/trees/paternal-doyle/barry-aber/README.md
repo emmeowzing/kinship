@@ -60,12 +60,14 @@ Research remains open; this is not an exhausted trail.
 | 1865-06-05 to 1865-06-07 \* | Transferred to Company K, 10th Infantry. | [S89](https://museum.dmna.ny.gov/application/files/1815/5492/2674/4th_Annual_Report_BMS_1867_p360_684.pdf#page=128), [S91](https://dmna.ny.gov/historic/reghist/civil/rosters/Artillery/8thArtCW_Roster.pdf#page=21); S91 gives June 5; S89 gives June 7. The range preserves disagreement rather than a two-day transfer duration. |
 | 1865-07-03 | Discharged from military service. | [S89](https://museum.dmna.ny.gov/application/files/1815/5492/2674/4th_Annual_Report_BMS_1867_p360_684.pdf#page=128); Date from the printed 1867 report; original discharge record remains to obtain. |
 | 1865-06-30 | The 10th New York Infantry register reports Wesley F. Barry mustered out with Company K at Munson's Hill, Virginia. | [S115](https://museum.dmna.ny.gov/application/files/5515/5059/0950/10th_Infantry_CW_Roster.pdf#page=11); Original published register, printed p. 791, visually inspected. Its June 5 transfer from Company A, 8th Artillery matches S91. S89 separately gives July 3 discharge; the administrative distinction or error remains unresolved. |
+| Date not stated | Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L099 G5. | [S65](https://orleans.nygenweb.net/cemeteries/lynhb.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 
 ### Jeanette Aber
 
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Wife of Wesley and mother of James Arthur in the transcribed 1875 household. Cemetery names Lorenzo C. Aber and Lydia Ann as her parents and reports March 22, 1895 death. | [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm), [S65](https://orleans.nygenweb.net/cemeteries/lynhb.htm), [S72](https://orleans.nygenweb.net/census/ya1875b.htm); Census, cemetery or newspaper transcription; uncertainties retained in the event. |
+| Date not stated | Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L099 G6. | [S65](https://orleans.nygenweb.net/cemeteries/lynhb.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. The compiler assigns S3 L099 G6 to both Jeanette and Edward; verify the shared or duplicated locator with the cemetery. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

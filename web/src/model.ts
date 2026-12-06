@@ -79,6 +79,15 @@ export function selectView(archive: WebArchive, index: Index, selected: string, 
     const row = rows.get(level)!.sort((a, b) => a.x - b.x || a.id.localeCompare(b.id));
     row.forEach((node, column) => positions.set(node.id, { x: (column - (row.length - 1) / 2) * 240, y: rowIndex * 160 }));
   });
+  // Compaction may change spacing, but a complete couple still owns the connector midpoint.
+  for (const group of households) {
+    const members = group.members.map(id => positions.get(id)).filter(point => point !== undefined);
+    if (members.length !== group.members.length || members.length < 2) continue;
+    positions.set(group.id, {
+      x: members.reduce((sum, point) => sum + point.x, 0) / members.length,
+      y: members.reduce((sum, point) => sum + point.y, 0) / members.length,
+    });
+  }
   return {
     people: people.map(row => ({ ...row, position: positions.get(row.person.id)! })),
     households: households.map(row => ({ ...row, position: positions.get(row.id)! })), edges,
@@ -130,7 +139,7 @@ export function resolveLink(href: string, from: string, archive: WebArchive): st
     return `#${params}`;
   }
   const parts = path.split('/').map(encodeURIComponent).join('/');
-  return `https://github.com/${archive.repository}/blob/${archive.revision}/${parts}${resolved.hash}`;
+  return `https://raw.githubusercontent.com/${archive.repository}/${archive.revision}/${parts}${resolved.hash}`;
 }
 
 /** Escape Plotly's supported HTML text syntax while preserving names literally. */
