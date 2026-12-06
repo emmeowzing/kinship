@@ -143,7 +143,7 @@ validate later unpushed changes.
 | High | General web results and OCR do not establish identities. | Match names, dates, relatives and localities before adding accepted events or relationships. |
 | Medium | Complete source-intent graph custody and the full standards review remain unfinished. | Establish the approved project graph client, retain inspected source bindings, and finish the outstanding review coverage. |
 | Medium | Strict typing and complete function contracts cover new research modules, not every legacy renderer. | Extend checks as each legacy module is maintained, preserving rendering behavior. |
-| Medium | Signed release automation is configured but its repository signing secrets are absent. | Run the documented explicit signing setup, then exercise the next authorized release; the existing tag remains unchanged. |
+| Medium | Signed release automation and repository signing secrets are configured, but the artifact release is unverified. | Exercise the next authorized release and verify the published attachment set; the existing tag remains unchanged. |
 | Low | Existing visualization dependencies have pending upgrade proposals. | Review compatible upstream versions and regenerate figures with the pinned updated environment. |
 
 All three local distributions were rebuilt as wheels and source archives. The installed
@@ -202,5 +202,9 @@ shareable detail tabs, tree controls, exact timeline observations, browser
 history, reloads and scrolling. Household midpoint and adjacency regressions
 preserve source identities and relationships. No new plot inspection is claimed.
 
-Release-signing secret names were checked through GitHub on December 6 and were
-absent. Signing setup remains required before triggering an artifact release.
+Release-signing setup completed on December 6 after explicit authorization. The
+helper generated and verified the repository's dedicated encrypted key pair,
+projected both signing secrets through standard input, and configured the public
+key fingerprint. The two secret names and trust fingerprint were read back from
+GitHub. The first artifact release remains unverified until the tag pipeline
+builds, signs and checks its published outputs.
