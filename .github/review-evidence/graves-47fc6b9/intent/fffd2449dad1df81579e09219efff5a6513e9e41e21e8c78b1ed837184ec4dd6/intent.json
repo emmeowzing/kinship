@@ -1,0 +1,1692 @@
+{
+  "inputs": {
+    "renderer/image_provenance/__init__.py": "4f6fbee00f2aaec7b9603b4501711ecad6481df8dea44c2061e59c80aef7fdd6",
+    "renderer/image_provenance/cli.py": "8bf7fd1726fc851d2b1c2f52b262886a7065b39cbe2934a77cc813119a447fc6",
+    "renderer/image_provenance/core.py": "19d15d127c0b30fff8d3c3ff19763375a0acbad3c3145b535d42af742e4e5e3f",
+    "renderer/pr_files/__init__.py": "8ba23c3c18fb2390baa4b588062636cc4c347be53500b388084edc94b81df1e0",
+    "renderer/pr_files/cli.py": "c12da118d495408b93c63c68d0618819228e642ee182781584a42fb10ca8def8",
+    "renderer/pr_files/complete.py": "06ce1d778ead4a9b5d01e841a402f1a5a3bd96d1e54a5019701c3a5b42c7e229",
+    "renderer/pr_files/descriptions.py": "38f75acbd8a930cc9bdb82a6ba1537dc1bb77550a998924216262dec8dc8636d",
+    "renderer/pr_files/grouping.py": "f32cc09ecbca42a26a978c7e2dfa8aa36353cc2c0ae4c43a03faaaf51f9fc750",
+    "renderer/pr_files/models.py": "1543595d1fac65d569f225d02714c5ab13231753181ade47622a3fb515c97b5d",
+    "renderer/pr_files/plotting.py": "abf126ccde82612feaa305b5d05d6144e66c0b345dc1aecf5dc6626f1b11931a",
+    "renderer/pr_intent/__init__.py": "0cc1ccc65f5e7f158bb61bbb067e64990a4e45763ce03e4747fe04200a09adfc",
+    "renderer/pr_intent/cli.py": "38d15c347145e3d3af18553fec00555fb4f05f63bd8bf0e6409c581c6da7ce80",
+    "renderer/pr_intent/client.py": "ee8132f0c830e4514610cc1769c25eba126f02083f6aeb5ae6fefdde37ea8e67",
+    "renderer/pr_intent/graph.py": "487f8897e19e1cfc4b6ed9c0041746fc3c7170573bc732c296b03572270dd586",
+    "renderer/pr_intent/plotting.py": "38591921ebcc5d8a29a2e5b18c62404e283964498ed16b8924632626bad231f6",
+    "renderer/pr_intent/source.py": "9f91202a3047b8c8ae17822dc9f4cd5ed10f392b64d87d03894437eb1928bb9a",
+    "renderer/pr_language.py": "432083a1b472452a34dbc2495d4a459028bb1bdf67d4073859eb97523a543a9d",
+    "renderer/pr_presentation.py": "e1502b1ceea631fe8f631e65b55655a4d14613fd8eb2a885b1df44edc0f8982f",
+    "renderer/resources/fonts/EBGaramond-Regular.otf": "d3e1471a4a0f836716bad35326d3c0ab5caddb74ae5c1917f99f8225abf43a7d",
+    "renderer/resources/intent-result.schema.json": "19e00a10d5a159220f5035bd378da53110017ece9e6286aeb2438b858f01f9a4",
+    "renderer/review_paths/core.py": "192487505ae783c2a2fc42c38cb121b7b65f187e9f54266febffa67f640e3227",
+    "environment/poetry.lock": "2cd3b89141edfdf8f61a3e50006d806c839dab1ae7060bb408d922c0b8b2b6b1",
+    "data/palette": "655ed93de6850244d6dbcd08a9b0afa74246272fc83a05bd535d5c195d9fbb59"
+  },
+  "source": {
+    "target": "6a06b028a2c2652276b9dd3d0796ffbe84b4bd8a",
+    "base": "6a06b028a2c2652276b9dd3d0796ffbe84b4bd8a",
+    "head": "47fc6b9bbc5453f164dd68a6a266222d2c86f2d2",
+    "tree": "db83802f412995e0c02536b4efbfaf65f0200bc4",
+    "staged": false,
+    "deltas": [
+      {
+        "before": ".config/work-graph.json",
+        "after": ".config/work-graph.json",
+        "added": 1,
+        "deleted": 1
+      },
+      {
+        "before": "SKILL.md",
+        "after": "SKILL.md",
+        "added": 22,
+        "deleted": 1
+      },
+      {
+        "before": "docs/questions.md",
+        "after": "docs/questions.md",
+        "added": 15,
+        "deleted": 1
+      },
+      {
+        "before": "docs/research.md",
+        "after": "docs/research.md",
+        "added": 44,
+        "deleted": 0
+      },
+      {
+        "before": "docs/review.md",
+        "after": "docs/review.md",
+        "added": 27,
+        "deleted": 1
+      },
+      {
+        "before": "docs/website.md",
+        "after": "docs/website.md",
+        "added": 44,
+        "deleted": 3
+      },
+      {
+        "before": "docs/work-graph.md",
+        "after": "docs/work-graph.md",
+        "added": 3,
+        "deleted": 3
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/research/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/research/README.md",
+        "added": 85,
+        "deleted": 85
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/research/burials.md",
+        "after": "pkg/kinship-data/src/kinship_data/research/burials.md",
+        "added": 183,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/research/people.json",
+        "after": "pkg/kinship-data/src/kinship_data/research/people.json",
+        "added": 4,
+        "deleted": 2
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/research/questions/definitions/349b2c75e022203d4d81cfd7363bf2465c565ee71aaee7314dd6d2c3a7df1f4d.json",
+        "after": "pkg/kinship-data/src/kinship_data/research/questions/definitions/349b2c75e022203d4d81cfd7363bf2465c565ee71aaee7314dd6d2c3a7df1f4d.json",
+        "added": 7,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/research/questions/definitions/be6a02aa78700d3baf34b5e3afb401117548b6bea8a28a331e52707e4fd0a654.json",
+        "after": "pkg/kinship-data/src/kinship_data/research/questions/definitions/be6a02aa78700d3baf34b5e3afb401117548b6bea8a28a331e52707e4fd0a654.json",
+        "added": 7,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/research/questions/definitions/c1ed94076d83c8384725d16a489283283e12a4ead8e7c4306aedd707a6d954f5.json",
+        "after": "pkg/kinship-data/src/kinship_data/research/questions/definitions/c1ed94076d83c8384725d16a489283283e12a4ead8e7c4306aedd707a6d954f5.json",
+        "added": 7,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/research/questions/definitions/e36e882116965c2e2a44fc635934ba2fa1bcffc153f6b2d6e72dc45c0d351b99.json",
+        "after": "pkg/kinship-data/src/kinship_data/research/questions/definitions/e36e882116965c2e2a44fc635934ba2fa1bcffc153f6b2d6e72dc45c0d351b99.json",
+        "added": 7,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/research/questions/definitions/f8fb5adced4589688b40b1073ab273e8c17b6faf87e23869aef5e71c6172cee7.json",
+        "after": "pkg/kinship-data/src/kinship_data/research/questions/definitions/f8fb5adced4589688b40b1073ab273e8c17b6faf87e23869aef5e71c6172cee7.json",
+        "added": 7,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/research/questions/personal.json",
+        "after": "pkg/kinship-data/src/kinship_data/research/questions/personal.json",
+        "added": 31,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/research/questions/progress.jsonl",
+        "after": "pkg/kinship-data/src/kinship_data/research/questions/progress.jsonl",
+        "added": 727,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/research/searches.jsonl",
+        "after": "pkg/kinship-data/src/kinship_data/research/searches.jsonl",
+        "added": 7,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/research/source-followups.md",
+        "after": "pkg/kinship-data/src/kinship_data/research/source-followups.md",
+        "added": 85,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/sources/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/sources/README.md",
+        "added": 9,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/timelines.json",
+        "after": "pkg/kinship-data/src/kinship_data/timelines.json",
+        "added": 681,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/README.md",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/clark-allis/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/clark-allis/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/ej-allis/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/ej-allis/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/README.md",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/README.md",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/README.md",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/mariea-fackler-draper/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/mariea-fackler-draper/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/edna-allis/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/edna-allis/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/erma-allis/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/erma-allis/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/irvin-allis/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/irvin-allis/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/herbert-allis/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/herbert-allis/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/may-allis/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/may-allis/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/seth-allis/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/seth-allis/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/README.md",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/anna-bernice-misso-piazza/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/anna-bernice-misso-piazza/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/otto-misso/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/otto-misso/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/roger-l-misso/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/roger-l-misso/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/README.md",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/README.md",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/dorothy-elizabeth-fackler/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/dorothy-elizabeth-fackler/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/helen-m-fackler/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/helen-m-fackler/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/ruth-w-fackler/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/ruth-w-fackler/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker/README.md",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker/carl-fackler/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker/carl-fackler/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker/helen-fackler/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker/helen-fackler/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/lizzie-fackler/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/lizzie-fackler/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/robert-p-fackler/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/robert-p-fackler/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household/walter-aber-infant/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household/walter-aber-infant/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/README.md",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/edward-barry-infant/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/edward-barry-infant/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/louis-lorenzo-barry/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/louis-lorenzo-barry/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-bullock/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-bullock/README.md",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/README.md",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/david-laverne-barry/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/david-laverne-barry/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/floyd-barry/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/floyd-barry/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-talbot/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-talbot/README.md",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/1926-earl-james-doyle/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/1926-earl-james-doyle/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/README.md",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/edward-doyle/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/edward-doyle/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jay-doyle/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jay-doyle/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jean-catherine-doyle/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jean-catherine-doyle/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jerry-vernon-doyle/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jerry-vernon-doyle/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/john-f-doyle/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/john-f-doyle/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/stanley-doyle/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/stanley-doyle/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/william-doyle/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/william-doyle/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/1935-janet-barry/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/1935-janet-barry/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/README.md",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett/README.md",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett/laverne-lewis/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett/laverne-lewis/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile/README.md",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile/sylvester-lewis/README.md",
+        "after": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile/sylvester-lewis/README.md",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "pkg/kinship-questions/src/kinship_questions/catalog.json",
+        "after": "pkg/kinship-questions/src/kinship_questions/catalog.json",
+        "added": 8,
+        "deleted": 1
+      },
+      {
+        "before": "scripts/website/export.py",
+        "after": "scripts/website/export.py",
+        "added": 5,
+        "deleted": 2
+      },
+      {
+        "before": "scripts/website/history.py",
+        "after": "scripts/website/history.py",
+        "added": 49,
+        "deleted": 0
+      },
+      {
+        "before": "scripts/website/layout.py",
+        "after": "scripts/website/layout.py",
+        "added": 52,
+        "deleted": 0
+      },
+      {
+        "before": "scripts/website/models.py",
+        "after": "scripts/website/models.py",
+        "added": 23,
+        "deleted": 0
+      },
+      {
+        "before": "studies/event-history/events.json",
+        "after": "studies/event-history/events.json",
+        "added": 1999,
+        "deleted": 45
+      },
+      {
+        "before": "studies/event-history/family-event-history.png",
+        "after": "studies/event-history/family-event-history.png",
+        "added": null,
+        "deleted": null
+      },
+      {
+        "before": "studies/event-history/family-event-history.svg",
+        "after": "studies/event-history/family-event-history.svg",
+        "added": 15320,
+        "deleted": 13958
+      },
+      {
+        "before": "studies/event-history/receipt.json",
+        "after": "studies/event-history/receipt.json",
+        "added": 2421,
+        "deleted": 2046
+      },
+      {
+        "before": "studies/family-tree/coverage.json",
+        "after": "studies/family-tree/coverage.json",
+        "added": 2,
+        "deleted": 2
+      },
+      {
+        "before": "studies/kinship-network/kinship-unconfirmed-coverage.json",
+        "after": "studies/kinship-network/kinship-unconfirmed-coverage.json",
+        "added": 1,
+        "deleted": 1
+      },
+      {
+        "before": "studies/lifetimes/coverage.json",
+        "after": "studies/lifetimes/coverage.json",
+        "added": 3,
+        "deleted": 1
+      },
+      {
+        "before": "tests/test_website.py",
+        "after": "tests/test_website.py",
+        "added": 42,
+        "deleted": 0
+      },
+      {
+        "before": "web/package-lock.json",
+        "after": "web/package-lock.json",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "web/package.json",
+        "after": "web/package.json",
+        "added": 1,
+        "deleted": 0
+      },
+      {
+        "before": "web/public/github-mark.svg",
+        "after": "web/public/github-mark.svg",
+        "added": 10,
+        "deleted": 0
+      },
+      {
+        "before": "web/src/App.tsx",
+        "after": "web/src/App.tsx",
+        "added": 65,
+        "deleted": 54
+      },
+      {
+        "before": "web/src/Details.tsx",
+        "after": "web/src/Details.tsx",
+        "added": 22,
+        "deleted": 20
+      },
+      {
+        "before": "web/src/Markdown.tsx",
+        "after": "web/src/Markdown.tsx",
+        "added": 13,
+        "deleted": 2
+      },
+      {
+        "before": "web/src/Timeline.tsx",
+        "after": "web/src/Timeline.tsx",
+        "added": 58,
+        "deleted": 0
+      },
+      {
+        "before": "web/src/history.ts",
+        "after": "web/src/history.ts",
+        "added": 30,
+        "deleted": 0
+      },
+      {
+        "before": "web/src/model.ts",
+        "after": "web/src/model.ts",
+        "added": 10,
+        "deleted": 1
+      },
+      {
+        "before": "web/src/routes.ts",
+        "after": "web/src/routes.ts",
+        "added": 53,
+        "deleted": 0
+      },
+      {
+        "before": "web/src/sourceReferences.ts",
+        "after": "web/src/sourceReferences.ts",
+        "added": 48,
+        "deleted": 0
+      },
+      {
+        "before": "web/src/styles.css",
+        "after": "web/src/styles.css",
+        "added": 209,
+        "deleted": 18
+      },
+      {
+        "before": "web/tests/explorer.spec.ts",
+        "after": "web/tests/explorer.spec.ts",
+        "added": 132,
+        "deleted": 8
+      },
+      {
+        "before": "web/tests/model.test.ts",
+        "after": "web/tests/model.test.ts",
+        "added": 68,
+        "deleted": 1
+      },
+      {
+        "before": "web/tools/licenses.mjs",
+        "after": "web/tools/licenses.mjs",
+        "added": 1,
+        "deleted": 0
+      }
+    ],
+    "excluded_root": ".github/review-evidence/"
+  },
+  "view": {
+    "nodes": [
+      {
+        "id": "F1",
+        "label": ".config/work-graph.json",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": ".config",
+        "context": false
+      },
+      {
+        "id": "F2",
+        "label": "SKILL.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 23.0,
+        "group": ".",
+        "context": false
+      },
+      {
+        "id": "F3",
+        "label": "docs/questions.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 16.0,
+        "group": "docs",
+        "context": false
+      },
+      {
+        "id": "F4",
+        "label": "docs/research.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 44.0,
+        "group": "docs",
+        "context": false
+      },
+      {
+        "id": "F5",
+        "label": "docs/review.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 28.0,
+        "group": "docs",
+        "context": false
+      },
+      {
+        "id": "F6",
+        "label": "docs/website.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 47.0,
+        "group": "docs",
+        "context": false
+      },
+      {
+        "id": "F7",
+        "label": "docs/work-graph.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 6.0,
+        "group": "docs",
+        "context": false
+      },
+      {
+        "id": "F8",
+        "label": "pkg/kinship-data/src/kinship_data/research/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 170.0,
+        "group": "pkg/kinship-data/src/kinship_data/research",
+        "context": false
+      },
+      {
+        "id": "F9",
+        "label": "pkg/kinship-data/src/kinship_data/research/burials.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 183.0,
+        "group": "pkg/kinship-data/src/kinship_data/research",
+        "context": false
+      },
+      {
+        "id": "F10",
+        "label": "pkg/kinship-data/src/kinship_data/research/people.json",
+        "kind": "file",
+        "status": "changed",
+        "weight": 6.0,
+        "group": "pkg/kinship-data/src/kinship_data/research",
+        "context": false
+      },
+      {
+        "id": "F11",
+        "label": "pkg/kinship-data/src/kinship_data/research/questions/definitions/349b2c75e022203d4d81cfd7363bf2465c565ee71aaee7314dd6d2c3a7df1f4d.json",
+        "kind": "file",
+        "status": "changed",
+        "weight": 7.0,
+        "group": "pkg/kinship-data/src/kinship_data/research/questions/definitions",
+        "context": false
+      },
+      {
+        "id": "F12",
+        "label": "pkg/kinship-data/src/kinship_data/research/questions/definitions/be6a02aa78700d3baf34b5e3afb401117548b6bea8a28a331e52707e4fd0a654.json",
+        "kind": "file",
+        "status": "changed",
+        "weight": 7.0,
+        "group": "pkg/kinship-data/src/kinship_data/research/questions/definitions",
+        "context": false
+      },
+      {
+        "id": "F13",
+        "label": "pkg/kinship-data/src/kinship_data/research/questions/definitions/c1ed94076d83c8384725d16a489283283e12a4ead8e7c4306aedd707a6d954f5.json",
+        "kind": "file",
+        "status": "changed",
+        "weight": 7.0,
+        "group": "pkg/kinship-data/src/kinship_data/research/questions/definitions",
+        "context": false
+      },
+      {
+        "id": "F14",
+        "label": "pkg/kinship-data/src/kinship_data/research/questions/definitions/e36e882116965c2e2a44fc635934ba2fa1bcffc153f6b2d6e72dc45c0d351b99.json",
+        "kind": "file",
+        "status": "changed",
+        "weight": 7.0,
+        "group": "pkg/kinship-data/src/kinship_data/research/questions/definitions",
+        "context": false
+      },
+      {
+        "id": "F15",
+        "label": "pkg/kinship-data/src/kinship_data/research/questions/definitions/f8fb5adced4589688b40b1073ab273e8c17b6faf87e23869aef5e71c6172cee7.json",
+        "kind": "file",
+        "status": "changed",
+        "weight": 7.0,
+        "group": "pkg/kinship-data/src/kinship_data/research/questions/definitions",
+        "context": false
+      },
+      {
+        "id": "F16",
+        "label": "pkg/kinship-data/src/kinship_data/research/questions/personal.json",
+        "kind": "file",
+        "status": "changed",
+        "weight": 31.0,
+        "group": "pkg/kinship-data/src/kinship_data/research/questions",
+        "context": false
+      },
+      {
+        "id": "F17",
+        "label": "pkg/kinship-data/src/kinship_data/research/questions/progress.jsonl",
+        "kind": "file",
+        "status": "changed",
+        "weight": 727.0,
+        "group": "pkg/kinship-data/src/kinship_data/research/questions",
+        "context": false
+      },
+      {
+        "id": "F18",
+        "label": "pkg/kinship-data/src/kinship_data/research/searches.jsonl",
+        "kind": "file",
+        "status": "changed",
+        "weight": 7.0,
+        "group": "pkg/kinship-data/src/kinship_data/research",
+        "context": false
+      },
+      {
+        "id": "F19",
+        "label": "pkg/kinship-data/src/kinship_data/research/source-followups.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 85.0,
+        "group": "pkg/kinship-data/src/kinship_data/research",
+        "context": false
+      },
+      {
+        "id": "F20",
+        "label": "pkg/kinship-data/src/kinship_data/sources/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 9.0,
+        "group": "pkg/kinship-data/src/kinship_data/sources",
+        "context": false
+      },
+      {
+        "id": "F21",
+        "label": "pkg/kinship-data/src/kinship_data/timelines.json",
+        "kind": "file",
+        "status": "changed",
+        "weight": 681.0,
+        "group": "pkg/kinship-data/src/kinship_data",
+        "context": false
+      },
+      {
+        "id": "F22",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth",
+        "context": false
+      },
+      {
+        "id": "F23",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler",
+        "context": false
+      },
+      {
+        "id": "F24",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/clark-allis/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/clark-allis",
+        "context": false
+      },
+      {
+        "id": "F25",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/ej-allis/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/ej-allis",
+        "context": false
+      },
+      {
+        "id": "F26",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy",
+        "context": false
+      },
+      {
+        "id": "F27",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead",
+        "context": false
+      },
+      {
+        "id": "F28",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis",
+        "context": false
+      },
+      {
+        "id": "F29",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/mariea-fackler-draper/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/mariea-fackler-draper",
+        "context": false
+      },
+      {
+        "id": "F30",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/edna-allis/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/edna-allis",
+        "context": false
+      },
+      {
+        "id": "F31",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/erma-allis/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/erma-allis",
+        "context": false
+      },
+      {
+        "id": "F32",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/irvin-allis/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/irvin-allis",
+        "context": false
+      },
+      {
+        "id": "F33",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/herbert-allis/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/herbert-allis",
+        "context": false
+      },
+      {
+        "id": "F34",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/may-allis/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/may-allis",
+        "context": false
+      },
+      {
+        "id": "F35",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/seth-allis/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/seth-allis",
+        "context": false
+      },
+      {
+        "id": "F36",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini",
+        "context": false
+      },
+      {
+        "id": "F37",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/anna-bernice-misso-piazza/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/anna-bernice-misso-piazza",
+        "context": false
+      },
+      {
+        "id": "F38",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/otto-misso/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/otto-misso",
+        "context": false
+      },
+      {
+        "id": "F39",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/roger-l-misso/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/roger-l-misso",
+        "context": false
+      },
+      {
+        "id": "F40",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies",
+        "context": false
+      },
+      {
+        "id": "F41",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook",
+        "context": false
+      },
+      {
+        "id": "F42",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/dorothy-elizabeth-fackler/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/dorothy-elizabeth-fackler",
+        "context": false
+      },
+      {
+        "id": "F43",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/helen-m-fackler/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/helen-m-fackler",
+        "context": false
+      },
+      {
+        "id": "F44",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/ruth-w-fackler/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/ruth-w-fackler",
+        "context": false
+      },
+      {
+        "id": "F45",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker",
+        "context": false
+      },
+      {
+        "id": "F46",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker/carl-fackler/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker/carl-fackler",
+        "context": false
+      },
+      {
+        "id": "F47",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker/helen-fackler/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker/helen-fackler",
+        "context": false
+      },
+      {
+        "id": "F48",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/lizzie-fackler/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/lizzie-fackler",
+        "context": false
+      },
+      {
+        "id": "F49",
+        "label": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/robert-p-fackler/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/robert-p-fackler",
+        "context": false
+      },
+      {
+        "id": "F50",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household",
+        "context": false
+      },
+      {
+        "id": "F51",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household/walter-aber-infant/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household/walter-aber-infant",
+        "context": false
+      },
+      {
+        "id": "F52",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber",
+        "context": false
+      },
+      {
+        "id": "F53",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/edward-barry-infant/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/edward-barry-infant",
+        "context": false
+      },
+      {
+        "id": "F54",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/louis-lorenzo-barry/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/louis-lorenzo-barry",
+        "context": false
+      },
+      {
+        "id": "F55",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-bullock/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-bullock",
+        "context": false
+      },
+      {
+        "id": "F56",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer",
+        "context": false
+      },
+      {
+        "id": "F57",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/david-laverne-barry/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/david-laverne-barry",
+        "context": false
+      },
+      {
+        "id": "F58",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/floyd-barry/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/floyd-barry",
+        "context": false
+      },
+      {
+        "id": "F59",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-talbot/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-talbot",
+        "context": false
+      },
+      {
+        "id": "F60",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/1926-earl-james-doyle/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/1926-earl-james-doyle",
+        "context": false
+      },
+      {
+        "id": "F61",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle",
+        "context": false
+      },
+      {
+        "id": "F62",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/edward-doyle/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/edward-doyle",
+        "context": false
+      },
+      {
+        "id": "F63",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jay-doyle/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jay-doyle",
+        "context": false
+      },
+      {
+        "id": "F64",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jean-catherine-doyle/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jean-catherine-doyle",
+        "context": false
+      },
+      {
+        "id": "F65",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jerry-vernon-doyle/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jerry-vernon-doyle",
+        "context": false
+      },
+      {
+        "id": "F66",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/john-f-doyle/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/john-f-doyle",
+        "context": false
+      },
+      {
+        "id": "F67",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/stanley-doyle/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/stanley-doyle",
+        "context": false
+      },
+      {
+        "id": "F68",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/william-doyle/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/william-doyle",
+        "context": false
+      },
+      {
+        "id": "F69",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/1935-janet-barry/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/1935-janet-barry",
+        "context": false
+      },
+      {
+        "id": "F70",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis",
+        "context": false
+      },
+      {
+        "id": "F71",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett",
+        "context": false
+      },
+      {
+        "id": "F72",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett/laverne-lewis/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett/laverne-lewis",
+        "context": false
+      },
+      {
+        "id": "F73",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile",
+        "context": false
+      },
+      {
+        "id": "F74",
+        "label": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile/sylvester-lewis/README.md",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile/sylvester-lewis",
+        "context": false
+      },
+      {
+        "id": "F75",
+        "label": "pkg/kinship-questions/src/kinship_questions/catalog.json",
+        "kind": "file",
+        "status": "changed",
+        "weight": 9.0,
+        "group": "pkg/kinship-questions/src/kinship_questions",
+        "context": false
+      },
+      {
+        "id": "F76",
+        "label": "scripts/website/export.py",
+        "kind": "file",
+        "status": "changed",
+        "weight": 7.0,
+        "group": "scripts/website",
+        "context": false
+      },
+      {
+        "id": "F77",
+        "label": "scripts/website/history.py",
+        "kind": "file",
+        "status": "changed",
+        "weight": 49.0,
+        "group": "scripts/website",
+        "context": false
+      },
+      {
+        "id": "F78",
+        "label": "scripts/website/layout.py",
+        "kind": "file",
+        "status": "changed",
+        "weight": 52.0,
+        "group": "scripts/website",
+        "context": false
+      },
+      {
+        "id": "F79",
+        "label": "scripts/website/models.py",
+        "kind": "file",
+        "status": "changed",
+        "weight": 23.0,
+        "group": "scripts/website",
+        "context": false
+      },
+      {
+        "id": "F80",
+        "label": "studies/event-history/events.json",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2044.0,
+        "group": "studies/event-history",
+        "context": false
+      },
+      {
+        "id": "F81",
+        "label": "studies/event-history/family-event-history.png",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "studies/event-history",
+        "context": false
+      },
+      {
+        "id": "F82",
+        "label": "studies/event-history/family-event-history.svg",
+        "kind": "file",
+        "status": "changed",
+        "weight": 29278.0,
+        "group": "studies/event-history",
+        "context": false
+      },
+      {
+        "id": "F83",
+        "label": "studies/event-history/receipt.json",
+        "kind": "file",
+        "status": "changed",
+        "weight": 4467.0,
+        "group": "studies/event-history",
+        "context": false
+      },
+      {
+        "id": "F84",
+        "label": "studies/family-tree/coverage.json",
+        "kind": "file",
+        "status": "changed",
+        "weight": 4.0,
+        "group": "studies/family-tree",
+        "context": false
+      },
+      {
+        "id": "F85",
+        "label": "studies/kinship-network/kinship-unconfirmed-coverage.json",
+        "kind": "file",
+        "status": "changed",
+        "weight": 2.0,
+        "group": "studies/kinship-network",
+        "context": false
+      },
+      {
+        "id": "F86",
+        "label": "studies/lifetimes/coverage.json",
+        "kind": "file",
+        "status": "changed",
+        "weight": 4.0,
+        "group": "studies/lifetimes",
+        "context": false
+      },
+      {
+        "id": "F87",
+        "label": "tests/test_website.py",
+        "kind": "file",
+        "status": "changed",
+        "weight": 42.0,
+        "group": "tests",
+        "context": false
+      },
+      {
+        "id": "F88",
+        "label": "web/package-lock.json",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "web",
+        "context": false
+      },
+      {
+        "id": "F89",
+        "label": "web/package.json",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "web",
+        "context": false
+      },
+      {
+        "id": "F90",
+        "label": "web/public/github-mark.svg",
+        "kind": "file",
+        "status": "changed",
+        "weight": 10.0,
+        "group": "web/public",
+        "context": false
+      },
+      {
+        "id": "F91",
+        "label": "web/src/App.tsx",
+        "kind": "file",
+        "status": "changed",
+        "weight": 119.0,
+        "group": "web/src",
+        "context": false
+      },
+      {
+        "id": "F92",
+        "label": "web/src/Details.tsx",
+        "kind": "file",
+        "status": "changed",
+        "weight": 42.0,
+        "group": "web/src",
+        "context": false
+      },
+      {
+        "id": "F93",
+        "label": "web/src/Markdown.tsx",
+        "kind": "file",
+        "status": "changed",
+        "weight": 15.0,
+        "group": "web/src",
+        "context": false
+      },
+      {
+        "id": "F94",
+        "label": "web/src/Timeline.tsx",
+        "kind": "file",
+        "status": "changed",
+        "weight": 58.0,
+        "group": "web/src",
+        "context": false
+      },
+      {
+        "id": "F95",
+        "label": "web/src/history.ts",
+        "kind": "file",
+        "status": "changed",
+        "weight": 30.0,
+        "group": "web/src",
+        "context": false
+      },
+      {
+        "id": "F96",
+        "label": "web/src/model.ts",
+        "kind": "file",
+        "status": "changed",
+        "weight": 11.0,
+        "group": "web/src",
+        "context": false
+      },
+      {
+        "id": "F97",
+        "label": "web/src/routes.ts",
+        "kind": "file",
+        "status": "changed",
+        "weight": 53.0,
+        "group": "web/src",
+        "context": false
+      },
+      {
+        "id": "F98",
+        "label": "web/src/sourceReferences.ts",
+        "kind": "file",
+        "status": "changed",
+        "weight": 48.0,
+        "group": "web/src",
+        "context": false
+      },
+      {
+        "id": "F99",
+        "label": "web/src/styles.css",
+        "kind": "file",
+        "status": "changed",
+        "weight": 227.0,
+        "group": "web/src",
+        "context": false
+      },
+      {
+        "id": "F100",
+        "label": "web/tests/explorer.spec.ts",
+        "kind": "file",
+        "status": "changed",
+        "weight": 140.0,
+        "group": "web/tests",
+        "context": false
+      },
+      {
+        "id": "F101",
+        "label": "web/tests/model.test.ts",
+        "kind": "file",
+        "status": "changed",
+        "weight": 69.0,
+        "group": "web/tests",
+        "context": false
+      },
+      {
+        "id": "F102",
+        "label": "web/tools/licenses.mjs",
+        "kind": "file",
+        "status": "changed",
+        "weight": 1.0,
+        "group": "web/tools",
+        "context": false
+      }
+    ],
+    "links": [],
+    "missing": [
+      ".config/work-graph.json",
+      "SKILL.md",
+      "docs/questions.md",
+      "docs/research.md",
+      "docs/review.md",
+      "docs/website.md",
+      "docs/work-graph.md",
+      "pkg/kinship-data/src/kinship_data/research/README.md",
+      "pkg/kinship-data/src/kinship_data/research/burials.md",
+      "pkg/kinship-data/src/kinship_data/research/people.json",
+      "pkg/kinship-data/src/kinship_data/research/questions/definitions/349b2c75e022203d4d81cfd7363bf2465c565ee71aaee7314dd6d2c3a7df1f4d.json",
+      "pkg/kinship-data/src/kinship_data/research/questions/definitions/be6a02aa78700d3baf34b5e3afb401117548b6bea8a28a331e52707e4fd0a654.json",
+      "pkg/kinship-data/src/kinship_data/research/questions/definitions/c1ed94076d83c8384725d16a489283283e12a4ead8e7c4306aedd707a6d954f5.json",
+      "pkg/kinship-data/src/kinship_data/research/questions/definitions/e36e882116965c2e2a44fc635934ba2fa1bcffc153f6b2d6e72dc45c0d351b99.json",
+      "pkg/kinship-data/src/kinship_data/research/questions/definitions/f8fb5adced4589688b40b1073ab273e8c17b6faf87e23869aef5e71c6172cee7.json",
+      "pkg/kinship-data/src/kinship_data/research/questions/personal.json",
+      "pkg/kinship-data/src/kinship_data/research/questions/progress.jsonl",
+      "pkg/kinship-data/src/kinship_data/research/searches.jsonl",
+      "pkg/kinship-data/src/kinship_data/research/source-followups.md",
+      "pkg/kinship-data/src/kinship_data/sources/README.md",
+      "pkg/kinship-data/src/kinship_data/timelines.json",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/clark-allis/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/ej-allis/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/mariea-fackler-draper/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/edna-allis/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/erma-allis/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/irvin-allis/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/herbert-allis/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/may-allis/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/seth-allis/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/anna-bernice-misso-piazza/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/otto-misso/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/roger-l-misso/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/dorothy-elizabeth-fackler/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/helen-m-fackler/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/ruth-w-fackler/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker/carl-fackler/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/leonard-fackler-and-elizabeth-dayworker/helen-fackler/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/lizzie-fackler/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/robert-p-fackler/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household/walter-aber-infant/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/edward-barry-infant/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/louis-lorenzo-barry/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-bullock/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/david-laverne-barry/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/floyd-barry/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-talbot/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/1926-earl-james-doyle/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/edward-doyle/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jay-doyle/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jean-catherine-doyle/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/jerry-vernon-doyle/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/john-f-doyle/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/stanley-doyle/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/william-doyle/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/1935-janet-barry/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett/laverne-lewis/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile/README.md",
+      "pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile/sylvester-lewis/README.md",
+      "pkg/kinship-questions/src/kinship_questions/catalog.json",
+      "scripts/website/export.py",
+      "scripts/website/history.py",
+      "scripts/website/layout.py",
+      "scripts/website/models.py",
+      "studies/event-history/events.json",
+      "studies/event-history/family-event-history.png",
+      "studies/event-history/family-event-history.svg",
+      "studies/event-history/receipt.json",
+      "studies/family-tree/coverage.json",
+      "studies/kinship-network/kinship-unconfirmed-coverage.json",
+      "studies/lifetimes/coverage.json",
+      "tests/test_website.py",
+      "web/package-lock.json",
+      "web/package.json",
+      "web/public/github-mark.svg",
+      "web/src/App.tsx",
+      "web/src/Details.tsx",
+      "web/src/Markdown.tsx",
+      "web/src/Timeline.tsx",
+      "web/src/history.ts",
+      "web/src/model.ts",
+      "web/src/routes.ts",
+      "web/src/sourceReferences.ts",
+      "web/src/styles.css",
+      "web/tests/explorer.spec.ts",
+      "web/tests/model.test.ts",
+      "web/tools/licenses.mjs"
+    ],
+    "state": "unavailable: unenrolled",
+    "graph_revision": "",
+    "input_sha256": "",
+    "omitted_dependencies": 0,
+    "omitted_evidence": 0
+  },
+  "palette_sha256": "655ed93de6850244d6dbcd08a9b0afa74246272fc83a05bd535d5c195d9fbb59",
+  "seed": 1729,
+  "renderer": 1,
+  "implementation_sha256": "c96e08ae224bd719d65dcf0fb44ee54ecfa863fbbd8cb683f55a0f581902e354",
+  "matplotlib": "3.11.2",
+  "networkx": "3.7",
+  "numpy": "2.5.3",
+  "witful": "0.8.4",
+  "model_calls": 0,
+  "evaluated_at": null,
+  "image_sha256": "1228da8c7eb192c352a47c560905a8714a1acac4c0260d93bb819a77a972e43a"
+}
