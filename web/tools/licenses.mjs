@@ -7,6 +7,7 @@ console.error('INFO Collecting bundled dependency license notices');
 const root = fileURLToPath(new URL('../', import.meta.url));
 const lock = JSON.parse(await readFile(path.join(root, 'package-lock.json'), 'utf8'));
 const notices = ['Third-party notices for the Kinship family explorer.\nOriginal packages retain their own licenses and copyrights.\n'];
+notices.push('GitHub mark: GitHub Logos/SVG/GitHub_Invertocat_Black.svg from https://brand.github.com/GitHub_Logos.zip\nGitHub is a trademark of GitHub, Inc. Logo guidance: https://brand.github.com/foundations/logo\n');
 for (const [directory, record] of Object.entries(lock.packages).sort(([a], [b]) => a.localeCompare(b))) {
   if (!directory.startsWith('node_modules/') || record.dev) continue;
   const location = path.join(root, directory);

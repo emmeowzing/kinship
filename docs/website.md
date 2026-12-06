@@ -17,6 +17,13 @@ an independently proved marriage. Provisional and family-reported links are dott
 open circles mark unresolved identities. Evidence classifications remain attached
 to each statement in the details panel.
 
+Source and lead IDs in prose, such as S06 and L01, link to the exact entry in the
+source register. That entry retains the original record links and evidence limits.
+Existing Markdown links and code examples keep their original behavior. Generated
+navigation comments are hidden while their table-of-contents links remain usable.
+The lower-right GitHub icon opens the repository; the adjacent source revision
+link opens the precise version used for the site.
+
 ## Local development
 
 Prerequisites: the root Poetry environment, Graphviz, the Node version in

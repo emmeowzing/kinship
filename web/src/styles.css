@@ -649,13 +649,14 @@ button:hover {
   flex-wrap: wrap;
   margin: 10px 0;
 }
-.source-chips button {
+.source-chips a {
   padding: 3px 7px;
   background: #f3f5f3;
   border: 1px solid #dfe6df;
   border-radius: 4px;
   font-size: 0.65rem;
   color: #4b745c;
+  text-decoration: none;
 }
 .document-link {
   display: flex;
@@ -774,11 +775,25 @@ button:hover {
 }
 .app-footer div {
   display: flex;
+  align-items: center;
   gap: 20px;
 }
 .app-footer a {
   text-decoration: none;
   color: #687e6e;
+}
+.app-footer .github-link {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 5px;
+}
+.github-link:hover {
+  background: #edf3ef;
+}
+.document-reader tr[id^="source-"] {
+  scroll-margin-top: 16px;
 }
 .library-main {
   display: flex;
@@ -1297,7 +1312,7 @@ button:hover {
 .quiet-button {
   font-size: 0.875rem;
 }
-.source-chips button,
+.source-chips a,
 .evidence-tag,
 .document-link {
   font-size: 0.8125rem;

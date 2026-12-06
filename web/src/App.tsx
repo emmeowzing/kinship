@@ -132,6 +132,8 @@ export function App({ archive }: { archive: WebArchive }) {
       </main>
       {detailsOpen && !isLibrary && <Details key={selectedId} row={selected} archive={archive} index={index} onSelect={locatePerson} onClose={() => setDetailsOpen(false)} />}
     </div>
-    <footer className="app-footer"><span>Kinship · Names, connections, evidence</span><div><a href="data/archive.json" download>Download tree data</a><a href="THIRD_PARTY_NOTICES.txt" target="_blank" rel="noreferrer">Licenses</a><a href={`https://github.com/${archive.repository}/tree/${archive.revision}`} target="_blank" rel="noreferrer">Source {archive.revision.slice(0, 7)}{archive.dirty ? ' · local preview' : ''}</a></div></footer>
+    <footer className="app-footer"><span>Kinship · Names, connections, evidence</span><div><a href="data/archive.json" download>Download tree data</a><a href="THIRD_PARTY_NOTICES.txt" target="_blank" rel="noreferrer">Licenses</a><a href={`https://github.com/${archive.repository}/tree/${archive.revision}`} target="_blank" rel="noreferrer">Source {archive.revision.slice(0, 7)}{archive.dirty ? ' · local preview' : ''}</a>
+      <a className="github-link" href={`https://github.com/${archive.repository}`} target="_blank" rel="noopener noreferrer" aria-label="View project on GitHub" title="View project on GitHub"><img src="github-mark.svg" width="22" height="22" alt="" /></a>
+    </div></footer>
   </div>;
 }

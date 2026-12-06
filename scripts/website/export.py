@@ -180,7 +180,7 @@ def registered_sources(text: str) -> tuple[Source, ...]:
     """
     rows: list[Source] = []
     for line in text.splitlines():
-        if re.match(r"^\| S\d+ \|", line):
+        if re.match(r"^\| [SL]\d+ \|", line):
             cells = re.split(r"(?<!\\)\|", line)[1:-1]
             if len(cells) != 3:
                 raise ValueError("Source register rows must retain three Markdown columns")

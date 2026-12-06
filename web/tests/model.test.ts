@@ -4,9 +4,21 @@ import test from 'node:test';
 import { indexArchive, lifeLabel, personEdges, plotText, resolveLink, searchPeople, selectView, traverse } from '../src/model.ts';
 import type { WebArchive } from '../src/archive.generated';
 import { readableLabels } from '../src/labels.ts';
+import { sourceHref, sourceParts } from '../src/sourceReferences.ts';
 
 const archive: WebArchive = JSON.parse(readFileSync(new URL('../public/data/archive.json', import.meta.url), 'utf8'));
 const index = indexArchive(archive);
+
+test('citation tokens keep exact IDs, surrounding punctuation and unknown text', () => {
+  const text = '(S06), S12/S06; L01. XS06 S06a S999 S06_suffix';
+  const parts = sourceParts(text, new Set(['S06', 'S12', 'L01']));
+  assert.equal(parts.map(part => part.text).join(''), text);
+  assert.deepEqual(parts.filter(part => part.id).map(part => part.id), ['S06', 'S12', 'S06', 'L01']);
+  const route = new URLSearchParams(sourceHref('S06').slice(1));
+  assert.equal(route.get('doc'), 'pkg/kinship-data/src/kinship_data/sources/README.md');
+  assert.equal(route.get('anchor'), 'source-S06');
+  assert.deepEqual(sourceParts('', new Set()), []);
+});
 
 test('whole-tree navigation retains every identity, disconnected leads and parallel source edges', () => {
   const view = selectView(archive, index, 'tree-proband', 'all', '', 2);

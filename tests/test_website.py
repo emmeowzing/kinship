@@ -118,6 +118,7 @@ def test_export_retains_every_identity_and_excludes_restricted_life_details(tmp_
         assert hashlib.sha256(exported.read_bytes()).hexdigest() == document.sha256
         assert exported.read_bytes() == (root / document.path).read_bytes()
     assert {source.id for source in payload.sources} >= {source for edge in payload.edges for source in edge.sources}
+    assert {"S06", "L01", "L02", "L03"} <= {source.id for source in payload.sources}
 
 
 @pytest.mark.parametrize("register", ["| S1 | malformed |", "| S1 | [Record](https://example.org) | Note |\n" * 2])
