@@ -40,6 +40,7 @@ Research remains open; this is not an exhausted trail.
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Daughter of John Philip Jr. and Mary Cook in the 1915 household and cemetery transcription. Reported birth September 10, 1904; the original state index records death November 26, 1927 in Shelby. | [S36](https://archive.org/details/New_York_State_Death_Index_1927/page/n348/mode/1up), [S50](https://orleans.nygenweb.net/census/sh1915f.htm), [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm); Transcription-supported identity and relationships; original records remain to verify. |
+| Date not stated | Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS. | [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

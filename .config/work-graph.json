@@ -5,7 +5,7 @@
     {"id": "account", "kind": "account", "label": "emmeowzing", "host": "github", "url": "https://github.com/emmeowzing"},
     {"id": "project", "kind": "project", "label": "Kinship", "host": "github", "parent": "account", "path": "emmeowzing/kinship", "url": "https://github.com/emmeowzing/kinship"},
     {"id": "master", "kind": "branch", "label": "Protected master", "host": "github", "parent": "project", "url": "https://github.com/emmeowzing/kinship/tree/master", "state": "protected"},
-    {"id": "research", "kind": "branch", "label": "Family research and explorer", "host": "github", "parent": "project", "url": "https://github.com/emmeowzing/kinship/tree/research/political-activity-and-affiliations", "work": "active"},
+    {"id": "research", "kind": "branch", "label": "Burial research and explorer navigation", "host": "github", "parent": "project", "url": "https://github.com/emmeowzing/kinship/tree/feat/relationship-hover", "work": "active"},
     {"id": "ci", "kind": "check", "label": "Required CI gate", "host": "github", "parent": "master", "url": "https://github.com/emmeowzing/kinship/actions/workflows/ci.yml", "state": "required"},
     {"id": "pages", "kind": "publication", "label": "Family explorer on GitHub Pages", "host": "github", "parent": "project", "url": "https://github.com/emmeowzing/kinship/deployments", "state": "deployment pending"}
   ],

@@ -40,6 +40,7 @@ Research remains open; this is not an exhausted trail.
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Cemetery names Wesley and Jeanette as parents; January 1870 to February 17, 1871. | [S65](https://orleans.nygenweb.net/cemeteries/lynhb.htm); Compiled cemetery, newspaper or census transcription; original remains to inspect. |
+| Date not stated | Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L099 G6. | [S65](https://orleans.nygenweb.net/cemeteries/lynhb.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. The compiler assigns S3 L099 G6 to both Jeanette and Edward; verify the shared or duplicated locator with the cemetery. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

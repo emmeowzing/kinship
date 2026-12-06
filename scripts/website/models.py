@@ -5,6 +5,7 @@ Own the website's generated JSON and TypeScript contract.
 from __future__ import annotations
 
 from attrs import frozen
+from kinship.analysis.history import DateWindow
 from kinship.domain.events import LifeEvent, Lifespan
 from kinship.domain.people import Person, Profile
 
@@ -122,6 +123,26 @@ class Document:
 
 
 @frozen
+class WebHistoryEvent:
+    """
+    Retain one permitted timeline, lifespan, travel or undated observation.
+
+    Attributes:
+        id (str): Stable source-based observation identifier for direct links.
+        person_id (str): Independent identity in the website's people index.
+        record (LifeEvent): Original date wording, evidence and source references.
+        window (DateWindow): Calendar precision and open bounds, never invented dates.
+        input (str): Source record selector, empty for a name-only placeholder.
+    """
+
+    id: str
+    person_id: str
+    record: LifeEvent
+    window: DateWindow
+    input: str
+
+
+@frozen
 class WebArchive:
     """
     Describe the complete static tree, its documents and source-bound provenance.
@@ -135,6 +156,7 @@ class WebArchive:
         households (tuple[WebHousehold, ...]): Non-person membership connectors.
         edges (tuple[WebEdge, ...]): Every original source edge, without deduplication.
         sources (tuple[Source, ...]): Citation register rows.
+        history (tuple[WebHistoryEvent, ...]): Complete permitted observations, newest first and then undated.
         documents (tuple[Document, ...]): Allowlisted document index; content is loaded on demand.
         files (tuple[str, ...]): Tracked, public archive paths available through source links.
         input_sha256 (dict[str, str]): Reviewed input hashes for rebuild/freshness checks.
@@ -148,6 +170,7 @@ class WebArchive:
     households: tuple[WebHousehold, ...]
     edges: tuple[WebEdge, ...]
     sources: tuple[Source, ...]
+    history: tuple[WebHistoryEvent, ...]
     documents: tuple[Document, ...]
     files: tuple[str, ...]
     input_sha256: dict[str, str]

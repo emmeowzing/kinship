@@ -42,6 +42,7 @@ Research remains open; this is not an exhausted trail.
 | --- | --- | --- |
 | 1950 | Age 16, recorded with John and Frances and older brothers. | [S06](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156621%2F43290879-New_York-156621-0011.jpg/full/2500,/0/default.jpg); [John Martin Doyle](../README.md), [Frances Ellen Pratt](../README.md) |
 | 2004-10-29 | Died at age 70; death notice names his siblings. | [S08](https://westsidenewsny.com/pastarchives/OldSite/westside/news/2004/1107/deaths.html); [Earl James Doyle](../1926-earl-james-doyle/README.md) |
+| Date not stated | Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: GREENBANK 1127. | [S69](https://orleans.nygenweb.net/cemeteries/mtalbd2.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

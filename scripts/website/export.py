@@ -22,6 +22,8 @@ from kinship.storage.schema import Codec, schema_for, validate_value
 from kinship.storage.serialization import CONVERTER
 
 from scripts.ci.common import digest, repository_name
+from scripts.website.history import public_history
+from scripts.website.layout import align_households
 from scripts.website.models import Document, Point, Source, WebArchive, WebEdge, WebHousehold, WebPerson
 
 LOGGER = logging.getLogger(__name__)
@@ -162,7 +164,7 @@ def positions(topology: Topology, edges: tuple[WebEdge, ...]) -> dict[str, Point
     expected = {person.id for person in topology.people} | {group.id for group in topology.households}
     if set(points) != expected or any(not isfinite(point.x) or not isfinite(point.y) for point in points.values()):
         raise ValueError("The website layout must retain finite coordinates for every node")
-    return points
+    return align_households(topology, points)
 
 
 def registered_sources(text: str) -> tuple[Source, ...]:
@@ -180,7 +182,7 @@ def registered_sources(text: str) -> tuple[Source, ...]:
     """
     rows: list[Source] = []
     for line in text.splitlines():
-        if re.match(r"^\| S\d+ \|", line):
+        if re.match(r"^\| [SL]\d+ \|", line):
             cells = re.split(r"(?<!\\)\|", line)[1:-1]
             if len(cells) != 3:
                 raise ValueError("Source register rows must retain three Markdown columns")
@@ -294,6 +296,7 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
         tuple(WebHousehold(group.id, group.members, points[group.id]) for group in topology.households),
         edges,
         sources,
+        public_history(root, tuple(people)),
         tuple(documents),
         files,
         hashes,

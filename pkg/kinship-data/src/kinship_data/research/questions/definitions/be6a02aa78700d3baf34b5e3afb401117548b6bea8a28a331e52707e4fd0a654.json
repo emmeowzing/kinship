@@ -1,0 +1,7 @@
+{
+  "id": "vital.burial",
+  "topic": "vital",
+  "prompt": "Where and when was this person buried or memorialized?",
+  "criteria": "Record the cemetery name and town, county, state or province, and country; exact section, lot, row and grave identifiers when supplied; and burial or interment date if documented. Cite the original register, grave marker, cemetery transcription or memorial with a stable URL. Keep cemetery-level locations distinct from exact graves and GPS coordinates; never invent missing coordinates or infer a burial from a funeral plan or family plot. Distinguish confirmed interment, planned burial, cenotaph or commemoration, cremation and unknown disposition. Preserve identity uncertainty and explicit living-person research restrictions.",
+  "scope": "historical"
+}

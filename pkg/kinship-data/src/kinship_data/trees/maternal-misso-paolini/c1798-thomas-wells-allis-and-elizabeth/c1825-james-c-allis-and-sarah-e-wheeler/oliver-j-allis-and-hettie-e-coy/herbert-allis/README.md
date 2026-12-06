@@ -42,6 +42,7 @@ Research remains open; this is not an exhausted trail.
 | 1900 | Recorded as a child in the linked Allis household. | [S17](https://orleans.nygenweb.net/census/cl1900a.htm); Published census transcription; no exact dates inferred.; [Oliver J. Allis](../README.md), [Hettie E. Coy](../README.md) |
 | 1885-02-27 \* | Birth reported in the cited record. | [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm); Cemetery compilation names Oliver J. Allis and Hettie Coy as parents. |
 | 1954-07-28 \* | Death reported in the cited record. | [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm); Cemetery compilation names Oliver J. Allis and Hettie Coy as parents. |
+| Date not stated | Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Printed plot locator: SO DIV 71. | [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

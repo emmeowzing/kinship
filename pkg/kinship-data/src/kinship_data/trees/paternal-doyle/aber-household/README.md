@@ -55,6 +55,7 @@ Research remains open; this is not an exhausted trail.
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Cemetery names him as Lydia Ann's husband, 1822-1863; Jeanette's cemetery entry supplies the parent-child link. Earlier parents are not named in these records. | [S65](https://orleans.nygenweb.net/cemeteries/lynhb.htm), [S78](https://orleans.nygenweb.net/cemeteries/lynha.htm); Census, cemetery or newspaper transcription; uncertainties retained in the event. |
+| Date not stated | Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L099 G1. | [S78](https://orleans.nygenweb.net/cemeteries/lynha.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 
 ### Lydia Ann Aber
 

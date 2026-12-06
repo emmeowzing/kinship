@@ -60,6 +60,7 @@ Research remains open; this is not an exhausted trail.
 | 1825-08-23 \* | Reported birth. | [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm), [S22](https://archive.org/details/genealogyofwilli00alli); Cemetery transcription and 1919 genealogy agree on August; a compiled tree gives September.; [Thomas W. Allis](../README.md), [Elizabeth Allis](../README.md) |
 | 1875 | Farmer in Clarendon, recorded with wife Sarah and children. | [S18](https://orleans.nygenweb.net/census/cl1875a.htm); Published census transcription.; [Oliver J. Allis](oliver-j-allis-and-hettie-e-coy/README.md) |
 | 1888-05 \* | Died in May. | [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm); Cemetery gives May 2; newspaper index gives May 1. |
+| Date not stated | Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Exact plot not supplied. | [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 
 ### Sarah E. Wheeler
 
@@ -68,6 +69,7 @@ Research remains open; this is not an exhausted trail.
 | 1875 | Age 45, wife in the James Allis household in Clarendon. | [S18](https://orleans.nygenweb.net/census/cl1875a.htm); Published census transcription.; [Oliver J. Allis](oliver-j-allis-and-hettie-e-coy/README.md) |
 | 1829-03-20 \* | Birth reported in the cited record. | [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm); Cemetery identifies wife of James C.; census-age estimate retains lower precision. |
 | 1907-06-28 \* | Death reported in the cited record. | [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm); Cemetery identifies wife of James C.; census-age estimate retains lower precision. |
+| Date not stated | Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Printed plot locator: SO DIV 83. | [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

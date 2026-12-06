@@ -56,12 +56,14 @@ Research remains open; this is not an exhausted trail.
 | --- | --- | --- |
 | See cited records \* | Son of John Philip Sr. and Elizabeth; married Elizabeth Dayworker in 1891. Cigar-making appears in 1892, farm labor in 1900 and farming in 1903. The cemetery reports 1865-1941; the 1900 transcription gives February 1864. | [S30](https://www.libraryweb.org/~digitized/miscdir/Directory_of_Orleans_County_1903.pdf#page=37), [S32](https://orleans.nygenweb.net/marriages/marrf.htm), [S47](https://orleans.nygenweb.net/census/al1892f.htm), [S49](https://orleans.nygenweb.net/census/al1900f.htm), [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm); Transcription-supported identity and relationships; original records remain to verify. |
 | 1900-07-04 \* | A newspaper reports Leonard and John Fackler purchasing a 60-acre Barre farm at mortgage sale for $1,500. Leonard is a likely local match; the identity of John and the deed remain unverified. | [S59](https://www.nyshistoricnewspapers.org/?a=d&d=orl19000704-01.1.3) |
+| Date not stated | Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS. | [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 
 ### Elizabeth Dayworker
 
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Canadian-born wife of Leonard and daughter of Charles Dayworker and Hannah Fisher in marriage/cemetery transcriptions. Her birth year differs between 1861 and the 1900 census's March 1862; death is reported April 12, 1928. | [S33](https://orleans.nygenweb.net/marriages/marrd.htm), [S49](https://orleans.nygenweb.net/census/al1900f.htm), [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm); Transcription-supported identity and relationships; original records remain to verify. |
+| Date not stated | Cemetery transcription lists burial at Mount Albion Cemetery, Albion, Orleans County, New York, USA. Printed plot locator: 901 CACTUS. | [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

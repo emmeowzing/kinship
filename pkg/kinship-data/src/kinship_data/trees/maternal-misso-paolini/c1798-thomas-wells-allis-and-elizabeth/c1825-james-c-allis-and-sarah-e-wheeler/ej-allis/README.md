@@ -42,6 +42,7 @@ Research remains open; this is not an exhausted trail.
 | 1875 | Recorded as a child in the linked Allis household. | [S18](https://orleans.nygenweb.net/census/cl1875a.htm); Published census transcription; no exact dates inferred.; [James C. Allis](../README.md), [Sarah E. Wheeler](../README.md) |
 | 1858-06-03 \* | Birth reported in the cited record. | [S98](https://orleans.nygenweb.net/cemeteries/boxwooda.htm); Jay E. cemetery entry names James C. and Sarah Wheeler, supporting the E. J. census identity; original records remain to inspect. |
 | 1948-01-24 \* | Death reported in the cited record. | [S98](https://orleans.nygenweb.net/cemeteries/boxwooda.htm); Jay E. cemetery entry names James C. and Sarah Wheeler, supporting the E. J. census identity; original records remain to inspect. |
+| Date not stated | Cemetery transcription lists burial at Boxwood Cemetery, Medina, town of Ridgeway, Orleans County, New York, USA. Exact plot not supplied. | [S98](https://orleans.nygenweb.net/cemeteries/boxwooda.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

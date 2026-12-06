@@ -11,7 +11,7 @@ flowchart TB
                 n1b158839f8aa339e89bb50b1603e90ec68e0fd5565fe10a7cb32729fddf7070a["check: Required CI gate (required)"]
             end
             nbfa062de040f55a15ce910800757061ec3d2fc31d6b7c72d9fa02b75a9ad1133["publication: Family explorer on GitHub Pages (deployment pending)"]
-            n66f62d1807d3821a3865f2573b69c74be033f1341240ac861fefc6d430bff5e0["branch: Family research and explorer (active)"]
+            n66f62d1807d3821a3865f2573b69c74be033f1341240ac861fefc6d430bff5e0["branch: Burial research and explorer navigation (active)"]
         end
     end
     n66f62d1807d3821a3865f2573b69c74be033f1341240ac861fefc6d430bff5e0 -->|based on| nfc613b4dfd6736a7bd268c8a0e74ed0d1c04a959f59dd74ef2874983fd443fc9
@@ -19,7 +19,7 @@ flowchart TB
     nbfa062de040f55a15ce910800757061ec3d2fc31d6b7c72d9fa02b75a9ad1133 -->|depends on| n1b158839f8aa339e89bb50b1603e90ec68e0fd5565fe10a7cb32729fddf7070a
     click n1b158839f8aa339e89bb50b1603e90ec68e0fd5565fe10a7cb32729fddf7070a href "https://github.com/emmeowzing/kinship/actions/workflows/ci.yml" "Open recorded work" _blank
     click nbfa062de040f55a15ce910800757061ec3d2fc31d6b7c72d9fa02b75a9ad1133 href "https://github.com/emmeowzing/kinship/deployments" "Open recorded work" _blank
-    click n66f62d1807d3821a3865f2573b69c74be033f1341240ac861fefc6d430bff5e0 href "https://github.com/emmeowzing/kinship/tree/research/political-activity-and-affiliations" "Open recorded work" _blank
+    click n66f62d1807d3821a3865f2573b69c74be033f1341240ac861fefc6d430bff5e0 href "https://github.com/emmeowzing/kinship/tree/feat/relationship-hover" "Open recorded work" _blank
     classDef work fill:#F8F9F4,stroke:#647D8B,color:#243746
     style n9af211329b2fc82e5efe906062c730082819b23fe8394bc435e0b1bf0458eb54 fill:#F8F9F4,stroke:#829B85,color:#243746
     class n1b158839f8aa339e89bb50b1603e90ec68e0fd5565fe10a7cb32729fddf7070a work
@@ -41,6 +41,6 @@ Associated work:
 - [branch: Protected master](<https://github.com/emmeowzing/kinship/tree/master>)
 - [publication: Family explorer on GitHub Pages](<https://github.com/emmeowzing/kinship/deployments>)
 - [project: Kinship](<https://github.com/emmeowzing/kinship>)
-- [branch: Family research and explorer](<https://github.com/emmeowzing/kinship/tree/research/political-activity-and-affiliations>)
+- [branch: Burial research and explorer navigation](<https://github.com/emmeowzing/kinship/tree/feat/relationship-hover>)
 
 <!-- witful-work-graph:end -->

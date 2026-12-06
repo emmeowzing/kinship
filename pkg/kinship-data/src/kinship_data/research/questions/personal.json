@@ -197,5 +197,36 @@
         "scope": "historical"
       }
     ]
+  },
+  {
+    "person_id": "joseph-piazza-sr",
+    "questions": [
+      {
+        "id": "joseph-piazza-sr.s04-military",
+        "topic": "Joseph Piazza: source-led military research",
+        "prompt": "Which individual military and veteran records substantiate the veteran reference in Anna Bernice Piazza's obituary (S04)?",
+        "criteria": "Start with the husband who married Anna Misso in 1946 and raised Sandra, Joseph Jr and Stephen in Brooklyn. Compare NARA enlistment records, draft registrations and VA burial/benefit indexes using independent identifiers; then follow the matched branch into personnel, muster, assignment and discharge records. Record birth and death uncertainty, original versus index coverage, rejected or unresolved namesakes and access failures. Do not infer Army service, World War II participation or a unit from the 1946 marriage. Preserve each newly identified relative or associate as a separately assessed lead under the existing scope rules.",
+        "scope": "historical"
+      },
+      {
+        "id": "joseph-piazza-sr.s04-identity",
+        "topic": "Joseph Piazza: source-led identity research",
+        "prompt": "Which marriage, household, burial or obituary records establish the identity and life dates of Anna Misso's husband Joseph?",
+        "criteria": "Locate the marriage reported for 1946 and compare the Brooklyn household and three named children in S04. Anna's scheduled Woodbridge Memorial Gardens burial is a locator lead, not proof of Joseph's burial there. Require identifying family evidence before adopting a military-index namesake's dates or service. Extract any parents, siblings, employers and other relevant people from each matched document into their own records and follow-up questions, retaining uncertainty and current privacy exclusions.",
+        "scope": "historical"
+      }
+    ]
+  },
+  {
+    "person_id": "oliver-graves-allis",
+    "questions": [
+      {
+        "id": "personal.oliver-graves-allis.beechwood-children",
+        "topic": "family",
+        "prompt": "Which independent burial and family records belong to Dimmis C. Allis, Huldah Allis and Oliver G. Allis Jr. named in the Beechwood transcription?",
+        "criteria": "Inspect S142 entries naming Oliver G. and Mary Ann as parents. Retain the 1829-1854, 1830-1847 and 1835-1847 identities separately; obtain markers, registers and family evidence before adding accepted links. Dimmis C. must not be merged with the older Dimmis Allis Childs. Preserve the unresolved earlier ancestral connection and follow each child's source leads.",
+        "scope": "historical"
+      }
+    ]
   }
 ]

@@ -55,12 +55,14 @@ Research remains open; this is not an exhausted trail.
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Carpenter, called Arthur James/Arthur J. in censuses and James Arthur in the cemetery. Parents Wesley Barry and Jeanette Aber are supported by the 1875 household and cemetery. Birth varies from 1871 to 1874; cemetery death is February 21, 1965. | [S63](https://orleans.nygenweb.net/obits/obitb.htm#BARRY), [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm), [S70](https://orleans.nygenweb.net/census/ya1915b.htm), [S72](https://orleans.nygenweb.net/census/ya1875b.htm); Census, cemetery or newspaper transcription; uncertainties retained in the event. |
+| Date not stated | Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied. | [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 
 ### Lillian F. Plummer
 
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Wife of James Arthur Barry and mother of Ivan; cemetery reports February 22, 1874 to May 14, 1942. Her parents remain unidentified. The English-parent statement in the 1930 transcription conflicts with New York parents in 1900. | [S63](https://orleans.nygenweb.net/obits/obitb.htm#BARRY), [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm), [S70](https://orleans.nygenweb.net/census/ya1915b.htm); Census, cemetery or newspaper transcription; uncertainties retained in the event. |
+| Date not stated | Cemetery transcription lists burial at Yates Center Cemetery, Yates, Orleans County, New York, USA. Exact plot not supplied. | [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

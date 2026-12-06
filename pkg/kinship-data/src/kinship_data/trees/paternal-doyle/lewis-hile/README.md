@@ -59,12 +59,14 @@ Research remains open; this is not an exhausted trail.
 | 1864-09-16 | Enlisted and mustered at Rochester as a private in Battery K, 1st New York Artillery. | [S90](https://museum.dmna.ny.gov/application/files/1815/5492/2674/4th_Annual_Report_BMS_1867_p360_684.pdf#page=137), [S92](https://museum.dmna.ny.gov/application/files/1916/1711/4346/1stArtCW_Roster.pdf#page=249); The regimental roster gives initial Battery K; the earlier report summarizes Battery H. Published birth/age claims disagree. |
 | Between 1864-09-16 and 1865-05-30 \* | Transferred from Battery K to Battery H, 1st New York Artillery. | [S92](https://museum.dmna.ny.gov/application/files/1916/1711/4346/1stArtCW_Roster.pdf#page=249); Roster states the transfer but supplies no date; interval reflects service bounds only. |
 | 1865-05-30 | Mustered out of military service. | [S90](https://museum.dmna.ny.gov/application/files/1815/5492/2674/4th_Annual_Report_BMS_1867_p360_684.pdf#page=137), [S92](https://museum.dmna.ny.gov/application/files/1916/1711/4346/1stArtCW_Roster.pdf#page=249); The official report and regimental roster agree on the date. |
+| Date not stated | Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L150 G4. | [S66](https://orleans.nygenweb.net/cemeteries/lynhl.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 
 ### Ann Elizabeth Hile
 
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Ann Elizabeth Hile, 1846-1908, wife of Walter. Cemetery names Joseph Raver Hile and Marriet Tucker as parents; the 1900 transcription instead calls her Annaliza (Heler), Ohio-born. Spelling differences remain unresolved. | [S66](https://orleans.nygenweb.net/cemeteries/lynhl.htm), [S77](https://orleans.nygenweb.net/census/ya1900l.htm); Census, cemetery or newspaper transcription; uncertainties retained in the event. |
+| Date not stated | Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Printed plot locator: S3 L150 G5. | [S66](https://orleans.nygenweb.net/cemeteries/lynhl.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

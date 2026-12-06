@@ -85,6 +85,35 @@ IDs, aliases, search restrictions, obituary status, and next records. Search
 plans are read-only. Approved name-only living-person records and unnamed
 placeholders have explicit restrictions.
 
+## Follow every person in a document
+
+A document is evidence about every relevant person it names, not only the person
+being researched. Review its full available contents and retain page or section
+coverage. For each mention, resolve the existing person ID or preserve a separate
+candidate; distinguish the claim about that person from the relationship linking
+them to the family.
+
+Record supported facts in the person's structured records. Route each actionable
+clue into an existing shared obligation and add a person-specific question when
+the source supplies a more precise investigation. Retain the source ID and
+locator, triggering claim, identity confidence, target person, next archive or
+record, actual searches and unresolved result. A veteran reference opens military
+records; employment opens employer and trade records; a marriage, death, move,
+institution or named associate opens the corresponding record trail.
+
+Repeat this review for documents found in each sub-traversal. Include direct and
+indirect relatives, associates and people not yet connected to the tree. Preserve
+the parent's unfinished work while following child leads. Deduplicate by person,
+question and source rather than repeating unchanged searches or adding duplicate
+identities. New evidence can reopen an earlier disposition. Apply existing
+living-person and later-life-spouse restrictions to every branch.
+
+The shared `research.document-subtraversal` question tracks this review for every
+person. Use `catalog put --person ID` for concrete child questions and `record`
+for their inspected evidence. Queuing work is not completing it. See the
+[Anna and Joseph Piazza follow-up](../pkg/kinship-data/src/kinship_data/research/source-followups.md)
+for the retained trigger, military lookup bounds and remaining identity work.
+
 ## Search free newspapers
 
 ```sh
@@ -211,6 +240,21 @@ obituary; `not-searched` means no search has yet been made; `restricted` records
 the identity/privacy limit. A mention in a relative's obituary is not the
 subject's own obituary. Read the article body: several funeral-home template
 headings incorrectly show December 31, 1969.
+
+## Grave locations
+
+The [burial register](../pkg/kinship-data/src/kinship_data/research/burials.md)
+keeps a location or an explicit unresolved entry for every identity permitted
+historical research. The shared `vital.burial` question records cemetery locality,
+section/lot/row/grave or crypt when supplied, interment date, source and identity
+assessment. Preserve exact printed locators and distinguish family plots from
+individual graves. Cemetery coordinates never stand in for grave coordinates.
+
+Record supported locations through the existing per-person event workflow and
+retain the detailed result in the questionnaire. Label funeral plans, memorials,
+cremation and completed interment separately. Missing plots, dates and coordinates
+remain unknown. Never assign a spouse or relative the same cemetery without an
+individual record. Living-person and later-life-spouse exclusions still apply.
 
 ## Lifetime coverage
 

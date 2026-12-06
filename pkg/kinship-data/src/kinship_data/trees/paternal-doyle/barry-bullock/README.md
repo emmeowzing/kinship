@@ -56,12 +56,14 @@ Research remains open; this is not an exhausted trail.
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Husband of Martha Bullock and father of Wesley in the cemetery compilation; dates June 16, 1799 to April 9, 1889. A family Bible index is a concrete lead, but his parents are not yet verified. | [S63](https://orleans.nygenweb.net/obits/obitb.htm#BARRY), [S65](https://orleans.nygenweb.net/cemeteries/lynhb.htm); Census, cemetery or newspaper transcription; uncertainties retained in the event. |
+| Date not stated | Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Exact plot not supplied. | [S65](https://orleans.nygenweb.net/cemeteries/lynhb.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 
 ### Martha Bullock
 
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
 | See cited records \* | Palmyra-born Martha Bullock, 1806-1896, wife of James Barry and mother of twelve children. Her transcribed personal notice describes Lyndonville and Knowlesville Methodist church involvement; cemetery names her father Hezekiah. | [S63](https://orleans.nygenweb.net/obits/obitb.htm#BARRY), [S65](https://orleans.nygenweb.net/cemeteries/lynhb.htm); Census, cemetery or newspaper transcription; uncertainties retained in the event. |
+| Date not stated | Cemetery transcription lists burial at Lynhaven Cemetery, Lyndonville, Orleans County, New York, USA. Exact plot not supplied. | [S65](https://orleans.nygenweb.net/cemeteries/lynhb.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

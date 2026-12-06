@@ -2,7 +2,7 @@
 
 `pkg/kinship-questions` applies one catalog to every independent identity in the
 family graph, including disconnected candidates and people in shared households.
-Its current catalog has 84 shared questions, including official business registries,
+Its current catalog has 85 shared questions, including official business registries,
 international jurisdictions, historical medical records, military assignments,
 political activity, political affiliation and organizational records.
 The catalog is extensible; it cannot enumerate every conceivable
@@ -10,6 +10,20 @@ historical question. Add a newly requested question once and it becomes an
 obligation for every person. Evidence can also create additional questions for
 one person. These supplement the shared catalog and remain part of the complete
 research gate.
+
+`vital.burial` includes cemetery locality and exact section, lot, row, grave or
+crypt when documented. The [grave-location register](../pkg/kinship-data/src/kinship_data/research/burials.md)
+retains located cemeteries, planned burials, candidate matches and every remaining
+gap. Cemetery-level addresses and coordinates do not identify individual graves.
+
+`research.document-subtraversal` requires a source-by-source review of all relevant
+people mentioned. Route supported facts and concrete follow-ups to each person's
+own record, including indirect and disconnected candidates. Retain the triggering
+source, identity assessment, question, next record and disposition. Review each
+newly found document the same way, reuse existing obligations, and keep parent
+and child work open until their own evidence supports completion. The existing
+living-person and later-life-spouse limits still apply. The questionnaire stores
+reviewed work; it does not automatically read articles or search archives.
 
 Candidates beyond an unproved relationship receive all the same questions.
 Research their independent lives and collateral families before the proposed

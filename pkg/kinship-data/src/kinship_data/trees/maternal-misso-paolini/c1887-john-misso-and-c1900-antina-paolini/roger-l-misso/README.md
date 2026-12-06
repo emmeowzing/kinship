@@ -47,6 +47,7 @@ Research remains open; this is not an exhausted trail.
 | c. 1962 \* | Married; his obituary records a 56-year marriage. | [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso); Year is calculated from stated duration, not a marriage record.; [Phyllis Fackler Misso](../../c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/phyllis-fackler-misso/README.md) |
 | 2018-10-11 | Died at home in Albion; obituary records a burial service at St. Joseph’s Cemetery. | [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso) |
 | Date not stated | Worked at Eastman Kodak. | [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso) |
+| Date not stated | Cemetery transcription lists burial at St. Joseph's Cemetery (new), 14687 East Avenue, Albion, Orleans County, New York, USA. Exact plot not supplied. | [S141](https://www.interment.net/data/us/ny/orleans/stjoseph/index.htm), [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso); VA-derived transcription matches the full name and both life dates in S03. Plot and burial date not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->

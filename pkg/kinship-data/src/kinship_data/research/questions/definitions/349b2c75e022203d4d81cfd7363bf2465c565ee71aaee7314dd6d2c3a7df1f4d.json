@@ -1,0 +1,7 @@
+{
+  "id": "joseph-piazza-sr.s04-military",
+  "topic": "Joseph Piazza: source-led military research",
+  "prompt": "Which individual military and veteran records substantiate the veteran reference in Anna Bernice Piazza's obituary (S04)?",
+  "criteria": "Start with the husband who married Anna Misso in 1946 and raised Sandra, Joseph Jr and Stephen in Brooklyn. Compare NARA enlistment records, draft registrations and VA burial/benefit indexes using independent identifiers; then follow the matched branch into personnel, muster, assignment and discharge records. Record birth and death uncertainty, original versus index coverage, rejected or unresolved namesakes and access failures. Do not infer Army service, World War II participation or a unit from the 1946 marriage. Preserve each newly identified relative or associate as a separately assessed lead under the existing scope rules.",
+  "scope": "historical"
+}

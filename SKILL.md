@@ -75,6 +75,13 @@ The [military review](pkg/kinship-data/src/kinship_data/research/military-review
 retains the earlier ancestor review and unresolved unit searches. New candidates
 receive the same military questions; unsearched records remain pending.
 
+Research grave locations for every eligible person through `vital.burial`.
+Maintain the [burial register](pkg/kinship-data/src/kinship_data/research/burials.md)
+and individual timelines with cemetery locality, exact plot when supplied, dates,
+citations and uncertainty. Separate planned burial, completed interment and
+memorials; leave missing grave coordinates unknown. Do not assign a relative's
+cemetery without individual evidence. Keep unresolved people in the queue.
+
 Follow the [package hierarchy](docs/architecture.md) when changing code. Keep
 domain records, storage, graph operations, research, analysis, presentation and
 command composition with their declared owners. Preserve archive resource paths
@@ -101,7 +108,7 @@ possible matches and approved name-only limits for current relatives.
 
 # Open research questions
 
-The common [questionnaire](docs/questions.md) tracks 84 shared questions for every
+The common [questionnaire](docs/questions.md) tracks 85 shared questions for every
 independent person, including disconnected candidates. Use
 `kinship-questions --root . next` or `show` to read a current task and its retained
 context, then insert reviewed findings with `record` or the blocking `run`
@@ -184,6 +191,20 @@ The original 1923 New York birth index is a strong match for Otto and independen
 - Inquiries sent December 5 to Clarence, SUNY Brockport, and Memorial Libraries (Deerfield) for the marriage record, newspaper notice and will respectively. No fees authorized and no scans received from those repositories yet.
 
 ## How new branches get researched
+
+Review every document for all relevant people, not only its subject. For each
+person mentioned, attach supported facts to that person's independent record and
+turn each actionable clue into queued work with its source, person ID, question,
+identity confidence and next archive or record. This source-led sub-traversal
+applies to direct relatives, indirect connections, associates and disconnected
+candidates. Repeat it for each new document. Reuse existing person/question work
+and retain unresolved matches separately; a shared name is not a relationship.
+For example, a spouse described as a veteran triggers that spouse's military
+record lookup even when branch, dates and unit are absent. An occupation,
+institution, migration, marriage, named relative or death reference likewise
+opens the relevant records. Keep both unfinished parent research and its child
+leads in coverage. A summary or pending question alone is not a completed search.
+See [document follow-ups](docs/research.md#follow-every-person-in-a-document).
 
 Validate records with `kinship --root . contracts check` before research or rendering.
 The attrs models own the schema; use `kinship --root . contracts schema --write`

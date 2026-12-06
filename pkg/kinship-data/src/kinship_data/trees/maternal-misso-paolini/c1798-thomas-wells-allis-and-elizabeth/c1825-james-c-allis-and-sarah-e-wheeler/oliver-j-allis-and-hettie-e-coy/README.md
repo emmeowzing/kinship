@@ -61,6 +61,7 @@ Research remains open; this is not an exhausted trail.
 | 1900 | Age 44, farmer, recorded with Hettie and children. | [S17](https://orleans.nygenweb.net/census/cl1900a.htm); Published census transcription.; [Clement Coy Allis](c1886-clement-allis-and-c1890-ida-mead/README.md) |
 | 1855-10 \* | Birth reported in the cited record. | [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm); Cemetery names spouse Hettie Coy; census-derived birth estimate is retained. |
 | 1944-09-12 \* | Death reported in the cited record. | [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm); Cemetery names spouse Hettie Coy; census-derived birth estimate is retained. |
+| Date not stated | Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Printed plot locator: SO DIV 83. | [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 
 ### Hettie E. Coy
 
@@ -68,6 +69,7 @@ Research remains open; this is not an exhausted trail.
 | --- | --- | --- |
 | 1900 | Age 43, wife in Oliver’s household; June 1856 birth month recorded. | [S17](https://orleans.nygenweb.net/census/cl1900a.htm); Published census transcription. |
 | 1924-04-28 | Death recorded in the Hillside Cemetery transcription. | [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm) |
+| Date not stated | Cemetery transcription lists burial at Hillside Cemetery, Clarendon, Orleans County, New York, USA. Printed plot locator: SO DIV 64. | [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm); Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied. |
 <!-- LIFE_TIMELINES_END -->
 
 <!-- Generated navigation follows -->
