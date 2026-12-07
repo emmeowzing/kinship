@@ -4,7 +4,7 @@ repository:
   name: kinship
   description: Sourced family history with linked evidence, readable family trees, and reproducible research tools.
   topics: genealogy, family-history, research, provenance, python, visualization
-  homepage: tree.aperiodicity.com
+  homepage: https://kinship.lavenvale.com/
   default_branch: master
   has_issues: true
   has_projects: true
