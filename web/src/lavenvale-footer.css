@@ -71,3 +71,28 @@ footer.lavenvale-footer {
   .lavenvale-footer__properties { justify-items: start; }
   .lavenvale-footer__properties [role="list"] { justify-content: flex-start; }
 }
+
+/* Kinship keeps the visualization and the footer inside its fixed-height shell. */
+.app-shell > footer.lavenvale-footer {
+  flex: none;
+  margin-top: 0;
+  padding-inline: clamp(12px, 2vw, 25px);
+}
+.app-shell .lavenvale-footer__inner {
+  max-width: none;
+  padding-block: .45rem 0;
+  row-gap: .2rem;
+}
+.app-shell .lavenvale-footer__tagline { margin: .12rem 0 0; }
+.app-shell .lavenvale-footer__meta { padding-top: 0; }
+.app-shell .lavenvale-footer__properties { gap: 0; }
+.app-shell .lavenvale-footer__properties a { min-height: 34px; }
+@media (max-width:640px) {
+  .app-shell .lavenvale-footer { font-size: .76rem; }
+  .app-shell .lavenvale-footer__brand { font-size: 1rem; gap: .4rem; }
+  .app-shell .lavenvale-footer__brand img { width: 34px; height: 34px; }
+  .app-shell .lavenvale-footer__inner > div:first-child { display: flex; align-items: center; gap: .7rem; }
+  .app-shell .lavenvale-footer__properties { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+  .app-shell .lavenvale-footer__meta { font-size: .71rem; column-gap: .65rem; }
+  .app-shell .lavenvale-footer__meta > span { display: none; }
+}
