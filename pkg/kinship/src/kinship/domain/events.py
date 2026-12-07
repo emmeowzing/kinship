@@ -23,6 +23,7 @@ class LifeEvent:
         sources (list[str]): Registered evidence identifiers.
         basis (str): Limitations and supporting interpretation.
         related (list[str]): Other people explicitly named by identifier.
+        context_for (str): Date of the same person’s unique life event supported by this source-only note.
     """
 
     date: str
@@ -31,6 +32,7 @@ class LifeEvent:
     sources: list[str] = field(factory=list)
     basis: str = ""
     related: list[str] = field(factory=list)
+    context_for: str = ""
 
 
 @frozen

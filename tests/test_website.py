@@ -130,6 +130,13 @@ def test_export_retains_every_identity_and_excludes_restricted_life_details(tmp_
     assert death.record.sources == ["S75"]
     assert [reference.id for reference in death.references] == ["lifespan:sarah-collier:death_year"]
     assert death.references[0].record.sources == ["S74", "S75"]
+    pearl = [event for event in payload.history if event.person_id == "pearl-allis"]
+    assert all(event.record.date != "2026-12-05" for event in pearl)
+    historical = next(event for event in pearl if event.id == "timeline:pearl-allis:2")
+    assert historical.record.date == "1950" and "daughter Phyllis" in historical.record.event
+    assert historical.references[0].id == "timeline:pearl-allis:4"
+    assert historical.references[0].record.context_for == "1950"
+    assert any(event.id == "timeline:pearl-allis:5" for event in pearl)
     restricted = {row.person.id for row in payload.people if not row.profile.search_allowed}
     for person_id in restricted:
         entries = [event for event in payload.history if event.person_id == person_id]

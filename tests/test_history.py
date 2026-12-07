@@ -100,7 +100,11 @@ def test_every_input_and_person_survives() -> None:
     assert len({entry.id for entry in events}) == len(events)
     assert {entry.person.id for entry in events} == {person.id for person in inventory(root)}
     timelines = json.loads(before)
-    assert sum(entry.id.startswith("timeline:") for entry in events) == sum(len(series) for series in timelines.values())
+    expected_events = sum(not row.get("context_for") for series in timelines.values() for row in series)
+    assert sum(entry.id.startswith("timeline:") for entry in events) == expected_events
+    with_sources = load_history(root, include_context=True)
+    assert sum(entry.id.startswith("timeline:") for entry in with_sources) == sum(len(series) for series in timelines.values())
+    assert any(entry.id == "timeline:pearl-allis:4" and entry.record.context_for == "1950" for entry in with_sources)
     spans = json.loads((root / "studies/lifetimes/lifespans.json").read_text())
     expected = sum(
         sum(row.get(key) is not None for key in ("birth_year", "death_year", "birth_year_range", "death_year_range"))

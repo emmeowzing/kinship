@@ -55,7 +55,7 @@ export function Timeline({ archive, index, groups, route }: Props) {
             {!!event.references?.length && <details className="event-evidence">
               <summary>Additional source observations ({event.references.length})</summary>
               <ul>{event.references.map(reference => <li key={reference.id}>
-                <strong>{reference.record.date}</strong> · {reference.record.status.replaceAll('-', ' ')}
+                <strong>{reference.record.context_for ? 'Source note, not a life event' : reference.record.date}</strong> · {reference.record.status.replaceAll('-', ' ')}
                 <p><SourceText text={reference.record.event} archive={archive} /></p>
                 {reference.record.basis && <p className="event-basis"><SourceText text={reference.record.basis} archive={archive} /></p>}
                 <div className="source-chips">{(reference.record.sources ?? []).map(id => <a key={id} href={sourceHref(id)}>{id}</a>)}</div>

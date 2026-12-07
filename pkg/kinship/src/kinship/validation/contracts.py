@@ -130,6 +130,8 @@ def load_contract(root: Path) -> ArchiveContract:
         raise ContractError("Event subjects must be known and an existing lifespan register must cover every person")
     for series in events.values():
         for event in series:
+            if event.context_for and sum(not other.context_for and other.date == event.context_for for other in series) != 1:
+                raise ContractError("A source-only note must name one unique life-event date on the same person")
             if not set(event.related) <= known or not set(event.sources) <= citations:
                 raise ContractError("Unknown related person or source in a timeline event")
             if event.status not in {"recorded", "approximate", "inferred", "family-reported", "disputed"}:
