@@ -123,6 +123,13 @@ def test_export_retains_every_identity_and_excludes_restricted_life_details(tmp_
     assert {"S06", "L01", "L02", "L03"} <= {source.id for source in payload.sources}
     assert {event.person_id for event in payload.history} == {person.id for person in topology.people}
     assert len({event.id for event in payload.history}) == len(payload.history)
+    sarah = [event for event in payload.history if event.person_id == "sarah-collier"]
+    death = next(event for event in sarah if event.record.date == "1924-10-11")
+    assert not any(event.id == "lifespan:sarah-collier:death_year" for event in sarah)
+    assert any(event.id == "lifespan:sarah-collier:birth_year_range" for event in sarah)
+    assert death.record.sources == ["S75"]
+    assert [reference.id for reference in death.references] == ["lifespan:sarah-collier:death_year"]
+    assert death.references[0].record.sources == ["S74", "S75"]
     restricted = {row.person.id for row in payload.people if not row.profile.search_allowed}
     for person_id in restricted:
         entries = [event for event in payload.history if event.person_id == person_id]

@@ -2,7 +2,14 @@
 name = "kinship-data"
 version = "0.0.1"
 description = "Sourced records and evidence for the Kinship family-history archive"
+readme = "README.md"
 requires-python = ">=3.13,<3.14"
+
+[project.urls]
+Homepage = "https://github.com/lavenvale/kinship"
+Repository = "https://github.com/lavenvale/kinship"
+Documentation = "https://github.com/lavenvale/kinship/blob/master/docs/development.md"
+Issues = "https://github.com/lavenvale/kinship/issues"
 
 [tool.poetry]
 packages = [{ include = "kinship_data", from = "src" }]

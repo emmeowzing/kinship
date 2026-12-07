@@ -35,6 +35,26 @@ examples, keeps introductions before the contents, and includes headings through
 level three. Generated README owners call the same formatter, so regeneration
 does not erase navigation.
 
+## Python package layout
+
+The root Poetry project is a workspace, not a fourth distribution. Run
+`poetry sync` from the root to install the three locked local packages:
+
+- `pkg/kinship/src/kinship` owns typed domain records, archive validation,
+  research, analysis, compiler passes and presentation. It installs the
+  `kinship` and `kinship-study` commands.
+- `pkg/kinship-data/src/kinship_data` is the versioned archive. Use
+  `importlib.resources` to read installed records. It does not depend on the
+  application or the research CLI.
+- `pkg/kinship-questions/src/kinship_questions` layers the evidence-review
+  workflow and its CLI on top of the core.
+
+Build a single wheel and source archive with
+`poetry run python -m build --no-isolation pkg/kinship` (or pass one of the other
+package roots). CI builds all three from an exact source
+snapshot, validates their distribution metadata with strict Twine checks and
+smoke-tests the installed entry points outside the checkout.
+
 ## Focused commands
 
 ```sh

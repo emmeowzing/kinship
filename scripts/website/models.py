@@ -123,6 +123,22 @@ class Document:
 
 
 @frozen
+class WebHistoryReference:
+    """
+    Preserve the full evidence behind a consolidated card.
+
+    Attributes:
+        id (str): Original source observation identifier and permalink target.
+        input (str): Original repository record selector.
+        record (LifeEvent): Original claim, precision, citations and qualifications.
+    """
+
+    id: str
+    input: str
+    record: LifeEvent
+
+
+@frozen
 class WebHistoryEvent:
     """
     Retain one permitted timeline, lifespan, travel or undated observation.
@@ -133,6 +149,7 @@ class WebHistoryEvent:
         record (LifeEvent): Original date wording, evidence and source references.
         window (DateWindow): Calendar precision and open bounds, never invented dates.
         input (str): Source record selector, empty for a name-only placeholder.
+        references (tuple[WebHistoryReference, ...]): Other original observations grouped on this card.
     """
 
     id: str
@@ -140,6 +157,7 @@ class WebHistoryEvent:
     record: LifeEvent
     window: DateWindow
     input: str
+    references: tuple[WebHistoryReference, ...] = ()
 
 
 @frozen
