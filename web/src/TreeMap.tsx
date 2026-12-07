@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Data, Layout, PlotlyHTMLElement, PlotMouseEvent } from 'plotly.js';
 import Plotly from 'plotly.js-basic-dist-min';
 import { Crosshair, Expand, Minus, Plus } from 'lucide-react';
-import { branchColors, lifeLabel, plotText } from './model';
+import { lifeLabel, plotText } from './model';
+import { branchColor, plotColors } from './theme';
 import type { selectView } from './model';
 import { labelLines, readableLabels } from './labels';
 
@@ -23,9 +24,9 @@ export function TreeMap({ view, selected, onSelect, focus, viewKey, labels }: Pr
   const data = useMemo((): Data[] => {
     const traces: Data[] = [];
     const styles = [
-      { name: 'Recorded links', color: '#aebdc5', dash: 'solid' as const, test: (kind: string, status: string) => kind !== 'membership' && !['unresolved', 'family-reported'].includes(status) },
-      { name: 'Provisional or family reported', color: '#b58647', dash: 'dot' as const, test: (_kind: string, status: string) => ['unresolved', 'family-reported'].includes(status) },
-      { name: 'Household membership', color: '#ab99bb', dash: 'solid' as const, test: (kind: string) => kind === 'membership' },
+      { name: 'Recorded links', color: plotColors.recorded, dash: 'solid' as const, test: (kind: string, status: string) => kind !== 'membership' && !['unresolved', 'family-reported'].includes(status) },
+      { name: 'Provisional or family reported', color: plotColors.provisional, dash: 'dot' as const, test: (_kind: string, status: string) => ['unresolved', 'family-reported'].includes(status) },
+      { name: 'Household membership', color: plotColors.household, dash: 'solid' as const, test: (kind: string) => kind === 'membership' },
     ];
     for (const style of styles) {
       const x: (number | null)[] = [], y: (number | null)[] = [];
@@ -38,21 +39,21 @@ export function TreeMap({ view, selected, onSelect, focus, viewKey, labels }: Pr
         hoverinfo: 'skip', name: style.name });
     }
     traces.push({ type: 'scatter', mode: 'markers', x: view.households.map(row => row.position.x),
-      y: view.households.map(row => row.position.y), marker: { symbol: 'diamond', size: 6, color: '#ab99bb' },
+      y: view.households.map(row => row.position.y), marker: { symbol: 'diamond', size: 6, color: plotColors.household },
       text: view.households.map(() => 'Household connector, not a person'), hoverinfo: 'text' });
     traces.push({ type: 'scatter', mode: 'text+markers', cliponaxis: false,
       x: view.people.map(row => row.position.x), y: view.people.map(row => row.position.y),
       customdata: view.people.map(row => row.person.id),
       // Initial names let Plotly reserve label space before collision filtering.
       text: view.people.map(row => labels ? labelLines(row.person.name).map(plotText).join('<br>') : ''),
-      textposition: 'bottom center', textfont: { size: 14, color: '#203d3b', family: 'system-ui, sans-serif' },
+      textposition: 'bottom center', textfont: { size: 14, color: plotColors.ink, family: 'system-ui, sans-serif' },
       hovertext: view.people.map(row => `${plotText(row.person.name)}<br>${plotText(lifeLabel(row))}<br>${plotText(row.person.status.replaceAll('-', ' '))}`),
       hoverinfo: 'text',
       marker: {
         size: view.people.map(row => row.person.id === selected ? 24 : 14),
-        color: view.people.map(row => branchColors[row.person.branch] ?? '#986623'),
+        color: view.people.map(row => branchColor(row.person.branch)),
         symbol: view.people.map(row => row.person.status === 'unresolved' ? 'circle-open' : 'circle'),
-        line: { color: '#f7f9fc', width: 2 },
+        line: { color: plotColors.canvas, width: 2 },
       },
     });
     return traces;
@@ -60,9 +61,9 @@ export function TreeMap({ view, selected, onSelect, focus, viewKey, labels }: Pr
   const layout = useMemo((): Partial<Layout> => ({
     autosize: true, showlegend: false, dragmode: 'pan', hovermode: 'closest',
     uirevision: viewKey, margin: { l: 34, r: 34, t: 30, b: 60 },
-    paper_bgcolor: '#f7f9fc', plot_bgcolor: '#f7f9fc',
+    paper_bgcolor: plotColors.canvas, plot_bgcolor: plotColors.canvas,
     xaxis: { visible: false, zeroline: false }, yaxis: { visible: false, zeroline: false },
-    hoverlabel: { bgcolor: '#173c34', bordercolor: '#173c34', font: { color: '#fff', size: 14 } },
+    hoverlabel: { bgcolor: plotColors.plum, bordercolor: plotColors.plum, font: { color: plotColors.paper, size: 14 } },
   }), [viewKey]);
 
   // Serialize chart updates; a stale render must not attach handlers after unmount.

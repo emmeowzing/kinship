@@ -10,12 +10,7 @@ export const branchNames: Record<string, string> = {
   both: 'Shared family',
   'fackler-leads': 'Fackler research',
 };
-export const branchColors: Record<string, string> = {
-  'maternal-misso-paolini': '#227D6A',
-  'paternal-doyle': '#4668A2',
-  both: '#665987',
-  'fackler-leads': '#986623',
-};
+export { branchColors } from './theme.ts';
 const parentKinds = new Set(['parent-child', 'biological-parent-child', 'adoptive-parent-child',
   'grandparent-grandchild', 'great-grandparent-great-grandchild', 'lineage']);
 

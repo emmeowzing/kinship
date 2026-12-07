@@ -1,4 +1,7 @@
 import type { Scope } from './model';
+import type { LifeFilter, PeopleSort } from './directory';
+
+export const DEFAULT_TREE_HREF = '#view=tree&person=tree-proband&scope=all';
 
 export type DetailTab = 'overview' | 'family' | 'timeline' | 'sources';
 export type ViewName = 'tree' | 'library' | 'timeline';
@@ -6,6 +9,7 @@ export type Route = {
   view: ViewName; person: string; doc: string; anchor: string; tab: DetailTab;
   scope: Scope; branch: string; depth: number; labels: boolean; details: boolean;
   query: string; event: string; year: string;
+  sort: PeopleSort; lifeFilter: LifeFilter; cousins: string; reported: boolean;
 };
 
 /** Decode shareable view state, accepting the original person/doc links and bounded control values. */
@@ -17,16 +21,24 @@ export function readRoute(hash: string, defaultDetails = false): Route {
   const scope = params.get('scope');
   const depth = Number(params.get('depth') ?? 1);
   const year = params.get('year') ?? '';
+  const sort = params.get('sort');
+  const lifeFilter = params.get('life');
+  const cousins = params.get('cousins') ?? '';
+  const isDefaultTree = !hash || hash === DEFAULT_TREE_HREF;
   return {
     view: view === 'timeline' ? 'timeline' : view === 'library' || (doc && view !== 'tree') ? 'library' : 'tree',
     person: params.get('person') || 'tree-proband', doc, anchor: params.get('anchor') ?? '',
     tab: tab === 'family' || tab === 'timeline' || tab === 'sources' ? tab : 'overview',
-    scope: scope === 'all' || scope === 'ancestors' ? scope : 'nearby', branch: params.get('branch') ?? '',
+    scope: scope === 'nearby' || scope === 'ancestors' ? scope : scope === 'all' || !params.has('person') ? 'all' : 'nearby', branch: params.get('branch') ?? '',
     depth: Number.isInteger(depth) && depth >= 1 && depth <= 3 ? depth : 1,
     labels: params.get('labels') !== '0',
-    details: params.has('details') ? params.get('details') !== '0' : params.has('person') || defaultDetails,
+    details: params.has('details') ? params.get('details') !== '0' : (!isDefaultTree && params.has('person')) || defaultDetails,
     query: params.get('q') ?? '', event: params.get('event') ?? '',
     year: /^(\d{4}|undated)$/.test(year) ? year : '',
+    sort: sort === 'longest' || sort === 'shortest' || sort === 'earliest' || sort === 'latest' ? sort : 'name',
+    lifeFilter: lifeFilter === 'birth' || lifeFilter === 'complete' || lifeFilter === 'unknown' ? lifeFilter : '',
+    cousins: /^(any|recorded|[1-9]\d*:\d+)$/.test(cousins) ? cousins : '',
+    reported: params.get('reported') === '1',
   };
 }
 
@@ -35,12 +47,17 @@ export function routeHref(route: Route, changes: Partial<Route> = {}): string {
   const next = { ...route, ...changes };
   const params = new URLSearchParams({ view: next.view, person: next.person });
   if (next.tab !== 'overview') params.set('tab', next.tab);
-  if (next.scope !== 'nearby') params.set('scope', next.scope);
+  params.set('scope', next.scope);
   if (next.branch) params.set('branch', next.branch);
   if (next.depth !== 1) params.set('depth', String(next.depth));
   if (!next.labels) params.set('labels', '0');
   if (!next.details) params.set('details', '0');
+  else if (changes.details === true || (route.person === 'tree-proband' && next.person === 'tree-proband' && next.view === 'tree')) params.set('details', '1');
   if (next.query) params.set('q', next.query);
+  if (next.sort !== 'name') params.set('sort', next.sort);
+  if (next.lifeFilter) params.set('life', next.lifeFilter);
+  if (next.cousins) params.set('cousins', next.cousins);
+  if (next.reported) params.set('reported', '1');
   if (next.view === 'library') {
     if (next.doc) params.set('doc', next.doc);
     if (next.anchor) params.set('anchor', next.anchor);

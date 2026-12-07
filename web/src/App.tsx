@@ -1,12 +1,17 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, CalendarDays, Check, ChevronDown, FileJson, GitBranch, Library, List, Search, SlidersHorizontal, TreePine, Users, X } from 'lucide-react';
 import type { WebArchive } from './archive.generated';
-import { archiveDirectory, branchColors, branchNames, indexArchive, lifeLabel, searchPeople, selectView } from './model';
+import { archiveDirectory, branchNames, indexArchive, lifeLabel, searchPeople, selectView } from './model';
 import { Details } from './Details';
 import { Markdown } from './Markdown';
 import { Timeline } from './Timeline';
 import { historyGroups, selectHistory } from './history';
-import { readRoute, routeHref } from './routes';
+import { DEFAULT_TREE_HREF, readRoute, routeHref } from './routes';
+import { filterLifeDates, lifespanSortLabel, sortDirectory, sortNames } from './directory';
+import type { LifeFilter, PeopleSort } from './directory';
+import { cousinLabel, cousinOptions, cousinsOf, matchesCousin } from './kinship';
+import { branchColor } from './theme';
+import './directory-features.css';
 import type { Route } from './routes';
 
 const TreeMap = lazy(() => import('./TreeMap').then(module => ({ default: module.TreeMap })));
@@ -41,15 +46,37 @@ function DocumentReader({ path, archive, anchor }: { path: string; archive: WebA
 export function App({ archive }: { archive: WebArchive }) {
   const [defaultDetails] = useState(() => window.matchMedia('(min-width: 1001px)').matches);
   const [route, setRoute] = useState(() => readRoute(window.location.hash, defaultDetails));
-  const { scope, branch, depth, labels, query, details: detailsOpen } = route;
+  const { scope, branch, depth, labels, query, details: detailsOpen, sort, lifeFilter, cousins, reported } = route;
+  const [filtersExpanded, setFiltersExpanded] = useState(() => Boolean(lifeFilter || cousins || reported));
   const [directoryOpen, setDirectoryOpen] = useState(false);
+  const [directoryCollapsed, setDirectoryCollapsed] = useState(false);
+  const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 700px)').matches);
+  const directoryToggle = useRef<HTMLButtonElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
+  const detailToggle = useRef<HTMLAnchorElement>(null);
+  const directoryVisible = compact ? directoryOpen : !directoryCollapsed;
+  const openDirectory = useCallback(() => {
+    setDirectoryCollapsed(false);
+    setDirectoryOpen(true);
+    requestAnimationFrame(() => searchInput.current?.focus());
+  }, []);
+  const closeDirectory = () => {
+    if (compact) setDirectoryOpen(false); else setDirectoryCollapsed(true);
+    directoryToggle.current?.focus();
+  };
   const [focus, setFocus] = useState(0);
   const [copied, setCopied] = useState(false);
   const index = useMemo(() => indexArchive(archive), [archive]);
   const selected = index.people.get(route.person) ?? index.people.get('tree-proband') ?? archive.people[0];
   const selectedId = selected.person.id;
   const view = useMemo(() => selectView(archive, index, selectedId, scope, branch, depth), [archive, index, selectedId, scope, branch, depth]);
-  const results = useMemo(() => searchPeople(archive.people, query), [archive.people, query]);
+  const proband = index.people.get('tree-proband') ?? archive.people[0];
+  const family = useMemo(() => cousinsOf(archive, proband.person.id, reported), [archive, proband.person.id, reported]);
+  const familyOptions = useMemo(() => cousinOptions(family), [family]);
+  const hasNumberedCousins = familyOptions.some(([key]) => key !== 'recorded');
+  const results = useMemo(() => sortDirectory(searchPeople(archive.people, query)
+    .filter(row => filterLifeDates(row, lifeFilter) && matchesCousin(family.get(row.person.id), cousins)), sort),
+  [archive.people, query, lifeFilter, family, cousins, sort]);
   const isLibrary = route.view === 'library';
   const isTimeline = route.view === 'timeline';
   const isTree = route.view === 'tree';
@@ -69,17 +96,21 @@ export function App({ archive }: { archive: WebArchive }) {
 
   useEffect(() => {
     const changed = () => setRoute(readRoute(window.location.hash, defaultDetails));
+    const media = window.matchMedia('(max-width: 700px)');
+    const updateCompact = () => setCompact(media.matches);
+    media.addEventListener('change', updateCompact);
+    if (!window.location.hash) window.history.replaceState(null, '', DEFAULT_TREE_HREF);
     const shortcut = (event: KeyboardEvent) => {
-      if (event.key === '/' && !(event.target instanceof HTMLInputElement) && !(event.target instanceof HTMLTextAreaElement)) {
-        event.preventDefault(); setDirectoryOpen(true);
-        requestAnimationFrame(() => document.querySelector<HTMLInputElement>('.search-box input')?.focus());
+      if (event.key === '/' && !(event.target instanceof HTMLElement
+        && (event.target.matches('input, textarea, select') || event.target.isContentEditable))) {
+        event.preventDefault(); openDirectory();
       }
     };
     window.addEventListener('hashchange', changed);
     window.addEventListener('popstate', changed);
     window.addEventListener('keydown', shortcut);
-    return () => { window.removeEventListener('hashchange', changed); window.removeEventListener('popstate', changed); window.removeEventListener('keydown', shortcut); };
-  }, [defaultDetails]);
+    return () => { window.removeEventListener('hashchange', changed); window.removeEventListener('popstate', changed); window.removeEventListener('keydown', shortcut); media.removeEventListener('change', updateCompact); };
+  }, [defaultDetails, openDirectory]);
 
   const selectPerson = useCallback((id: string) => {
     navigate({ view: 'tree', person: id, tab: 'overview', details: true, branch: '', query: '' });
@@ -95,33 +126,59 @@ export function App({ archive }: { archive: WebArchive }) {
   return <div className="app-shell">
     <a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus(); }}>Skip to main content</a>
     <header className="app-header">
-      <a className="brand" href="#person=tree-proband" aria-label="Kinship home"><span className="brand-mark"><TreePine size={24} strokeWidth={1.5} /></span><span>Kinship<small>THE FAMILY ARCHIVE</small></span></a>
+      <a className="brand" href={DEFAULT_TREE_HREF} aria-label="Kinship home"><span className="brand-mark"><TreePine size={24} strokeWidth={1.5} /></span><span>Kinship<small>THE FAMILY ARCHIVE</small></span></a>
       <nav aria-label="Main navigation"><a className={isTree ? 'active' : ''} aria-current={isTree ? 'page' : undefined} href={link({ view: 'tree', query: '' })}><GitBranch size={17} />Family tree</a>
         <a className={isLibrary ? 'active' : ''} aria-current={isLibrary ? 'page' : undefined} href={link({ view: 'library', doc: `${archiveDirectory}/research/README.md`, anchor: '', query: '' })}><Library size={17} />Records library</a>
         <a className={isTimeline ? 'active' : ''} aria-current={isTimeline ? 'page' : undefined} href={link({ view: 'timeline', query: '', branch: '', event: '', year: '' })}><CalendarDays size={17} />Timeline</a></nav>
       <div className="archive-label"><span className="archive-status" />A growing, sourced history</div>
     </header>
-    <div className={`workspace ${detailsOpen && isTree ? 'with-details' : ''} ${directoryOpen ? 'directory-open' : ''}`}>
-      <aside className="directory" aria-label={isLibrary ? 'Document directory' : isTimeline ? 'Timeline directory' : 'People directory'}>
-        <div className="directory-heading"><span className="eyebrow">{isLibrary ? 'THE COLLECTION' : isTimeline ? 'THROUGH THE YEARS' : 'FIND YOUR FAMILY'}</span><button className="mobile-close" onClick={() => setDirectoryOpen(false)} aria-label="Close directory"><X size={18} /></button>
+    <div className={`workspace ${detailsOpen && isTree ? 'with-details' : ''} ${directoryOpen ? 'directory-open' : ''} ${!directoryVisible ? 'directory-collapsed' : ''}`}>
+      <aside id="directory-tray" className="directory" onKeyDown={event => { if (event.key === 'Escape' && compact) closeDirectory(); }} aria-label={isLibrary ? 'Document directory' : isTimeline ? 'Timeline directory' : 'People directory'}>
+        <div className="directory-heading"><span className="eyebrow">{isLibrary ? 'THE COLLECTION' : isTimeline ? 'THROUGH THE YEARS' : 'FIND YOUR FAMILY'}</span><button className="mobile-close" onClick={closeDirectory} aria-label="Close directory"><X size={18} /></button>
           <h2>{isLibrary ? 'Records & research' : isTimeline ? 'One family history' : 'People'}</h2><p>{isLibrary ? `${archive.documents.length} linked documents` : isTimeline ? `${archive.history.length} source observations` : `${archive.people.length} lives, one shared story`}</p></div>
-        <label className="search-box"><Search size={18} /><input type="search" value={query}
+        <label className="search-box"><Search size={18} /><input ref={searchInput} type="search" value={query}
           onChange={event => navigate({ query: event.target.value, event: '', year: '' }, true)}
           placeholder={isLibrary ? 'Find a record...' : isTimeline ? 'Name, date or source...' : 'Name, place or family...'} aria-label={isLibrary ? 'Search documents' : isTimeline ? 'Search timeline' : 'Search all people'} /><kbd>/</kbd></label>
-        <div className="directory-count" aria-live="polite">{isLibrary ? documents.length : isTimeline ? history.length : results.length} {isLibrary ? 'records' : isTimeline ? 'observations' : 'people'}<span>{query ? 'MATCHING SEARCH' : isTimeline ? 'NEWEST FIRST' : 'A-Z'}</span></div>
+        {isTree && <div className="people-controls">
+          <label>Order people<select aria-label="Order people" value={sort}
+            onChange={event => navigate({ sort: event.target.value as PeopleSort }, true)}>
+            {Object.entries(sortNames).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select></label>
+          <details open={filtersExpanded} onToggle={event => setFiltersExpanded(event.currentTarget.open)}>
+            <summary>Filter people{(lifeFilter || cousins) ? ` (${Number(!!lifeFilter) + Number(!!cousins)} active)` : ''}</summary>
+            <label>Life dates<select value={lifeFilter} onChange={event => navigate({ lifeFilter: event.target.value as LifeFilter }, true)}>
+              <option value="">All records</option><option value="birth">Birth year recorded</option>
+              <option value="complete">Both lifespan endpoints recorded</option><option value="unknown">Birth not established</option>
+            </select></label>
+            <label>Cousins of {proband.person.name}<select value={cousins} onChange={event => navigate({ cousins: event.target.value }, true)}>
+              <option value="">All relationships</option><option value="any">Any cousin</option>
+              {familyOptions.map(([value, label]) => <option value={value} key={value}>{label}</option>)}
+              {cousins && cousins !== 'any' && !familyOptions.some(([key]) => key === cousins)
+                && <option value={cousins}>No matches for this cousin filter</option>}
+            </select></label>
+            <label className="include-reported"><input type="checkbox" checked={reported}
+              onChange={event => navigate({ reported: event.target.checked, cousins: '' }, true)} /> Include family-reported parent links</label>
+            {!hasNumberedCousins && <p className="directory-hint">{reported
+              ? 'The archive still does not contain a complete parent path for calculating these cousin degrees.'
+              : 'No sourced parent paths establish exact cousin degrees here. You can include family-reported links above; results remain provisional.'}</p>}
+          </details>
+        </div>}
+        <div className="directory-count" aria-live="polite">{isLibrary ? documents.length : isTimeline ? history.length : results.length} {isLibrary ? 'records' : isTimeline ? 'observations' : 'people'}<span>{query ? 'MATCHING SEARCH' : isTimeline ? 'NEWEST FIRST' : isTree ? sortNames[sort] : 'A-Z'}</span></div>
         <div className="directory-list">
           {isLibrary ? documents.map(doc => <a key={doc.path} className={`document-row ${route.doc === doc.path ? 'selected' : ''}`} href={link({ doc: doc.path, anchor: '' })} onClick={() => setDirectoryOpen(false)}><FileJson size={17} /><span>{doc.title}<small>{doc.path.startsWith('studies/') ? 'Study' : doc.path.includes('/sources/') ? 'Source document' : doc.path.includes('/trees/') ? 'Family record' : 'Research & guides'}</small></span></a>)
             : isTimeline ? groups.map(group => <a key={group.key} className={`document-row ${route.year === group.key ? 'selected' : ''}`} href={link({ year: group.key, event: '' })} onClick={() => setDirectoryOpen(false)}><CalendarDays size={17} /><span>{group.key === 'undated' ? 'Undated records' : group.key}<small>{group.events.length} observations</small></span></a>)
             : results.map(row => <a key={row.person.id} className={`person-row ${selectedId === row.person.id ? 'selected' : ''}`} href={link({ view: 'tree', person: row.person.id, tab: 'overview', details: true, query: '', branch: '' })} onClick={() => { setDirectoryOpen(false); setFocus(value => value + 1); }} aria-label={`View ${row.person.name}`}>
-              <span className="person-monogram" style={{ borderColor: branchColors[row.person.branch] ?? '#986623' }}>{row.person.name.split(' ').filter(Boolean).slice(0, 2).map(part => part[0]).join('')}</span>
-              <span>{row.person.name}<small>{lifeLabel(row)}</small></span>{selectedId === row.person.id && <span className="selected-bar" />}</a>)}
+              <span className="person-monogram" style={{ borderColor: branchColor(row.person.branch) }}>{row.person.name.split(' ').filter(Boolean).slice(0, 2).map(part => part[0]).join('')}</span>
+              <span>{row.person.name}<small>{lifeLabel(row)}</small>
+              {(sort === 'longest' || sort === 'shortest') && <small>{lifespanSortLabel(row)}</small>}
+              {cousins && family.has(row.person.id) && <small>{cousinLabel(family.get(row.person.id)!)}</small>}</span>{selectedId === row.person.id && <span className="selected-bar" />}</a>)}
           {!(isLibrary ? documents.length : isTimeline ? history.length : results.length) && <p className="empty-search">No matches. Try another name or search term.</p>}
         </div>
         <footer className="directory-footer"><BookOpen size={16} /><span>Every connection has a story.<br /><strong>Explore the evidence behind it.</strong></span></footer>
       </aside>
       <main id="main-content" tabIndex={-1} className={isLibrary ? 'library-main' : isTimeline ? 'history-main' : 'explorer-main'}>
         <div className="view-heading"><div><span className="eyebrow">{isLibrary ? 'FOLLOW THE EVIDENCE' : isTimeline ? 'CONNECTED THROUGH TIME' : 'CONNECTED ACROSS GENERATIONS'}</span><h1>{isLibrary ? 'The records library' : isTimeline ? 'The family timeline' : 'The family tree'}</h1></div>
-          <button className="directory-toggle" onClick={() => setDirectoryOpen(true)}><List size={18} />{isLibrary ? 'Records' : isTimeline ? 'Years' : 'People'}</button>
+          <button ref={directoryToggle} className="directory-toggle directory-dynamic-toggle" aria-controls="directory-tray" aria-expanded={directoryVisible} onClick={directoryVisible ? closeDirectory : openDirectory}><List size={18} />{isLibrary ? 'Records' : isTimeline ? 'Years' : 'People'}</button>
           <button className="quiet-button share-button" onClick={() => void share()}>{copied ? <Check size={16} /> : <GitBranch size={16} />}{copied ? 'Link copied' : 'Copy view link'}</button></div>
         {isLibrary ? <DocumentReader key={route.doc} path={route.doc} archive={archive} anchor={route.anchor} /> : isTimeline ? <>
           <div className="history-toolbar"><label className="branch-select"><SlidersHorizontal size={15} /><select aria-label="Timeline family branch" value={branch} onChange={event => navigate({ branch: event.target.value, event: '', year: '' })}><option value="">All branches</option>{branches.map(id => <option key={id} value={id}>{branchNames[id] ?? id}</option>)}</select><ChevronDown size={14} /></label></div>
@@ -133,13 +190,13 @@ export function App({ archive }: { archive: WebArchive }) {
             <label className="branch-select"><SlidersHorizontal size={15} /><select aria-label="Family branch" value={branch} onChange={event => navigate({ branch: event.target.value })}><option value="">All branches</option>{branches.map(id => <option key={id} value={id}>{branchNames[id] ?? id}</option>)}</select><ChevronDown size={14} /></label>
             {scope === 'nearby' && <label className="depth-select">Reach<select aria-label="Relationship steps" value={depth} onChange={event => navigate({ depth: Number(event.target.value) })}><option value={1}>1 step</option><option value={2}>2 steps</option><option value={3}>3 steps</option></select></label>}
           </div>
-          <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{scope === 'nearby' ? ' and nearby connections' : scope === 'ancestors' ? ' and recorded ancestry' : ' in the complete archive'}</span><a href={link({ details: !detailsOpen })}>{detailsOpen ? 'Hide details' : 'Show details'}</a></div>
+          <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{scope === 'nearby' ? ' and nearby connections' : scope === 'ancestors' ? ' and recorded ancestry' : ' in the complete archive'}</span><a ref={detailToggle} id="detail-tray-toggle" aria-expanded={detailsOpen} aria-controls={detailsOpen ? "person-details-tray" : undefined} href={link({ details: !detailsOpen })}>{detailsOpen ? 'Hide details' : 'Show details'}</a></div>
           <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap view={view} selected={selectedId} onSelect={selectPerson} focus={focus} labels={labels} viewKey={`${scope}:${branch}:${depth}:${scope === 'all' ? '' : selectedId}`} /></Suspense>
-          <div className="map-legend"><span><i style={{ background: '#227D6A' }} />Misso & Paolini</span><span><i style={{ background: '#4668A2' }} />Doyle & Barry</span><span><i className="uncertain-line" />Provisional / family reported</span><label><input type="checkbox" checked={labels} onChange={event => navigate({ labels: event.target.checked })} /> Names</label></div>
+          <div className="map-legend"><span><i style={{ background: branchColor('maternal-misso-paolini') }} />Misso & Paolini</span><span><i style={{ background: branchColor('paternal-doyle') }} />Doyle & Barry</span><span><i className="uncertain-line" />Provisional / family reported</span><label><input type="checkbox" checked={labels} onChange={event => navigate({ labels: event.target.checked })} /> Names</label></div>
           <div className="map-footnote">Names appear where space permits; zoom in or hover to read more. Layout is for navigation; source details explain each relationship.</div>
         </>}
       </main>
-      {detailsOpen && isTree && <Details key={selectedId} row={selected} archive={archive} index={index} route={route} />}
+      {detailsOpen && isTree && <Details key={selectedId} row={selected} archive={archive} index={index} route={route} onClose={() => requestAnimationFrame(() => detailToggle.current?.focus())} />}
     </div>
     <footer className="app-footer"><span>Kinship · Names, connections, evidence</span><div><a href="data/archive.json" download>Download tree data</a><a href="THIRD_PARTY_NOTICES.txt" target="_blank" rel="noreferrer">Licenses</a><a href={`https://github.com/${archive.repository}/tree/${archive.revision}`} target="_blank" rel="noreferrer">Source {archive.revision.slice(0, 7)}{archive.dirty ? ' · local preview' : ''}</a>
       <a className="github-link" href={`https://github.com/${archive.repository}`} target="_blank" rel="noopener noreferrer" aria-label="View project on GitHub" title="View project on GitHub"><img src="github-mark.svg" width="22" height="22" alt="" /></a>

@@ -1,0 +1,106 @@
+.view-heading .directory-dynamic-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  padding: 0.48rem 0.58rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: var(--paper, #fff);
+  font-size: 0.78rem;
+}
+
+.workspace.directory-collapsed > .directory {
+  display: none;
+}
+
+@media (min-width: 701px) {
+  .workspace.directory-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workspace.directory-collapsed.with-details {
+    grid-template-columns: minmax(0, 1fr) 355px;
+  }
+}
+
+@media (min-width: 1001px) and (max-width: 1200px) {
+  .workspace.directory-collapsed.with-details {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  .workspace.directory-collapsed.with-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.people-controls {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.4rem 1.15rem 0.25rem;
+  font-size: 0.8rem;
+  flex: 0 1 auto;
+  overflow: auto;
+}
+
+.people-controls label,
+.cousin-panel label.cousin-filter {
+  display: grid;
+  gap: 0.23rem;
+}
+
+.people-controls select,
+.cousin-panel select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.36rem;
+  font-size: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.32rem;
+  background: var(--paper, #fff);
+  color: inherit;
+}
+
+.people-controls summary,
+.cousin-panel summary {
+  cursor: pointer;
+  padding: 0.25rem 0;
+  font-weight: 600;
+}
+
+.people-controls details > label {
+  margin-top: 0.45rem;
+}
+
+.people-controls .include-reported {
+  display: flex;
+  align-items: baseline;
+  gap: 0.32rem;
+}
+
+.cousin-panel {
+  border-block: 1px solid var(--line);
+  padding-block: 0.5rem;
+  margin-block: 0.65rem;
+}
+
+.cousin-panel ol li {
+  margin-block: 0.3rem;
+}
+
+.cousin-panel .kinship-ancestry {
+  overflow-wrap: anywhere;
+}
+
+.cousin-panel .relationship:last-child {
+  border-bottom: 0;
+}
+
+.directory-hint {
+  margin-block: 0.4rem;
+  color: var(--muted, #565064);
+  line-height: 1.4;
+}

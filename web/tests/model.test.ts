@@ -5,7 +5,10 @@ import { indexArchive, lifeLabel, personEdges, plotText, resolveLink, searchPeop
 import type { WebArchive } from '../src/archive.generated';
 import { readableLabels } from '../src/labels.ts';
 import { sourceHref, sourceParts } from '../src/sourceReferences.ts';
-import { readRoute, routeHref } from '../src/routes.ts';
+import { DEFAULT_TREE_HREF, readRoute, routeHref } from '../src/routes.ts';
+import { filterLifeDates, lifespanWindow, sortDirectory } from '../src/directory.ts';
+import type { WebEdge, WebPerson } from '../src/archive.generated';
+import { cousinLabel, cousinsOf, matchesCousin } from '../src/kinship.ts';
 import { historyGroups, selectHistory } from '../src/history.ts';
 
 const archive: WebArchive = JSON.parse(readFileSync(new URL('../public/data/archive.json', import.meta.url), 'utf8'));
@@ -68,6 +71,7 @@ test('source links route documents locally, retain pinned original links and rej
 
 test('deep links round-trip navigation state and retain original person/document URLs', () => {
   assert.equal(readRoute('#person=roger').person, 'roger');
+  assert.equal(readRoute('#person=roger').scope, 'nearby');
   assert.equal(readRoute('#doc=README.md&anchor=people').view, 'library');
   const state = { ...readRoute('#person=roger'), tab: 'sources' as const, scope: 'all' as const,
     branch: 'maternal-misso-paolini', depth: 3, labels: false, details: false, query: 'John & Mary' };
@@ -76,7 +80,17 @@ test('deep links round-trip navigation state and retain original person/document
   assert.deepEqual(readRoute(routeHref(timeline)), timeline);
   for (const value of ['0', '-1', '4', 'NaN', '2.5']) assert.equal(readRoute(`#depth=${value}`).depth, 1);
   assert.equal(readRoute('#tab=invalid&scope=invalid').tab, 'overview');
-  assert.equal(readRoute('#tab=invalid&scope=invalid').scope, 'nearby');
+  assert.equal(readRoute('#tab=invalid&scope=invalid').scope, 'all');
+  assert.equal(readRoute('').scope, 'all');
+  assert.equal(readRoute(DEFAULT_TREE_HREF).details, false);
+  assert.equal(readRoute(DEFAULT_TREE_HREF, true).details, true);
+  const filters = { sort: 'oldest', life: 'birth', cousins: '1:2', reported: '1' };
+  const directory = readRoute(`#${new URLSearchParams(filters)}`);
+  assert.equal(directory.sort, 'name');
+  assert.equal(directory.lifeFilter, 'birth');
+  assert.equal(directory.cousins, '1:2');
+  assert.deepEqual(readRoute(routeHref(directory)), directory);
+  assert.equal(readRoute('#scope=nearby').scope, 'nearby');
 });
 
 test('all navigation scopes keep each visible couple on opposite sides of its connector', () => {
@@ -152,4 +166,61 @@ test('crowded map labels remain contained and nonoverlapping at different zoom s
     }
   }
   assert.equal(JSON.stringify(candidates), before);
+});
+
+
+test('directory orders known and ranged dates without guessing unknown or private endpoints', () => {
+  const row = (id: string, birth: number | null, death: number | null): WebPerson => ({
+    person: { ...archive.people[0].person, id, name: id },
+    profile: { ...archive.people[0].profile, search_allowed: true },
+    events: [], position: { x: 0, y: 0 },
+    lifespan: { birth_year: birth, death_year: death, sources: ['S01'] },
+  });
+  const early = row('Early', 1700, 1760);
+  const long = row('Long', 1820, 1905);
+  const livingUnknown = row('No-death', 1970, null);
+  const detailsRestricted = row('Private', 1630, 1730);
+  detailsRestricted.profile.search_allowed = false;
+  const ranged = row('Range', null, 1900);
+  Object.assign(ranged.lifespan!, JSON.parse('{"birth_year_range":[1810,1815]}'));
+  const people = [livingUnknown, long, early, detailsRestricted, ranged];
+  const ids = (list: WebPerson[]) => list.map(person => person.person.id);
+  assert.deepEqual(ids(sortDirectory(people, 'earliest')), ['Early', 'Range', 'Long', 'No-death', 'Private']);
+  assert.deepEqual(ids(sortDirectory(people, 'latest')), ['No-death', 'Long', 'Range', 'Early', 'Private']);
+  assert.deepEqual(ids(sortDirectory(people, 'longest')), ['Range', 'Long', 'Early', 'No-death', 'Private']);
+  assert.deepEqual(ids(sortDirectory(people, 'shortest')), ['Early', 'Long', 'Range', 'No-death', 'Private']);
+  assert.deepEqual(lifespanWindow(ranged), { low: 85, high: 90, approximate: true });
+  assert.equal(lifespanWindow(livingUnknown), undefined);
+  assert.equal(filterLifeDates(detailsRestricted, 'birth'), false);
+  assert.equal(filterLifeDates(detailsRestricted, 'unknown'), true);
+  assert.equal(filterLifeDates(livingUnknown, 'complete'), false);
+  assert.deepEqual(ids(people), ['No-death', 'Long', 'Early', 'Private', 'Range']);
+});
+
+test('cousins have symmetric degree and removal with parallel routes, but not inferred from social ties', () => {
+  const ids = ['gp1', 'gp2', 'p', 'u', 'a', 'sibling', 'c', 'removed', 'twice', 'lead', 'social', 'recorded', 'isolated'];
+  const people = ids.map(id => ({ ...archive.people[0], person: { ...archive.people[0].person, id } }));
+  function edge(a: string, b: string, status = 'documented', kind = 'parent-child'): WebEdge {
+    return { id: `${a}-${b}-${kind}`, a, b, status, kind, sources: ['S01'], label: kind, date: '', basis: '' };
+  }
+  const graph = { ...archive, people, households: [], edges: [
+    edge('gp1', 'p'), edge('gp2', 'p'), edge('gp1', 'u'), edge('gp2', 'u'), edge('p', 'a'), edge('p', 'sibling'),
+    edge('u', 'c'), edge('c', 'removed'), edge('removed', 'twice'), edge('u', 'lead', 'family-reported'),
+    edge('u', 'social', 'documented', 'spouse'), edge('u', 'isolated', 'unresolved'), edge('a', 'recorded', 'family-reported', 'cousin'),
+  ] };
+  const kin = cousinsOf(graph, 'a');
+  assert.equal(cousinLabel(kin.get('c')!), 'First cousin');
+  assert.equal(cousinLabel(kin.get('removed')!), 'First cousin once removed');
+  assert.equal(cousinLabel(kin.get('twice')!), 'First cousin twice removed');
+  assert.equal(cousinLabel(cousinsOf(graph, 'twice').get('a')!), 'First cousin twice removed');
+  assert.equal(cousinLabel(kin.get('recorded')!), 'Cousin · degree not established');
+  const cousin = kin.get('c');
+  assert.ok(cousin?.kind === 'calculated');
+  assert.deepEqual(cousin.paths.map(path => path.ancestor), ['gp1', 'gp2']);
+  for (const id of ['gp1', 'p', 'sibling', 'u', 'lead', 'social', 'isolated']) assert.equal(kin.get(id), undefined);
+  assert.ok(matchesCousin(kin.get('twice'), '1:2'));
+  assert.equal(matchesCousin(kin.get('c'), '1:2'), false);
+  const lead = cousinsOf(graph, 'a', true).get('lead');
+  assert.ok(lead?.kind === 'calculated');
+  assert.equal(lead.basis, 'family-reported');
 });
