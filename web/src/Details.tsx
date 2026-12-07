@@ -4,14 +4,15 @@ import type { WebArchive, WebPerson } from './archive.generated';
 import { archiveDirectory, branchNames, lifeLabel, personEdges, sourceDocument } from './model';
 import type { Index } from './model';
 import { Markdown, SourceText } from './Markdown';
+import { CousinPanel } from './CousinPanel';
 import { sourceHref } from './sourceReferences';
 import { routeHref } from './routes';
 import type { Route } from './routes';
 
-type Props = { row: WebPerson; archive: WebArchive; index: Index; route: Route };
+type Props = { row: WebPerson; archive: WebArchive; index: Index; route: Route; onClose: () => void };
 
 /** Keep evidence classifications beside each fact and each navigable source statement. */
-export function Details({ row, archive, index, route }: Props) {
+export function Details({ row, archive, index, route, onClose }: Props) {
   const tab = route.tab;
   const edges = useMemo(() => personEdges(archive, index, row.person.id), [archive, index, row]);
   const citations = [...new Set([
@@ -26,10 +27,10 @@ export function Details({ row, archive, index, route }: Props) {
     : <span>{index.households.get(id)?.members.map(member => nodeName(member)).join(' + ') ?? id} <small>(household)</small></span>;
   const tabs = [{ id: 'overview', label: 'Overview', icon: BookOpen }, { id: 'family', label: 'Family', icon: Network },
     { id: 'timeline', label: 'Timeline', icon: Clock3 }, { id: 'sources', label: 'Sources', icon: FileText }] as const;
-  return <aside className="details" aria-label="Person details">
+  return <aside id="person-details-tray" className="details" aria-label="Person details">
     <div className="person-heading">
       <div className="eyebrow">{branchNames[row.person.branch] ?? 'Family archive'}</div>
-      <a className="close-details" href={routeHref(route, { details: false })} aria-label="Close details"><X size={19} /></a>
+      <a className="close-details" href={routeHref(route, { details: false })} aria-label="Close details" onClick={onClose}><X size={19} /></a>
       <h2>{row.person.name}</h2>
       <p className="lifespan">{lifeLabel(row)}</p>
       <span className={`evidence-tag ${row.person.status === 'unresolved' ? 'uncertain' : ''}`}>{row.person.status.replaceAll('-', ' ')}</span>
@@ -45,6 +46,7 @@ export function Details({ row, archive, index, route }: Props) {
         {!!row.lifespan?.note && <><h3>About these dates</h3><p><SourceText text={row.lifespan.note} archive={archive} /></p></>}
         {!!row.profile.next_steps?.length && <><h3>Still to discover</h3><ul>{row.profile.next_steps.map(step => <li key={step}><SourceText text={step} archive={archive} /></li>)}</ul></>}
         {row.person.folder && <a className="document-link" href={`#${new URLSearchParams({ doc: `${archiveDirectory}/${row.person.folder}/README.md` })}`}><BookOpen size={18} /> Read the family record <ExternalLink size={14} /></a>}
+        <CousinPanel archive={archive} index={index} person={row.person.id} route={route} compact />
         <p className="quiet-note">Evidence belongs to each individual statement. A named relative or shared household does not prove a missing connection.</p>
       </>}
       {tab === 'family' && <>
@@ -57,6 +59,7 @@ export function Details({ row, archive, index, route }: Props) {
           {!edge.sources.length && edge.kind !== 'membership' && <p className="quiet-note">Citation not yet attached to this statement.</p>}
         </article>)}
         {!edges.length && <p>No connected relationship has been established for this identity.</p>}
+        <CousinPanel archive={archive} index={index} person={row.person.id} route={route} />
       </>}
       {tab === 'timeline' && <>
         <h3>Life in the records</h3><p className="quiet-note">Source observations retain their original dates and qualifications.</p>

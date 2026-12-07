@@ -1,8 +1,9 @@
+import { branchColor } from './theme';
 import { useEffect, useRef } from 'react';
 import { Link as LinkIcon } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import type { WebArchive } from './archive.generated';
-import { branchColors, resolveLink } from './model';
+import { resolveLink } from './model';
 import type { Index } from './model';
 import type { HistoryGroup } from './history';
 import { SourceText } from './Markdown';
@@ -41,7 +42,7 @@ export function Timeline({ archive, index, groups, route }: Props) {
         const kind = event.id.startsWith('lifespan:') ? 'Lifespan register' : event.id.startsWith('travel:') ? 'Travel record'
           : event.id.startsWith('profile:') ? 'Profile summary' : 'Timeline record';
         return <li key={event.id} id={`event-${event.id}`} className={`history-event ${route.event === event.id ? 'selected-event' : ''}`}
-          style={{ '--event-color': branchColors[row.person.branch] ?? '#986623' } as CSSProperties}>
+          style={{ '--event-color': branchColor(row.person.branch) } as CSSProperties}>
           <article>
             <div className="history-event-meta"><span>{event.record.date}</span><a className="event-permalink" href={routeHref(route, { event: event.id, year: '' })} aria-label={`Link to ${row.person.name}: ${event.record.date}`} title="Link to this observation"><LinkIcon size={16} /></a></div>
             <h4><a href={routeHref(route, { view: 'tree', person: row.person.id, tab: row.profile.search_allowed ? 'timeline' : 'overview', details: true, query: '', branch: '' })}>{row.person.name}</a></h4>
