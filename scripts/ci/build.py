@@ -130,7 +130,7 @@ def build(output: Path, repository: str, tag: str = "", root: Path = ROOT) -> Pr
     provenance = Provenance(repository, revision, tag, version, epoch, artifacts)
     (output / "source.json").write_text(json.dumps(unstructure(provenance), indent=2, sort_keys=True) + "\n")
     read_provenance(output)
-    run([sys.executable, "-m", "twine", "check", *(str(output / name) for name in artifacts)])
+    run([sys.executable, "-m", "twine", "check", "--strict", *(str(output / name) for name in artifacts)])
     LOGGER.info("Built and checked %d package artifacts", len(artifacts))
     return provenance
 

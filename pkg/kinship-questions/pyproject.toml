@@ -2,8 +2,15 @@
 name = "kinship-questions"
 version = "0.0.1"
 description = "Resume evidence-backed questions across every person in a Kinship archive"
+readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dependencies = ["kinship==0.0.1", "attrs==26.1.0", "cattrs==26.2.1"]
+
+[project.urls]
+Homepage = "https://github.com/lavenvale/kinship"
+Repository = "https://github.com/lavenvale/kinship"
+Documentation = "https://github.com/lavenvale/kinship/blob/master/docs/development.md"
+Issues = "https://github.com/lavenvale/kinship/issues"
 
 [project.scripts]
 kinship-questions = "kinship_questions.cli.main:main"

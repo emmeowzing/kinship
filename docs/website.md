@@ -44,8 +44,8 @@ mobile directory remain local reading controls.
 - [Complete family timeline](https://tree.aperiodicity.com/#view=timeline).
 - [Observations around 1950](https://tree.aperiodicity.com/#view=timeline&year=1950).
 
-The **Timeline** tab combines every permitted detailed timeline, lifespan-register
-and travel observation. Each card has its own link, original date expression,
+The **Timeline** tab compiles permitted detailed timelines, lifespan registers,
+and travel records into cards. Each card has its own link, original date expression,
 evidence status, citations and related-person links. Search and branch filters are
 retained in the URL. Undated evidence appears separately; name-only profiles get
 one undated placeholder without life details.
@@ -53,8 +53,11 @@ one undated placeholder without life details.
 Cards run newest first around a shared spine, using the tree's branch colors.
 Spacing follows the text, not elapsed time. Ranges and open bounds retain their
 wording and are grouped by calendar anchors, which do not assert exact event dates.
-The linked full-size study retains the linear calendar scale. Repeated observations
-remain distinct source records.
+The linked full-size study retains the linear calendar scale. Exact repeated claims and individually reviewed summaries share one card, with
+original narratives and citations in **Additional source observations**. Old
+observation links still open the combined card. Dates alone never establish that
+two observations are the same event; conflicting dates and unrelated records
+remain separate. The source archive and linear calendar study are unchanged.
 
 ## Local development
 

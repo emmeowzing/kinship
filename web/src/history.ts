@@ -10,7 +10,8 @@ export function selectHistory(events: WebHistoryEvent[], people: ReadonlyMap<str
     const person = people.get(event.person_id);
     if (!person || (branch && person.person.branch !== branch)) return false;
     const text = normalize([person.person.name, event.record.date, event.record.event, event.record.basis,
-      ...(event.record.sources ?? [])].join(' '));
+      ...(event.record.sources ?? []), ...(event.references ?? []).flatMap(({ record }) =>
+        [record.date, record.event, record.basis, ...(record.sources ?? [])])].join(' '));
     return terms.every(term => text.includes(term));
   });
 }
