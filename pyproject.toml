@@ -18,6 +18,12 @@ kinship = { path = "pkg/kinship", develop = true }
 kinship-data = { path = "pkg/kinship-data", develop = true }
 kinship-questions = { path = "pkg/kinship-questions", develop = true }
 
+[tool.poetry.group.land-records]
+optional = true
+
+[tool.poetry.group.land-records.dependencies]
+playwright = "^1.58"
+
 [tool.poetry.group.dev.dependencies]
 pytest = "9.2.0"
 ruff = "0.17.6"

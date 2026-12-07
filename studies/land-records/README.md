@@ -81,6 +81,6 @@ The included `county-inventory.sqlite3.gz` is the initial generated database.
 It contains only public geography and agency metadata. Decompress a copy with
 `gzip -dc county-inventory.sqlite3.gz > county-inventory.sqlite3` before querying.
 
-The registry uses an interactive JavaScript form. A plain HTTP 200 can be a bootstrap page, not a result. For a focused public book/page lookup, install Playwright in a local environment, then run `python studies/land-records/adapters/suffolk.py BOOK PAGE`. The adapter uses the ordinary visible registry form, stops at access errors, and prints selected index metadata without parties or address fields.
+The registry uses an interactive JavaScript form. A plain HTTP 200 can be a bootstrap page, not a result. For a focused public book/page lookup, enable the optional Poetry group with `poetry install --with land-records`, install the local Chromium runtime with `poetry run playwright install chromium`, then run `poetry run python studies/land-records/adapters/suffolk.py BOOK PAGE`. The adapter uses the ordinary visible registry form, stops at access errors, and prints selected index metadata without parties or address fields.
 
 See the [source adapter contract](adapter-contracts.md) before adding another registrar.
