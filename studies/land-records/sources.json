@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ma-massgis-assessors",
+    "agency": "MassGIS",
+    "state": "MA",
+    "county_geoids": "statewide",
+    "jurisdiction": "Massachusetts municipal assessors",
+    "record_type": "assessment",
+    "access": "public_bulk",
+    "source_url": "https://www.mass.gov/info-details/massgis-data-property-tax-parcels",
+    "adapter": null,
+    "coverage": "Standardized municipal tax-parcel extracts. Vintage varies by municipality; assessors are not a chain of title.",
+    "verified_on": "2026-12-07"
+  },
+  {
+    "id": "ma-suffolk-recorded-land",
+    "agency": "Suffolk County Registry of Deeds",
+    "state": "MA",
+    "county_geoids": ["25025"],
+    "jurisdiction": "Suffolk Registry of Deeds: Boston, Chelsea, Revere and Winthrop",
+    "record_type": "deed_index",
+    "access": "public_interactive",
+    "source_url": "https://massrods.com/suffolk/services/document-search2/",
+    "portal_url": "https://www.masslandrecords.com/Suffolk/D/Default.aspx",
+    "adapter": null,
+    "coverage": "Recorded and Registered Land indexes. The portal says most records for the last 50 years can be searched; older and not-yet-indexed records may require archival research.",
+    "verified_on": "2026-12-07"
+  },
+  {
+    "id": "ma-chelsea-parcel-addresses",
+    "agency": "City of Chelsea Assessing",
+    "state": "MA",
+    "county_geoids": ["25025"],
+    "jurisdiction": "City of Chelsea",
+    "record_type": "assessment",
+    "access": "public_api",
+    "source_url": "https://services.arcgis.com/4fG3YBzBoefRGq66/ArcGIS/rest/services/Chelsea_MA_Tax_Parcels/FeatureServer/0",
+    "adapter": "adapters/chelsea.py",
+    "coverage": "Current address and assessment parcels within Chelsea. Last-sale book/page is a deed lead, not evidence of title; parent and unit records can coexist.",
+    "verified_on": "2026-12-07"
+  }
+]
