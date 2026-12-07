@@ -4,6 +4,12 @@ This is a geographic and source inventory. It is not a database of relatives’
 properties. No family names, residential addresses, deeds or private results
 should be committed from a pilot or routine collection run.
 
+<!-- toc:start -->
+- [Coverage and reproduction](#coverage-and-reproduction)
+- [Intake](#intake)
+- [Suffolk and Chelsea](#suffolk-and-chelsea)
+<!-- toc:end -->
+
 ## Coverage and reproduction
 
 The pinned [2026 Census County Gazetteer](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2026.html)
@@ -74,3 +80,5 @@ private and are not part of the inventory.
 The included `county-inventory.sqlite3.gz` is the initial generated database.
 It contains only public geography and agency metadata. Decompress a copy with
 `gzip -dc county-inventory.sqlite3.gz > county-inventory.sqlite3` before querying.
+
+The registry uses an interactive JavaScript form. A plain HTTP 200 can be a bootstrap page, not a result. For a focused public book/page lookup, install Playwright in a local environment, then run `python studies/land-records/adapters/suffolk.py BOOK PAGE`. The adapter uses the ordinary visible registry form, stops at access errors, and prints selected index metadata without parties or address fields.
