@@ -271,6 +271,7 @@ Each row keeps its own evidence status even when the drawing shares a line with 
 | Dorothy Allen | Bernard (Allen family) | listed companion | documented | One cited source | S88 | studies/network-overrides.json#extra_edges/186 |
 | James Earl Doyle | Emma Doyle | parent-child | family-reported | Family report; No cited source | None | studies/network-overrides.json#extra_edges/14 |
 | James Earl Doyle | John Doyle | sibling | documented | One cited source | S38 | studies/network-overrides.json#extra_edges/84 |
+| James Earl Doyle | Patricia Ann Doyle | spouse | family-reported | Family report | S03, S147 | studies/network-overrides.json#extra_edges/253 |
 | Earl James Doyle | James Earl Doyle | Ancestry layout | family-reported | Family report; No cited source | None | family.json#branches/paternal-doyle/people/doyle-start |
 | Earl James Doyle | Janet Barry Doyle Wooldridge | spouse | documented | One cited source | S38 | studies/network-overrides.json#extra_edges/15 |
 | Elijah Allis | Thomas W. Allis | possible parent of Thomas | unresolved | Unresolved | S134, S22, S27, S28 | studies/network-overrides.json#extra_edges/11 |
@@ -429,15 +430,20 @@ Each row keeps its own evidence status even when the drawing shares a line with 
 | Roger L. Misso | Carson James Gardner | great-grandparent-great-grandchild | documented | One cited source | S03 | studies/network-overrides.json#extra_edges/81 |
 | Roger L. Misso | Preston Alan Panek | great-grandparent-great-grandchild | documented | One cited source | S03 | studies/network-overrides.json#extra_edges/82 |
 | Roger Misso II | Sandra (Misso family) | listed companion | documented | One cited source | S03 | studies/network-overrides.json#extra_edges/61 |
+| Roger Misso II | Sandra (Misso family) | spouse | family-reported | Family report | S03, S147 | studies/network-overrides.json#extra_edges/251 |
 | Roger Misso II | Roger Misso III | parent-child | family-reported | Family report; One cited source | S86 | studies/network-overrides.json#extra_edges/65 |
 | Roger Misso III | Christy (Misso family) | listed companion | documented | One cited source | S03 | studies/network-overrides.json#extra_edges/77 |
 | Ronnie Barry | Mary (Barry family) | listed companion | documented | One cited source | S38 | studies/network-overrides.json#extra_edges/101 |
+| Sandra (Misso family) | Roger Misso III | parent-child | family-reported | Family report | S147, S148 | studies/network-overrides.json#extra_edges/248 |
+| Sandra (Misso family) | Josh Misso | parent-child | family-reported | Family report | S147, S148 | studies/network-overrides.json#extra_edges/249 |
+| Sandra (Misso family) | Erica Gardner | parent-child | family-reported | Family report | S147, S148 | studies/network-overrides.json#extra_edges/250 |
 | Saverio Paolini | Antina Paolina Paolini (Lettomanoppello) | father in the Italian birth act | documented | One cited source | S53 | studies/network-overrides.json#extra_edges/226 |
 | Saverio Paolini | Celeste D'Amato | spouses in the Italian birth act | documented | One cited source | S53 | studies/network-overrides.json#extra_edges/228 |
 | Scott Miller | Megan (Miller family) | listed companion | documented | One cited source | S87 | studies/network-overrides.json#extra_edges/151 |
 | Shane Cooper | Emily (Cooper family) | listed companion | documented | One cited source | S38 | studies/network-overrides.json#extra_edges/96 |
 | Sharon Miller | Kaitlyn Panek | possible parent-child | unresolved | Unresolved | S03, S87 | studies/network-overrides.json#extra_edges/212 |
 | Sharon Miller | Scott Miller | possible parent-child | unresolved | Unresolved | S03, S87 | studies/network-overrides.json#extra_edges/213 |
+| Sharon Miller | Richard S. Miller | spouse | family-reported | Family report | S03, S147, S87 | studies/network-overrides.json#extra_edges/252 |
 | Shaun Panek | Michele (Panek family) | listed companion | documented | One cited source | S88 | studies/network-overrides.json#extra_edges/196 |
 | Steven Miller | Carla (Miller family) | listed companion | documented | One cited source | S87 | studies/network-overrides.json#extra_edges/150 |
 | Susan Coffey | Jack (Coffey family) | listed companion | documented | One cited source | S88 | studies/network-overrides.json#extra_edges/187 |
@@ -450,6 +456,8 @@ Each row keeps its own evidence status even when the drawing shares a line with 
 | Emma Doyle | Roger Misso III | cousin | family-reported | Family report; One cited source | S86 | studies/network-overrides.json#extra_edges/66 |
 | Emma Doyle | Josh Misso | cousin | family-reported | Family report; One cited source | S86 | studies/network-overrides.json#extra_edges/68 |
 | Emma Doyle | Erica Gardner | cousin | family-reported | Family report; One cited source | S86 | studies/network-overrides.json#extra_edges/70 |
+| Emma Doyle | Kaitlyn Panek | cousin | family-reported | Family report | S03, S147, S87 | studies/network-overrides.json#extra_edges/254 |
+| Emma Doyle | Scott Miller | cousin | family-reported | Family report | S03, S147, S87 | studies/network-overrides.json#extra_edges/255 |
 | Household | Celeste M. Misso Rossi | Ancestry layout | documented | No cited source | None | family.json#branches/maternal-misso-paolini/people/celeste |
 | Household | Otto Misso | Ancestry layout | documented | No cited source | None | family.json#branches/maternal-misso-paolini/people/otto |
 | Household | Anna Bernice Misso Piazza | Ancestry layout | documented | No cited source | None | family.json#branches/maternal-misso-paolini/people/anna |
