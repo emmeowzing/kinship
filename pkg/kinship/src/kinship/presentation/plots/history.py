@@ -256,10 +256,7 @@ def render(root: Path) -> dict[str, object]:
         "calendar_scale": "linear; labels displaced with leaders",
         "size_inches": [17, total_height],
         "inputs": {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in INPUTS},
-        "artifacts": {
-            name: hashlib.sha256((destination / name).read_bytes()).hexdigest()
-            for name in ARTIFACTS
-        },
+        "artifacts": {name: hashlib.sha256((destination / name).read_bytes()).hexdigest() for name in ARTIFACTS},
         "people_ids": sorted(names),
         "layout": positions,
     }

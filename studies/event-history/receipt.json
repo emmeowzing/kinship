@@ -43,7 +43,7 @@
     "pkg/kinship/src/kinship/cli/commands/events.py": "6484d23a5f674fe54fc5e07e3f358661ffc331a64dbd42c26f8619f54e42a452",
     "pkg/kinship/src/kinship/cli/research.py": "1fcf313e603ec9be4b1c9c3664a62923964dedf010fb7117be64d8c264c64c2a",
     "pkg/kinship/src/kinship/analysis/travel.py": "b99e975df5f1708e9485f650784061911c2e69e359bfd33a2ef02e5918627e12",
-    "pkg/kinship/src/kinship/presentation/plots/history.py": "f2c762d01e4c865a3107253af3d1a2043bc49eec6fa4800defcb8ba567c32fb1",
+    "pkg/kinship/src/kinship/presentation/plots/history.py": "9a969a1fb9100223b8074e6bc580f16cc9c8e3ea87d31321b58ac0ed88babe77",
     "pkg/kinship/src/kinship/presentation/labels.py": "c70ee8f5dfc3e7ed5f52502b075d0efbf7f8008427ef00e610247d6335ba779c"
   },
   "artifacts": {
