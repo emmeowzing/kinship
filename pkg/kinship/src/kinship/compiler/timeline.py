@@ -155,7 +155,9 @@ def unique_life_events(records: tuple[LifeEvent, ...]) -> tuple[LifeEvent, ...]:
         if record.context_for or relationship_only(record):
             continue
         key = record_key(record)
-        candidates = [known for known, rows in result.items() if all(record_key(row) == key or _nearby_duplicate(row, record) for row in rows)]
+        candidates = [
+            known for known, rows in result.items() if all(record_key(row) == key or _nearby_duplicate(row, record) for row in rows)
+        ]
         target = candidates[0] if key not in result and len(candidates) == 1 else key
         result.setdefault(target, []).append(record)
     return tuple(_stable_union(rows[0], rows[1:]) for rows in result.values())
@@ -255,7 +257,8 @@ def compile_timeline(events: list[HistoryEvent], reviewed: tuple[ReviewedSummary
         matches = [
             key
             for key in people_keys[summary.person.id]
-            if key in groups and groups[key][0].id.startswith("timeline:")
+            if key in groups
+            and groups[key][0].id.startswith("timeline:")
             and {row.record.date[:4] for row in groups[key]} == {summary.record.date}
             and all(
                 _exact_day(row.record) is not None and row.record.status == "recorded" and _vital_kind(row.record) == kind
@@ -291,13 +294,13 @@ def compile_timeline(events: list[HistoryEvent], reviewed: tuple[ReviewedSummary
         if len(summaries) == len(details) == 1 and summaries[0] != details[0]:
             groups[details[0]].extend(groups.pop(summaries[0]))
     for event in events:
-        target = event.record.context_for
-        if not target:
+        context_date = event.record.context_for
+        if not context_date:
             continue
         context_groups = [
             rows
             for (person_id, _), rows in groups.items()
-            if person_id == event.person.id and any(row.id.startswith("timeline:") and row.record.date == target for row in rows)
+            if person_id == event.person.id and any(row.id.startswith("timeline:") and row.record.date == context_date for row in rows)
         ]
         if len(context_groups) != 1:
             raise ValueError(f"Source-only note {event.id} must identify one dated event.")
