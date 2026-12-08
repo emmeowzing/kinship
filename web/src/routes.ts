@@ -7,8 +7,15 @@ import type { TimelineCategory } from './timelineCategories.ts';
 
 export const DEFAULT_TREE_HREF = '#view=tree&person=tree-proband&scope=all';
 
-export type DetailTab = 'overview' | 'family' | 'timeline' | 'sources';
-export type ViewName = 'tree' | 'library' | 'timeline';
+export const detailTabs = ['overview', 'family', 'timeline', 'sources'] as const;
+export const treeScopes = ['all', 'nearby', 'ancestors'] as const satisfies readonly Scope[];
+export const viewNames = ['tree', 'library', 'timeline'] as const;
+export type DetailTab = typeof detailTabs[number];
+export type ViewName = typeof viewNames[number];
+
+function isOneOf<T extends string>(options: readonly T[], value: string | null): value is T {
+  return value !== null && options.some(option => option === value);
+}
 export type Route = {
   view: ViewName; person: string; doc: string; anchor: string; tab: DetailTab;
   scope: Scope; branch: string; depth: number; labels: boolean; details: boolean;
@@ -23,7 +30,8 @@ export type Route = {
 export function readRoute(hash: string, defaultDetails = false): Route {
   const params = new URLSearchParams(hash.replace(/^#/, ''));
   const doc = params.get('doc') ?? '';
-  const view = params.get('view');
+  const requestedView = params.get('view');
+  const view = isOneOf(viewNames, requestedView) ? requestedView : null;
   const tab = params.get('tab');
   const scope = params.get('scope');
   const depth = Number(params.get('depth') ?? 1);
@@ -35,8 +43,8 @@ export function readRoute(hash: string, defaultDetails = false): Route {
   return {
     view: view === 'timeline' ? 'timeline' : view === 'library' || (doc && view !== 'tree') ? 'library' : 'tree',
     person: params.get('person') || 'tree-proband', doc, anchor: params.get('anchor') ?? '',
-    tab: tab === 'family' || tab === 'timeline' || tab === 'sources' ? tab : 'overview',
-    scope: scope === 'nearby' || scope === 'ancestors' ? scope : scope === 'all' || !params.has('person') ? 'all' : 'nearby', branch: params.get('branch') ?? '',
+    tab: isOneOf(detailTabs, tab) ? tab : 'overview',
+    scope: isOneOf(treeScopes, scope) ? scope : !params.has('person') ? 'all' : 'nearby', branch: params.get('branch') ?? '',
     depth: Number.isInteger(depth) && depth >= 1 && depth <= 3 ? depth : 1,
     labels: params.get('labels') !== '0',
     details: params.has('details') ? params.get('details') !== '0' : (!isDefaultTree && params.has('person')) || defaultDetails,

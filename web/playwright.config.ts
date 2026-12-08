@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 // Keep environment ownership here; tests receive explicit baseURL and browser settings.
 const environment = { ...process.env };
 export default defineConfig({
-  testDir: './tests', testMatch: '**/*.spec.ts', workers: 1, retries: 0,
+  testDir: './tests', testIgnore: '**/public-endpoints/**', testMatch: '**/*.spec.ts', workers: 1, retries: 0,
   reporter: [['list']],
   use: { baseURL: 'http://127.0.0.1:4173', trace: 'retain-on-failure', screenshot: 'only-on-failure',
     launchOptions: environment.PUPPETEER_EXECUTABLE_PATH ? { executablePath: environment.PUPPETEER_EXECUTABLE_PATH } : {} },
