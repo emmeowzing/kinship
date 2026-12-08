@@ -922,3 +922,33 @@ def test_birth_gate_preserves_scope_and_requires_each_search_class(questionnaire
         record_responses(questionnaire, (evolve(protected, coverage=full_coverage),), "researcher")
     seed_retained(questionnaire)
     assert load_state(questionnaire).latest[("child", birth.id)].response.status == "scope-limited"
+
+
+def test_birth_gate_criteria_revision_keeps_exact_unchanged_scope_only(questionnaire: Path) -> None:
+    """Preserve a reviewed non-research decision, not an obsolete historical answer."""
+    birth = Question("vital.baptism", "vital", "Was a baptism found?", "Check the old register.")
+    profiles = questionnaire / "research/people.json"
+    rows = json.loads(profiles.read_text())
+    child = next(row for row in rows if row["person_id"] == "child")
+    child.update(search_allowed=False, reason="Name-only.")
+    write_json(profiles, rows)
+    put_questions(questionnaire, (birth,))
+    seed_retained(questionnaire)
+    old = load_state(questionnaire)
+    protected_key = ("child", birth.id)
+    eligible_key = ("parent-a", birth.id)
+    assert old.latest[protected_key].response.status == "scope-limited"
+    assert protected_key in old.current
+    put_questions(questionnaire, (evolve(birth, criteria="Expanded original source classes."),))
+    revised = load_state(questionnaire)
+    assert protected_key in revised.current
+    assert protected_key not in revised.unresolved()
+    assert revised.latest[protected_key] == old.latest[protected_key]
+    assert eligible_key not in revised.current
+    assert eligible_key in revised.unresolved()
+    write_json(questionnaire / "research/work.json", [{"id": "ancillary", "person_id": "child", "role": "Fixture role"}])
+    assert load_state(questionnaire).context.people["child"].digest != revised.context.people["child"].digest
+    assert protected_key in load_state(questionnaire).current
+    child["reason"] = "Changed privacy basis."
+    write_json(profiles, rows)
+    assert protected_key not in load_state(questionnaire).current

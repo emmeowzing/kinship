@@ -15,6 +15,7 @@ from kinship.storage.serialization import CONVERTER
 from kinship_questions.domain.models import RESOLVED, Progress, Question, Record
 from kinship_questions.exceptions import QuestionError
 from kinship_questions.storage.journal import read_journal
+from kinship_questions.workflow.birth import BIRTH_QUESTION
 from kinship_questions.workflow.context import Context, digest, evidence_digest, load_context
 from kinship_questions.workflow.followups import FOLLOWUP_PREFIX, profile_followup, profile_followups
 
@@ -142,6 +143,7 @@ def load_state(root: Path) -> State:
             if question_id in owners and owners[question_id] != person_id:
                 raise QuestionError("Previously asked questions cannot be reassigned to another person")
             owners[question_id] = person_id
+    historical_definitions: set[str] = set()
     for identity, question_id in {(row.response.question_digest, row.response.question_id) for row in history}:
         snapshot = context.root / "research/questions/definitions" / f"{identity}.json"
         if len(identity) != 64 or any(character not in "0123456789abcdef" for character in identity) or not snapshot.is_file():
@@ -149,6 +151,8 @@ def load_state(root: Path) -> State:
         definition = Codec(Question).read(snapshot)
         if definition.id != question_id or digest(CONVERTER.unstructure(definition)) != identity:
             raise QuestionError("A retained question definition does not match its recorded digest")
+        if question_id == BIRTH_QUESTION and definition.scope == "historical":
+            historical_definitions.add(identity)
         if question_id.startswith(FOLLOWUP_PREFIX):
             expected = profile_followup(owners[question_id], definition.prompt)
             if expected.id != question_id or definition.scope != "historical":
@@ -177,8 +181,22 @@ def load_state(root: Path) -> State:
             continue
         response = record.response
         question = by_id[question_id]
-        if response.context_digest != context.people[person_id].digest or response.question_digest != digest(
-            CONVERTER.unstructure(question)
+        person = context.people[person_id]
+        # Only a current, unchanged privacy disposition survives the expanded birth-search criteria.
+        # It certifies no research, and changed scope, profile evidence or permission still reopens it.
+        unchanged_birth_scope = (
+            question_id == BIRTH_QUESTION
+            and question.scope == "historical"
+            and response.status == "scope-limited"
+            and record.actor == "kinship-questions:retained-import"
+            and len(response.evidence) == 1
+            and response.evidence[0].reference.startswith("research/people.json#/")
+            and not person.profile.search_allowed
+            and response.rationale == person.profile.reason
+            and response.question_digest in historical_definitions
+        )
+        if not unchanged_birth_scope and (
+            response.context_digest != person.digest or response.question_digest != digest(CONVERTER.unstructure(question))
         ):
             continue
         validate_response(response, context, question, current=False)
