@@ -1,0 +1,33 @@
+.relationship-swatch,
+.map-legend .relationship-swatch {
+  display: inline-block;
+  width: 16px;
+  height: 0;
+  border-top: 2px solid currentColor;
+  border-radius: 0;
+  flex: none;
+}
+.relationship-swatch.provisional { border-top-style: dotted; }
+.tree-relationship-card {
+  position: absolute;
+  z-index: 4;
+  width: min(280px, calc(100% - 16px));
+  max-height: min(320px, calc(100% - 16px));
+  box-sizing: border-box;
+  padding: 12px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 4px 18px var(--lv-shadow);
+  font-size: 0.82rem;
+  overflow: auto;
+}
+.tree-relationship-card strong { display: block; overflow-wrap: anywhere; padding-right: 18px; }
+.tree-relationship-card p { margin: 6px 0; }
+.tree-relationship-card small { display: block; color: var(--muted); margin-top: 8px; }
+.close-relationship-card { position: absolute; right: 8px; top: 8px; padding: 5px; }
+.relationship-eyebrow { display: flex; align-items: center; gap: 7px; margin: 0 18px 5px 0; font-weight: 700; }
+.relationship-picker { display: grid; gap: 4px; margin-top: 8px; }
+.relationship-picker select { min-width: 0; width: 100%; font: inherit; }
+.relationship-more { color: var(--lv-primary); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; padding: 3px 0; }
+.relationship-evidence .source-chips { margin-block: 7px; }

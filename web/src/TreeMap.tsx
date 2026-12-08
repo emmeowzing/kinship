@@ -1,12 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Data, Layout, PlotlyHTMLElement, PlotMouseEvent } from 'plotly.js';
 import Plotly from 'plotly.js-basic-dist-min';
-import { Crosshair, Expand, Minus, Plus } from 'lucide-react';
+import { Crosshair, Expand, Minus, Network, Plus } from 'lucide-react';
 import { lifeLabel, plotText } from './model';
 import { branchColor, plotColors } from './theme';
 import type { selectView } from './model';
 import { labelLines, readableLabels } from './labels';
 import { treeGeometry } from './treeGeometry';
+import type { PlotPoint } from './treeGeometry';
+import { TreeRelationshipCard } from './TreeRelationshipCard';
+import { isProvisional, nearbyRelationships, relationshipStyle, relationshipStyles } from './treeRelationships';
 
 type View = ReturnType<typeof selectView>;
 type Highlight = { people: ReadonlySet<string>; edges: ReadonlySet<string> };
@@ -16,6 +19,8 @@ type PlotAxis = { _offset: number; d2p: (value: number) => number };
 type Chart = PlotlyHTMLElement & { removeAllListeners: (name: string) => void };
 type TouchChart = HTMLDivElement & { _fullLayout?: { xaxis: PlotAxis; yaxis: PlotAxis };
   data?: { customdata?: unknown; x?: unknown; y?: unknown }[] };
+type Card = { ids: string[]; x: number; y: number; pinned: boolean; browsing?: boolean };
+const cardDelay = 850;
 const config = { responsive: true, scrollZoom: true, displayModeBar: false, displaylogo: false, doubleClick: 'reset' as const };
 
 /** Own Plotly's imperative lifecycle and retain camera state across detail-only selections. */
@@ -30,26 +35,59 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
   const people = useMemo(() => view.people.filter(row => !unplaced.has(row.person.id)), [view, unplaced]);
   const unplacedSelection = unplaced.has(selected);
   const { paths, points } = useMemo(() => treeGeometry(people, view.households, view.edges), [people, view]);
+  const names = useMemo(() => new Map(people.map(row => [row.person.id, row.person.name])), [people]);
+  const entries = useMemo(() => new Map(view.edges.filter(edge => paths.has(edge.id)).map(edge =>
+    [edge.id, { edge, from: names.get(edge.a) ?? 'Household connector',
+      to: names.get(edge.b) ?? 'Household connector' }])), [view.edges, paths, names]);
+  const geometry = useRef({ paths, entries, highlight });
+  const [card, setCard] = useState<Card | null>(null);
+  const cardState = useRef<Card | null>(null);
+  const dismiss = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const browserButton = useRef<HTMLButtonElement>(null);
+  const holdCard = useCallback(() => { clearTimeout(dismiss.current); dismiss.current = undefined; }, []);
+  const showCard = useCallback((next: Card | null) => {
+    holdCard();
+    cardState.current = next;
+    setCard(next);
+  }, [holdCard]);
+  const leaveCard = useCallback(() => {
+    if (!cardState.current || cardState.current.pinned || dismiss.current) return;
+    dismiss.current = setTimeout(() => showCard(null), cardDelay);
+  }, [showCard]);
+  const closeCard = () => {
+    const browsing = cardState.current?.browsing;
+    showCard(null);
+    if (browsing) browserButton.current?.focus();
+  };
+  const chooseRelationship = (id: string) => {
+    const next = cardState.current;
+    if (!next) return;
+    showCard({ ...next, pinned: true, ids: [id, ...next.ids.filter(candidate => candidate !== id)] });
+  };
+  useEffect(() => { geometry.current = { paths, entries, highlight }; }, [paths, entries, highlight]);
+
   const data = useMemo((): Data[] => {
     const traces: Data[] = [];
-    const styles = [
-      { name: 'Recorded links', color: plotColors.recorded, dash: 'solid' as const, test: (kind: string, status: string) => kind !== 'membership' && !['unresolved', 'family-reported'].includes(status) },
-      { name: 'Provisional or family reported', color: plotColors.provisional, dash: 'dot' as const, test: (_kind: string, status: string) => ['unresolved', 'family-reported'].includes(status) },
-      { name: 'Household membership', color: plotColors.household, dash: 'solid' as const, test: (kind: string) => kind === 'membership' },
-    ];
-    for (const style of styles) {
-      for (const dimmed of highlight ? [true, false] : [false]) {
-        const x: (number | null)[] = [], y: (number | null)[] = [];
-        for (const edge of view.edges.filter(edge => style.test(edge.kind, edge.status)
-          && (!highlight || dimmed === !highlight.edges.has(edge.id)))) {
-          const path = paths.get(edge.id);
-          if (!path) continue;
-          x.push(...path.map(point => point.x), null);
-          y.push(...path.map(point => point.y), null);
+    // Draw dimmed edges behind highlighted ones and lay direct partner claims over
+    // incidental household lines. Dots encode evidence; hue encodes relationship type.
+    for (const dimmed of highlight ? [true, false] : [false]) {
+      for (const [kind, style] of Object.entries(relationshipStyles)) {
+        for (const provisional of [false, true]) {
+          const x: (number | null)[] = [], y: (number | null)[] = [];
+          for (const edge of view.edges) {
+            if (relationshipStyle(edge) !== kind || isProvisional(edge) !== provisional
+              || (highlight && dimmed === highlight.edges.has(edge.id))) continue;
+            const path = paths.get(edge.id);
+            if (!path) continue;
+            x.push(...path.map(point => point.x), null);
+            y.push(...path.map(point => point.y), null);
+          }
+          if (!x.length) continue;
+          traces.push({ type: 'scatter', mode: 'lines', x, y, line: {
+            color: dimmed ? '#cec7d1' : style.color, width: highlight && !dimmed ? 2.4 : 1.4,
+            dash: provisional ? 'dot' : 'solid',
+          }, hoverinfo: 'skip', name: style.label });
         }
-        traces.push({ type: 'scatter', mode: 'lines', x, y, line: {
-          color: dimmed ? '#cec7d1' : style.color, width: highlight && !dimmed ? 2.4 : 1.4, dash: style.dash,
-        }, hoverinfo: 'skip', name: style.name });
       }
     }
     traces.push({ type: 'scatter', mode: 'markers', x: view.households.map(row => row.position.x),
@@ -118,6 +156,7 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
         const id = event.points[0]?.customdata;
         if (typeof id === 'string') {
           clearTimeout(pendingPointer.current);
+          showCard(null);
           onSelect(id);
         }
       });
@@ -125,7 +164,7 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
       updateLabels();
     }).catch(() => setFailure('The map could not be drawn. You can still browse people and records from the sidebar.'));
     return () => { cancelled = true; };
-  }, [data, layout, onSelect, people, labels, selected]);
+  }, [data, layout, onSelect, people, labels, selected, showCard]);
 
   useEffect(() => {
     const div = element.current;
@@ -150,31 +189,66 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
       down = event.isPrimary && event.button === 0 && withinPlot(event)
         ? { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false } : null;
     };
+    const hit = (event: PointerEvent) => {
+      const chart = div as TouchChart;
+      const trace = chart.data?.find(series => Array.isArray(series.customdata));
+      const axes = chart._fullLayout;
+      if (!axes) return {};
+      const box = div.getBoundingClientRect();
+      const cursor = { x: event.clientX - box.left, y: event.clientY - box.top };
+      const project = (p: PlotPoint) => ({
+        x: axes.xaxis._offset + axes.xaxis.d2p(p.x), y: axes.yaxis._offset + axes.yaxis.d2p(p.y),
+      });
+      let selectedId: string | undefined, nearest = event.pointerType === 'touch' ? 15 : 9;
+      if (trace && Array.isArray(trace.x) && Array.isArray(trace.y) && Array.isArray(trace.customdata)) {
+        for (let i = 0; i < trace.customdata.length; i++) {
+          const { x, y } = project({ x: Number(trace.x[i]), y: Number(trace.y[i]) });
+          const distance = Math.hypot(x - cursor.x, y - cursor.y), id = trace.customdata[i];
+          if (typeof id === 'string' && distance < nearest) { nearest = distance; selectedId = id; }
+        }
+      }
+      if (selectedId) return { selectedId };
+      const { paths, entries, highlight } = geometry.current;
+      const projected = new Map([...paths].map(([id, path]) => [id, path.map(project)]));
+      const hits = nearbyRelationships(cursor, projected, event.pointerType === 'touch' ? 12 : 5);
+      const rank = Object.keys(relationshipStyles);
+      const priority = (id: string) => {
+        const edge = entries.get(id)?.edge;
+        return (highlight?.edges.has(id) ? 8 : 0) + (edge ? rank.indexOf(relationshipStyle(edge)) : 0);
+      };
+      hits.sort((a, b) => Math.round(a.distance) - Math.round(b.distance) || priority(b.id) - priority(a.id));
+      return { cursor, ids: hits.map(candidate => candidate.id) };
+    };
     const track = (event: PointerEvent) => {
       if (down?.id === event.pointerId && Math.hypot(event.clientX - down.x, event.clientY - down.y) > 6) down.moved = true;
     };
+    let frame = 0;
+    const preview = (event: PointerEvent) => {
+      if (event.pointerType === 'touch' || down || cardState.current?.pinned) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (down || cardState.current?.pinned) return;
+        const { cursor, ids } = withinPlot(event) ? hit(event) : {};
+        if (!cursor || !ids?.length) { leaveCard(); return; }
+        holdCard();
+        if (cardState.current?.ids[0] === ids[0]) return;
+        showCard({ ids, x: cursor.x, y: cursor.y, pinned: false });
+      });
+    };
+    const stopPreview = () => { cancelAnimationFrame(frame); leaveCard(); };
     const finish = (event: PointerEvent) => {
       if (down?.id !== event.pointerId) return;
       track(event);
       if (!down.moved && withinPlot(event)) {
-        // Plotly can omit a point click after a redraw or on touch.
-        const chart = div as TouchChart;
-        const trace = chart.data?.find(series => Array.isArray(series.customdata));
-        const axes = chart._fullLayout;
-        let selectedId: string | undefined;
-        if (axes && trace && 'x' in trace && 'y' in trace && Array.isArray(trace.x)
-          && Array.isArray(trace.y) && Array.isArray(trace.customdata)) {
-          const box = div.getBoundingClientRect();
-          let nearest = event.pointerType === 'touch' ? 15 : 9;
-          for (let i = 0; i < trace.customdata.length; i++) {
-            const px = box.left + axes.xaxis._offset + axes.xaxis.d2p(Number(trace.x[i]));
-            const py = box.top + axes.yaxis._offset + axes.yaxis.d2p(Number(trace.y[i]));
-            const distance = Math.hypot(px - event.clientX, py - event.clientY);
-            const id = trace.customdata[i];
-            if (typeof id === 'string' && distance < nearest) { nearest = distance; selectedId = id; }
+        const { selectedId, cursor, ids } = hit(event);
+        const applyPointer = () => {
+          if (!selectedId && cursor && ids?.length) {
+            showCard({ ids, x: cursor.x, y: cursor.y, pinned: true });
+          } else {
+            showCard(null);
+            if (selectedId) select.current(selectedId); else clear.current();
           }
-        }
-        const applyPointer = () => { if (selectedId) select.current(selectedId); else clear.current(); };
+        };
         if (event.pointerType === 'touch') {
           touchHandledAt.current = performance.now();
           applyPointer();
@@ -186,17 +260,23 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
     };
     const cancel = () => { down = null; };
     div.addEventListener('pointerdown', start, true);
+    div.addEventListener('pointermove', preview);
+    div.addEventListener('pointerleave', stopPreview);
     window.addEventListener('pointermove', track, true);
     window.addEventListener('pointerup', finish, true);
     window.addEventListener('pointercancel', cancel, true);
     return () => {
       clearTimeout(pendingPointer.current);
+      holdCard();
+      cancelAnimationFrame(frame);
+      div.removeEventListener('pointermove', preview);
+      div.removeEventListener('pointerleave', stopPreview);
       div.removeEventListener('pointerdown', start, true);
       window.removeEventListener('pointermove', track, true);
       window.removeEventListener('pointerup', finish, true);
       window.removeEventListener('pointercancel', cancel, true);
     };
-  }, []);
+  }, [holdCard, leaveCard, showCard]);
 
   // A search or an explicit focus request recenters without relying on URL reloads.
   useEffect(() => {
@@ -229,9 +309,13 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
     void Plotly.relayout(chart, next);
   };
 
+  const selectedEntry = card?.ids[0] ? entries.get(card.ids[0]) : undefined;
+  const cardEntries = card?.browsing
+    ? [...(selectedEntry ? [selectedEntry] : []), ...[...entries.values()].filter(entry => entry !== selectedEntry)]
+    : (card?.ids.flatMap(id => entries.has(id) ? [entries.get(id)!] : []) ?? []);
   return <div className="map-frame">
-    <div ref={element} className="tree-plot" data-testid="tree-map" role="img" tabIndex={0} onKeyDown={event => { if (event.key === 'Escape') onClear(); }}
-      aria-label={`Family tree showing ${people.length} people. ${highlight ? 'Selected ancestral line highlighted. ' : ''}Use the people list to navigate with a keyboard.`} />
+    <div ref={element} className="tree-plot" data-testid="tree-map" role="img" tabIndex={0} onKeyDown={event => { if (event.key === 'Escape') { if (cardState.current) closeCard(); else onClear(); } }}
+      aria-label={`Family tree showing ${people.length} people. ${highlight ? 'Selected ancestral line highlighted. ' : ''}Use the people list or Browse relationships to navigate with a keyboard.`} />
     {failure && <p role="alert" className="map-error">{failure}</p>}
     {!people.length && !unplacedSelection && <div className="map-empty">No people in this view. Choose another branch or search the full archive.</div>}
     <div className="camera-controls" aria-label="Map controls">
@@ -240,8 +324,18 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
       <span />
       <button onClick={() => camera('fit')} aria-label="Fit tree" title="Fit this tree"><Expand size={18} /></button>
       <button onClick={() => camera('focus')} disabled={!points.has(selected)} aria-label="Center selected person" title="Center selected person"><Crosshair size={19} /></button>
+      <button ref={browserButton} aria-label="Browse relationships" title="Browse relationships" disabled={!entries.size}
+        aria-expanded={Boolean(card?.browsing)} onClick={() => {
+          if (card?.browsing) closeCard();
+          else showCard({ ids: [], x: 8, y: 40, pinned: true, browsing: true });
+        }}><Network size={17} /></button>
     </div>
-    <div className="map-tip">{highlight ? 'Direct ancestors in color · Select blank space to clear' : 'Drag to explore · Scroll or pinch to zoom · Select a person'}</div>
+    {card && (cardEntries.length > 0 || card.browsing) && <TreeRelationshipCard entries={cardEntries}
+      key={card.browsing ? 'browse' : cardEntries[0]?.edge.id} selectedId={card.ids[0]}
+      pinned={card.pinned} browsing={Boolean(card.browsing)}
+      left={card.x + 10} top={card.y + 10}
+      onChoose={chooseRelationship} onHold={holdCard} onLeave={leaveCard} onClose={closeCard} />}
+    <div className="map-tip">{highlight ? 'Direct ancestors in color · Select blank space to clear' : 'Drag to explore · Scroll or pinch to zoom · Select a person or line'}</div>
     <div className="map-count">{view.people.length} people <span>/ {paths.size} source links</span>{view.people.length !== people.length && <span> / {view.people.length - people.length} unplaced</span>}</div>
   </div>;
 }

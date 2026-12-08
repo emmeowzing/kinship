@@ -7,7 +7,8 @@ test('timeline trays dismiss, reopen and resize without altering the view link',
   const details = page.getByRole('complementary', { name: 'Timeline details', exact: true });
   await expect(page.getByRole('button', { name: 'Years', exact: true })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Open the full-size linear calendar study', exact: true })).toHaveCount(0);
-  if (mobile) await page.getByRole('button', { name: 'Open timeline index' }).click();
+  await expect(page.locator('.timeline-tools')).toHaveCount(0);
+  if (mobile) await page.getByRole('button', { name: 'Open timeline index' }).tap();
   await expect(index).toBeVisible();
   const separator = page.getByRole('separator', { name: 'Resize timeline index' });
   const original = Number(await separator.getAttribute('aria-valuenow'));
@@ -22,12 +23,11 @@ test('timeline trays dismiss, reopen and resize without altering the view link',
     await page.mouse.move(box.x + box.width / 2 + 48, box.y + box.height / 2, { steps: 5 });
     await page.mouse.up();
     await expect(separator).toHaveAttribute('aria-valuenow', String(original + 64));
-    await index.hover();
   }
-  await index.getByRole('button', { name: 'Dismiss timeline index' }).click();
+  await separator.click();
   await expect(index).toBeHidden();
   await expect(page.getByRole('button', { name: 'Open timeline index' })).toBeFocused();
-  if (mobile) await page.getByRole('button', { name: 'Open timeline details' }).click();
+  if (mobile) await page.getByRole('button', { name: 'Open timeline details' }).tap();
   await expect(details).toBeVisible();
   const right = page.getByRole('separator', { name: 'Resize timeline details' });
   const rightWidth = Number(await right.getAttribute('aria-valuenow'));
@@ -36,7 +36,9 @@ test('timeline trays dismiss, reopen and resize without altering the view link',
   await expect(right).toHaveAttribute('aria-valuenow', String(rightWidth + 16));
   await page.keyboard.press('Escape');
   await expect(details).toBeHidden();
-  await page.getByRole('button', { name: 'Open timeline details' }).click();
+  const closedRight = page.getByRole('button', { name: 'Open timeline details' });
+  if (mobile) await closedRight.press('Enter');
+  else await closedRight.hover();
   await expect(details.getByRole('combobox', { name: 'Timeline family branch' })).toBeVisible();
   await expect(page).toHaveURL(/#view=timeline&person=tree-proband&scope=all$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
