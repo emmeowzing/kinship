@@ -5,6 +5,7 @@ import { indexArchive, lifeLabel, personEdges, plotText, resolveLink, searchPeop
 import type { WebArchive } from '../src/archive.generated';
 import { readableLabels } from '../src/labels.ts';
 import { treeGeometry, unplacedResearchLeads } from '../src/treeGeometry.ts';
+import { isProvisional, nearbyRelationships, relationshipLabel, relationshipStyle } from '../src/treeRelationships.ts';
 import { sourceHref, sourceParts } from '../src/sourceReferences.ts';
 import { DEFAULT_TREE_HREF, readRoute, routeHref } from '../src/routes.ts';
 import { filterLifeDates, lifespanWindow, sortDirectory } from '../src/directory.ts';
@@ -277,4 +278,19 @@ test('tree routes same-generation links around intervening people and keeps adja
   assert.ok(arc.slice(1, -1).every(point => point.y > points.get(spouse.a)!.y));
   const adjacent = view.edges.find(edge => edge.kind === 'spouse' && edge.a === 'leonard' && edge.b === 'elizabeth-dayworker')!;
   assert.equal(paths.get(adjacent.id)?.length, 2);
+});
+
+test('relationship colors do not turn household membership or research into kinship, and curves are hittable', () => {
+  const marriage = archive.edges.find(edge => edge.kind === 'spouse')!;
+  const membership = archive.edges.find(edge => edge.kind === 'membership')!;
+  const guess = archive.edges.find(edge => edge.kind === 'possible-same-person')!;
+  assert.equal(relationshipStyle(marriage), 'partners');
+  assert.equal(relationshipStyle(membership), 'household');
+  assert.equal(relationshipLabel(membership), 'Household membership');
+  assert.equal(relationshipStyle(guess), 'context');
+  assert.ok(isProvisional(guess));
+  const curve = [{ x: 0, y: 0 }, { x: 25, y: 25 }, { x: 50, y: 0 }];
+  const hits = new Map([['curve', curve], ['parallel', curve], ['base', [curve[0], curve[2]]]]);
+  assert.deepEqual(nearbyRelationships({ x: 15, y: 15 }, hits, 1).map(hit => hit.id), ['curve', 'parallel']);
+  assert.deepEqual(nearbyRelationships({ x: 25, y: 0 }, hits, 1).map(hit => hit.id), ['base']);
 });

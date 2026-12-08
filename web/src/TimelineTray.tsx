@@ -1,33 +1,60 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import type { Ref } from 'react';
 
 type Props = {
   side: 'left' | 'right'; controls: string; width: number; min: number; max: number;
-  onWidth: (width: number) => void; label: string;
+  onWidth: (width: number) => void; label: string; open: boolean; handleRef: Ref<HTMLDivElement>;
+  onOpen: () => void; onToggle: () => void;
 };
 
-/** Resize from a pointer or adjust the dividing line in keyboard-sized steps. */
-export function TimelineTrayHandle({ side, controls, width, min, max, onWidth, label }: Props) {
-  const drag = useRef<{ id: number; x: number; width: number } | null>(null);
+/** The divider itself opens a collapsed tray and resizes or closes the open tray. */
+export function TimelineTrayHandle({ side, controls, width, min, max, onWidth, label, open, handleRef, onOpen, onToggle }: Props) {
+  const drag = useRef<{ id: number; x: number; width: number; moved: boolean } | null>(null);
+  const revealTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const direction = side === 'left' ? 1 : -1;
   const resize = (value: number) => onWidth(Math.round(Math.max(min, Math.min(max, value))));
-  return <div className={`timeline-tray-handle ${side}`} role="separator" tabIndex={0} aria-label={label}
-    aria-controls={controls} aria-orientation="vertical" aria-valuemin={min} aria-valuemax={max}
-    aria-valuenow={width} aria-valuetext={`${width} pixels`}
+  const cancelReveal = () => clearTimeout(revealTimer.current);
+  useEffect(() => () => clearTimeout(revealTimer.current), []);
+  return <div ref={handleRef} className={`timeline-tray-handle ${side}`} role={open ? 'separator' : 'button'}
+    tabIndex={0} aria-label={open ? `Resize ${label}` : `Open ${label}`}
+    aria-controls={controls} aria-expanded={open ? undefined : false} aria-orientation={open ? 'vertical' : undefined}
+    aria-valuemin={open ? min : undefined} aria-valuemax={open ? max : undefined}
+    aria-valuenow={open ? width : undefined} aria-valuetext={open ? `${width} pixels` : undefined}
+    title={open ? `Drag to resize or click to collapse ${label}` : `Open ${label}`}
     onKeyDown={event => {
+      if (event.key === 'Enter' || event.key === ' ' || (event.key === 'Escape' && open)) {
+        event.preventDefault();
+        cancelReveal();
+        onToggle();
+        return;
+      }
+      if (!open) return;
       const offset = event.key === 'ArrowRight' ? 16 : event.key === 'ArrowLeft' ? -16 : 0;
       if (!offset && event.key !== 'Home' && event.key !== 'End') return;
       event.preventDefault();
       resize(event.key === 'Home' ? min : event.key === 'End' ? max : width + direction * offset);
     }}
+    onPointerEnter={event => {
+      if (!open && event.pointerType === 'mouse') revealTimer.current = setTimeout(onOpen, 250);
+    }}
+    onPointerLeave={cancelReveal}
     onPointerDown={event => {
       if (!event.isPrimary || event.button !== 0) return;
-      drag.current = { id: event.pointerId, x: event.clientX, width };
+      cancelReveal();
+      drag.current = { id: event.pointerId, x: event.clientX, width, moved: false };
       event.currentTarget.setPointerCapture(event.pointerId);
     }}
     onPointerMove={event => {
       const start = drag.current;
-      if (start?.id === event.pointerId) resize(start.width + direction * (event.clientX - start.x));
+      if (start?.id !== event.pointerId || !open) return;
+      const delta = event.clientX - start.x;
+      start.moved ||= Math.abs(delta) > 4;
+      if (start.moved) resize(start.width + direction * delta);
     }}
+    onPointerUp={event => {
+      if (drag.current?.id === event.pointerId && !drag.current.moved) onToggle();
+    }}
+    onClick={event => { if (event.detail === 0) onToggle(); }}
     onLostPointerCapture={() => { drag.current = null; }}
   />;
 }
