@@ -138,6 +138,23 @@ def test_export_retains_every_identity_and_excludes_restricted_life_details(tmp_
     assert not any(event.id in {"lifespan:bonnie:death_year", "lifespan:bonnie:birth_year"} for event in bonnie)
     assert all(event.record.event != "Predeceased daughter Janet." for event in payload.history)
     assert all(event.record.event != "Predeceased his son James." for event in payload.history)
+    marguerite = next(row for row in payload.people if row.person.id == "marguerite")
+    relation_note = "Named as a sister who predeceased Bonnie."
+    assert all(event.event != relation_note for event in marguerite.events)
+    assert all(event.record.event != relation_note for event in payload.history)
+    assert any(event.date == "1950" and event.sources == ["S12"] for event in marguerite.events)
+    assert any(source.id == "S09" for source in payload.sources)
+    janet = next(row for row in payload.people if row.person.id == "janet-barry")
+    obituary_context = "Her first husband Earl predeceased her; the obituary names their son Jim Doyle."
+    assert all(event.event != obituary_context for event in janet.events)
+    assert all(event.record.event != obituary_context for event in payload.history)
+    janet_death = next(event for event in payload.history if event.person_id == "janet-barry" and event.record.date == "2021-08-01")
+    context = next(reference for reference in janet_death.references if reference.record.event == obituary_context)
+    assert context.record.context_for == janet_death.record.date
+    assert context.record.date == "Before 2021"
+    assert context.record.sources == janet_death.record.sources == ["S38"]
+    earl_death = next(event for event in payload.history if event.person_id == "earl-james-doyle" and event.record.date == "1999-11-24")
+    assert earl_death.record.sources == ["S07"]
     for person_id in ("ivan-barry", "pauline-lewis"):
         row = next(row for row in payload.people if row.person.id == person_id)
         assert all(event.event != "Predeceased daughter Janet." for event in row.events)

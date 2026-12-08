@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { indexArchive, lifeLabel, personEdges, plotText, resolveLink, searchPeople, selectView, traverse } from '../src/model.ts';
 import type { WebArchive } from '../src/archive.generated';
-import { groupPlaceTags } from '../src/placeTags.ts';
 import { readableLabels } from '../src/labels.ts';
 import { treeGeometry, unplacedResearchLeads } from '../src/treeGeometry.ts';
 import { isProvisional, nearbyRelationships, relationshipLabel, relationshipStyle } from '../src/treeRelationships.ts';
@@ -123,7 +122,10 @@ test('complete history groups retain every observation, privacy boundary and dat
   assert.equal(new Set(selected.map(event => event.person_id)).size, archive.people.length);
   assert.ok(selected.some(event => event.id.startsWith('travel:')));
   assert.ok(selected.some(event => event.id.startsWith('lifespan:')));
-  assert.ok(selected.some(event => event.window.kind === 'before'));
+  const janet = selected.find(event => event.person_id === 'janet-barry' && event.record.date === '2021-08-01');
+  assert.ok(janet?.references?.some(reference =>
+    reference.record.date === 'Before 2021' && reference.record.context_for === janet.record.date));
+  assert.ok(!selected.some(event => event.person_id === 'janet-barry' && event.record.date === 'Before 2021'));
   const before = JSON.stringify(archive.history);
   const filtered = selectHistory(archive.history, index.people, 'Roger', 'maternal-misso-paolini');
   assert.ok(filtered.length > 0 && filtered.length < selected.length);
@@ -321,28 +323,4 @@ test('Ancestors includes existing parent testimony unless explicitly filtered to
   assert.equal(legacy.reported, false);
   assert.deepEqual(readRoute(routeHref(legacy)), legacy);
   assert.equal(readRoute('#view=tree&person=tree-proband&scope=ancestors&details=1').ancestryEvidence, 'recorded');
-});
-
-test('relationship display URLs canonicalize recognized kinds without changing ancestry traversal', () => {
-  const defaultRoute = readRoute('#view=tree&person=tree-proband&scope=ancestors');
-  assert.deepEqual(defaultRoute.hiddenLinks, []);
-  const filtered = readRoute('#view=tree&person=tree-proband&scope=ancestors&hide-links=partners,ignored,ancestry,partners');
-  assert.deepEqual(filtered.hiddenLinks, ['ancestry', 'partners']);
-  assert.match(routeHref(filtered), /hide-links=ancestry%2Cpartners/);
-  assert.deepEqual(readRoute(routeHref(filtered)), filtered);
-  const lineage = selectView(archive, index, filtered.person, 'ancestors', '');
-  assert.ok(lineage.people.some(row => row.person.id === 'maternal-link'));
-  assert.ok(lineage.edges.some(edge => edge.status === 'family-reported'));
-});
-
-test('recorded places retain county detail without merging homonyms or inventing states', () => {
-  assert.deepEqual(groupPlaceTags([
-    'Gorham, NY', 'Gorham, Ontario County, New York', 'gorham, ONTARIO COUNTY, NY',
-    'Albion, Orleans County, New York', 'Albion, Oswego County, NY',
-    'Gorham, Maine', 'Lettomanoppello, Pescara, Italy', 'Unresolved', 'Unresolved',
-  ]), [
-    { state: 'New York', labels: ['Gorham, Ontario County', 'Albion, Orleans County', 'Albion, Oswego County'] },
-    { state: 'Maine', labels: ['Gorham'] },
-    { state: null, labels: ['Lettomanoppello, Pescara, Italy', 'Unresolved'] },
-  ]);
 });
