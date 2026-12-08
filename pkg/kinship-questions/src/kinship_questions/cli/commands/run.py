@@ -61,12 +61,14 @@ def run_command(options: Options) -> int:
             return 0
         selected = tuple(key for key in unresolved if key[1].startswith(FOLLOWUP_PREFIX)) if options.follow_ups else unresolved
         if not selected:
-            emit({
-                "type": "incomplete",
-                "next": "other-research",
-                "progress": CONVERTER.unstructure(state.progress()),
-                "profile_follow_ups": CONVERTER.unstructure(state.progress(follow_ups_only=True)),
-            })
+            emit(
+                {
+                    "type": "incomplete",
+                    "next": "other-research",
+                    "progress": CONVERTER.unstructure(state.progress()),
+                    "profile_follow_ups": CONVERTER.unstructure(state.progress(follow_ups_only=True)),
+                }
+            )
             return 1
         key = selected[0]
         emit(question_view(state, key))
@@ -74,11 +76,13 @@ def run_command(options: Options) -> int:
         line = sys.stdin.readline()
         if not line:
             LOGGER.warning("Input ended before completion; all committed progress is retained")
-            emit({
-                "type": "incomplete",
-                "progress": CONVERTER.unstructure(state.progress()),
-                "profile_follow_ups": CONVERTER.unstructure(state.progress(follow_ups_only=True)),
-            })
+            emit(
+                {
+                    "type": "incomplete",
+                    "progress": CONVERTER.unstructure(state.progress()),
+                    "profile_follow_ups": CONVERTER.unstructure(state.progress(follow_ups_only=True)),
+                }
+            )
             return 1
         try:
             response = Codec(Response).decode(json.loads(line))

@@ -861,11 +861,14 @@ def test_focused_followup_run_remains_full_gate(questionnaire: Path, monkeypatch
     """
     from kinship_questions.workflow.followups import profile_followup
 
-    write_json(questionnaire / "research/people.json", [
-        {"person_id": "parent-a"},
-        {"person_id": "parent-b"},
-        {"person_id": "child", "next_steps": ["Read the ledger."]},
-    ])
+    write_json(
+        questionnaire / "research/people.json",
+        [
+            {"person_id": "parent-a"},
+            {"person_id": "parent-b"},
+            {"person_id": "child", "next_steps": ["Read the ledger."]},
+        ],
+    )
     gate = profile_followup("child", "Read the ledger.")
     monkeypatch.setattr(sys, "stdin", io.StringIO())
     assert main(["--root", str(questionnaire), "run", "--actor", "test", "--follow-ups"]) == 1
