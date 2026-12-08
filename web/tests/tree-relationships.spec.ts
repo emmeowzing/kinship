@@ -76,16 +76,14 @@ test('keyboard can browse and inspect a provisional relationship without hoverin
 test('Ancestors has no floating People button and keeps a keyboard-accessible left tray control', async ({ page, isMobile }) => {
   await page.goto('/#view=tree&person=tree-proband&scope=ancestors');
   await expect(page.locator('.view-heading').getByRole('button', { name: 'People', exact: true })).toHaveCount(0);
-  const trayControl = page.locator('.map-toolbar').getByRole('button', { name: 'People', exact: true });
-  await expect(trayControl).toBeVisible();
-  await expect(trayControl).toHaveText('');
-  await expect(trayControl).toHaveAttribute('aria-controls', 'directory-tray');
-  await expect(trayControl).toHaveAttribute('aria-expanded', isMobile ? 'false' : 'true');
-  if (!isMobile) await trayControl.press('Enter');
-  await expect(trayControl).toHaveAttribute('aria-expanded', 'false');
-  await trayControl.press('Enter');
+  await expect(page.locator('.map-toolbar').getByRole('button', { name: 'People', exact: true })).toHaveCount(0);
+  if (!isMobile) await page.getByRole('separator', { name: 'Resize people directory' }).press('Enter');
+  const closed = page.getByRole('button', { name: 'Open people directory', exact: true });
+  await expect(closed).toHaveAttribute('aria-controls', 'directory-tray');
+  await expect(closed).toHaveAttribute('aria-expanded', 'false');
+  await closed.press('Enter');
   await expect(page.getByRole('searchbox', { name: 'Search all people' })).toBeFocused();
-  await expect(trayControl).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('separator', { name: 'Resize people directory' })).toBeVisible();
 });
 
 test('Timeline and Records keep directory access at the edge, not in the center heading', async ({ page, isMobile }) => {
@@ -97,9 +95,11 @@ test('Timeline and Records keep directory access at the edge, not in the center 
   await expect(page.getByRole('searchbox', { name: 'Search timeline' })).toBeFocused();
   await page.getByRole('link', { name: 'Records library', exact: true }).click();
   await expect(page.locator('.view-heading').getByRole('button', { name: 'Records', exact: true })).toHaveCount(0);
-  const recordsControl = page.locator('.map-toolbar').getByRole('button', { name: 'Records', exact: true });
-  await expect(recordsControl).toBeVisible();
-  if (!isMobile) await recordsControl.press('Enter');
-  await recordsControl.press('Enter');
-  await expect(page.getByRole('searchbox', { name: 'Search documents' })).toBeFocused();
+  await expect(page.getByRole('separator', { name: 'Resize records directory' })).toBeVisible();
+  await expect(page.locator('.workspace > .workspace-tray-handle')).toHaveCount(1);
+  await page.getByRole('separator', { name: 'Resize records directory' }).press('Enter');
+  const records = page.getByRole('button', { name: 'Open records directory' });
+  if (isMobile) await records.tap();
+  else await records.hover();
+  await expect(page.getByRole('searchbox', { name: 'Search documents' })).toBeVisible();
 });

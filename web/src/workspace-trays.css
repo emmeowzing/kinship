@@ -1,0 +1,92 @@
+/* Explicit columns keep the main view in place when either tray is hidden. */
+.workspace.shared-trays {
+  position: relative;
+  grid-template-columns: var(--tray-left) minmax(0, 1fr) var(--tray-right);
+}
+.shared-trays > .directory { grid-column: 1; }
+.shared-trays > main { grid-column: 2; min-width: 0; }
+.shared-trays > :is(.details, .timeline-details) { grid-column: 3; }
+.shared-trays > :is(.directory, .details, .timeline-details) {
+  position: relative;
+  inset: auto;
+  width: auto;
+  min-width: 0;
+}
+.workspace.shared-trays > [hidden] { display: none; }
+.timeline-details {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border-left: 1px solid var(--line);
+  min-height: 0;
+}
+.timeline-details-content { padding: 25px 20px; overflow: auto; overflow-wrap: anywhere; }
+.timeline-details-content h2 { font-size: calc(24px * var(--display-text-scale)); margin: 12px 0; }
+.timeline-details-content p { font-size: .83rem; line-height: 1.55; }
+.view-heading .share-button {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+}
+.workspace-tray-handle {
+  position: absolute;
+  inset-block: 0;
+  width: 16px;
+  z-index: 21;
+  cursor: col-resize;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+}
+.workspace-tray-handle::after {
+  content: '';
+  width: 3px;
+  height: 40px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.workspace-tray-handle.left { left: max(0px, var(--tray-left) - 8px); }
+.workspace-tray-handle.right { right: max(0px, var(--tray-right) - 8px); }
+.workspace-tray-handle[role='button'] { cursor: pointer; }
+.workspace-tray-handle:hover::after,
+.workspace-tray-handle:focus-visible::after { background: var(--lv-primary); }
+@media (pointer: coarse) {
+  .workspace-tray-handle { width: 24px; }
+  .workspace-tray-handle.left { left: max(0px, var(--tray-left) - 12px); }
+  .workspace-tray-handle.right { right: max(0px, var(--tray-right) - 12px); }
+}
+@media (max-width: 700px) {
+  .workspace.shared-trays { display: flex; }
+  .shared-trays.workspace > :is(.directory, .details, .timeline-details):not([hidden]) {
+    display: flex;
+    position: absolute;
+    inset-block: 0;
+    z-index: 20;
+    box-shadow: 0 0 35px var(--lv-shadow-overlay);
+  }
+  .shared-trays.workspace > .directory:not([hidden]) { left: 0; width: var(--tray-left); }
+  .shared-trays.workspace > :is(.details, .timeline-details):not([hidden]) {
+    right: 0;
+    width: var(--tray-right);
+    border-radius: 0;
+  }
+  .shared-trays .directory-heading,
+  .timeline-details-content { padding-right: 3.25rem; }
+}
+.share-status-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.shared-trays > .details {
+  height: auto;
+  border-radius: 0;
+}
+.shared-trays .detail-tabs { overflow-x: auto; }

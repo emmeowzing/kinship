@@ -332,20 +332,6 @@ button:hover {
   left: 0;
   border-radius: 4px;
 }
-.directory-footer {
-  border-top: 1px solid var(--line);
-  padding: 17px 22px;
-  display: flex;
-  gap: 11px;
-  align-items: flex-start;
-  color: var(--muted);
-  font-size: 0.72rem;
-  line-height: 1.65;
-}
-.directory-footer strong {
-  font-weight: 400;
-  color: var(--muted);
-}
 .explorer-main {
   min-width: 0;
   display: flex;
