@@ -15,9 +15,9 @@ cousin's parents.
 | Lindsey Doyle | Emma's sister | Lindsey Rybicki appears in both grandparents' notices, S03 and S38. |
 | Serena Doyle | Emma's sister | Named in S03 and S38. |
 | Jillian Doyle | Emma's sister | Named in S03 and S38. |
-| Josh Misso | Emma's cousin | Named as Roger L. Misso's grandson in S03; direct parentage remains open. |
+| Josh Misso | Emma's cousin | Named as Roger L. Misso's grandson in S03; Sandy is identified as his mother in S147. |
 | Roger Misso III | Emma's cousin; son of Roger Misso II | Named as Roger L. Misso's grandson in S03. |
-| Erica Gardner | Emma's cousin Erica | Named as Erica Gardner in S03; direct parentage remains open. |
+| Erica Gardner | Emma's cousin Erica | Named as Erica Gardner in S03; Sandy is identified as her mother in S147. |
 | Roger Misso II | Roger III's father | S03 calls him Roger Jr. and identifies him as Roger L. Misso's son. These are two forms for the same family-confirmed identity. |
 | Sharon Miller | Emma's aunt | S03 names Sharon and Patricia among Roger L. Misso's children. |
 
@@ -38,6 +38,24 @@ research scope. Janet's marriage and James Wooldridge Sr. remain; see the
 | Colleen / Lathrop | S03 names Cathleen Mastrodicasa and Jackson Lathrop among Roger's grandchildren without identifying their parents. Retain the grandparent links and seek a direct parent-child statement. |
 | John / Doyle | S38 names Shane and Kayla among Janet's grandchildren without giving their surnames or parents. They remain separate, qualified identities. |
 | Janet's unallocated grandchildren | S38 names Cooper, Ricci, Fatta, Kleinbach and Wooldridge grandchildren in a combined list. Their direct parents and biological versus step relationships remain unassigned. Further expansion is paused until parentage or an independent blood relationship is documented. |
+
+## Later family testimony
+
+The family identified Sandra (Sandy) Misso as the mother of Roger Misso III,
+Josh Misso and Erica Gardner (S147). The Perry notice corroborates the family
+group but does not assign a parent to each individual (S148). Roger Misso II
+is the reported father of Roger III (S86); his reported marriage to Sandra is
+not evidence that he is the father of Josh or Erica.
+
+The family also reports the marriages of Roger Misso II and Sandra Misso,
+Sharon and Richard Miller, and James Earl and Patricia Ann Doyle (S147).
+No dates, locations or civil certificates are assigned to these relationships.
+The earlier companion and child statements remain separate documentary
+evidence.
+
+Kaitlyn Panek and Scott Miller are reported cousins (S147). Richard's parent
+links remain documented (S87); Sharon's possible parent links remain unresolved.
+The degree of these cousin relationships is not assigned from the marriage.
 
 ## Recursive expansion already supported
 

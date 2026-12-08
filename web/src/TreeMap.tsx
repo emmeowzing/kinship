@@ -90,16 +90,24 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
       const chart = await Plotly.react(div, data, layout, config) as Chart;
       if (cancelled) return;
       const context = document.createElement('canvas').getContext('2d');
-      if (context) context.font = '14px system-ui';
+      const compact = div.clientWidth < 600;
+      const labelSize = compact ? 12 : 14;
+      if (context) context.font = `${labelSize}px system-ui`;
+      if (compact) await Plotly.restyle(chart, { 'textfont.size': labelSize } as Data, [data.length - 1]);
+      if (cancelled) return;
       const updateLabels = () => {
         const x = chart.layout.xaxis?.range, y = chart.layout.yaxis?.range;
         if (!x || !y || !context) return;
         const plotWidth = div.clientWidth - 68, plotHeight = div.clientHeight - 90;
-        // Labels may use Plotly's margins, while camera controls and the footer retain clearance.
+        // The controls occupy only the top-right corner, not a full-height strip.
+        const chartBounds = div.getBoundingClientRect();
+        const controls = div.parentElement?.querySelector('.camera-controls')?.getBoundingClientRect();
+        const reserved = controls ? [{ x: controls.left - chartBounds.left - 4, y: controls.top - chartBounds.top - 4,
+          width: controls.width + 8, height: controls.height + 8 }] : [];
         const visible = labels ? readableLabels(people.map(row => ({ id: row.person.id, name: row.person.name,
           x: 34 + (row.position.x - Number(x[0])) / (Number(x[1]) - Number(x[0])) * plotWidth,
           y: 30 + (Number(y[1]) - row.position.y) / (Number(y[1]) - Number(y[0])) * plotHeight,
-        })), selected, div.clientWidth - 60, div.clientHeight - 42, text => context.measureText(text).width) : [];
+        })), selected, div.clientWidth, div.clientHeight - 42, text => context.measureText(text).width, reserved) : [];
         const text = new Map(visible.map(label => [label.id, label.lines.map(plotText).join('<br>')]));
         void Plotly.restyle(chart, { text: [people.map(row => text.get(row.person.id) ?? '')] }, [data.length - 1]);
       };

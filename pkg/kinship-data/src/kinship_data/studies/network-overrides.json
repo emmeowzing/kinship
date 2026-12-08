@@ -2680,6 +2680,99 @@
         "S22"
       ],
       "label": "reported father"
+    },
+    {
+      "a": "sandra-misso",
+      "b": "roger-misso-iii",
+      "kind": "parent-child",
+      "status": "family-reported",
+      "sources": [
+        "S147",
+        "S148"
+      ]
+    },
+    {
+      "a": "sandra-misso",
+      "b": "josh-misso",
+      "kind": "parent-child",
+      "status": "family-reported",
+      "sources": [
+        "S147",
+        "S148"
+      ]
+    },
+    {
+      "a": "sandra-misso",
+      "b": "erica-gardner",
+      "kind": "parent-child",
+      "status": "family-reported",
+      "sources": [
+        "S147",
+        "S148"
+      ]
+    },
+    {
+      "a": "roger-misso-ii",
+      "b": "sandra-misso",
+      "kind": "spouse",
+      "status": "family-reported",
+      "sources": [
+        "S147",
+        "S03"
+      ]
+    },
+    {
+      "a": "sharon-miller",
+      "b": "richard-miller",
+      "kind": "spouse",
+      "status": "family-reported",
+      "sources": [
+        "S147",
+        "S03",
+        "S87"
+      ]
+    },
+    {
+      "a": "doyle-start",
+      "b": "maternal-link",
+      "kind": "spouse",
+      "status": "family-reported",
+      "sources": [
+        "S147",
+        "S03"
+      ]
+    },
+    {
+      "a": "tree-proband",
+      "b": "kaitlyn-panek",
+      "kind": "cousin",
+      "status": "family-reported",
+      "sources": [
+        "S147",
+        "S03",
+        "S87"
+      ]
+    },
+    {
+      "a": "tree-proband",
+      "b": "scott-miller",
+      "kind": "cousin",
+      "status": "family-reported",
+      "sources": [
+        "S147",
+        "S03",
+        "S87"
+      ]
+    },
+    {
+      "a": "roger",
+      "b": "maternal-link",
+      "kind": "parent-child",
+      "status": "documented",
+      "sources": [
+        "S03",
+        "S147"
+      ]
     }
   ],
   "relationship_nodes": [

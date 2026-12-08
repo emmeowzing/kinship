@@ -27,9 +27,9 @@
     "pkg/kinship-data/src/kinship_data/research/people.json": "e7739b87e01f5ed746775d25fad65a9b744e90e14fc8dab9b0889f209c2003ec",
     "pkg/kinship-data/src/kinship_data/research/travel.json": "9ae0d2398eaa2957cac167b14491c2d72f2d2df48ac267432a46fa4afbd389c3",
     "pkg/kinship-data/src/kinship_data/studies/lifetimes/lifespans.json": "ff659dd915670dc10fa3697ef62d92018cc950f46567e2428ab51a65d5f14552",
-    "pkg/kinship-data/src/kinship_data/studies/network-overrides.json": "e6ba86751bb693dd4560f1fc4a0748efba6d1a6ad1546b8d283c43f9dcfc6dc6",
+    "pkg/kinship-data/src/kinship_data/studies/network-overrides.json": "8e4939b670bc5cc02c7348c0dc9b2d1287ffc74d3d59ffb9bef35ced8393c06e",
     "pkg/kinship-data/src/kinship_data/studies/fackler-leads/relationships.json": "7c0e7230640a83516401146cc8580ac74269c8ab8cdb236a077f7729ba3d7a55",
-    "pkg/kinship-data/src/kinship_data/sources/README.md": "6d3b1ae3402d6b0b03bccb20969d062c5c30504f09d764ba8aae390e883a3f55",
+    "pkg/kinship-data/src/kinship_data/sources/README.md": "e457ba040ad99d9cba98b69b437f39959c288c71277d9f531f41018f97908c3c",
     "pkg/kinship/src/kinship/analysis/history.py": "c86f28f3c0567d5f0cb0f5f04203998f1afd6261957b8bd6a1474bf3f2193b94",
     "pkg/kinship/src/kinship/research/models.py": "b35ea762cdd116072646c93505620314958e92383e3154bfde5e552ccac0fee0",
     "pkg/kinship/src/kinship/storage/json.py": "c3332ae1fa6c13f90bf90e20241f39cd8b476c384742ce7f26ff3e059b89c0bd",
@@ -43,12 +43,11 @@
     "pkg/kinship/src/kinship/cli/commands/events.py": "6484d23a5f674fe54fc5e07e3f358661ffc331a64dbd42c26f8619f54e42a452",
     "pkg/kinship/src/kinship/cli/research.py": "1fcf313e603ec9be4b1c9c3664a62923964dedf010fb7117be64d8c264c64c2a",
     "pkg/kinship/src/kinship/analysis/travel.py": "b99e975df5f1708e9485f650784061911c2e69e359bfd33a2ef02e5918627e12",
-    "pkg/kinship/src/kinship/presentation/plots/history.py": "6ea4ff44dad4479bc30b8fe104fa103c0b6fe5472b98b89c28514734781fa78d",
+    "pkg/kinship/src/kinship/presentation/plots/history.py": "9a969a1fb9100223b8074e6bc580f16cc9c8e3ea87d31321b58ac0ed88babe77",
     "pkg/kinship/src/kinship/presentation/labels.py": "c70ee8f5dfc3e7ed5f52502b075d0efbf7f8008427ef00e610247d6335ba779c"
   },
   "artifacts": {
     "family-event-history.svg": "282adf7cdfa3f84ec0bd3b4d96947817cb7d4ccc74962583d76a5c9b03978467",
-    "family-event-history.png": "245ea8fe65545b271b1d71e7f5d3284509aa709605855dbe96fe6360f2c14ee6",
     "events.json": "23c8083164f8605c8ff2778bb124f8ae0cd761df51b702f836ccf90e73cb541a"
   },
   "people_ids": [
