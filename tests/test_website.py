@@ -95,7 +95,22 @@ def test_export_retains_every_identity_and_excludes_restricted_life_details(tmp_
     """
     root = Path(__file__).resolve().parents[1]
     topology = load_topology(root)
+    stale_markdown = (root / "README.md").read_bytes()
+    stale_path = tmp_path / "documents" / f"{hashlib.sha256(stale_markdown).hexdigest()}.md"
+    stale_path.parent.mkdir()
+    stale_path.write_bytes(stale_markdown)
     payload = export_archive(root, tmp_path, "example/kinship", "a" * 40, False)
+    exposed_paths = {document.path for document in payload.documents}
+    for path in ("README.md", "SKILL.md", "docs/development.md", "studies/land-records/adapter-contracts.md"):
+        assert path not in payload.files
+        assert path not in payload.input_sha256
+        assert path not in exposed_paths
+    assert not stale_path.exists()
+    archive_prefix = "pkg/kinship-data/src/kinship_data"
+    assert f"{archive_prefix}/sources/README.md" in exposed_paths
+    assert f"{archive_prefix}/research/README.md" in exposed_paths
+    assert any(path.startswith(f"{archive_prefix}/trees/") for path in exposed_paths)
+    assert "studies/press-and-land/README.md" in exposed_paths
     assert {row.person.id for row in payload.people} == {person.id for person in topology.people}
     assert len(payload.edges) == len(topology.relationships) + len(topology.lineage) + sum(
         len(group.members) for group in topology.households
