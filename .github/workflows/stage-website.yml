@@ -34,13 +34,9 @@ jobs:
         working-directory: web
         run: |
           echo 'INFO Preparing the pinned browser test runtime' >&2
-          npx --no-install playwright install --with-deps chromium firefox
-          google-chrome --version
+          npx --no-install playwright install --with-deps chromium
       - name: Exercise the built website on desktop and mobile
         run: npm run test:browser --prefix web
-      - name: Verify every public endpoint in branded Chrome and Firefox
-        working-directory: web
-        run: npx --no-install playwright test --config playwright.endpoints.config.ts
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2, node24
         if: failure()
         with:
@@ -51,4 +47,52 @@ jobs:
         with:
           name: github-pages-${{ inputs.revision }}
           path: web/dist
+          retention-days: 2
+  endpoint-matrix:
+    needs: build
+    name: Endpoints (${{ matrix.browser }} / ${{ matrix.viewport }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        browser: [chrome, firefox]
+        viewport: [desktop, phone]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, node24
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          website: "true"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2, node24
+        with:
+          name: github-pages-${{ inputs.revision }}
+          path: .cache/endpoints
+      - name: Expand the exact tested Pages artifact
+        run: |
+          mkdir -p web/dist
+          tar -xf .cache/endpoints/artifact.tar -C web/dist
+      - name: Prepare branded Google Chrome or pinned Firefox
+        working-directory: web
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          if [ "$BROWSER" = chrome ]; then
+            google-chrome --version
+          else
+            npx --no-install playwright install --with-deps firefox
+          fi
+      - name: Check every built route and asset in this browser and viewport
+        working-directory: web
+        env:
+          PROJECT: ${{ matrix.browser }}-${{ matrix.viewport }}
+        run: npx --no-install playwright test --config playwright.endpoints.config.ts --project "$PROJECT" --workers 1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2, node24
+        if: failure()
+        with:
+          name: endpoint-diagnostics-${{ matrix.browser }}-${{ matrix.viewport }}-${{ inputs.revision }}
+          path: web/test-results/endpoints
           retention-days: 2

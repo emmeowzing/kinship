@@ -21,6 +21,11 @@ checking the selected content or anchor, not just the shell's status. A strict
 static file server also verifies genuine missing-file 404s, validates the served
 JSON against its served schema, and compares resource hashes with the build.
 
-CI uses Ubuntu's Google Chrome channel and Playwright's pinned Firefox. If only
+CI runs the same inventory in four independent cells using the exact built
+Pages artifact: Google Chrome and pinned Firefox, each at desktop and at 390px
+phone width. Chrome phone emulates a touch device; Firefox phone tests the narrow
+viewport with Firefox's supported pointer semantics, not synthetic mobile or touch.
+Two cells run at most in parallel, one worker per cell. Responsive controls,
+overflow and plot movement are tested in each cell. If only
 Chromium is available for development, an explicit `PUPPETEER_EXECUTABLE_PATH`
 enables a local Chromium smoke project. That is not a substitute for the CI gate.
