@@ -321,3 +321,15 @@ test('Ancestors includes existing parent testimony unless explicitly filtered to
   assert.deepEqual(readRoute(routeHref(legacy)), legacy);
   assert.equal(readRoute('#view=tree&person=tree-proband&scope=ancestors&details=1').ancestryEvidence, 'recorded');
 });
+
+test('relationship display URLs canonicalize recognized kinds without changing ancestry traversal', () => {
+  const defaultRoute = readRoute('#view=tree&person=tree-proband&scope=ancestors');
+  assert.deepEqual(defaultRoute.hiddenLinks, []);
+  const filtered = readRoute('#view=tree&person=tree-proband&scope=ancestors&hide-links=partners,ignored,ancestry,partners');
+  assert.deepEqual(filtered.hiddenLinks, ['ancestry', 'partners']);
+  assert.match(routeHref(filtered), /hide-links=ancestry%2Cpartners/);
+  assert.deepEqual(readRoute(routeHref(filtered)), filtered);
+  const lineage = selectView(archive, index, filtered.person, 'ancestors', '');
+  assert.ok(lineage.people.some(row => row.person.id === 'maternal-link'));
+  assert.ok(lineage.edges.some(edge => edge.status === 'family-reported'));
+});
