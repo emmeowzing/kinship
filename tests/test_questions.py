@@ -880,3 +880,45 @@ def test_focused_followup_run_remains_full_gate(questionnaire: Path, monkeypatch
     state = load_state(questionnaire)
     assert state.progress(follow_ups_only=True).complete
     assert not state.progress().complete
+
+
+def test_birth_gate_preserves_scope_and_requires_each_search_class(questionnaire: Path) -> None:
+    """Do not close the enhanced birth gate using only a later mention or unavailable index."""
+    from kinship_questions.cli.views import question_view
+    from kinship_questions.workflow.birth import BIRTH_SOURCES
+
+    birth = next(
+        question
+        for question in Codec(tuple[Question, ...]).decode(
+            json.loads(files("kinship_questions").joinpath("catalog.json").read_text(encoding="utf-8"))
+        )
+        if question.id == "vital.baptism"
+    )
+    profiles = questionnaire / "research/people.json"
+    rows = json.loads(profiles.read_text())
+    next(row for row in rows if row["person_id"] == "child").update(search_allowed=False, reason="Name-only.")
+    write_json(profiles, rows)
+    put_questions(questionnaire, (birth,))
+    state = load_state(questionnaire)
+    key = ("parent-a", birth.id)
+    template = question_view(state, key)["response_template"]
+    assert isinstance(template, dict)
+    assert str(template["coverage"]).splitlines() == [f"{source}:" for source in BIRTH_SOURCES]
+    one_source = answer(questionnaire, *key)
+    with pytest.raises(QuestionError, match="Contemporary newspapers"):
+        record_responses(questionnaire, (one_source,), "researcher")
+    unresolved = evolve(
+        one_source, status="partial", coverage="Contemporary newspapers: inaccessible", next_step="Inspect the archive reel."
+    )
+    record_responses(questionnaire, (unresolved,), "researcher")
+    assert key in load_state(questionnaire).unresolved()
+    revised = answer(questionnaire, *key)
+    full_coverage = "\n".join(f"{source}: searched - reviewed synthetic register for 1900." for source in BIRTH_SOURCES)
+    record_responses(questionnaire, (evolve(revised, coverage=full_coverage),), "researcher")
+    assert key not in load_state(questionnaire).unresolved()
+
+    protected = answer(questionnaire, "child", birth.id)
+    with pytest.raises(QuestionError, match="outside this person's recorded scope"):
+        record_responses(questionnaire, (evolve(protected, coverage=full_coverage),), "researcher")
+    seed_retained(questionnaire)
+    assert load_state(questionnaire).latest[("child", birth.id)].response.status == "scope-limited"

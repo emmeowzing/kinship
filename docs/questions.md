@@ -361,3 +361,9 @@ foreground `run` cannot pass while the couple docket is open. A closed gap can
 be reopened by revisiting the relevant public collection or narrowing its range.
 Do not bypass account, access or eligibility controls or copy private dates,
 addresses, certificate numbers, or other extraneous personal information.
+
+### Birth-record research
+
+The existing historical `vital.baptism` question also requires a civil birth and contemporary newspaper search. Its ID is retained; answers to the earlier definition remain in history but must be reviewed against the expanded criteria. A living or otherwise name-only profile keeps its existing scope restriction.
+
+The CLI provides five coverage headings, from civil registrations at the applicable jurisdiction levels through religious registers and contemporary newspapers. For a resolved result, use one line per heading in the format `Heading: searched - specific repository, dates, variants, and result`, `Heading: not created - supported historical reason` or `Heading: not applicable - supported jurisdictional reason`. Cite reviewed evidence separately. A certificate scan, an index-only entry, a contemporary announcement and a later obituary are not interchangeable. If an applicable collection cannot be searched, document the access limit and next step as partial or blocked, not absence. The CLI checks the coverage format and evidence references; a person still has to evaluate what the records establish.

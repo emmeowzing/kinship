@@ -37,8 +37,8 @@
   {
     "id": "vital.baptism",
     "topic": "vital",
-    "prompt": "Is there a baptism or other contemporaneous birth record?",
-    "criteria": "Identify the original register, date, parents and identity match, or document bounded attempts.",
+    "prompt": "Which original birth registrations, indexes, baptism records or contemporary newspaper birth notices support this person’s birth?",
+    "criteria": "Search the historically appropriate state or equivalent, county or equivalent, and town or parish civil registers, original returns or certificates and their indexes; independently check religious registers and contemporary local newspaper birth notices. Document each source class as searched, not created, or not applicable with the date range, record series, locator and relevant name variants or reason. Cite and distinguish an inspected original, index-only return, contemporary notice, or later account; match the person using date, place, parents or other identifiers and retain conflicts. An obituary is a lead, not a birth notice; unavailable or restricted collections are not negative matches. Keep the gate partial or blocked when an applicable source class has not been searched, and preserve privacy restrictions.",
     "scope": "historical"
   },
   {
