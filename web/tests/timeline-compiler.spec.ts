@@ -53,3 +53,16 @@ test('individual timeline orders oldest to newest with undated last, but family 
   await page.goto('/#view=timeline&person=bonnie&scope=all&q=Bonnie+Fackler+Stremich');
   await expect(page.locator('.history-events .history-event-meta > span').first()).toHaveText('2026-10-15');
 });
+
+test('Janet’s obituary relationship note remains evidence under her dated death card', async ({ page }) => {
+  await page.goto('/#view=timeline&person=janet-barry&scope=all&event=timeline%3Ajanet-barry%3A3');
+  const card = page.locator('.history-event.selected-event');
+  await expect(card).toHaveCount(1);
+  await expect(card).toContainText('Died at age 86.');
+  await expect(card).toContainText('2021-08-01');
+  await expect(page.locator('[id="event-timeline:janet-barry:3"]')).toHaveCount(0);
+  await card.getByText(/Additional source observations/).click();
+  const evidence = card.locator('article > details.event-evidence').filter({ has: page.getByText(/Additional source observations/) });
+  await expect(evidence.getByText('Her first husband Earl predeceased her; the obituary names their son Jim Doyle.', { exact: true })).toBeVisible();
+  await expect(evidence).toContainText('Source note, not a life event');
+});
