@@ -304,3 +304,20 @@ test('map controls reserve only their actual rectangle', () => {
     [{ x: 200, y: 0, width: 80, height: 90 }]);
   assert.deepEqual(labels.map(label => label.id), ['bottom']);
 });
+
+test('Ancestors includes existing parent testimony unless explicitly filtered to sourced links', () => {
+  const view = selectView(archive, index, 'tree-proband', 'ancestors', '');
+  const ids = new Set(view.people.map(row => row.person.id));
+  for (const id of ['tree-proband', 'maternal-link', 'doyle-start', 'roger', 'janet-barry']) assert.ok(ids.has(id), id);
+  for (const id of ['lindsey-doyle', 'scott-miller', 'leonard']) assert.ok(!ids.has(id), id);
+  assert.equal(view.households.length, 0);
+  assert.deepEqual(new Set(view.edges.filter(edge => edge.b === 'tree-proband').map(edge => edge.status)), new Set(['family-reported']));
+  assert.ok(view.edges.every(edge => edge.kind === 'parent-child' || edge.kind === 'biological-parent-child'));
+  assert.deepEqual(selectView(archive, index, 'tree-proband', 'ancestors', '', false).people.map(row => row.person.id), ['tree-proband']);
+
+  const legacy = readRoute('#view=tree&person=tree-proband&scope=ancestors&details=1&reported=0');
+  assert.equal(legacy.ancestryEvidence, 'sourced');
+  assert.equal(legacy.reported, false);
+  assert.deepEqual(readRoute(routeHref(legacy)), legacy);
+  assert.equal(readRoute('#view=tree&person=tree-proband&scope=ancestors&details=1').ancestryEvidence, 'recorded');
+});
