@@ -1,5 +1,5 @@
 {
-  "statement_sha256": "33b6cc53da2e16c69d0d01820d0f476f6dfd9a8b5061caf6ccbd38831c9d2141",
+  "statement_sha256": "20fd53d2d25bb98137a0bc4d186f41891cec1b1af0874cfff8b9227a79b2feac",
   "selected_people": [
     "abijah-lewis",
     "alan-miller",
@@ -653,6 +653,24 @@
       "person_id": ""
     },
     {
+      "relation": {
+        "a": "antina-paolini",
+        "b": "roger",
+        "kind": "parent-child",
+        "status": "documented",
+        "sources": [
+          "S01",
+          "S13"
+        ],
+        "label": "",
+        "basis": "The 1940 and 1950 censuses place Roger with his parents in the Misso household.",
+        "date": ""
+      },
+      "left": "Antina Paolini",
+      "right": "Roger L. Misso",
+      "person_id": ""
+    },
+    {
       "relation": null,
       "left": "Arlene Allis",
       "right": "No recorded relationship",
@@ -1115,10 +1133,22 @@
       "person_id": "clark-allis"
     },
     {
-      "relation": null,
+      "relation": {
+        "a": "clement-allis",
+        "b": "pearl-allis",
+        "kind": "parent-child",
+        "status": "documented",
+        "sources": [
+          "S25",
+          "S16"
+        ],
+        "label": "",
+        "basis": "The original 1930 census names Pearle as a daughter in the Allis household; the transcription also records the household.",
+        "date": ""
+      },
       "left": "Clement Coy Allis",
-      "right": "No recorded relationship",
-      "person_id": "clement-allis"
+      "right": "Pearl Allis",
+      "person_id": ""
     },
     {
       "relation": {
@@ -1274,6 +1304,21 @@
       "left": "E. J. Allis",
       "right": "No recorded relationship",
       "person_id": "ej-allis"
+    },
+    {
+      "relation": {
+        "a": "earl-james-doyle",
+        "b": "doyle-start",
+        "kind": "parent-child",
+        "status": "family-reported",
+        "sources": [],
+        "label": "",
+        "basis": "The existing paternal profile records direct family confirmation; this is not a civil or census finding.",
+        "date": ""
+      },
+      "left": "Earl James Doyle",
+      "right": "James Earl Doyle",
+      "person_id": ""
     },
     {
       "relation": {
@@ -1436,10 +1481,21 @@
       "person_id": ""
     },
     {
-      "relation": null,
+      "relation": {
+        "a": "elizabeth-allis",
+        "b": "james-allis",
+        "kind": "parent-child",
+        "status": "transcription-supported",
+        "sources": [
+          "S19"
+        ],
+        "label": "",
+        "basis": "The Hillside Cemetery transcription identifies James as the son of Thomas and Elizabeth.",
+        "date": ""
+      },
       "left": "Elizabeth Allis",
-      "right": "No recorded relationship",
-      "person_id": "elizabeth-allis"
+      "right": "James C. Allis",
+      "person_id": ""
     },
     {
       "relation": {
@@ -1697,6 +1753,24 @@
     },
     {
       "relation": {
+        "a": "frances-e-doyle",
+        "b": "earl-james-doyle",
+        "kind": "parent-child",
+        "status": "documented",
+        "sources": [
+          "S14",
+          "S69"
+        ],
+        "label": "",
+        "basis": "The 1940 census names Earl as a son in this household; cemetery evidence corroborates his parents.",
+        "date": ""
+      },
+      "left": "Frances Ellen Pratt",
+      "right": "Earl James Doyle",
+      "person_id": ""
+    },
+    {
+      "relation": {
         "a": "francis-blissett",
         "b": "charles-blissett",
         "kind": "parent-child",
@@ -1884,10 +1958,21 @@
       "person_id": "herbert-fackler"
     },
     {
-      "relation": null,
+      "relation": {
+        "a": "hettie-coy",
+        "b": "clement-allis",
+        "kind": "parent-child",
+        "status": "transcription-supported",
+        "sources": [
+          "S17"
+        ],
+        "label": "",
+        "basis": "The 1900 census transcription names Clement as a son in household 198.",
+        "date": ""
+      },
       "left": "Hettie E. Coy",
-      "right": "No recorded relationship",
-      "person_id": "hettie-coy"
+      "right": "Clement Coy Allis",
+      "person_id": ""
     },
     {
       "relation": {
@@ -1925,10 +2010,22 @@
       "person_id": ""
     },
     {
-      "relation": null,
+      "relation": {
+        "a": "ida-mead",
+        "b": "pearl-allis",
+        "kind": "parent-child",
+        "status": "documented",
+        "sources": [
+          "S25",
+          "S16"
+        ],
+        "label": "",
+        "basis": "The original 1930 census names Pearle as a daughter in the Allis household; the transcription also records the household.",
+        "date": ""
+      },
       "left": "Ida Pearl Mead",
-      "right": "No recorded relationship",
-      "person_id": "ida-mead"
+      "right": "Pearl Allis",
+      "person_id": ""
     },
     {
       "relation": null,
@@ -1967,6 +2064,23 @@
     },
     {
       "relation": {
+        "a": "ivan-barry",
+        "b": "janet-barry",
+        "kind": "parent-child",
+        "status": "documented",
+        "sources": [
+          "S38"
+        ],
+        "label": "",
+        "basis": "Janet\u2019s obituary names both parents.",
+        "date": ""
+      },
+      "left": "Ivan Hugh Barry",
+      "right": "Janet Barry Doyle Wooldridge",
+      "person_id": ""
+    },
+    {
+      "relation": {
         "a": "arthur-barry",
         "b": "ivan-barry",
         "kind": "parent-child",
@@ -2001,10 +2115,21 @@
       "person_id": ""
     },
     {
-      "relation": null,
+      "relation": {
+        "a": "james-allis",
+        "b": "oliver-allis",
+        "kind": "parent-child",
+        "status": "transcription-supported",
+        "sources": [
+          "S18"
+        ],
+        "label": "",
+        "basis": "The 1875 state census transcription identifies Oliver as a son of James and Sarah.",
+        "date": ""
+      },
       "left": "James C. Allis",
-      "right": "No recorded relationship",
-      "person_id": "james-allis"
+      "right": "Oliver J. Allis",
+      "person_id": ""
     },
     {
       "relation": {
@@ -2631,6 +2756,23 @@
       "person_id": ""
     },
     {
+      "relation": {
+        "a": "john-fackler",
+        "b": "grandmother-link",
+        "kind": "parent-child",
+        "status": "documented",
+        "sources": [
+          "S12"
+        ],
+        "label": "",
+        "basis": "The 1950 census records Phyllis as the Fackler household\u2019s daughter.",
+        "date": ""
+      },
+      "left": "John Edward Fackler",
+      "right": "Phyllis Fackler Misso",
+      "person_id": ""
+    },
+    {
       "relation": null,
       "left": "John F. Doyle",
       "right": "No recorded relationship",
@@ -3164,10 +3306,40 @@
       "person_id": ""
     },
     {
-      "relation": null,
+      "relation": {
+        "a": "john-m-doyle",
+        "b": "earl-james-doyle",
+        "kind": "parent-child",
+        "status": "documented",
+        "sources": [
+          "S14",
+          "S69"
+        ],
+        "label": "",
+        "basis": "The 1940 census names Earl as a son in this household; cemetery evidence corroborates his parents.",
+        "date": ""
+      },
+      "left": "John Martin Doyle",
+      "right": "Earl James Doyle",
+      "person_id": ""
+    },
+    {
+      "relation": {
+        "a": "john-misso",
+        "b": "roger",
+        "kind": "parent-child",
+        "status": "documented",
+        "sources": [
+          "S01",
+          "S13"
+        ],
+        "label": "",
+        "basis": "The 1940 and 1950 censuses place Roger with his parents in the Misso household.",
+        "date": ""
+      },
       "left": "John Misso",
-      "right": "No recorded relationship",
-      "person_id": "john-misso"
+      "right": "Roger L. Misso",
+      "person_id": ""
     },
     {
       "relation": null,
@@ -4078,10 +4250,21 @@
       "person_id": ""
     },
     {
-      "relation": null,
+      "relation": {
+        "a": "oliver-allis",
+        "b": "clement-allis",
+        "kind": "parent-child",
+        "status": "transcription-supported",
+        "sources": [
+          "S17"
+        ],
+        "label": "",
+        "basis": "The 1900 census transcription names Clement as a son in household 198.",
+        "date": ""
+      },
       "left": "Oliver J. Allis",
-      "right": "No recorded relationship",
-      "person_id": "oliver-allis"
+      "right": "Clement Coy Allis",
+      "person_id": ""
     },
     {
       "relation": null,
@@ -4175,10 +4358,38 @@
       "person_id": ""
     },
     {
-      "relation": null,
+      "relation": {
+        "a": "pauline-lewis",
+        "b": "janet-barry",
+        "kind": "parent-child",
+        "status": "documented",
+        "sources": [
+          "S38"
+        ],
+        "label": "",
+        "basis": "Janet\u2019s obituary names both parents.",
+        "date": ""
+      },
+      "left": "Pauline Lillian Lewis",
+      "right": "Janet Barry Doyle Wooldridge",
+      "person_id": ""
+    },
+    {
+      "relation": {
+        "a": "pearl-allis",
+        "b": "grandmother-link",
+        "kind": "parent-child",
+        "status": "documented",
+        "sources": [
+          "S12"
+        ],
+        "label": "",
+        "basis": "The 1950 census records Phyllis as the Fackler household\u2019s daughter.",
+        "date": ""
+      },
       "left": "Pearl Allis",
-      "right": "No recorded relationship",
-      "person_id": "pearl-allis"
+      "right": "Phyllis Fackler Misso",
+      "person_id": ""
     },
     {
       "relation": {
@@ -5039,10 +5250,21 @@
       "person_id": ""
     },
     {
-      "relation": null,
+      "relation": {
+        "a": "sarah-wheeler",
+        "b": "oliver-allis",
+        "kind": "parent-child",
+        "status": "transcription-supported",
+        "sources": [
+          "S18"
+        ],
+        "label": "",
+        "basis": "The 1875 state census transcription identifies Oliver as a son of James and Sarah.",
+        "date": ""
+      },
       "left": "Sarah E. Wheeler",
-      "right": "No recorded relationship",
-      "person_id": "sarah-wheeler"
+      "right": "Oliver J. Allis",
+      "person_id": ""
     },
     {
       "relation": {
@@ -5244,6 +5466,23 @@
     },
     {
       "relation": {
+        "a": "thomas-allis",
+        "b": "james-allis",
+        "kind": "parent-child",
+        "status": "transcription-supported",
+        "sources": [
+          "S19"
+        ],
+        "label": "",
+        "basis": "The Hillside Cemetery transcription identifies James as the son of Thomas and Elizabeth.",
+        "date": ""
+      },
+      "left": "Thomas W. Allis",
+      "right": "James C. Allis",
+      "person_id": ""
+    },
+    {
+      "relation": {
         "a": "tim-fackler",
         "b": "bethany-bentivegna",
         "kind": "listed-companion",
@@ -5367,6 +5606,6 @@
   ],
   "plot": {
     "stem": "relationships",
-    "count": 335
+    "count": 343
   }
 }

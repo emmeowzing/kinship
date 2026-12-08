@@ -273,12 +273,14 @@ Each row keeps its own evidence status even when the drawing shares a line with 
 | James Earl Doyle | John Doyle | sibling | documented | One cited source | S38 | studies/network-overrides.json#extra_edges/84 |
 | James Earl Doyle | Patricia Ann Doyle | spouse | family-reported | Family report | S03, S147 | studies/network-overrides.json#extra_edges/253 |
 | Earl James Doyle | James Earl Doyle | Ancestry layout | family-reported | Family report; No cited source | None | family.json#branches/paternal-doyle/people/doyle-start |
+| Earl James Doyle | James Earl Doyle | parent-child | family-reported | Family report; No cited source | None | studies/network-overrides.json#extra_edges/257 |
 | Earl James Doyle | Janet Barry Doyle Wooldridge | spouse | documented | One cited source | S38 | studies/network-overrides.json#extra_edges/15 |
 | Elijah Allis | Thomas W. Allis | possible parent of Thomas | unresolved | Unresolved | S134, S22, S27, S28 | studies/network-overrides.json#extra_edges/11 |
 | Elijah Allis | Lydia Warren | compiled spouses | unresolved | Unresolved; One cited source | S22 | studies/network-overrides.json#extra_edges/233 |
 | Elijah Allis | Dimmis Allis Childs | compiled father | unresolved | Unresolved; One cited source | S22 | studies/network-overrides.json#extra_edges/234 |
 | Elijah Allis | Oliver Graves Allis | compiled father | unresolved | Unresolved; One cited source | S22 | studies/network-overrides.json#extra_edges/240 |
 | Elijah Allis | Elijah Allis (born 1802) | compiled father | unresolved | Unresolved; One cited source | S22 | studies/network-overrides.json#extra_edges/243 |
+| Elizabeth Allis | James C. Allis | parent-child | transcription-supported | One cited source | S19 | studies/network-overrides.json#extra_edges/273 |
 | Elizabeth Spies | John Philip Fackler Jr. | reported mother | transcription-supported | One cited source | S32 | studies/fackler-leads/relationships.json#edges/1 |
 | Elizabeth Spies | Leonard Fackler | reported mother | transcription-supported | One cited source | S32 | studies/fackler-leads/relationships.json#edges/3 |
 | Enos Childs | Elijah A. Childs | father in county-history sketch | transcription-supported | One cited source | S28 | studies/network-overrides.json#extra_edges/238 |
@@ -294,9 +296,12 @@ Each row keeps its own evidence status even when the drawing shares a line with 
 | Elisabeth Hannah Talbot * | Harriet Emma Blissett | parent-child | unresolved | Unresolved | S67, S73, S74 | studies/network-overrides.json#extra_edges/40 |
 | Hannah Anne Tilling * | Charles C. Blissett * | parent-child | unresolved | Unresolved | S75, S76 | studies/network-overrides.json#extra_edges/42 |
 | Hannah Anne Tilling * | Frederick Francis Blissett | parent-child | transcription-supported | One cited source | S75 | studies/network-overrides.json#extra_edges/222 |
+| Hettie E. Coy | Clement Coy Allis | parent-child | transcription-supported | One cited source | S17 | studies/network-overrides.json#extra_edges/269 |
 | Hezekiah Bullock | Patience Irons * | spouse | unresolved | Unresolved | S83, S85 | studies/network-overrides.json#extra_edges/7 |
 | Hezekiah Bullock | Martha Bullock | parent-child | transcription-supported | One cited source | S65 | studies/network-overrides.json#extra_edges/43 |
 | Ishiah Lewis | Walter M. Lewis | parent-child | transcription-supported | One cited source | S66 | studies/network-overrides.json#extra_edges/35 |
+| Ivan Hugh Barry | Janet Barry Doyle Wooldridge | parent-child | documented | One cited source | S38 | studies/network-overrides.json#extra_edges/260 |
+| James C. Allis | Oliver J. Allis | parent-child | transcription-supported | One cited source | S18 | studies/network-overrides.json#extra_edges/270 |
 | James Barry | Wesley F. Barry | parent-child | transcription-supported | One cited source | S65 | studies/network-overrides.json#extra_edges/27 |
 | James L. Fackler | Beverly (Fackler family) | spouse | documented | One cited source | S10 | studies/network-overrides.json#extra_edges/126 |
 | James L. Fackler | Tim Fackler | parent-child | documented | One cited source | S10 | studies/network-overrides.json#extra_edges/127 |
@@ -327,6 +332,7 @@ Each row keeps its own evidence status even when the drawing shares a line with 
 | John Fackler (1903 directory) | John P. Fackler (1903 directory) | shared address 1903 | documented | One cited source | S30 | studies/fackler-leads/relationships.json#edges/8 |
 | John Collier (Sarah's father) | Sarah Collier Blissett | parent-child | transcription-supported | One cited source | S75 | studies/network-overrides.json#extra_edges/224 |
 | John Doyle | Stephanie (Doyle family) | listed companion | documented | One cited source | S38 | studies/network-overrides.json#extra_edges/85 |
+| John Edward Fackler | Phyllis Fackler Misso | parent-child | documented | One cited source | S12 | studies/network-overrides.json#extra_edges/264 |
 | John Francis Panek | Barbara Ann Shuler | spouse | documented | One cited source | S88 | studies/network-overrides.json#extra_edges/166 |
 | John Francis Panek | Peter Panek | parent-child | documented | One cited source | S88 | studies/network-overrides.json#extra_edges/167 |
 | John Francis Panek | James Panek | parent-child | documented | One cited source | S88 | studies/network-overrides.json#extra_edges/169 |
@@ -393,8 +399,11 @@ Each row keeps its own evidence status even when the drawing shares a line with 
 | Patricia Ann Doyle | Colleen Lathrop | sibling | documented | One cited source | S03 | studies/network-overrides.json#extra_edges/63 |
 | Matthew Panek | Jessica (Panek family) | listed companion | documented | One cited source | S88 | studies/network-overrides.json#extra_edges/200 |
 | Mildred Robertson | Richard S. Miller | parent-child | documented | One cited source | S87 | studies/network-overrides.json#extra_edges/215 |
+| Oliver J. Allis | Clement Coy Allis | parent-child | transcription-supported | One cited source | S17 | studies/network-overrides.json#extra_edges/268 |
 | Oliver Graves Allis | Mary Ann Beach Allis | spouses in compiled genealogy | transcription-supported | One cited source | S22 | studies/network-overrides.json#extra_edges/242 |
 | Patience Irons * | Martha Bullock | parent-child | unresolved | Unresolved; One cited source | S83 | studies/network-overrides.json#extra_edges/6 |
+| Pauline Lillian Lewis | Janet Barry Doyle Wooldridge | parent-child | documented | One cited source | S38 | studies/network-overrides.json#extra_edges/261 |
+| Pearl Allis | Phyllis Fackler Misso | parent-child | documented | One cited source | S12 | studies/network-overrides.json#extra_edges/265 |
 | Peter Panek | Lorijean (Panek family) | listed companion | documented | One cited source | S88 | studies/network-overrides.json#extra_edges/173 |
 | Richard S. Miller | Rebecca Grillo | parent-child | documented | One cited source | S87 | studies/network-overrides.json#extra_edges/147 |
 | Richard S. Miller | Paula Miller | parent-child | documented | One cited source | S87 | studies/network-overrides.json#extra_edges/148 |
@@ -437,6 +446,7 @@ Each row keeps its own evidence status even when the drawing shares a line with 
 | Sandra (Misso family) | Roger Misso III | parent-child | family-reported | Family report | S147, S148 | studies/network-overrides.json#extra_edges/248 |
 | Sandra (Misso family) | Josh Misso | parent-child | family-reported | Family report | S147, S148 | studies/network-overrides.json#extra_edges/249 |
 | Sandra (Misso family) | Erica Gardner | parent-child | family-reported | Family report | S147, S148 | studies/network-overrides.json#extra_edges/250 |
+| Sarah E. Wheeler | Oliver J. Allis | parent-child | transcription-supported | One cited source | S18 | studies/network-overrides.json#extra_edges/271 |
 | Saverio Paolini | Antina Paolina Paolini (Lettomanoppello) | father in the Italian birth act | documented | One cited source | S53 | studies/network-overrides.json#extra_edges/226 |
 | Saverio Paolini | Celeste D'Amato | spouses in the Italian birth act | documented | One cited source | S53 | studies/network-overrides.json#extra_edges/228 |
 | Scott Miller | Megan (Miller family) | listed companion | documented | One cited source | S87 | studies/network-overrides.json#extra_edges/151 |
@@ -447,6 +457,7 @@ Each row keeps its own evidence status even when the drawing shares a line with 
 | Shaun Panek | Michele (Panek family) | listed companion | documented | One cited source | S88 | studies/network-overrides.json#extra_edges/196 |
 | Steven Miller | Carla (Miller family) | listed companion | documented | One cited source | S87 | studies/network-overrides.json#extra_edges/150 |
 | Susan Coffey | Jack (Coffey family) | listed companion | documented | One cited source | S88 | studies/network-overrides.json#extra_edges/187 |
+| Thomas W. Allis | James C. Allis | parent-child | transcription-supported | One cited source | S19 | studies/network-overrides.json#extra_edges/272 |
 | Tim Fackler | Bethany Bentivegna | listed companion | documented | One cited source | S10 | studies/network-overrides.json#extra_edges/129 |
 | Todd Panek | Gary Will | listed companion | documented | One cited source | S88 | studies/network-overrides.json#extra_edges/175 |
 | Emma Doyle | Lindsey Doyle | sibling | family-reported | Family report; One cited source | S86 | studies/network-overrides.json#extra_edges/47 |
