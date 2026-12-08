@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { indexArchive, lifeLabel, personEdges, plotText, resolveLink, searchPeople, selectView, traverse } from '../src/model.ts';
 import type { WebArchive } from '../src/archive.generated';
-import { readableLabels } from '../src/labels.ts';
 import { groupPlaceTags } from '../src/placeTags.ts';
+import { readableLabels } from '../src/labels.ts';
 import { treeGeometry, unplacedResearchLeads } from '../src/treeGeometry.ts';
 import { isProvisional, nearbyRelationships, relationshipLabel, relationshipStyle } from '../src/treeRelationships.ts';
 import { sourceHref, sourceParts } from '../src/sourceReferences.ts';
@@ -321,6 +321,18 @@ test('Ancestors includes existing parent testimony unless explicitly filtered to
   assert.equal(legacy.reported, false);
   assert.deepEqual(readRoute(routeHref(legacy)), legacy);
   assert.equal(readRoute('#view=tree&person=tree-proband&scope=ancestors&details=1').ancestryEvidence, 'recorded');
+});
+
+test('relationship display URLs canonicalize recognized kinds without changing ancestry traversal', () => {
+  const defaultRoute = readRoute('#view=tree&person=tree-proband&scope=ancestors');
+  assert.deepEqual(defaultRoute.hiddenLinks, []);
+  const filtered = readRoute('#view=tree&person=tree-proband&scope=ancestors&hide-links=partners,ignored,ancestry,partners');
+  assert.deepEqual(filtered.hiddenLinks, ['ancestry', 'partners']);
+  assert.match(routeHref(filtered), /hide-links=ancestry%2Cpartners/);
+  assert.deepEqual(readRoute(routeHref(filtered)), filtered);
+  const lineage = selectView(archive, index, filtered.person, 'ancestors', '');
+  assert.ok(lineage.people.some(row => row.person.id === 'maternal-link'));
+  assert.ok(lineage.edges.some(edge => edge.status === 'family-reported'));
 });
 
 test('recorded places retain county detail without merging homonyms or inventing states', () => {

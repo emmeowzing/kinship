@@ -9,12 +9,14 @@ import { labelLines, readableLabels } from './labels';
 import { treeGeometry } from './treeGeometry';
 import type { PlotPoint } from './treeGeometry';
 import { TreeRelationshipCard } from './TreeRelationshipCard';
-import { isProvisional, nearbyRelationships, relationshipStyle, relationshipStyles } from './treeRelationships';
+import { isProvisional, matchesRelationshipDisplay, nearbyRelationships, relationshipStyle, relationshipStyles } from './treeRelationships';
+
+import type { RelationshipDisplayKind } from './treeRelationships';
 
 type View = ReturnType<typeof selectView>;
 type Highlight = { people: ReadonlySet<string>; edges: ReadonlySet<string> };
 type Props = { view: View; unplaced: ReadonlySet<string>; selected: string; onSelect: (id: string) => void; onClear: () => void;
-  highlight?: Highlight; active: boolean; focus: number; viewKey: string; labels: boolean };
+  highlight?: Highlight; active: boolean; focus: number; viewKey: string; labels: boolean; hiddenLinks: readonly RelationshipDisplayKind[] };
 type PlotAxis = { _offset: number; d2p: (value: number) => number };
 type Chart = PlotlyHTMLElement & { removeAllListeners: (name: string) => void };
 type TouchChart = HTMLDivElement & { _fullLayout?: { xaxis: PlotAxis; yaxis: PlotAxis };
@@ -25,7 +27,7 @@ const cardDismissGrace = 850;
 const config = { responsive: true, scrollZoom: true, displayModeBar: false, displaylogo: false, doubleClick: 'reset' as const };
 
 /** Own Plotly's imperative lifecycle and retain camera state across detail-only selections. */
-export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight, active, focus, viewKey, labels }: Props) {
+export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight, active, focus, viewKey, labels, hiddenLinks }: Props) {
   const element = useRef<HTMLDivElement>(null);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const clear = useRef(onClear), select = useRef(onSelect);
@@ -35,11 +37,20 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
   const [failure, setFailure] = useState('');
   const people = useMemo(() => view.people.filter(row => !unplaced.has(row.person.id)), [view, unplaced]);
   const unplacedSelection = unplaced.has(selected);
-  const { paths, points } = useMemo(() => treeGeometry(people, view.households, view.edges), [people, view]);
+  // Display filtering happens after scope traversal, layout and path construction.
+  // Hidden relationships do not remove parent nodes or reflow other curves.
+  const { paths: allPaths, points } = useMemo(() => treeGeometry(people, view.households, view.edges), [people, view]);
+  const shownEdges = useMemo(() => view.edges.filter(edge => matchesRelationshipDisplay(edge, hiddenLinks)
+    && allPaths.has(edge.id)), [view.edges, hiddenLinks, allPaths]);
+  const paths = useMemo(() => new Map(shownEdges.map(edge => [edge.id, allPaths.get(edge.id)!])), [shownEdges, allPaths]);
+  const households = useMemo(() => {
+    const connected = new Set(shownEdges.flatMap(edge => [edge.a, edge.b]));
+    return hiddenLinks.length ? view.households.filter(group => connected.has(group.id)) : view.households;
+  }, [view.households, shownEdges, hiddenLinks.length]);
   const names = useMemo(() => new Map(people.map(row => [row.person.id, row.person.name])), [people]);
-  const entries = useMemo(() => new Map(view.edges.filter(edge => paths.has(edge.id)).map(edge =>
+  const entries = useMemo(() => new Map(shownEdges.map(edge =>
     [edge.id, { edge, from: names.get(edge.a) ?? 'Household connector',
-      to: names.get(edge.b) ?? 'Household connector' }])), [view.edges, paths, names]);
+      to: names.get(edge.b) ?? 'Household connector' }])), [shownEdges, names]);
   const geometry = useRef({ paths, entries, highlight });
   const [card, setCard] = useState<Card | null>(null);
   const cardState = useRef<Card | null>(null);
@@ -65,7 +76,11 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
     if (!next) return;
     showCard({ ...next, pinned: true, ids: [id, ...next.ids.filter(candidate => candidate !== id)] });
   };
-  useEffect(() => { geometry.current = { paths, entries, highlight }; }, [paths, entries, highlight]);
+  useEffect(() => {
+    geometry.current = { paths, entries, highlight };
+    const current = cardState.current;
+    if (current?.browsing ? !entries.size : current && !current.ids.some(id => entries.has(id))) showCard(null);
+  }, [paths, entries, highlight, showCard]);
 
   const data = useMemo((): Data[] => {
     const traces: Data[] = [];
@@ -75,7 +90,7 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
       for (const [kind, style] of Object.entries(relationshipStyles)) {
         for (const provisional of [false, true]) {
           const x: (number | null)[] = [], y: (number | null)[] = [];
-          for (const edge of view.edges) {
+          for (const edge of shownEdges) {
             if (relationshipStyle(edge) !== kind || isProvisional(edge) !== provisional
               || (highlight && dimmed === highlight.edges.has(edge.id))) continue;
             const path = paths.get(edge.id);
@@ -91,9 +106,9 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
         }
       }
     }
-    traces.push({ type: 'scatter', mode: 'markers', x: view.households.map(row => row.position.x),
-      y: view.households.map(row => row.position.y), marker: { symbol: 'diamond', size: 6, color: highlight ? '#b2aab7' : plotColors.household },
-      text: view.households.map(() => 'Household connector, not a person'), hoverinfo: 'text' });
+    traces.push({ type: 'scatter', mode: 'markers', x: households.map(row => row.position.x),
+      y: households.map(row => row.position.y), marker: { symbol: 'diamond', size: 6, color: highlight ? '#b2aab7' : plotColors.household },
+      text: households.map(() => 'Household connector, not a person'), hoverinfo: 'text' });
     traces.push({ type: 'scatter', mode: 'text+markers', cliponaxis: false,
       x: people.map(row => row.position.x), y: people.map(row => row.position.y),
       customdata: people.map(row => row.person.id),
@@ -110,7 +125,7 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
       },
     });
     return traces;
-  }, [view, people, selected, paths, labels, highlight, active]);
+  }, [people, shownEdges, households, selected, paths, labels, highlight, active]);
   const layout = useMemo((): Partial<Layout> => ({
     autosize: true, showlegend: false, dragmode: 'pan', hovermode: 'closest',
     uirevision: viewKey, margin: { l: 34, r: 34, t: 30, b: 60 },
@@ -247,7 +262,7 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
         hoverTimer = setTimeout(() => {
           const settled = pendingHover;
           pendingHover = undefined;
-          if (settled && !down && !cardState.current?.pinned) showCard(settled);
+          if (settled && !down && !cardState.current?.pinned && settled.ids.some(id => geometry.current.entries.has(id))) showCard(settled);
         }, cardHoverDwell);
       });
     };
