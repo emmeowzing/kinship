@@ -1,7 +1,7 @@
 import { RelationshipLegend } from './TreeRelationshipCard';
 import "./lavenvale-footer.css";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, CalendarDays, Check, ChevronDown, FileJson, GitBranch, Library, Search, Share2, SlidersHorizontal, TreePine, Users } from 'lucide-react';
+import { BookOpen, CalendarDays, Check, ChevronDown, Download, FileJson, GitBranch, Library, Search, Share2, SlidersHorizontal, TreePine, Users } from 'lucide-react';
 import type { WebArchive } from './archive.generated';
 import { archiveDirectory, branchNames, indexArchive, lifeLabel, searchPeople, selectView } from './model';
 import { Details } from './Details';
@@ -13,6 +13,7 @@ import { filterLifeDates, lifespanSortLabel, sortDirectory, sortNames } from './
 import type { LifeFilter, PeopleSort } from './directory';
 import { cousinLabel, cousinOptions, cousinsOf, matchesCousin, traceAncestry } from './kinship';
 import { branchColor } from './theme';
+import { relationshipDisplayKinds, relationshipStyle, relationshipStyles } from './treeRelationships';
 import { unplacedResearchLeads } from './treeGeometry';
 import './directory-features.css';
 import './workspace-trays.css';
@@ -52,7 +53,7 @@ function DocumentReader({ path, archive, anchor }: { path: string; archive: WebA
 export function App({ archive }: { archive: WebArchive }) {
   const [defaultDetails] = useState(() => window.matchMedia('(min-width: 1001px)').matches);
   const [route, setRoute] = useState(() => readRoute(window.location.hash, defaultDetails));
-  const { scope, branch, labels, query, details: detailsOpen, sort, lifeFilter, cousins, reported, ancestryEvidence } = route;
+  const { scope, branch, labels, query, details: detailsOpen, sort, lifeFilter, cousins, reported, ancestryEvidence, hiddenLinks } = route;
   const [filtersExpanded, setFiltersExpanded] = useState(() => Boolean(lifeFilter || cousins || reported));
   const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 700px)').matches);
   const [directoryVisible, setDirectoryVisible] = useState(!compact);
@@ -72,6 +73,15 @@ export function App({ archive }: { archive: WebArchive }) {
   const selectedId = selected.person.id;
   const selectedUnplaced = unplaced.has(selectedId);
   const view = useMemo(() => selectView(archive, index, selectedId, scope, branch, ancestryEvidence === 'recorded'), [archive, index, selectedId, scope, branch, ancestryEvidence]);
+  const relationshipKinds = useMemo(() => {
+    const available = new Set(view.edges.map(relationshipStyle));
+    return relationshipDisplayKinds.filter(kind => available.has(kind));
+  }, [view.edges]);
+  const filtersHidden = relationshipKinds.filter(kind => hiddenLinks.includes(kind)).length;
+  const relationshipMenu = useRef<HTMLDetailsElement>(null);
+  const workspace = useRef<HTMLDivElement>(null);
+  const [exporting, setExporting] = useState(false);
+  const [exportFailed, setExportFailed] = useState(false);
   const proband = index.people.get('tree-proband') ?? archive.people[0];
   const ancestryHighlight = useMemo(() => scope === 'all' && (route.highlighted || selectedId !== proband.person.id)
     ? traceAncestry(archive, selectedId, reported) : undefined, [archive, scope, route.highlighted, selectedId, proband.person.id, reported]);
@@ -150,6 +160,15 @@ export function App({ archive }: { archive: WebArchive }) {
     return () => { window.removeEventListener('hashchange', changed); window.removeEventListener('popstate', changed); window.removeEventListener('keydown', shortcut); media.removeEventListener('change', updateCompact); window.removeEventListener('resize', updateViewport); };
   }, [defaultDetails, openDirectory]);
 
+  useEffect(() => {
+    const closeMenu = (event: PointerEvent) => {
+      const menu = relationshipMenu.current;
+      if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    };
+    document.addEventListener('pointerdown', closeMenu);
+    return () => document.removeEventListener('pointerdown', closeMenu);
+  }, []);
+
   const selectPerson = useCallback((id: string) => {
     navigate({ view: 'tree', person: id, tab: 'overview', details: true, branch: '', query: '', highlighted: scope === 'all' });
     if (compact) setDirectoryVisible(false);
@@ -159,6 +178,21 @@ export function App({ archive }: { archive: WebArchive }) {
     setFocus(0);
     navigate({ ...(scope === 'all' ? { person: proband.person.id } : {}), highlighted: false, details: false, tab: 'overview' });
   }, [detailsOpen, ancestryHighlight, navigate, proband.person.id, scope]);
+  const downloadPng = async () => {
+    if (!workspace.current || exporting) return;
+    const viewToCapture = workspace.current;
+    setExporting(true);
+    setExportFailed(false);
+    try {
+      const { downloadViewportPng } = await import('./downloadViewportPng');
+      await downloadViewportPng(viewToCapture, 'kinship-tree.png');
+    } catch {
+      setExportFailed(true);
+    } finally {
+      setExporting(false);
+    }
+  };
+
   const share = async () => {
     const url = new URL(window.location.href);
     url.hash = routeHref(route);
@@ -175,7 +209,7 @@ export function App({ archive }: { archive: WebArchive }) {
         <a className={isTimeline ? 'active' : ''} aria-current={isTimeline ? 'page' : undefined} href={link({ view: 'timeline', query: '', branch: '', event: '', year: '' })}><CalendarDays size={17} />Timeline</a></nav>
       <div className="archive-label"><span className="archive-status" />A growing, sourced history</div>
     </header>
-    <div className="workspace shared-trays"
+    <div ref={workspace} className="workspace shared-trays"
       style={{ '--tray-left': directoryVisible ? `${leftWidth}px` : '0px',
         '--tray-right': rightVisible ? `${rightWidth}px` : '0px' } as CSSProperties}>
       <WorkspaceTrayHandle side="left" controls="directory-tray" label={leftLabel}
@@ -244,13 +278,45 @@ export function App({ archive }: { archive: WebArchive }) {
                 <option value="recorded">Sources &amp; family reports</option><option value="sourced">Sourced links only</option>
               </select><ChevronDown size={14} aria-hidden="true" /></label>}
             <label className="branch-select"><SlidersHorizontal size={15} /><select aria-label="Family branch" value={branch} onChange={event => navigate({ branch: event.target.value })}><option value="">All branches</option>{branches.map(id => <option key={id} value={id}>{branchNames[id] ?? id}</option>)}</select><ChevronDown size={14} /></label>
+            <label className="branch-select map-names"><input type="checkbox" checked={labels} onChange={event => navigate({ labels: event.target.checked })} /> Names</label>
+            {relationshipKinds.length > 0 && <details ref={relationshipMenu} className="relationship-display"
+              onKeyDown={event => {
+                if (event.key !== 'Escape' || !event.currentTarget.open) return;
+                event.stopPropagation();
+                event.currentTarget.open = false;
+                event.currentTarget.querySelector('summary')?.focus();
+              }}>
+              <summary className="branch-select"><SlidersHorizontal size={15} aria-hidden="true" />
+                Relationship filters{filtersHidden ? ` (${filtersHidden} hidden)` : ''}<ChevronDown size={14} aria-hidden="true" />
+              </summary>
+              <fieldset className="relationship-display-options">
+                <legend>Show relationship types</legend>
+                {relationshipKinds.map(kind => <label key={kind}>
+                  <input type="checkbox" checked={!hiddenLinks.includes(kind)} onChange={event => {
+                    const next = new Set(hiddenLinks);
+                    if (event.target.checked) next.delete(kind); else next.add(kind);
+                    navigate({ hiddenLinks: relationshipDisplayKinds.filter(option => next.has(option)) });
+                  }} />
+                  <span>{relationshipStyles[kind].label}</span>
+                </label>)}
+                <button type="button" disabled={!hiddenLinks.length} onClick={() => navigate({ hiddenLinks: [] })}>Show all relationships</button>
+              </fieldset>
+            </details>}
+            <button type="button" className="branch-select plot-export" aria-label="Download PNG" title="Download PNG"
+              disabled={exporting} onClick={() => void downloadPng()} data-viewport-export-ignore>
+              <Download size={15} aria-hidden="true" />
+            </button>
+            {exporting && <span role="status" className="share-status-sr" data-viewport-export-ignore>Preparing PNG…</span>}
+            {exportFailed && <span role="alert" className="plot-export-error" data-viewport-export-ignore>
+              Couldn’t prepare the PNG. Try again.
+            </span>}
           </div>
           <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{selectedUnplaced ? ' · Unplaced research lead. No family relationship has been established.' : scope === 'nearby' ? ' and immediate family' : scope === 'ancestors' ? ' and recorded ancestry' : ' in the complete archive'}</span></div>
-          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap view={view} unplaced={unplaced} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} viewKey={`${scope}:${branch}:${scope === 'all' ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : ''}`} /></Suspense>
+          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap view={view} unplaced={unplaced} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} hiddenLinks={hiddenLinks} viewKey={`${scope}:${branch}:${scope === 'all' ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : ''}`} /></Suspense>
           {scope === 'ancestors' && !branch && view.people.length === 1 && <p className="directory-hint">
             No direct parent path is available for this person{ancestryEvidence === 'recorded' ? '.' : ' from cited records. Choose Sources & family reports to also show provisional links.'}
           </p>}
-          <div className="map-legend"><span><i style={{ background: branchColor('maternal-misso-paolini') }} />Misso & Paolini</span><span><i style={{ background: branchColor('paternal-doyle') }} />Doyle & Barry</span><RelationshipLegend /><span><i className="uncertain-line" />Provisional / family reported</span><label><input type="checkbox" checked={labels} onChange={event => navigate({ labels: event.target.checked })} /> Names</label></div>
+          <div className="map-legend"><span><i style={{ background: branchColor('maternal-misso-paolini') }} />Misso & Paolini</span><span><i style={{ background: branchColor('paternal-doyle') }} />Doyle & Barry</span><RelationshipLegend /><span><i className="uncertain-line" />Provisional / family reported</span></div>
           <div className="map-footnote">Names appear where space permits; zoom in or hover to read more. Layout is for navigation; source details explain each relationship.</div>
         </>}
       </main>

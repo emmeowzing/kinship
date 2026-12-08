@@ -9,7 +9,20 @@ export const relationshipStyles = {
   partners: { label: 'Spouses / partners', color: '#8d497b' },
 };
 
-export function relationshipStyle(edge: WebEdge): keyof typeof relationshipStyles {
+export type RelationshipDisplayKind = keyof typeof relationshipStyles;
+export const relationshipDisplayKinds = Object.keys(relationshipStyles) as RelationshipDisplayKind[];
+
+/** Canonical URL order with only known display kinds; an omitted parameter hides nothing. */
+export function parseHiddenRelationshipKinds(value: string | null): RelationshipDisplayKind[] {
+  const requested = new Set(value?.split(','));
+  return relationshipDisplayKinds.filter(kind => requested.has(kind));
+}
+
+export function matchesRelationshipDisplay(edge: WebEdge, hidden: readonly RelationshipDisplayKind[]): boolean {
+  return !hidden.includes(relationshipStyle(edge));
+}
+
+export function relationshipStyle(edge: WebEdge): RelationshipDisplayKind {
   if (['spouse', 'partner', 'divorce', 'former-spouse'].includes(edge.kind)) return 'partners';
   if (edge.kind === 'membership') return 'household';
   if (['lineage', 'parent-child', 'biological-parent-child', 'adoptive-parent-child', 'grandparent-grandchild',
