@@ -18,6 +18,7 @@ type Props = { archive: WebArchive; index: Index; groups: HistoryGroup[]; route:
 export function Timeline({ archive, index, groups, route }: Props) {
   const [options, setOptions] = useState(defaultTimelineRecordPreferences);
   const reader = useRef<HTMLDivElement>(null);
+  const preserveScroll = useRef(false);
   const hidden = route.hiddenTimelineCategories;
   const visibleGroups = useMemo(() => !hidden?.length ? groups : groups.flatMap(group => {
     const events = group.events.filter(event => !hidden.includes(timelineCategory(event.id, event.record.event)));
@@ -28,15 +29,27 @@ export function Timeline({ archive, index, groups, route }: Props) {
     .find(event => event.id === route.event || event.references?.some(reference => reference.id === route.event)) : undefined;
   const found = !route.event || !!selected;
   useEffect(() => {
+    if (preserveScroll.current && !route.event) {
+      preserveScroll.current = false;
+      return;
+    }
     const id = selected ? `event-${selected.id}` : route.year ? `year-${route.year}` : '';
     if (id) document.getElementById(id)?.scrollIntoView({ block: 'start' });
     else reader.current?.scrollTo({ top: 0 });
-  }, [selected, route.year, groups, visibleGroups]);
+  }, [selected, route.event, route.year, groups, visibleGroups]);
   return <>
     <TimelineRecordOptions options={options} onChange={setOptions} />
     <TimelineCategoryFilter hidden={hidden ?? []}
       onChange={hiddenTimelineCategories => { window.location.hash = routeHref(route, { hiddenTimelineCategories }); }} />
-    <div className="history-reader" ref={reader} tabIndex={0} aria-label="Complete family timeline">
+    <div className="history-reader" ref={reader} tabIndex={0} aria-label="Complete family timeline"
+      onClick={event => {
+        if (!route.event || !(event.target instanceof Element) ||
+            event.target.closest('.history-event, a, button, input, select, textarea, label, summary')) return;
+        preserveScroll.current = true;
+        const href = routeHref(route, { event: '' });
+        window.history.replaceState(null, '', href);
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      }}>
     <div className="history-intro">
       <p className="eyebrow">ONE FAMILY HISTORY</p>
       <h2>Lives across generations</h2>

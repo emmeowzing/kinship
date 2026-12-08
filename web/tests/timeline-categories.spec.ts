@@ -22,7 +22,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await expect(other.first().getByText('Other / unknown', { exact: true })).toBeAttached();
     await expect(birth.first()).toHaveCSS('background-color', 'rgb(239, 245, 238)');
     await expect(death.first()).toHaveCSS('background-color', 'rgb(240, 238, 245)');
-    await page.locator('summary').filter({ hasText: /^Event types/ }).click();
+    await page.locator('.timeline-category-filter > summary').click();
     const dropdown = page.getByRole('group', { name: 'Include event types' });
     await dropdown.getByRole('button', { name: 'Hide all types' }).click();
     await expect(cards).toHaveCount(0);
@@ -36,7 +36,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await expect(birth.first()).toBeAttached();
     await expect(death.first()).toBeAttached();
     await expect(other).toHaveCount(0);
-    await page.locator('summary').filter({ hasText: /^Event types/ }).click();
+    await page.locator('.timeline-category-filter > summary').click();
     await dropdown.getByRole('button', { name: 'Show all types' }).click();
     await expect(other.first()).toBeAttached();
     await expect(page).not.toHaveURL(/hide-events=/);
@@ -58,4 +58,35 @@ test('evidence and origin marks keep accessible meaning without text badges', as
   await expect(inferred).toHaveText('');
   await expect(lifespan).toHaveText('');
   await expect(page.locator('.history-event .source-chips a').first()).toHaveAttribute('href', /anchor=source-/);
+});
+
+test('a blank timeline click clears only the selected observation and keeps scroll', async ({ page, hasTouch }) => {
+  await page.goto('/#view=timeline&person=sarah-collier&scope=all&q=Sarah+Collier&hide-events=other&event=lifespan%3Asarah-collier%3Adeath_year');
+  const selected = page.locator('.history-event.selected-event');
+  await expect(selected).toContainText('Death at Carlton, New York');
+  await selected.getByText('Additional source observations (1)', { exact: true }).click();
+  await expect(selected).toHaveCount(1);
+  const reader = page.locator('.history-reader');
+  const previous = await reader.evaluate(node => node.scrollTop);
+  const blank = await reader.evaluate(node => {
+    const box = node.getBoundingClientRect();
+    for (let y = Math.max(0, box.top) + 12; y < Math.min(innerHeight, box.bottom); y += 12) {
+      for (let x = box.left + 12; x < box.right; x += 12) {
+        const hit = document.elementFromPoint(x, y);
+        if (hit && node.contains(hit) &&
+          !hit.closest('.history-event, a, button, input, select, textarea, label, summary')) return { x, y };
+      }
+    }
+    return null;
+  });
+  expect(blank).not.toBeNull();
+  if (hasTouch) await page.touchscreen.tap(blank!.x, blank!.y);
+  else await page.mouse.click(blank!.x, blank!.y);
+  await expect(selected).toHaveCount(0);
+  await expect(page).not.toHaveURL(/[?&#]event=/);
+  const params = new URL(page.url()).hash;
+  for (const retained of ['person=sarah-collier', 'scope=all', 'q=Sarah+Collier', 'hide-events=other']) {
+    expect(params).toContain(retained);
+  }
+  expect(await reader.evaluate(node => node.scrollTop)).toBe(previous);
 });
