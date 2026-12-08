@@ -16,8 +16,9 @@ from kinship.domain.events import LifeEvent
 type EventKey = tuple[str, str, str, str, tuple[str, ...]]
 
 _NEARBY_DAYS = 3
+_RELATIONSHIP = r"(?:daughter|son|sister|brother|spouse|husband|wife)"
 _RELATIONSHIP_ONLY = re.compile(
-    r"(?i:Predeceased (?:(?:his|her|their) )?(?:daughter|son|sister|brother|spouse|husband|wife) )"
+    rf"(?i:(?:Predeceased (?:(?:his|her|their) )?{_RELATIONSHIP}|(?:Named|Described|Listed) as a {_RELATIONSHIP} who predeceased) )"
     r"[A-Z][A-Za-z’'-]*(?: [A-Z][A-Za-z’'-]*)*\.",
 )
 
@@ -37,6 +38,27 @@ def relationship_only(record: LifeEvent) -> bool:
         and record.basis.strip() in {"", "Exact death date not yet established."}
         and bool(_RELATIONSHIP_ONLY.fullmatch(record.event.strip()))
     )
+
+
+def reviewed_context_date(record: LifeEvent) -> str:
+    """
+    Resolve reviewed obituary wording to its independently dated event.
+
+    Args:
+        record (LifeEvent): Original archived observation.
+
+    Returns:
+        str: The source note's existing target, or the reviewed date for this exact claim.
+    """
+    if record.context_for:
+        return record.context_for
+    if (
+        record.date == "Before 2021"
+        and record.sources == ["S38"]
+        and record.event == "Her first husband Earl predeceased her; the obituary names their son Jim Doyle."
+    ):
+        return "2021-08-01"
+    return ""
 
 
 def _vital_kind(record: LifeEvent) -> str | None:
@@ -152,7 +174,7 @@ def unique_life_events(records: tuple[LifeEvent, ...]) -> tuple[LifeEvent, ...]:
     """
     result: dict[EventKey, list[LifeEvent]] = {}
     for record in records:
-        if record.context_for or relationship_only(record):
+        if reviewed_context_date(record) or relationship_only(record):
             continue
         key = record_key(record)
         candidates = [
@@ -231,7 +253,7 @@ def compile_timeline(events: list[HistoryEvent], reviewed: tuple[ReviewedSummary
     groups: dict[tuple[str, EventKey], list[HistoryEvent]] = {}
     people_keys: dict[str, list[tuple[str, EventKey]]] = {}
     for event in events:
-        if event.record.context_for or relationship_only(event.record):
+        if reviewed_context_date(event.record) or relationship_only(event.record):
             continue
         person = event.person.id
         key = (person, record_key(event.record))
@@ -294,15 +316,21 @@ def compile_timeline(events: list[HistoryEvent], reviewed: tuple[ReviewedSummary
         if len(summaries) == len(details) == 1 and summaries[0] != details[0]:
             groups[details[0]].extend(groups.pop(summaries[0]))
     for event in events:
-        context_date = event.record.context_for
+        context_date = reviewed_context_date(event.record)
         if not context_date:
             continue
         context_groups = [
             rows
             for (person_id, _), rows in groups.items()
-            if person_id == event.person.id and any(row.id.startswith("timeline:") and row.record.date == context_date for row in rows)
+            if person_id == event.person.id
+            and any(
+                row.id.startswith("timeline:")
+                and row.record.date == context_date
+                and (bool(event.record.context_for) or bool(set(row.record.sources) & set(event.record.sources)))
+                for row in rows
+            )
         ]
         if len(context_groups) != 1:
             raise ValueError(f"Source-only note {event.id} must identify one dated event.")
-        context_groups[0].append(event)
+        context_groups[0].append(evolve(event, record=evolve(event.record, context_for=context_date)))
     return [tuple(group) for group in groups.values()]

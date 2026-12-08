@@ -201,7 +201,7 @@ export function App({ archive }: { archive: WebArchive }) {
     catch { window.location.hash = url.hash; }
   };
 
-  return <div className="app-shell">
+  return <div className={isTree ? 'app-shell tree-shell' : 'app-shell'}>
     <a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus(); }}>Skip to main content</a>
     <header className="app-header">
       <a className="brand" href={DEFAULT_TREE_HREF} aria-label="Kinship home"><span className="brand-mark"><TreePine size={24} strokeWidth={1.5} /></span><span>Kinship<small>THE FAMILY ARCHIVE</small></span></a>

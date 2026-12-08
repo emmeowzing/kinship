@@ -1565,3 +1565,30 @@ button:hover {
     font-size: 0.625rem;
   }
 }
+
+
+@media (max-width: 700px) {
+  /* The tree can outgrow a short phone viewport. Keep controls and the footer in document flow. */
+  .app-shell.tree-shell {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+  .tree-shell .workspace.shared-trays {
+    flex: 1 0 auto;
+  }
+  .tree-shell .map-frame {
+    flex: 1 0 auto;
+    min-height: 300px;
+    min-height: clamp(300px, 44svh, 480px);
+  }
+  .tree-shell .map-count { max-width: calc(100% - 86px); }
+  .tree-shell .map-tip {
+    width: max-content;
+    max-width: calc(100% - 36px);
+    white-space: normal;
+    text-align: center;
+  }
+  .tree-shell .detail-body { overflow-wrap: anywhere; }
+}

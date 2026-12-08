@@ -27,7 +27,7 @@
     "pkg/kinship-data/src/kinship_data/research/people.json": "54f6e2f7c2c7f1aef6c608626dd725aed4f7e69c33cad6e0a2c4bea5fd8e32d1",
     "pkg/kinship-data/src/kinship_data/research/travel.json": "9ae0d2398eaa2957cac167b14491c2d72f2d2df48ac267432a46fa4afbd389c3",
     "pkg/kinship-data/src/kinship_data/studies/lifetimes/lifespans.json": "ff659dd915670dc10fa3697ef62d92018cc950f46567e2428ab51a65d5f14552",
-    "pkg/kinship-data/src/kinship_data/studies/network-overrides.json": "8e4939b670bc5cc02c7348c0dc9b2d1287ffc74d3d59ffb9bef35ced8393c06e",
+    "pkg/kinship-data/src/kinship_data/studies/network-overrides.json": "53f66abdb3fefd39d4edeea04196a0774a5d9efa2d81d6ef306eba63d0ff383f",
     "pkg/kinship-data/src/kinship_data/studies/fackler-leads/relationships.json": "7c0e7230640a83516401146cc8580ac74269c8ab8cdb236a077f7729ba3d7a55",
     "pkg/kinship-data/src/kinship_data/sources/README.md": "3f4328c8f771f68ed36f9dc980337a532425d4d9edf182006358a423f7b6ccf9",
     "pkg/kinship/src/kinship/analysis/history.py": "d2ac6c11e0cb732f7c47a2c3a2929201e55ff945ab61b81e69d23a018915abb1",
@@ -47,7 +47,7 @@
     "pkg/kinship/src/kinship/presentation/labels.py": "c70ee8f5dfc3e7ed5f52502b075d0efbf7f8008427ef00e610247d6335ba779c"
   },
   "artifacts": {
-    "family-event-history.svg": "38dead47bd36c858e7d9b5305d209fc1a7b257a96c36397afeb77664fa65ed37",
+    "family-event-history.svg": "316ebf3453d1a9da6d8e666a7e839546fd6b8f789393a31e5e4ec4fd3b7d1298",
     "events.json": "eee70ca48466a56cbe27aaabbd1ee44c971473906d7178836fcffed3b8e972a9"
   },
   "people_ids": [

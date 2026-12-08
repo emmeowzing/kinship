@@ -3865,6 +3865,18 @@ documented</data>
       <data key="d17">False</data>
       <data key="d18" />
     </edge>
+    <edge source="antina-paolini" target="roger" id="studies/network-overrides.json#extra_edges/263">
+      <data key="d9">parent-child</data>
+      <data key="d10">documented</data>
+      <data key="d11">S01,S13</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/263</data>
+      <data key="d14">claim</data>
+      <data key="d15">The 1940 and 1950 censuses place Roger with his parents in the Misso household.</data>
+      <data key="d16" />
+      <data key="d17">False</data>
+      <data key="d18" />
+    </edge>
     <edge source="arthur-barry" target="barry-plummer" id="studies/network-overrides.json#couples/barry-plummer/arthur-barry">
       <data key="d9">household</data>
       <data key="d10">documented</data>
@@ -4249,6 +4261,18 @@ documented</data>
       <data key="d17">False</data>
       <data key="d18" />
     </edge>
+    <edge source="clement-allis" target="pearl-allis" id="studies/network-overrides.json#extra_edges/266">
+      <data key="d9">parent-child</data>
+      <data key="d10">documented</data>
+      <data key="d11">S25,S16</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/266</data>
+      <data key="d14">claim</data>
+      <data key="d15">The original 1930 census names Pearle as a daughter in the Allis household; the transcription also records the household.</data>
+      <data key="d16" />
+      <data key="d17">False</data>
+      <data key="d18" />
+    </edge>
     <edge source="colleen-lathrop" target="jason-lathrop" id="studies/network-overrides.json#extra_edges/64">
       <data key="d9">listed-companion</data>
       <data key="d10">documented</data>
@@ -4393,6 +4417,18 @@ documented</data>
       <data key="d17">True</data>
       <data key="d18">Family report; No cited source</data>
     </edge>
+    <edge source="earl-james-doyle" target="doyle-start" id="studies/network-overrides.json#extra_edges/257">
+      <data key="d9">parent-child</data>
+      <data key="d10">family-reported</data>
+      <data key="d11" />
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/257</data>
+      <data key="d14">claim</data>
+      <data key="d15">The existing paternal profile records direct family confirmation; this is not a civil or census finding.</data>
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">Family report; No cited source</data>
+    </edge>
     <edge source="earl-james-doyle" target="janet-barry" id="studies/network-overrides.json#extra_edges/15">
       <data key="d9">spouse</data>
       <data key="d10">documented</data>
@@ -4489,6 +4525,18 @@ documented</data>
       <data key="d17">False</data>
       <data key="d18" />
     </edge>
+    <edge source="elizabeth-allis" target="james-allis" id="studies/network-overrides.json#extra_edges/273">
+      <data key="d9">parent-child</data>
+      <data key="d10">transcription-supported</data>
+      <data key="d11">S19</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/273</data>
+      <data key="d14">claim</data>
+      <data key="d15">The Hillside Cemetery transcription identifies James as the son of Thomas and Elizabeth.</data>
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">One cited source</data>
+    </edge>
     <edge source="elizabeth-dayworker" target="leonard-household" id="studies/network-overrides.json#couples/leonard-household/elizabeth-dayworker">
       <data key="d9">household</data>
       <data key="d10">documented</data>
@@ -4581,6 +4629,18 @@ documented</data>
       <data key="d13">studies/network-overrides.json#couples/doyle-parents</data>
       <data key="d14">membership</data>
       <data key="d15">Layout membership, not an inferred marriage</data>
+      <data key="d16" />
+      <data key="d17">False</data>
+      <data key="d18" />
+    </edge>
+    <edge source="frances-e-doyle" target="earl-james-doyle" id="studies/network-overrides.json#extra_edges/259">
+      <data key="d9">parent-child</data>
+      <data key="d10">documented</data>
+      <data key="d11">S14,S69</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/259</data>
+      <data key="d14">claim</data>
+      <data key="d15">The 1940 census names Earl as a son in this household; cemetery evidence corroborates his parents.</data>
       <data key="d16" />
       <data key="d17">False</data>
       <data key="d18" />
@@ -4837,6 +4897,18 @@ documented</data>
       <data key="d17">False</data>
       <data key="d18" />
     </edge>
+    <edge source="hettie-coy" target="clement-allis" id="studies/network-overrides.json#extra_edges/269">
+      <data key="d9">parent-child</data>
+      <data key="d10">transcription-supported</data>
+      <data key="d11">S17</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/269</data>
+      <data key="d14">claim</data>
+      <data key="d15">The 1900 census transcription names Clement as a son in household 198.</data>
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">One cited source</data>
+    </edge>
     <edge source="hezekiah-bullock" target="patience-irons" id="studies/network-overrides.json#extra_edges/7">
       <data key="d9">spouse</data>
       <data key="d10">unresolved</data>
@@ -4869,6 +4941,18 @@ documented</data>
       <data key="d13">studies/network-overrides.json#couples/clement-allis-household</data>
       <data key="d14">membership</data>
       <data key="d15">Layout membership, not an inferred marriage</data>
+      <data key="d16" />
+      <data key="d17">False</data>
+      <data key="d18" />
+    </edge>
+    <edge source="ida-mead" target="pearl-allis" id="studies/network-overrides.json#extra_edges/267">
+      <data key="d9">parent-child</data>
+      <data key="d10">documented</data>
+      <data key="d11">S25,S16</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/267</data>
+      <data key="d14">claim</data>
+      <data key="d15">The original 1930 census names Pearle as a daughter in the Allis household; the transcription also records the household.</data>
       <data key="d16" />
       <data key="d17">False</data>
       <data key="d18" />
@@ -4909,6 +4993,18 @@ documented</data>
       <data key="d17">False</data>
       <data key="d18" />
     </edge>
+    <edge source="ivan-barry" target="janet-barry" id="studies/network-overrides.json#extra_edges/260">
+      <data key="d9">parent-child</data>
+      <data key="d10">documented</data>
+      <data key="d11">S38</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/260</data>
+      <data key="d14">claim</data>
+      <data key="d15">Janet’s obituary names both parents.</data>
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">One cited source</data>
+    </edge>
     <edge source="james-allis" target="james-allis-household" id="studies/network-overrides.json#couples/james-allis-household/james-allis">
       <data key="d9">household</data>
       <data key="d10">documented</data>
@@ -4920,6 +5016,18 @@ documented</data>
       <data key="d16" />
       <data key="d17">False</data>
       <data key="d18" />
+    </edge>
+    <edge source="james-allis" target="oliver-allis" id="studies/network-overrides.json#extra_edges/270">
+      <data key="d9">parent-child</data>
+      <data key="d10">transcription-supported</data>
+      <data key="d11">S18</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/270</data>
+      <data key="d14">claim</data>
+      <data key="d15">The 1875 state census transcription identifies Oliver as a son of James and Sarah.</data>
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">One cited source</data>
     </edge>
     <edge source="james-barry-1799" target="barry-bullock" id="studies/network-overrides.json#couples/barry-bullock/james-barry-1799">
       <data key="d9">household</data>
@@ -5365,6 +5473,18 @@ documented</data>
       <data key="d17">False</data>
       <data key="d18" />
     </edge>
+    <edge source="john-fackler" target="grandmother-link" id="studies/network-overrides.json#extra_edges/264">
+      <data key="d9">parent-child</data>
+      <data key="d10">documented</data>
+      <data key="d11">S12</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/264</data>
+      <data key="d14">claim</data>
+      <data key="d15">The 1950 census records Phyllis as the Fackler household’s daughter.</data>
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">One cited source</data>
+    </edge>
     <edge source="john-francis-panek" target="barbara-shuler" id="studies/network-overrides.json#extra_edges/166">
       <data key="d9">spouse</data>
       <data key="d10">documented</data>
@@ -5737,6 +5857,18 @@ documented</data>
       <data key="d17">False</data>
       <data key="d18" />
     </edge>
+    <edge source="john-m-doyle" target="earl-james-doyle" id="studies/network-overrides.json#extra_edges/258">
+      <data key="d9">parent-child</data>
+      <data key="d10">documented</data>
+      <data key="d11">S14,S69</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/258</data>
+      <data key="d14">claim</data>
+      <data key="d15">The 1940 census names Earl as a son in this household; cemetery evidence corroborates his parents.</data>
+      <data key="d16" />
+      <data key="d17">False</data>
+      <data key="d18" />
+    </edge>
     <edge source="john-misso" target="misso-paolini" id="studies/network-overrides.json#couples/misso-paolini/john-misso">
       <data key="d9">household</data>
       <data key="d10">documented</data>
@@ -5745,6 +5877,18 @@ documented</data>
       <data key="d13">studies/network-overrides.json#couples/misso-paolini</data>
       <data key="d14">membership</data>
       <data key="d15">Layout membership, not an inferred marriage</data>
+      <data key="d16" />
+      <data key="d17">False</data>
+      <data key="d18" />
+    </edge>
+    <edge source="john-misso" target="roger" id="studies/network-overrides.json#extra_edges/262">
+      <data key="d9">parent-child</data>
+      <data key="d10">documented</data>
+      <data key="d11">S01,S13</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/262</data>
+      <data key="d14">claim</data>
+      <data key="d15">The 1940 and 1950 censuses place Roger with his parents in the Misso household.</data>
       <data key="d16" />
       <data key="d17">False</data>
       <data key="d18" />
@@ -6469,6 +6613,18 @@ documented</data>
       <data key="d17">False</data>
       <data key="d18" />
     </edge>
+    <edge source="oliver-allis" target="clement-allis" id="studies/network-overrides.json#extra_edges/268">
+      <data key="d9">parent-child</data>
+      <data key="d10">transcription-supported</data>
+      <data key="d11">S17</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/268</data>
+      <data key="d14">claim</data>
+      <data key="d15">The 1900 census transcription names Clement as a son in household 198.</data>
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">One cited source</data>
+    </edge>
     <edge source="oliver-graves-allis" target="mary-ann-beach" id="studies/network-overrides.json#extra_edges/242">
       <data key="d9">spouse</data>
       <data key="d10">transcription-supported</data>
@@ -6505,6 +6661,18 @@ documented</data>
       <data key="d17">False</data>
       <data key="d18" />
     </edge>
+    <edge source="pauline-lewis" target="janet-barry" id="studies/network-overrides.json#extra_edges/261">
+      <data key="d9">parent-child</data>
+      <data key="d10">documented</data>
+      <data key="d11">S38</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/261</data>
+      <data key="d14">claim</data>
+      <data key="d15">Janet’s obituary names both parents.</data>
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">One cited source</data>
+    </edge>
     <edge source="pearl-allis" target="fackler-allis" id="studies/network-overrides.json#couples/fackler-allis/pearl-allis">
       <data key="d9">household</data>
       <data key="d10">documented</data>
@@ -6516,6 +6684,18 @@ documented</data>
       <data key="d16" />
       <data key="d17">False</data>
       <data key="d18" />
+    </edge>
+    <edge source="pearl-allis" target="grandmother-link" id="studies/network-overrides.json#extra_edges/265">
+      <data key="d9">parent-child</data>
+      <data key="d10">documented</data>
+      <data key="d11">S12</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/265</data>
+      <data key="d14">claim</data>
+      <data key="d15">The 1950 census records Phyllis as the Fackler household’s daughter.</data>
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">One cited source</data>
     </edge>
     <edge source="peter-panek" target="lorijean-panek" id="studies/network-overrides.json#extra_edges/173">
       <data key="d9">listed-companion</data>
@@ -7081,6 +7261,18 @@ documented</data>
       <data key="d17">False</data>
       <data key="d18" />
     </edge>
+    <edge source="sarah-wheeler" target="oliver-allis" id="studies/network-overrides.json#extra_edges/271">
+      <data key="d9">parent-child</data>
+      <data key="d10">transcription-supported</data>
+      <data key="d11">S18</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/271</data>
+      <data key="d14">claim</data>
+      <data key="d15">The 1875 state census transcription identifies Oliver as a son of James and Sarah.</data>
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">One cited source</data>
+    </edge>
     <edge source="saverio-paolini" target="antina-paolina-lettomanoppello" id="studies/network-overrides.json#extra_edges/226">
       <data key="d9">parent-child</data>
       <data key="d10">documented</data>
@@ -7212,6 +7404,18 @@ documented</data>
       <data key="d16" />
       <data key="d17">False</data>
       <data key="d18" />
+    </edge>
+    <edge source="thomas-allis" target="james-allis" id="studies/network-overrides.json#extra_edges/272">
+      <data key="d9">parent-child</data>
+      <data key="d10">transcription-supported</data>
+      <data key="d11">S19</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/272</data>
+      <data key="d14">claim</data>
+      <data key="d15">The Hillside Cemetery transcription identifies James as the son of Thomas and Elizabeth.</data>
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">One cited source</data>
     </edge>
     <edge source="tim-fackler" target="bethany-bentivegna" id="studies/network-overrides.json#extra_edges/129">
       <data key="d9">listed-companion</data>

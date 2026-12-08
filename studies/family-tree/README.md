@@ -2,7 +2,7 @@
 
 How does every registered relative or research candidate connect, and which records support each link?
 
-The diagram includes **all 283 people**, 23 household connectors, 69 ancestry-layout links and 272 relationship statements.[^coverage]
+The diagram includes **all 283 people**, 23 household connectors, 69 ancestry-layout links and 289 relationship statements.[^coverage]
 
 - [Mermaid diagram](#mermaid-diagram)
 - [Hierarchical ancestor directory](directory.md)
@@ -986,6 +986,23 @@ flowchart BT
   p274 -.->|"cousin"| p169
   p274 -.->|"cousin"| p251
   p236 -->|"parent-child"| p207
+  p66 -.->|"parent-child"| p64
+  p155 -->|"parent-child"| p66
+  p89 -->|"parent-child"| p66
+  p120 -->|"parent-child"| p134
+  p225 -->|"parent-child"| p134
+  p156 -->|"parent-child"| p236
+  p17 -->|"parent-child"| p236
+  p152 -->|"parent-child"| p100
+  p226 -->|"parent-child"| p100
+  p46 -->|"parent-child"| p226
+  p115 -->|"parent-child"| p226
+  p220 -->|"parent-child"| p46
+  p113 -->|"parent-child"| p46
+  p127 -->|"parent-child"| p220
+  p249 -->|"parent-child"| p220
+  p270 -->|"parent-child"| p127
+  p75 -->|"parent-child"| p127
   p159 -->|"parent-child"| p158
   p78 -->|"parent-child"| p158
   p159 -->|"parent-child"| p180
