@@ -52,7 +52,7 @@ function DocumentReader({ path, archive, anchor }: { path: string; archive: WebA
 export function App({ archive }: { archive: WebArchive }) {
   const [defaultDetails] = useState(() => window.matchMedia('(min-width: 1001px)').matches);
   const [route, setRoute] = useState(() => readRoute(window.location.hash, defaultDetails));
-  const { scope, branch, labels, query, details: detailsOpen, sort, lifeFilter, cousins, reported } = route;
+  const { scope, branch, labels, query, details: detailsOpen, sort, lifeFilter, cousins, reported, ancestryEvidence } = route;
   const [filtersExpanded, setFiltersExpanded] = useState(() => Boolean(lifeFilter || cousins || reported));
   const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 700px)').matches);
   const [directoryVisible, setDirectoryVisible] = useState(!compact);
@@ -71,7 +71,7 @@ export function App({ archive }: { archive: WebArchive }) {
   const selected = index.people.get(route.person) ?? index.people.get('tree-proband') ?? archive.people[0];
   const selectedId = selected.person.id;
   const selectedUnplaced = unplaced.has(selectedId);
-  const view = useMemo(() => selectView(archive, index, selectedId, scope, branch, reported), [archive, index, selectedId, scope, branch, reported]);
+  const view = useMemo(() => selectView(archive, index, selectedId, scope, branch, ancestryEvidence === 'recorded'), [archive, index, selectedId, scope, branch, ancestryEvidence]);
   const proband = index.people.get('tree-proband') ?? archive.people[0];
   const ancestryHighlight = useMemo(() => scope === 'all' && (route.highlighted || selectedId !== proband.person.id)
     ? traceAncestry(archive, selectedId, reported) : undefined, [archive, scope, route.highlighted, selectedId, proband.person.id, reported]);
@@ -238,12 +238,17 @@ export function App({ archive }: { archive: WebArchive }) {
               onChange={event => { setFocus(0); navigate({ person: event.target.value, branch: '', query: '', tab: 'overview' }); }}>
               {ancestryRoots.map(row => <option key={row.person.id} value={row.person.id}>{row.person.name}</option>)}
             </select><ChevronDown size={14} aria-hidden="true" /></label>}
+            {scope === 'ancestors' && <label className="branch-select"><SlidersHorizontal size={15} aria-hidden="true" />
+              <select aria-label="Ancestor evidence" value={ancestryEvidence}
+                onChange={event => { setFocus(0); navigate({ ancestryEvidence: event.target.value === 'sourced' ? 'sourced' : 'recorded' }); }}>
+                <option value="recorded">Sources &amp; family reports</option><option value="sourced">Sourced links only</option>
+              </select><ChevronDown size={14} aria-hidden="true" /></label>}
             <label className="branch-select"><SlidersHorizontal size={15} /><select aria-label="Family branch" value={branch} onChange={event => navigate({ branch: event.target.value })}><option value="">All branches</option>{branches.map(id => <option key={id} value={id}>{branchNames[id] ?? id}</option>)}</select><ChevronDown size={14} /></label>
           </div>
           <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{selectedUnplaced ? ' · Unplaced research lead. No family relationship has been established.' : scope === 'nearby' ? ' and immediate family' : scope === 'ancestors' ? ' and recorded ancestry' : ' in the complete archive'}</span></div>
-          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap view={view} unplaced={unplaced} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} viewKey={`${scope}:${branch}:${scope === 'all' ? '' : selectedId}`} /></Suspense>
+          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap view={view} unplaced={unplaced} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} viewKey={`${scope}:${branch}:${scope === 'all' ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : ''}`} /></Suspense>
           {scope === 'ancestors' && !branch && view.people.length === 1 && <p className="directory-hint">
-            No direct parent path is available for this person{reported ? '.' : ' from cited records. Use the directory’s family-reported filter to include provisional parent links.'}
+            No direct parent path is available for this person{ancestryEvidence === 'recorded' ? '.' : ' from cited records. Choose Sources & family reports to also show provisional links.'}
           </p>}
           <div className="map-legend"><span><i style={{ background: branchColor('maternal-misso-paolini') }} />Misso & Paolini</span><span><i style={{ background: branchColor('paternal-doyle') }} />Doyle & Barry</span><RelationshipLegend /><span><i className="uncertain-line" />Provisional / family reported</span><label><input type="checkbox" checked={labels} onChange={event => navigate({ labels: event.target.checked })} /> Names</label></div>
           <div className="map-footnote">Names appear where space permits; zoom in or hover to read more. Layout is for navigation; source details explain each relationship.</div>
