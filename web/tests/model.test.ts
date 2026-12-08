@@ -294,3 +294,13 @@ test('relationship colors do not turn household membership or research into kins
   assert.deepEqual(nearbyRelationships({ x: 15, y: 15 }, hits, 1).map(hit => hit.id), ['curve', 'parallel']);
   assert.deepEqual(nearbyRelationships({ x: 25, y: 0 }, hits, 1).map(hit => hit.id), ['base']);
 });
+
+test('map controls reserve only their actual rectangle', () => {
+  const candidates = [
+    { id: 'top', name: 'Top', x: 230, y: 0 },
+    { id: 'bottom', name: 'Bottom', x: 230, y: 120 },
+  ];
+  const labels = readableLabels(candidates, 'top', 280, 220, text => text.length * 7,
+    [{ x: 200, y: 0, width: 80, height: 90 }]);
+  assert.deepEqual(labels.map(label => label.id), ['bottom']);
+});

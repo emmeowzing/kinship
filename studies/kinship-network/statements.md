@@ -70,6 +70,7 @@ Every source edge remains in the complete GraphML. Coverage receipts map each st
 | Dorothy Allen | Bernard (Allen family) | listed companion | documented | S88 | studies/network-overrides.json#extra_edges/186 |
 | James Earl Doyle | Emma Doyle | parent-child | family-reported |  | studies/network-overrides.json#extra_edges/14 |
 | James Earl Doyle | John Doyle | sibling | documented | S38 | studies/network-overrides.json#extra_edges/84 |
+| James Earl Doyle | Patricia Ann Doyle | spouse | family-reported | S147,S03 | studies/network-overrides.json#extra_edges/253 |
 | Earl James Doyle | James Earl Doyle | Ancestry layout | family-reported |  | family.json#branches/paternal-doyle/people/doyle-start |
 | Earl James Doyle | Janet Barry Doyle Wooldridge | spouse | documented | S38 | studies/network-overrides.json#extra_edges/15 |
 | Edward Fackler | Diane (Fackler family) | listed companion | documented | S09,S10 | studies/network-overrides.json#extra_edges/112 |
@@ -267,6 +268,7 @@ Every source edge remains in the complete GraphML. Coverage receipts map each st
 | Richard S. Miller | Kaitlyn Panek | parent-child | documented | S87 | studies/network-overrides.json#extra_edges/210 |
 | Richard S. Miller | Scott Miller | parent-child | documented | S87 | studies/network-overrides.json#extra_edges/211 |
 | Roger L. Misso | Patricia Ann Doyle | Ancestry layout | family-reported |  | family.json#branches/maternal-misso-paolini/people/maternal-link |
+| Roger L. Misso | Patricia Ann Doyle | parent-child | documented | S03,S147 | studies/network-overrides.json#extra_edges/256 |
 | Roger L. Misso | Phyllis Fackler Misso | spouse | documented |  | studies/network-overrides.json#extra_edges/8 |
 | Roger L. Misso | Lindsey Doyle | grandparent-grandchild | documented | S03 | studies/network-overrides.json#extra_edges/48 |
 | Roger L. Misso | Serena Doyle | grandparent-grandchild | documented | S03 | studies/network-overrides.json#extra_edges/51 |
@@ -286,9 +288,13 @@ Every source edge remains in the complete GraphML. Coverage receipts map each st
 | Roger L. Misso | Preston Alan Panek | great-grandparent-great-grandchild | documented | S03 | studies/network-overrides.json#extra_edges/82 |
 | Roger Fackler | Marilyn (Fackler family) | listed companion | documented | S09,S10 | studies/network-overrides.json#extra_edges/113 |
 | Roger Misso II | Sandra (Misso family) | listed companion | documented | S03 | studies/network-overrides.json#extra_edges/61 |
+| Roger Misso II | Sandra (Misso family) | spouse | family-reported | S147,S03 | studies/network-overrides.json#extra_edges/251 |
 | Roger Misso II | Roger Misso III | parent-child | family-reported | S86 | studies/network-overrides.json#extra_edges/65 |
 | Roger Misso III | Christy (Misso family) | listed companion | documented | S03 | studies/network-overrides.json#extra_edges/77 |
 | Ronnie Barry | Mary (Barry family) | listed companion | documented | S38 | studies/network-overrides.json#extra_edges/101 |
+| Sandra (Misso family) | Roger Misso III | parent-child | family-reported | S147,S148 | studies/network-overrides.json#extra_edges/248 |
+| Sandra (Misso family) | Josh Misso | parent-child | family-reported | S147,S148 | studies/network-overrides.json#extra_edges/249 |
+| Sandra (Misso family) | Erica Gardner | parent-child | family-reported | S147,S148 | studies/network-overrides.json#extra_edges/250 |
 | Sarah E. Wheeler | Household | Membership only | documented |  | studies/network-overrides.json#couples/james-allis-household/sarah-wheeler |
 | Saverio Paolini | Antina Paolina Paolini (Lettomanoppello) | father in the Italian birth act | documented | S53 | studies/network-overrides.json#extra_edges/226 |
 | Saverio Paolini | Celeste D'Amato | spouses in the Italian birth act | documented | S53 | studies/network-overrides.json#extra_edges/228 |
@@ -296,6 +302,7 @@ Every source edge remains in the complete GraphML. Coverage receipts map each st
 | Shane Cooper | Emily (Cooper family) | listed companion | documented | S38 | studies/network-overrides.json#extra_edges/96 |
 | Sharon Miller | Kaitlyn Panek | possible parent-child | unresolved | S03,S87 | studies/network-overrides.json#extra_edges/212 |
 | Sharon Miller | Scott Miller | possible parent-child | unresolved | S03,S87 | studies/network-overrides.json#extra_edges/213 |
+| Sharon Miller | Richard S. Miller | spouse | family-reported | S147,S03,S87 | studies/network-overrides.json#extra_edges/252 |
 | Shaun Panek | Michele (Panek family) | listed companion | documented | S88 | studies/network-overrides.json#extra_edges/196 |
 | Steven Miller | Carla (Miller family) | listed companion | documented | S87 | studies/network-overrides.json#extra_edges/150 |
 | Susan Coffey | Jack (Coffey family) | listed companion | documented | S88 | studies/network-overrides.json#extra_edges/187 |
@@ -309,6 +316,8 @@ Every source edge remains in the complete GraphML. Coverage receipts map each st
 | Emma Doyle | Roger Misso III | cousin | family-reported | S86 | studies/network-overrides.json#extra_edges/66 |
 | Emma Doyle | Josh Misso | cousin | family-reported | S86 | studies/network-overrides.json#extra_edges/68 |
 | Emma Doyle | Erica Gardner | cousin | family-reported | S86 | studies/network-overrides.json#extra_edges/70 |
+| Emma Doyle | Kaitlyn Panek | cousin | family-reported | S147,S03,S87 | studies/network-overrides.json#extra_edges/254 |
+| Emma Doyle | Scott Miller | cousin | family-reported | S147,S03,S87 | studies/network-overrides.json#extra_edges/255 |
 | Walter M. Lewis | Household | Membership only | documented |  | studies/network-overrides.json#couples/lewis-hile/walter-lewis |
 | Walter M. Lewis | Abijah M. Lewis | parent-child | transcription-supported | S66,S71 | studies/network-overrides.json#extra_edges/33 |
 | Wesley F. Barry | Household | Membership only | documented |  | studies/network-overrides.json#couples/barry-aber/wesley-barry |

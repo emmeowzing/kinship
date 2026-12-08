@@ -60,7 +60,7 @@ Each indentation follows an explicit ancestry claim or the retained ancestral la
                 - [Lydia Warren](people.md#person-lydia-warren) (possible parent of Thomas; unresolved)
             - [Sarah E. Wheeler](people.md#person-sarah-wheeler) (ancestry layout; documented)
         - [Ida Pearl Mead](people.md#person-ida-mead) (ancestry layout; documented)
-    - [Roger L. Misso](people.md#person-roger) (ancestry layout; family-reported)
+    - [Roger L. Misso](people.md#person-roger) (ancestry layout; family-reported; parent-child; documented)
       - [Antina Paolini](people.md#person-antina-paolini) (ancestry layout; documented)
       - [John Misso](people.md#person-john-misso) (ancestry layout; documented)
 

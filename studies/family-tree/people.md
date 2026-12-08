@@ -1010,6 +1010,8 @@ Sources: No registered source ID on this statement.
 - [Emma Doyle](people.md#person-tree-proband) -> [Roger Misso III](people.md#person-roger-misso-iii): cousin; family-reported. [S86](https://github.com/emmeowzing/kinship/blob/research/kinship-records-and-readability/pkg/kinship-data/src/kinship_data/research/current-relatives.md).
 - [Emma Doyle](people.md#person-tree-proband) -> [Josh Misso](people.md#person-josh-misso): cousin; family-reported. [S86](https://github.com/emmeowzing/kinship/blob/research/kinship-records-and-readability/pkg/kinship-data/src/kinship_data/research/current-relatives.md).
 - [Emma Doyle](people.md#person-tree-proband) -> [Erica Gardner](people.md#person-erica-gardner): cousin; family-reported. [S86](https://github.com/emmeowzing/kinship/blob/research/kinship-records-and-readability/pkg/kinship-data/src/kinship_data/research/current-relatives.md).
+- [Emma Doyle](people.md#person-tree-proband) -> [Kaitlyn Panek](people.md#person-kaitlyn-panek): cousin; family-reported. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony), [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dick-miller).
+- [Emma Doyle](people.md#person-tree-proband) -> [Scott Miller](people.md#person-scott-miller): cousin; family-reported. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony), [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dick-miller).
 
 <a id="person-enos-childs"></a>
 
@@ -1033,6 +1035,7 @@ Sources: [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso
 - [Emma Doyle](people.md#person-tree-proband) -> [Erica Gardner](people.md#person-erica-gardner): cousin; family-reported. [S86](https://github.com/emmeowzing/kinship/blob/research/kinship-records-and-readability/pkg/kinship-data/src/kinship_data/research/current-relatives.md).
 - [Roger L. Misso](people.md#person-roger) -> [Erica Gardner](people.md#person-erica-gardner): grandparent-grandchild; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso).
 - [Erica Gardner](people.md#person-erica-gardner) -> [Matt (Gardner family)](people.md#person-matt-gardner): listed companion; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso).
+- [Sandra (Misso family)](people.md#person-sandra-misso) -> [Erica Gardner](people.md#person-erica-gardner): parent-child; family-reported. [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony), [S148](https://www.phillipsmemorial.com/obituaries/Theresa-June-Perry?obId=42095267).
 
 <a id="person-erma-allis"></a>
 
@@ -1581,6 +1584,7 @@ Sources: [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-woold
 - [James Earl Doyle](people.md#person-doyle-start) -> [Emma Doyle](people.md#person-tree-proband): parent-child; family-reported. No registered source ID on this statement.
 - [Janet Barry Doyle Wooldridge](people.md#person-janet-barry) -> [James Earl Doyle](people.md#person-doyle-start): parent-child; documented. [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge).
 - [James Earl Doyle](people.md#person-doyle-start) -> [John Doyle](people.md#person-john-doyle-uncle): sibling; documented. [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge).
+- [James Earl Doyle](people.md#person-doyle-start) -> [Patricia Ann Doyle](people.md#person-maternal-link): spouse; family-reported. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony).
 - [Earl James Doyle](people.md#person-earl-james-doyle) -> [James Earl Doyle](people.md#person-doyle-start): ancestry layout; family-reported. No registered source ID on this statement.
 
 <a id="person-james-f"></a>
@@ -2108,6 +2112,7 @@ Sources: [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso
 
 - [Emma Doyle](people.md#person-tree-proband) -> [Josh Misso](people.md#person-josh-misso): cousin; family-reported. [S86](https://github.com/emmeowzing/kinship/blob/research/kinship-records-and-readability/pkg/kinship-data/src/kinship_data/research/current-relatives.md).
 - [Roger L. Misso](people.md#person-roger) -> [Josh Misso](people.md#person-josh-misso): grandparent-grandchild; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso).
+- [Sandra (Misso family)](people.md#person-sandra-misso) -> [Josh Misso](people.md#person-josh-misso): parent-child; family-reported. [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony), [S148](https://www.phillipsmemorial.com/obituaries/Theresa-June-Perry?obId=42095267).
 
 <a id="person-judy-maines"></a>
 
@@ -2154,6 +2159,7 @@ Sources: [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso
 - [Kaitlyn Panek](people.md#person-kaitlyn-panek) -> [Philip Panek](people.md#person-philip-panek): listed companion; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dick-miller), [S88](https://www.mitchellfamilyfuneralhomes.com/obituaries/john-panek).
 - [Richard S. Miller](people.md#person-richard-miller) -> [Kaitlyn Panek](people.md#person-kaitlyn-panek): parent-child; documented. [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dick-miller).
 - [Sharon Miller](people.md#person-sharon-miller) -> [Kaitlyn Panek](people.md#person-kaitlyn-panek): possible parent-child; unresolved. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dick-miller).
+- [Emma Doyle](people.md#person-tree-proband) -> [Kaitlyn Panek](people.md#person-kaitlyn-panek): cousin; family-reported. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony), [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dick-miller).
 
 <a id="person-karalyn-klotzbach"></a>
 
@@ -2811,6 +2817,8 @@ Sources: [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso
 - [Patricia Ann Doyle](people.md#person-maternal-link) -> [Sharon Miller](people.md#person-sharon-miller): sibling; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S86](https://github.com/emmeowzing/kinship/blob/research/kinship-records-and-readability/pkg/kinship-data/src/kinship_data/research/current-relatives.md).
 - [Patricia Ann Doyle](people.md#person-maternal-link) -> [Roger Misso II](people.md#person-roger-misso-ii): sibling; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S86](https://github.com/emmeowzing/kinship/blob/research/kinship-records-and-readability/pkg/kinship-data/src/kinship_data/research/current-relatives.md).
 - [Patricia Ann Doyle](people.md#person-maternal-link) -> [Colleen Lathrop](people.md#person-colleen-lathrop): sibling; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso).
+- [James Earl Doyle](people.md#person-doyle-start) -> [Patricia Ann Doyle](people.md#person-maternal-link): spouse; family-reported. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony).
+- [Roger L. Misso](people.md#person-roger) -> [Patricia Ann Doyle](people.md#person-maternal-link): parent-child; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony).
 - [Roger L. Misso](people.md#person-roger) -> [Patricia Ann Doyle](people.md#person-maternal-link): ancestry layout; family-reported. No registered source ID on this statement.
 
 <a id="person-paula-miller"></a>
@@ -2975,6 +2983,7 @@ Sources: [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dic
 - [Richard S. Miller](people.md#person-richard-miller) -> [Scott Miller](people.md#person-scott-miller): parent-child; documented. [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dick-miller).
 - [Jesse Miller](people.md#person-jesse-miller) -> [Richard S. Miller](people.md#person-richard-miller): parent-child; documented. [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dick-miller).
 - [Mildred Robertson](people.md#person-mildred-robertson) -> [Richard S. Miller](people.md#person-richard-miller): parent-child; documented. [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dick-miller).
+- [Sharon Miller](people.md#person-sharon-miller) -> [Richard S. Miller](people.md#person-richard-miller): spouse; family-reported. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony), [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dick-miller).
 
 <a id="person-robert-fackler"></a>
 
@@ -3030,6 +3039,7 @@ Sources: [S01](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_
 - [Roger L. Misso](people.md#person-roger) -> [Amelia Ruth Misso](people.md#person-amelia-misso): great-grandparent-great-grandchild; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso).
 - [Roger L. Misso](people.md#person-roger) -> [Carson James Gardner](people.md#person-carson-gardner): great-grandparent-great-grandchild; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso).
 - [Roger L. Misso](people.md#person-roger) -> [Preston Alan Panek](people.md#person-preston-panek): great-grandparent-great-grandchild; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso).
+- [Roger L. Misso](people.md#person-roger) -> [Patricia Ann Doyle](people.md#person-maternal-link): parent-child; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony).
 - [John Misso](people.md#person-john-misso) / [Antina Paolini](people.md#person-antina-paolini) -> [Roger L. Misso](people.md#person-roger): ancestry layout; documented. No registered source ID on this statement.
 - [Roger L. Misso](people.md#person-roger) -> [Patricia Ann Doyle](people.md#person-maternal-link): ancestry layout; family-reported. No registered source ID on this statement.
 
@@ -3045,6 +3055,7 @@ Sources: [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso
 - [Patricia Ann Doyle](people.md#person-maternal-link) -> [Roger Misso II](people.md#person-roger-misso-ii): sibling; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S86](https://github.com/emmeowzing/kinship/blob/research/kinship-records-and-readability/pkg/kinship-data/src/kinship_data/research/current-relatives.md).
 - [Roger Misso II](people.md#person-roger-misso-ii) -> [Sandra (Misso family)](people.md#person-sandra-misso): listed companion; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso).
 - [Roger Misso II](people.md#person-roger-misso-ii) -> [Roger Misso III](people.md#person-roger-misso-iii): parent-child; family-reported. [S86](https://github.com/emmeowzing/kinship/blob/research/kinship-records-and-readability/pkg/kinship-data/src/kinship_data/research/current-relatives.md).
+- [Roger Misso II](people.md#person-roger-misso-ii) -> [Sandra (Misso family)](people.md#person-sandra-misso): spouse; family-reported. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony).
 
 <a id="person-roger-misso-iii"></a>
 
@@ -3058,6 +3069,7 @@ Sources: [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso
 - [Emma Doyle](people.md#person-tree-proband) -> [Roger Misso III](people.md#person-roger-misso-iii): cousin; family-reported. [S86](https://github.com/emmeowzing/kinship/blob/research/kinship-records-and-readability/pkg/kinship-data/src/kinship_data/research/current-relatives.md).
 - [Roger L. Misso](people.md#person-roger) -> [Roger Misso III](people.md#person-roger-misso-iii): grandparent-grandchild; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso).
 - [Roger Misso III](people.md#person-roger-misso-iii) -> [Christy (Misso family)](people.md#person-christy-misso): listed companion; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso).
+- [Sandra (Misso family)](people.md#person-sandra-misso) -> [Roger Misso III](people.md#person-roger-misso-iii): parent-child; family-reported. [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony), [S148](https://www.phillipsmemorial.com/obituaries/Theresa-June-Perry?obId=42095267).
 
 <a id="person-ronnie-barry"></a>
 
@@ -3133,6 +3145,10 @@ Identity evidence: record-named. Branch: maternal-misso-paolini.
 Sources: [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso).
 
 - [Roger Misso II](people.md#person-roger-misso-ii) -> [Sandra (Misso family)](people.md#person-sandra-misso): listed companion; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso).
+- [Sandra (Misso family)](people.md#person-sandra-misso) -> [Roger Misso III](people.md#person-roger-misso-iii): parent-child; family-reported. [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony), [S148](https://www.phillipsmemorial.com/obituaries/Theresa-June-Perry?obId=42095267).
+- [Sandra (Misso family)](people.md#person-sandra-misso) -> [Josh Misso](people.md#person-josh-misso): parent-child; family-reported. [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony), [S148](https://www.phillipsmemorial.com/obituaries/Theresa-June-Perry?obId=42095267).
+- [Sandra (Misso family)](people.md#person-sandra-misso) -> [Erica Gardner](people.md#person-erica-gardner): parent-child; family-reported. [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony), [S148](https://www.phillipsmemorial.com/obituaries/Theresa-June-Perry?obId=42095267).
+- [Roger Misso II](people.md#person-roger-misso-ii) -> [Sandra (Misso family)](people.md#person-sandra-misso): spouse; family-reported. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony).
 
 <a id="person-sandra-messina"></a>
 
@@ -3196,6 +3212,7 @@ Sources: [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso
 - [Scott Miller](people.md#person-scott-miller) -> [Megan (Miller family)](people.md#person-megan-miller): listed companion; documented. [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dick-miller).
 - [Richard S. Miller](people.md#person-richard-miller) -> [Scott Miller](people.md#person-scott-miller): parent-child; documented. [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dick-miller).
 - [Sharon Miller](people.md#person-sharon-miller) -> [Scott Miller](people.md#person-scott-miller): possible parent-child; unresolved. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dick-miller).
+- [Emma Doyle](people.md#person-tree-proband) -> [Scott Miller](people.md#person-scott-miller): cousin; family-reported. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony), [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dick-miller).
 
 <a id="person-scott-stremich"></a>
 
@@ -3275,6 +3292,7 @@ Sources: [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso
 - [Emma Doyle](people.md#person-tree-proband) -> [Sharon Miller](people.md#person-sharon-miller): niece-aunt; family-reported. [S86](https://github.com/emmeowzing/kinship/blob/research/kinship-records-and-readability/pkg/kinship-data/src/kinship_data/research/current-relatives.md).
 - [Sharon Miller](people.md#person-sharon-miller) -> [Kaitlyn Panek](people.md#person-kaitlyn-panek): possible parent-child; unresolved. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dick-miller).
 - [Sharon Miller](people.md#person-sharon-miller) -> [Scott Miller](people.md#person-scott-miller): possible parent-child; unresolved. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dick-miller).
+- [Sharon Miller](people.md#person-sharon-miller) -> [Richard S. Miller](people.md#person-richard-miller): spouse; family-reported. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony), [S87](https://www.mitchellfamilyfuneralhomes.com/obituaries/richard-dick-miller).
 
 <a id="person-shaun-panek"></a>
 

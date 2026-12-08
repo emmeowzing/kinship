@@ -4369,6 +4369,18 @@ documented</data>
       <data key="d17">True</data>
       <data key="d18">One cited source</data>
     </edge>
+    <edge source="doyle-start" target="maternal-link" id="studies/network-overrides.json#extra_edges/253">
+      <data key="d9">spouse</data>
+      <data key="d10">family-reported</data>
+      <data key="d11">S147,S03</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/253</data>
+      <data key="d14">claim</data>
+      <data key="d15" />
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">Family report</data>
+    </edge>
     <edge source="earl-james-doyle" target="doyle-start" id="family.json#branches/paternal-doyle/people/doyle-start">
       <data key="d9">ancestry-layout</data>
       <data key="d10">family-reported</data>
@@ -6733,6 +6745,18 @@ documented</data>
       <data key="d17">True</data>
       <data key="d18">Family report; No cited source</data>
     </edge>
+    <edge source="roger" target="maternal-link" id="studies/network-overrides.json#extra_edges/256">
+      <data key="d9">parent-child</data>
+      <data key="d10">documented</data>
+      <data key="d11">S03,S147</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/256</data>
+      <data key="d14">claim</data>
+      <data key="d15" />
+      <data key="d16" />
+      <data key="d17">False</data>
+      <data key="d18" />
+    </edge>
     <edge source="roger" target="grandmother-link" id="studies/network-overrides.json#extra_edges/8">
       <data key="d9">spouse</data>
       <data key="d10">documented</data>
@@ -6961,6 +6985,18 @@ documented</data>
       <data key="d17">True</data>
       <data key="d18">One cited source</data>
     </edge>
+    <edge source="roger-misso-ii" target="sandra-misso" id="studies/network-overrides.json#extra_edges/251">
+      <data key="d9">spouse</data>
+      <data key="d10">family-reported</data>
+      <data key="d11">S147,S03</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/251</data>
+      <data key="d14">claim</data>
+      <data key="d15" />
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">Family report</data>
+    </edge>
     <edge source="roger-misso-ii" target="roger-misso-iii" id="studies/network-overrides.json#extra_edges/65">
       <data key="d9">parent-child</data>
       <data key="d10">family-reported</data>
@@ -6996,6 +7032,42 @@ documented</data>
       <data key="d16" />
       <data key="d17">True</data>
       <data key="d18">One cited source</data>
+    </edge>
+    <edge source="sandra-misso" target="roger-misso-iii" id="studies/network-overrides.json#extra_edges/248">
+      <data key="d9">parent-child</data>
+      <data key="d10">family-reported</data>
+      <data key="d11">S147,S148</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/248</data>
+      <data key="d14">claim</data>
+      <data key="d15" />
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">Family report</data>
+    </edge>
+    <edge source="sandra-misso" target="josh-misso" id="studies/network-overrides.json#extra_edges/249">
+      <data key="d9">parent-child</data>
+      <data key="d10">family-reported</data>
+      <data key="d11">S147,S148</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/249</data>
+      <data key="d14">claim</data>
+      <data key="d15" />
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">Family report</data>
+    </edge>
+    <edge source="sandra-misso" target="erica-gardner" id="studies/network-overrides.json#extra_edges/250">
+      <data key="d9">parent-child</data>
+      <data key="d10">family-reported</data>
+      <data key="d11">S147,S148</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/250</data>
+      <data key="d14">claim</data>
+      <data key="d15" />
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">Family report</data>
     </edge>
     <edge source="sarah-wheeler" target="james-allis-household" id="studies/network-overrides.json#couples/james-allis-household/sarah-wheeler">
       <data key="d9">household</data>
@@ -7080,6 +7152,18 @@ documented</data>
       <data key="d16" />
       <data key="d17">True</data>
       <data key="d18">Unresolved</data>
+    </edge>
+    <edge source="sharon-miller" target="richard-miller" id="studies/network-overrides.json#extra_edges/252">
+      <data key="d9">spouse</data>
+      <data key="d10">family-reported</data>
+      <data key="d11">S147,S03,S87</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/252</data>
+      <data key="d14">claim</data>
+      <data key="d15" />
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">Family report</data>
     </edge>
     <edge source="shaun-panek" target="michele-panek" id="studies/network-overrides.json#extra_edges/196">
       <data key="d9">listed-companion</data>
@@ -7236,6 +7320,30 @@ documented</data>
       <data key="d16" />
       <data key="d17">True</data>
       <data key="d18">Family report; One cited source</data>
+    </edge>
+    <edge source="tree-proband" target="kaitlyn-panek" id="studies/network-overrides.json#extra_edges/254">
+      <data key="d9">cousin</data>
+      <data key="d10">family-reported</data>
+      <data key="d11">S147,S03,S87</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/254</data>
+      <data key="d14">claim</data>
+      <data key="d15" />
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">Family report</data>
+    </edge>
+    <edge source="tree-proband" target="scott-miller" id="studies/network-overrides.json#extra_edges/255">
+      <data key="d9">cousin</data>
+      <data key="d10">family-reported</data>
+      <data key="d11">S147,S03,S87</data>
+      <data key="d12" />
+      <data key="d13">studies/network-overrides.json#extra_edges/255</data>
+      <data key="d14">claim</data>
+      <data key="d15" />
+      <data key="d16" />
+      <data key="d17">True</data>
+      <data key="d18">Family report</data>
     </edge>
     <edge source="walter-lewis" target="lewis-hile" id="studies/network-overrides.json#couples/lewis-hile/walter-lewis">
       <data key="d9">household</data>

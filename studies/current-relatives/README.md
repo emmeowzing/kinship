@@ -4,7 +4,7 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 
 [Family-confirmed names and open links](../../pkg/kinship-data/src/kinship_data/research/current-relatives.md) | [All research profiles](../../pkg/kinship-data/src/kinship_data/research/README.md) | [Source register](../../pkg/kinship-data/src/kinship_data/sources/README.md)
 
-283 registered identities and 326 relationship rows are retained here. Source-era survivors are not assumed to be living today. Some first-name-only records may eventually resolve to the same person.
+283 registered identities and 335 relationship rows are retained here. Source-era survivors are not assumed to be living today. Some first-name-only records may eventually resolve to the same person.
 
 <!-- toc:start -->
 - [Complete relationship plot](#complete-relationship-plot)
@@ -101,8 +101,10 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 | Emma Doyle | cousin | Erica Gardner | family-reported; S86 |
 | Emma Doyle | sibling | Jillian Doyle | family-reported; S86 |
 | Emma Doyle | cousin | Josh Misso | family-reported; S86 |
+| Emma Doyle | cousin | Kaitlyn Panek | family-reported; S147, S03, S87 |
 | Emma Doyle | sibling | Lindsey Doyle | family-reported; S86 |
 | Emma Doyle | cousin | Roger Misso III | family-reported; S86 |
+| Emma Doyle | cousin | Scott Miller | family-reported; S147, S03, S87 |
 | Emma Doyle | sibling | Serena Doyle | family-reported; S86 |
 | Emma Doyle | niece-aunt | Sharon Miller | family-reported; S86 |
 | Enos Childs | father in county-history sketch | Elijah A. Childs | transcription-supported; S28 |
@@ -137,6 +139,7 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 | James C. Allis | No recorded relationship | No recorded relationship | unresolved |
 | James Earl Doyle | parent-child | Emma Doyle | family-reported;  |
 | James Earl Doyle | sibling | John Doyle | documented; S38 |
+| James Earl Doyle | spouse | Patricia Ann Doyle | family-reported; S147, S03 |
 | James L. Fackler | parent-child | Andrew Fackler | documented; S10 |
 | James L. Fackler | grandparent-grandchild | Andrew Jr. (James Fackler's grandson) | documented; S10 |
 | James L. Fackler | spouse | Beverly (Fackler family) | documented; S10 |
@@ -310,6 +313,7 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 | Roger L. Misso | grandparent-grandchild | Josh Misso | documented; S03 |
 | Roger L. Misso | grandparent-grandchild | Kaitlyn Panek | documented; S03 |
 | Roger L. Misso | grandparent-grandchild | Lindsey Doyle | documented; S03 |
+| Roger L. Misso | parent-child | Patricia Ann Doyle | documented; S03, S147 |
 | Roger L. Misso | spouse | Phyllis Fackler Misso | documented;  |
 | Roger L. Misso | great-grandparent-great-grandchild | Preston Alan Panek | documented; S03 |
 | Roger L. Misso | parent-child | Roger Misso II | documented; S03, S86 |
@@ -319,10 +323,14 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 | Roger L. Misso | parent-child | Sharon Miller | documented; S03, S86 |
 | Roger Misso II | parent-child | Roger Misso III | family-reported; S86 |
 | Roger Misso II | listed companion | Sandra (Misso family) | documented; S03 |
+| Roger Misso II | spouse | Sandra (Misso family) | family-reported; S147, S03 |
 | Roger Misso III | listed companion | Christy (Misso family) | documented; S03 |
 | Ronnie Barry | listed companion | Mary (Barry family) | documented; S38 |
 | Ruth Allis | No recorded relationship | No recorded relationship | unresolved |
 | Ruth W. Fackler | No recorded relationship | No recorded relationship | unresolved |
+| Sandra (Misso family) | parent-child | Erica Gardner | family-reported; S147, S148 |
+| Sandra (Misso family) | parent-child | Josh Misso | family-reported; S147, S148 |
+| Sandra (Misso family) | parent-child | Roger Misso III | family-reported; S147, S148 |
 | Sarah E. Wheeler | No recorded relationship | No recorded relationship | unresolved |
 | Saverio Paolini | father in the Italian birth act | Antina Paolina Paolini (Lettomanoppello) | documented; S53 |
 | Saverio Paolini | spouses in the Italian birth act | Celeste D'Amato | documented; S53 |
@@ -330,6 +338,7 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 | Seth A. Allis | No recorded relationship | No recorded relationship | unresolved |
 | Shane Cooper | listed companion | Emily (Cooper family) | documented; S38 |
 | Sharon Miller | possible parent-child | Kaitlyn Panek | unresolved; S03, S87 |
+| Sharon Miller | spouse | Richard S. Miller | family-reported; S147, S03, S87 |
 | Sharon Miller | possible parent-child | Scott Miller | unresolved; S03, S87 |
 | Shaun Panek | listed companion | Michele (Panek family) | documented; S88 |
 | Stanley H. Doyle | No recorded relationship | No recorded relationship | unresolved |
