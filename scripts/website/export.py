@@ -25,7 +25,7 @@ from kinship.storage.serialization import CONVERTER
 from scripts.ci.common import digest, repository_name
 from scripts.website.history import public_history
 from scripts.website.layout import align_households
-from scripts.website.models import Document, Point, Source, WebArchive, WebEdge, WebHousehold, WebPerson
+from scripts.website.models import Document, Point, Source, TimelineDetail, WebArchive, WebEdge, WebHousehold, WebPerson
 
 LOGGER = logging.getLogger(__name__)
 ARCHIVE = "pkg/kinship-data/src/kinship_data"
@@ -218,6 +218,39 @@ def public_files(root: Path) -> tuple[str, ...]:
     )
 
 
+def timeline_details(root: Path, people: tuple[WebPerson, ...]) -> tuple[TimelineDetail, ...]:
+    """
+    Validate supplemental observations against the same public event and people scope.
+
+    Args:
+        root (Path): Data package root.
+        people (tuple[WebPerson, ...]): Profiles after publication scoping.
+
+    Returns:
+        tuple[TimelineDetail, ...]: Exact, cited details for public historical observations.
+
+    Raises:
+        ValueError: A detail duplicates another, loses its exact citation or names a restricted profile.
+    """
+    historical = {row.person.id: row for row in people if row.profile.search_allowed}
+    details = Codec(tuple[TimelineDetail, ...]).read(root / "sources/timeline-details.json")
+    seen: set[tuple[str, str, str, str]] = set()
+    for detail in details:
+        key = (detail.person_id, detail.date, detail.claim, detail.source_id)
+        row = historical.get(detail.person_id)
+        if (
+            key in seen
+            or row is None
+            or not set(detail.related) <= historical.keys()
+            or not any(
+                record.date == detail.date and record.event == detail.claim and detail.source_id in record.sources for record in row.events
+            )
+        ):
+            raise ValueError(f"Timeline detail must match one unique, public, cited observation: {key}")
+        seen.add(key)
+    return details
+
+
 def export_archive(root: Path, output: Path, repository: str, revision: str, dirty: bool) -> WebArchive:
     """
     Export reviewed static data and Markdown with exact source hashes and narrow privacy scope.
@@ -298,6 +331,7 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
         edges,
         sources,
         public_history(root, tuple(people)),
+        timeline_details(archive_root, tuple(people)),
         tuple(documents),
         files,
         hashes,
