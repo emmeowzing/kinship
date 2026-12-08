@@ -130,6 +130,18 @@ def test_export_retains_every_identity_and_excludes_restricted_life_details(tmp_
     assert death.record.sources == ["S75"]
     assert [reference.id for reference in death.references] == ["lifespan:sarah-collier:death_year"]
     assert death.references[0].record.sources == ["S74", "S75"]
+    bonnie = [event for event in payload.history if event.person_id == "bonnie"]
+    assert bonnie[0].record.date == "2026-10-15"
+    assert bonnie[0].record.sources == ["S09"]
+    assert {reference.id for reference in bonnie[0].references} == {"lifespan:bonnie:death_year"}
+    assert bonnie[0].references[0].record.sources == ["S09", "S11"]
+    assert not any(event.id in {"lifespan:bonnie:death_year", "lifespan:bonnie:birth_year"} for event in bonnie)
+    assert all(event.record.event != "Predeceased daughter Janet." for event in payload.history)
+    assert all(event.record.event != "Predeceased his son James." for event in payload.history)
+    for person_id in ("ivan-barry", "pauline-lewis"):
+        row = next(row for row in payload.people if row.person.id == person_id)
+        assert all(event.event != "Predeceased daughter Janet." for event in row.events)
+        assert any("burial" in event.record.event.casefold() for event in payload.history if event.person_id == person_id)
     pearl = [event for event in payload.history if event.person_id == "pearl-allis"]
     assert all(event.record.date != "2026-12-05" for event in pearl)
     historical = next(event for event in pearl if event.id == "timeline:pearl-allis:2")

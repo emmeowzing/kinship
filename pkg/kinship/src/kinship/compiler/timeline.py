@@ -4,7 +4,9 @@ Group equivalent timeline observations without discarding their original records
 
 from __future__ import annotations
 
+import re
 import unicodedata
+from datetime import date
 
 from attrs import evolve, frozen
 
@@ -12,6 +14,107 @@ from kinship.analysis.history import HistoryEvent
 from kinship.domain.events import LifeEvent
 
 type EventKey = tuple[str, str, str, str, tuple[str, ...]]
+
+_NEARBY_DAYS = 3
+_RELATIONSHIP_ONLY = re.compile(
+    r"(?i:Predeceased (?:(?:his|her|their) )?(?:daughter|son|sister|brother|spouse|husband|wife) )"
+    r"[A-Z][A-Za-z’'-]*(?: [A-Z][A-Za-z’'-]*)*\.",
+)
+
+
+def relationship_only(record: LifeEvent) -> bool:
+    """
+    Identify bare relative-obituary notes with no independent date or additional facts.
+
+    Args:
+        record (LifeEvent): Source observation kept in the archive.
+
+    Returns:
+        bool: Whether to omit this bare relationship note from the timeline view.
+    """
+    return (
+        bool(re.fullmatch(r"Before \d{4}", record.date))
+        and record.basis.strip() in {"", "Exact death date not yet established."}
+        and bool(_RELATIONSHIP_ONLY.fullmatch(record.event.strip()))
+    )
+
+
+def _vital_kind(record: LifeEvent) -> str | None:
+    """
+    Recognize only explicit birth or death statements.
+
+    Args:
+        record (LifeEvent): Source observation to classify.
+
+    Returns:
+        str | None: An explicit birth/death kind, or no supported kind.
+    """
+    claim = record.event.strip().casefold()
+    if re.match(r"^(?:born\b|birth (?:date|at|in|reported|recorded|indexed)\b)", claim):
+        return "birth"
+    if re.match(r"^(?:died\b|death (?:date|at|in|reported|recorded|indexed)\b)", claim):
+        return "death"
+    return None
+
+
+def _exact_day(record: LifeEvent) -> date | None:
+    """
+    Read an unqualified ISO day, not a month, year, range, or observation bound.
+
+    Args:
+        record (LifeEvent): Source observation with its original date.
+
+    Returns:
+        date | None: The exact calendar day, if present.
+    """
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", record.date):
+        return date.fromisoformat(record.date)
+    return None
+
+
+def _nearby_duplicate(first: LifeEvent, second: LifeEvent) -> bool:
+    """
+    Allow nearby dates only for equivalent single-occurrence vital claims with shared evidence.
+
+    Args:
+        first (LifeEvent): One observation.
+        second (LifeEvent): Another observation of the same person.
+
+    Returns:
+        bool: Whether strict corroborating evidence supports grouping the observations.
+    """
+    first_day, second_day = _exact_day(first), _exact_day(second)
+    kind = _vital_kind(first)
+    return (
+        first_day is not None
+        and second_day is not None
+        and 0 < abs((first_day - second_day).days) <= _NEARBY_DAYS
+        and kind is not None
+        and kind == _vital_kind(second)
+        and first.status == second.status == "recorded"
+        and record_key(first)[1:] == record_key(second)[1:]
+        and bool(set(first.sources) & set(second.sources))
+    )
+
+
+def _stable_union(first: LifeEvent, repeats: list[LifeEvent]) -> LifeEvent:
+    """
+    Preserve citations, original first wording, and alternate exact dates.
+
+    Args:
+        first (LifeEvent): The canonically displayed record.
+        repeats (list[LifeEvent]): Other records grouped with it.
+
+    Returns:
+        LifeEvent: The first record with source and date variants retained.
+    """
+    dates = list(dict.fromkeys(record.date for record in repeats if record.date != first.date))
+    note = f"Other observations of the same event give: {', '.join(dates)}." if dates else ""
+    return evolve(
+        first,
+        sources=list(dict.fromkeys(source for record in [first, *repeats] for source in record.sources)),
+        basis=" ".join(part for part in (first.basis, note) if part),
+    )
 
 
 def record_key(record: LifeEvent) -> EventKey:
@@ -39,7 +142,7 @@ def record_key(record: LifeEvent) -> EventKey:
 
 def unique_life_events(records: tuple[LifeEvent, ...]) -> tuple[LifeEvent, ...]:
     """
-    Consolidate identical event descriptions in an individual's detail panel.
+    Consolidate equivalent observations in an individual's detail panel.
 
     Args:
         records (tuple[LifeEvent, ...]): Already permitted observations in input order.
@@ -47,14 +150,15 @@ def unique_life_events(records: tuple[LifeEvent, ...]) -> tuple[LifeEvent, ...]:
     Returns:
         tuple[LifeEvent, ...]: Stable first matching rows with combined citations.
     """
-    result: dict[EventKey, LifeEvent] = {}
+    result: dict[EventKey, list[LifeEvent]] = {}
     for record in records:
-        if record.context_for:
+        if record.context_for or relationship_only(record):
             continue
         key = record_key(record)
-        first = result.get(key, record)
-        result[key] = evolve(first, sources=list(dict.fromkeys([*first.sources, *record.sources])))
-    return tuple(result.values())
+        candidates = [known for known, rows in result.items() if all(record_key(row) == key or _nearby_duplicate(row, record) for row in rows)]
+        target = candidates[0] if key not in result and len(candidates) == 1 else key
+        result.setdefault(target, []).append(record)
+    return tuple(_stable_union(rows[0], rows[1:]) for rows in result.values())
 
 
 @frozen
@@ -81,7 +185,7 @@ class ReviewedSummary:
 
 def compile_timeline(events: list[HistoryEvent], reviewed: tuple[ReviewedSummary, ...] = ()) -> list[tuple[HistoryEvent, ...]]:
     """
-    Compile duplicate public cards only, retaining all original source records.
+    Compile duplicate public cards and exclude bare relationship notes from the timeline.
 
     Args:
         events (list[HistoryEvent]): Already privacy-filtered source observations.
@@ -95,10 +199,43 @@ def compile_timeline(events: list[HistoryEvent], reviewed: tuple[ReviewedSummary
         ValueError: A source-only note does not identify exactly one dated event.
     """
     groups: dict[tuple[str, EventKey], list[HistoryEvent]] = {}
+    people_keys: dict[str, list[tuple[str, EventKey]]] = {}
     for event in events:
-        if event.record.context_for:
+        if event.record.context_for or relationship_only(event.record):
             continue
-        groups.setdefault((event.person.id, record_key(event.record)), []).append(event)
+        person = event.person.id
+        key = (person, record_key(event.record))
+        candidates = [
+            known
+            for known in people_keys.get(person, ())
+            if all(record_key(row.record) == key[1] or _nearby_duplicate(row.record, event.record) for row in groups[known])
+        ]
+        target = candidates[0] if key not in groups and len(candidates) == 1 else key
+        if target not in groups:
+            groups[target] = []
+            people_keys.setdefault(person, []).append(target)
+        groups[target].append(event)
+    # Only fold an unqualified lifespan year into an independently recorded
+    # exact birth/death date when exactly one claim matches and the citations
+    # overlap. Preserve competing dates, approximate years and source IDs.
+    for summary_key in list(groups):
+        summary = groups[summary_key][0]
+        method = summary.id.rsplit(":", 1)[-1]
+        kind = {"birth_year": "birth", "death_year": "death"}.get(method)
+        if not summary.id.startswith("lifespan:") or summary.record.status != "register" or kind is None:
+            continue
+        matches = [
+            key
+            for key in people_keys[summary.person.id]
+            if key in groups and groups[key][0].id.startswith("timeline:")
+            and {row.record.date[:4] for row in groups[key]} == {summary.record.date}
+            and all(
+                _exact_day(row.record) is not None and row.record.status == "recorded" and _vital_kind(row.record) == kind
+                for row in groups[key]
+            )
+        ]
+        if len(matches) == 1 and any(set(row.record.sources) & set(summary.record.sources) for row in groups[matches[0]]):
+            groups[matches[0]].extend(groups.pop(summary_key))
     for match in reviewed:
         summaries = [
             key
@@ -129,12 +266,12 @@ def compile_timeline(events: list[HistoryEvent], reviewed: tuple[ReviewedSummary
         target = event.record.context_for
         if not target:
             continue
-        matches = [
+        context_groups = [
             rows
             for (person_id, _), rows in groups.items()
-            if person_id == event.person.id and rows[0].id.startswith("timeline:") and rows[0].record.date == target
+            if person_id == event.person.id and any(row.id.startswith("timeline:") and row.record.date == target for row in rows)
         ]
-        if len(matches) != 1:
+        if len(context_groups) != 1:
             raise ValueError(f"Source-only note {event.id} must identify one dated event.")
-        matches[0].append(event)
+        context_groups[0].append(event)
     return [tuple(group) for group in groups.values()]
