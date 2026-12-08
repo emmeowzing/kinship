@@ -13,6 +13,7 @@ if TYPE_CHECKING:
 
 from kinship_questions.cli.commands.catalog import catalog_command, catalog_history_command, catalog_put_command, schema_command
 from kinship_questions.cli.commands.evidence import evidence_command, record_command
+from kinship_questions.cli.commands.marriage import marriage_command
 from kinship_questions.cli.commands.progress import history_command, list_command, seed_command, show_command, status_command, sync_command
 from kinship_questions.cli.commands.revisit import revisit_command
 from kinship_questions.cli.commands.run import run_command
@@ -65,6 +66,9 @@ def build_parser() -> argparse.ArgumentParser:
     listing.add_argument(
         "--status", choices=["missing", "stale", "pending", "partial", "blocked", "answered", "dead-end", "not-applicable", "scope-limited"]
     )
+    marriages = commands.add_parser("marriages", help="List required couple-level public marriage-record searches")
+    marriages.add_argument("--check", action="store_true", help="Exit 1 until all couples have a bounded disposition")
+    marriages.set_defaults(handler=marriage_command)
     revisit = commands.add_parser("revisit", help="Inspect stale causes and export unchanged restrictions or untouched pending revisions")
     add_filters(revisit)
     revisit.add_argument("--output", type=Path, help="Create a new response batch for explicit review and record; never overwrites")
