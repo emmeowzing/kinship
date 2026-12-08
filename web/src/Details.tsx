@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, Clock3, ExternalLink, FileText, Network, X } from 'lucide-react';
+import { BookOpen, Clock3, ExternalLink, FileText, Network } from 'lucide-react';
 import type { WebArchive, WebPerson } from './archive.generated';
 import { archiveDirectory, branchNames, lifeLabel, personEdges, sourceDocument } from './model';
 import type { Index } from './model';
@@ -11,10 +11,10 @@ import { sourceHref } from './sourceReferences';
 import { routeHref } from './routes';
 import type { Route } from './routes';
 
-type Props = { row: WebPerson; archive: WebArchive; index: Index; route: Route; onClose: () => void };
+type Props = { row: WebPerson; archive: WebArchive; index: Index; route: Route; hidden: boolean; onClose: () => void };
 
 /** Keep evidence classifications beside each fact and each navigable source statement. */
-export function Details({ row, archive, index, route, onClose }: Props) {
+export function Details({ row, archive, index, route, hidden, onClose }: Props) {
   const [timelineOptions, setTimelineOptions] = useState(defaultTimelineRecordPreferences);
   const tab = route.tab;
   const edges = useMemo(() => personEdges(archive, index, row.person.id), [archive, index, row]);
@@ -30,10 +30,9 @@ export function Details({ row, archive, index, route, onClose }: Props) {
     : <span>{index.households.get(id)?.members.map(member => nodeName(member)).join(' + ') ?? id} <small>(household)</small></span>;
   const tabs = [{ id: 'overview', label: 'Overview', icon: BookOpen }, { id: 'family', label: 'Family', icon: Network },
     { id: 'timeline', label: 'Timeline', icon: Clock3 }, { id: 'sources', label: 'Sources', icon: FileText }] as const;
-  return <aside id="person-details-tray" className="details" aria-label="Person details">
+  return <aside id="person-details-tray" className="details" hidden={hidden} aria-label="Person details" onKeyDown={event => { if (event.key === 'Escape') onClose(); }}>
     <div className="person-heading">
       <div className="eyebrow">{branchNames[row.person.branch] ?? 'Family archive'}</div>
-      <a className="close-details" href={routeHref(route, { details: false })} aria-label="Close details" onClick={onClose}><X size={19} /></a>
       <h2>{row.person.name}</h2>
       <p className="lifespan">{lifeLabel(row)}</p>
       <span className={`evidence-tag ${row.person.status === 'unresolved' ? 'uncertain' : ''}`}>{row.person.status.replaceAll('-', ' ')}</span>

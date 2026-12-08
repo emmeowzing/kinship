@@ -70,8 +70,8 @@ test('search, family records, citations and whole-tree zoom remain usable', asyn
   expect(overlappingLabels).toBe(false);
   await page.screenshot({ path: testInfo.outputPath('explorer.png'), fullPage: true });
   if (testInfo.project.name === 'mobile') {
-    await expect(page.getByRole('link', { name: 'Close details' })).not.toBeVisible();
-    await page.getByRole('button', { name: 'People', exact: true }).click();
+    await expect(page.getByRole('separator', { name: 'Resize person details' })).not.toBeVisible();
+    await page.getByRole('button', { name: 'Open people directory', exact: true }).click();
   }
   await page.getByRole('searchbox', { name: 'Search all people' }).fill('Roger L. Misso');
   await page.getByRole('link', { name: 'View Roger L. Misso', exact: true }).click();
@@ -82,7 +82,7 @@ test('search, family records, citations and whole-tree zoom remain usable', asyn
   await page.getByRole('tab', { name: 'Sources' }).click();
   await expect(page.locator('#citation-S03')).toContainText('obituary');
   await expect(page.locator('#citation-S03 a').first()).toHaveAttribute('href', /^https:\/\//);
-  await page.getByRole('link', { name: 'Close details' }).click();
+  await page.getByRole('separator', { name: 'Resize person details' }).click();
   await page.getByRole('link', { name: 'Whole tree', exact: true }).click();
   const archive = await (await request.get('/data/archive.json')).json();
   await expect(page.locator('.map-count')).toContainText(`${archive.people.length} people`);
@@ -115,7 +115,7 @@ test('direct links and browser history preserve independently selected identitie
   await expect(page.locator('.person-heading .evidence-tag')).toHaveText('unresolved');
   await page.getByRole('tab', { name: 'Family', exact: true }).click();
   await expect(page.locator('.relationship')).not.toHaveCount(0);
-  await page.getByRole('link', { name: 'Close details' }).click();
+  await page.getByRole('separator', { name: 'Resize person details' }).click();
   await page.getByRole('link', { name: 'Ancestors', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Ancestors', exact: true })).toHaveAttribute('aria-current', 'true');
 });
@@ -138,14 +138,14 @@ test('detail tabs and tree controls survive reload and browser history', async (
   await expect(page.getByRole('tab', { name: 'Sources', exact: true })).toHaveAttribute('aria-selected', 'true');
   await page.goForward();
   await expect(timeline).toHaveAttribute('aria-selected', 'true');
-  await page.getByRole('link', { name: 'Close details', exact: true }).click();
+  await page.getByRole('separator', { name: 'Resize person details', exact: true }).click();
   await expect(page).toHaveURL(/details=0/);
   await page.getByRole('link', { name: 'Close family', exact: true }).click();
   await expect(page.getByRole('combobox', { name: 'Relationship steps', exact: true })).toHaveCount(0);
   await expect(page).not.toHaveURL(/depth=/);
   await page.reload();
   await expect(page.getByRole('link', { name: 'Close family', exact: true })).toHaveAttribute('aria-current', 'true');
-  await expect(page.getByRole('link', { name: 'Close details', exact: true })).not.toBeVisible();
+  await expect(page.getByRole('separator', { name: 'Resize person details', exact: true })).not.toBeVisible();
 });
 
 test('complete history scrolls and exact observations have shareable URLs', async ({ page, request }, testInfo) => {
@@ -188,12 +188,12 @@ test('complete history scrolls and exact observations have shareable URLs', asyn
   expect(errors).toEqual([]);
 });
 
-test('whole tree starts at the shareable default, directory orders and filters people and both trays collapse', async ({ page }, testInfo) => {
+test('whole tree starts at the shareable default, directory orders and filters people and both trays collapse', async ({ page, isMobile }) => {
   await page.goto('/');
   await expect(page).toHaveURL(/#view=tree&person=tree-proband&scope=all$/);
   await expect(page.getByRole('link', { name: 'Whole tree', exact: true })).toHaveAttribute('aria-current', 'true');
-  const peopleToggle = page.getByRole('button', { name: 'People', exact: true });
-  if (await peopleToggle.getAttribute('aria-expanded') === 'false') await peopleToggle.click();
+  const peopleToggle = page.getByRole('button', { name: 'Open people directory', exact: true });
+  if (isMobile) await peopleToggle.tap();
   const search = page.getByRole('searchbox', { name: 'Search all people' });
   await expect(search).toBeVisible();
   const sorts = page.getByRole('combobox', { name: 'Order people', exact: true });
@@ -206,7 +206,7 @@ test('whole tree starts at the shareable default, directory orders and filters p
   await sorts.selectOption('latest');
   await expect(page.locator('.person-row').first()).not.toHaveAttribute('aria-label', earliest!);
   await expect(page).toHaveURL(/sort=latest/);
-  await (testInfo.project.name === 'mobile' ? page.getByRole('button', { name: 'Close directory', exact: true }) : peopleToggle).click();
+  await page.getByRole('separator', { name: 'Resize people directory' }).press('Enter');
   await expect(search).not.toBeVisible();
   await expect(peopleToggle).toBeFocused();
   await page.keyboard.press('/');
@@ -222,11 +222,11 @@ test('whole tree starts at the shareable default, directory orders and filters p
   await expect(page.getByRole('heading', { name: 'The recorded story' })).toBeVisible();
   await page.getByText('How are we related?', { exact: true }).click();
   await expect(page.locator('.cousin-panel')).toContainText('degree not established');
-  await page.getByRole('link', { name: 'Close details', exact: true }).click();
-  await expect(page.getByRole('link', { name: 'Show details', exact: true })).toBeFocused();
+  await page.getByRole('separator', { name: 'Resize person details', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Open person details', exact: true })).toBeFocused();
 });
 
-test('Close family displays only the immediate family, even on old depth links', async ({ page }) => {
+test('Close family displays only the immediate family, even on old depth links', async ({ page, isMobile }) => {
   await page.goto('/#view=tree&person=tree-proband&scope=all');
   await page.getByRole('link', { name: 'Close family', exact: true }).click();
   const chart = page.locator('.tree-plot.js-plotly-plot');
@@ -238,6 +238,8 @@ test('Close family displays only the immediate family, even on old depth links',
   await expect.poll(plottedPeople).toEqual(expected);
   await page.goto('/#view=tree&person=tree-proband&scope=nearby&depth=3');
   await expect.poll(plottedPeople).toEqual(expected);
+  // Old person links open details; dismiss the overlay before tapping the toolbar on mobile.
+  if (isMobile) await page.getByRole('separator', { name: 'Resize person details' }).tap();
   await page.getByRole('link', { name: 'Whole tree', exact: true }).click();
   await expect.poll(async () => (await plottedPeople())?.length ?? 0).toBeGreaterThan(expected.length);
 });

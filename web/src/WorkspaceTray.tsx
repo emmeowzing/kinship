@@ -8,7 +8,7 @@ type Props = {
 };
 
 /** The divider itself opens a collapsed tray and resizes or closes the open tray. */
-export function TimelineTrayHandle({ side, controls, width, min, max, onWidth, label, open, handleRef, onOpen, onToggle }: Props) {
+export function WorkspaceTrayHandle({ side, controls, width, min, max, onWidth, label, open, handleRef, onOpen, onToggle }: Props) {
   const drag = useRef<{ id: number; x: number; width: number; moved: boolean } | null>(null);
   const suppressClick = useRef(false);
   const revealTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -16,7 +16,7 @@ export function TimelineTrayHandle({ side, controls, width, min, max, onWidth, l
   const resize = (value: number) => onWidth(Math.round(Math.max(min, Math.min(max, value))));
   const cancelReveal = () => clearTimeout(revealTimer.current);
   useEffect(() => () => clearTimeout(revealTimer.current), []);
-  return <div ref={handleRef} className={`timeline-tray-handle ${side}`} role={open ? 'separator' : 'button'}
+  return <div ref={handleRef} className={`workspace-tray-handle ${side}`} role={open ? 'separator' : 'button'}
     tabIndex={0} aria-label={open ? `Resize ${label}` : `Open ${label}`}
     aria-controls={controls} aria-expanded={open ? undefined : false} aria-orientation={open ? 'vertical' : undefined}
     aria-valuemin={open ? min : undefined} aria-valuemax={open ? max : undefined}

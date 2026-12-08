@@ -58,6 +58,7 @@ test('timeline trays dismiss, reopen and resize without altering the view link',
 test('shared footer is centered without narrowing the whole-tree workspace', async ({ page }, info) => {
   await page.goto('/#view=tree&person=tree-proband&scope=all');
   await expect(page.locator('.tree-plot.js-plotly-plot')).toBeVisible();
+  await expect(page.locator('footer')).toHaveCount(1);
   const footer = page.locator('.lavenvale-footer__inner');
   await expect(footer).toBeVisible();
   const layout = await footer.evaluate(element => {
@@ -75,4 +76,52 @@ test('shared footer is centered without narrowing the whole-tree workspace', asy
   expect(layout.innerWidth).toBeCloseTo(layout.expected, 0);
   expect(layout.left).toBeCloseTo(layout.right, 0);
   await page.screenshot({ path: info.outputPath('whole-tree-shared-footer.png') });
+});
+
+test('direct-linked tree details share the timeline divider behavior', async ({ page, isMobile }) => {
+  await page.goto('/#view=tree&person=tree-proband&scope=all&details=1');
+  const details = page.getByRole('complementary', { name: 'Person details' });
+  const directory = page.getByRole('complementary', { name: 'People directory' });
+  const right = page.getByRole('separator', { name: 'Resize person details' });
+  await expect(details).toBeVisible();
+  const width = Number(await right.getAttribute('aria-valuenow'));
+  await right.press('ArrowRight');
+  await expect(right).toHaveAttribute('aria-valuenow', String(width - 16));
+  if (isMobile) await right.tap();
+  else {
+    const box = await right.boundingBox();
+    if (!box) throw new Error('Missing person details divider');
+    const y = box.y + box.height / 2;
+    const x = box.x + box.width / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x - 25, y, { steps: 4 });
+    await page.mouse.up();
+    await expect(right).toHaveAttribute('aria-valuenow', String(width + 9));
+    await right.click();
+  }
+  await expect(details).toBeHidden();
+  await expect(page).toHaveURL(/person=tree-proband&scope=all&details=0$/);
+  if (isMobile) {
+    await page.getByRole('button', { name: 'Open people directory' }).tap();
+    await expect(directory).toBeVisible();
+  } else await expect(directory).toBeVisible();
+  const closedRight = page.getByRole('button', { name: 'Open person details' });
+  if (isMobile) await closedRight.tap();
+  else await closedRight.hover();
+  await expect(details).toBeVisible();
+  if (isMobile) await expect(directory).toBeHidden();
+  await expect(page).toHaveURL(/person=tree-proband&scope=all&details=1$/);
+});
+
+test('tree, timeline and records routes have just the corporate footer', async ({ page }) => {
+  const routes = ['view=tree&person=tree-proband&scope=nearby&details=1',
+    ...['tree', 'timeline', 'library'].map(view => `view=${view}&person=tree-proband&scope=all`)];
+  for (const route of routes) {
+    await page.goto(`/#${route}`);
+    await expect(page.getByRole('navigation', { name: 'Lavenvale sites' })).toBeVisible();
+    await expect(page.locator('footer')).toHaveCount(1);
+    await expect(page.getByRole('contentinfo')).toHaveClass('lavenvale-footer');
+    await expect(page.locator('.map-toolbar button[aria-controls=directory-tray]')).toHaveCount(0);
+  }
 });

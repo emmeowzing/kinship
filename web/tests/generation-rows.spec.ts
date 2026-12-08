@@ -6,7 +6,7 @@ test('the Lynde deep link opens an unplaced lead without a generation marker', a
   await page.goto('/#view=tree&person=lynde-ellis-1815&scope=all');
   const tree = page.getByTestId('tree-map');
   await expect(tree).toHaveClass(/js-plotly-plot/);
-  const close = page.getByRole('link', { name: 'Close details' });
+  const close = page.getByRole('separator', { name: 'Resize person details' });
   if (await close.isVisible()) await close.click();
   await expect(page.locator('.selection-strip')).toContainText('Unplaced research lead. No family relationship has been established.');
   await expect(page.getByRole('button', { name: 'Center selected person' })).toBeDisabled();
@@ -16,7 +16,7 @@ test('the Lynde deep link opens an unplaced lead without a generation marker', a
   });
   expect(pins).not.toContain('lynde-ellis-1815');
   expect(pins).toContain('tree-proband');
-  await page.getByRole('link', { name: 'Show details' }).click();
+  await page.getByRole('button', { name: 'Open person details' }).click();
   await expect(page.getByRole('heading', { name: 'Lynde Ellis (1815 petitioner)' })).toBeVisible();
   expect(errors).toEqual([]);
 });
