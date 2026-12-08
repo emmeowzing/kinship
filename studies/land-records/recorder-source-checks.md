@@ -10,10 +10,10 @@ The [Secretary of the Commonwealth's town locator](https://www.sec.state.ma.us/d
 | --- | --- | --- |
 | Orange | Franklin | The state layer explicitly records the January 2019 transfer from the Worcester district. Do not extrapolate current routing to the location of older books. |
 | Worcester | Worcester | A county name alone does not select the recorder district. |
-| Fitchburg | Worcester North | Northeast and central offices must not be treated as one search target. |
+| Fitchburg | Worcester North | The two Worcester offices are separate search targets. |
 | Cambridge | Middlesex South | Middlesex has separate recorder offices. |
 | Chelmsford | Middlesex North | Same county label does not imply the same index. |
-| Taunton | Bristol North | Bristol has separate recorder offices. |
+| Raynham | Bristol North | Bristol has separate recorder offices. |
 | Fall River | Bristol Fall River | The office is not interchangeable with Bristol North or South. |
 | New Bedford | Bristol South | Query separately from the other Bristol offices. |
 
