@@ -2,7 +2,7 @@
 
 The 1950 census in Albion, Orleans County, ED 37-10, lists the head as **J. Edward Fackler**, 36, born in New York, engaged in farming (sheet 13, line 30). The next sheet starts with wife **Pearl I. Fackler**, 31, born in New York, and continues with their six children then listed (sheet 14, lines 1–7). It is dwelling 114 in enumeration order, not a street number. The two consecutive original images are included.
 
-Their deceased children’s obituaries (S09, S10) call the parents John and Pearl Fackler; S09 gives Pearl’s maiden surname, **Allis**. Pearl’s [death notice](https://westsidenewsny.com/pastarchives/OldSite/westside/news/2001/1029/deaths.html) gives April 1919 in Holley and October 15, 2001 in Medina. The census links the household to Phyllis Fackler Misso. The reported German roots are a family clue, not a documented birthplace.
+Their deceased children’s obituaries (S09, S10) call the parents John and Pearl Fackler; S09 gives Pearl’s maiden surname, **Allis**. Pearl’s [death notice](https://westsidenewsny.com/pastarchives/OldSite/westside/news/2001/1029/deaths.html) gives April 1919 in Holley and October 15, 2001 in Medina. The [1919 state birth index](https://archive.org/details/New_York_State_Birth_Index_1919/page/n19/mode/1up) gives the exact date April 18 and certificate no. 30479; it does not name parents. The census links the household to Phyllis Fackler Misso. The reported German roots are a family clue, not a documented birthplace.
 
 
 <!-- RESEARCH_START -->
@@ -34,7 +34,7 @@ Research remains open; this is not an exhausted trail.
 
 ### Pearl Allis
 
-Born in Holley in April 1919; documented with her parents in Barre and with John and their children in Albion. Died in Medina in October 2001. [S09](https://www.newcomerrochester.com/obituaries/bonnie-stremich) [S11](https://westsidenewsny.com/pastarchives/OldSite/westside/news/2001/1029/deaths.html) [S12](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156625%2F43290879-New_York-156625-0013.jpg/full/2200,/0/default.jpg) [S16](https://orleans.nygenweb.net/census/ba1930a.htm) [S25](https://archive.org/details/newyorkcensus00reel1634/page/n702/mode/1up)
+Born April 18, 1919, in Holley; documented with her parents in Barre and with John and their children in Albion. Died in Medina in October 2001. [S09](https://www.newcomerrochester.com/obituaries/bonnie-stremich) [S11](https://westsidenewsny.com/pastarchives/OldSite/westside/news/2001/1029/deaths.html) [S12](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156625%2F43290879-New_York-156625-0013.jpg/full/2200,/0/default.jpg) [S16](https://orleans.nygenweb.net/census/ba1930a.htm) [S25](https://archive.org/details/newyorkcensus00reel1634/page/n702/mode/1up) [S149](https://archive.org/details/New_York_State_Birth_Index_1919/page/n19/mode/1up)
 
 Own obituary: **matched**.
 
@@ -42,7 +42,7 @@ Own obituary: **matched**.
 
 Next records: Search dated local newspaper issues and civil/church records, checking relatives and locality before accepting a match.
 
-Breadcrumb endpoint: Born in Holley in April 1919; documented with her parents in Barre and with John and their children in Albion. Died in Medina in October 2001.
+Breadcrumb endpoint: Born April 18, 1919, in Holley; documented with her parents in Barre and with John and their children in Albion. Died in Medina in October 2001.
 
 Research remains open; this is not an exhausted trail.
 
@@ -68,7 +68,7 @@ Research remains open; this is not an exhausted trail.
 
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
-| 1919-04 | Born in Holley, New York. | [S11](https://westsidenewsny.com/pastarchives/OldSite/westside/news/2001/1029/deaths.html) |
+| 1919-04-18 | Born in Holley, New York. | [S149](https://archive.org/details/New_York_State_Birth_Index_1919/page/n19/mode/1up), [S11](https://westsidenewsny.com/pastarchives/OldSite/westside/news/2001/1029/deaths.html); The state birth index lists Pearl I. Allis, Holley, certificate no. 30479. The place and month agree with the 2001 death notice (S11) and the 1930 Pearle household (S25). The certificate was not examined; the index does not name parents. |
 | 1930 | Recorded as daughter Pearle, age 11, in Barre. | [S16](https://orleans.nygenweb.net/census/ba1930a.htm), [S25](https://archive.org/details/newyorkcensus00reel1634/page/n702/mode/1up); Original on NARA microfilm, corroborating the transcription.; [Clement Coy Allis](../README.md), [Ida Pearl Mead](../README.md) |
 | 1950 | Recorded in the 1950 Albion farm household with husband John and daughter Phyllis. | [S12](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156625%2F43290879-New_York-156625-0013.jpg/full/2200,/0/default.jpg), [S09](https://www.newcomerrochester.com/obituaries/bonnie-stremich); The census records the household relationship; Bonnie Stremich’s obituary and family testimony corroborate it.; [Phyllis Fackler Misso](phyllis-fackler-misso/README.md) |
 | 2001-10-15 | Died at age 82 in Medina. | [S11](https://westsidenewsny.com/pastarchives/OldSite/westside/news/2001/1029/deaths.html) |
