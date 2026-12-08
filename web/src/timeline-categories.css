@@ -1,0 +1,80 @@
+.timeline-category-filter {
+  align-self: flex-start;
+  position: relative;
+  margin: 0 14px 9px;
+  font-size: .84rem;
+}
+.timeline-category-filter summary {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 32px;
+  padding: .25rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  cursor: pointer;
+}
+.timeline-category-filter summary::after { content: "▾"; }
+.timeline-category-filter[open] summary::after { content: "▴"; }
+.timeline-category-filter fieldset {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  left: 0;
+  width: max-content;
+  max-width: calc(100vw - 36px);
+  max-height: min(65vh, 390px);
+  overflow: auto;
+  padding: .65rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper, white);
+  box-shadow: 0 4px 16px #26223320;
+  margin: 0;
+}
+.timeline-category-filter legend {
+  font-weight: 600;
+  background: var(--paper, white);
+}
+.timeline-category-filter label,
+.timeline-category-label,
+.timeline-category-actions {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.timeline-category-filter label {
+  min-height: 28px;
+  cursor: pointer;
+}
+.timeline-category-actions {
+  flex-wrap: wrap;
+  margin-bottom: .3rem;
+}
+.timeline-category-actions button { text-decoration: underline; }
+.timeline-category-label {
+  color: var(--category-ink);
+  font-size: .78rem;
+  font-weight: 650;
+}
+.timeline-category-label svg { flex: none; }
+.history-event-meta .timeline-category-label { margin-inline-end: auto; }
+.history-event[data-event-category] { background: var(--category-paper); }
+.timeline-category-label[data-event-category="birth"],
+.history-event[data-event-category="birth"] { --category-paper: #eff5ee; --category-ink: #395a42; }
+.timeline-category-label[data-event-category="marriage"],
+.history-event[data-event-category="marriage"] { --category-paper: #f8eff3; --category-ink: #754762; }
+.timeline-category-label[data-event-category="death"],
+.history-event[data-event-category="death"] { --category-paper: #f0eef5; --category-ink: #5a4d72; }
+.timeline-category-label[data-event-category="residence"],
+.history-event[data-event-category="residence"] { --category-paper: #eef4fa; --category-ink: #395878; }
+.timeline-category-label[data-event-category="travel"],
+.history-event[data-event-category="travel"] { --category-paper: #eaf6f5; --category-ink: #305b58; }
+.timeline-category-label[data-event-category="work"],
+.history-event[data-event-category="work"] { --category-paper: #faf3e7; --category-ink: #695322; }
+.timeline-category-label[data-event-category="service"],
+.history-event[data-event-category="service"] { --category-paper: #f8efe9; --category-ink: #764832; }
+.timeline-category-label[data-event-category="property"],
+.history-event[data-event-category="property"] { --category-paper: #f3f4e7; --category-ink: #515c30; }
+.timeline-category-label[data-event-category="other"],
+.history-event[data-event-category="other"] { --category-paper: #f4f4f5; --category-ink: #50535a; }
