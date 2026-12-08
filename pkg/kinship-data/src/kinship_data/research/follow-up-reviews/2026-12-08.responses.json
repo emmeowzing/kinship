@@ -1,0 +1,50 @@
+[
+    {
+        "person_id": "abijah-lewis",
+        "question_id": "profile-followup.223e076e195ee39ef4a8c5a5f0fc7a9214523f78d0ad06b6387ced7b5d479301",
+        "context_digest": "31a2dbb926fc5a5688c8ef8c318dfeb29a4719f5bb7042f79b07bb0c84bbd4d9",
+        "question_digest": "266ee1bd9e07ca5d1dc7f15b133562eb5261f60379c447884311923f8f8503e9",
+        "status": "partial",
+        "findings": "The later obituary has a concrete microfilm route. The New York State Newspaper Project's holdings span December 1947, but the December 4 notice and Indiana birth record are not yet read.",
+        "evidence": [
+            {
+                "reference": "S67",
+                "detail": "Existing index or notice reference supports the known starting point only.",
+                "sha256": "3c9ba110efc8e173843801de08a96e668c29bdf930795358892bc63cf54f63a8"
+            },
+            {
+                "reference": "research/follow-up-reviews/2026-12-08.md",
+                "detail": "Dated review records the official holdings or archive access path and the exact remaining work.",
+                "sha256": "a6216c39d0fbc59874a1e7a12de5613027387e87a85a5fa12a7627ced042c139"
+            }
+        ],
+        "coverage": "Reviewed the source register for the November 27 notice; checked the official Orleans County and Yates Community Library holdings descriptions and exact name/date web results.",
+        "next_step": "Find the December 4, 1947 Lyndonville Enterprise issue on the relevant reel, then compare its birthplace account with a linked Indiana or federal census source.",
+        "rationale": "",
+        "expected_revision": 0
+    },
+    {
+        "person_id": "lynde-ellis-1815",
+        "question_id": "profile-followup.a935b2947bec3bdb028ff901cadfc5582ea00d0fe003101f70999c4d947f456b",
+        "context_digest": "57e9223756d42d19890e5478a6b7ec4a26af89361f85e755ebaf5cc1e846bbd3",
+        "question_digest": "db2b05a230efa44ef02c4580d39097849a052aa56a8eced18bec2f66b00f65b1",
+        "status": "partial",
+        "findings": "The county identifies the 1796\u20131886 partition series and file 147's digital index. A related FamilySearch docket is a potential lead, not access to the original loose file. Kinship and legal capacity remain unresolved.",
+        "evidence": [
+            {
+                "reference": "S134",
+                "detail": "Existing index or notice reference supports the known starting point only.",
+                "sha256": "e0549bca251febf51cf32262f4428493340b3d1a1fa7cfada3a1ca8f0f2f5cb1"
+            },
+            {
+                "reference": "research/follow-up-reviews/2026-12-08.md",
+                "detail": "Dated review records the official holdings or archive access path and the exact remaining work.",
+                "sha256": "a6216c39d0fbc59874a1e7a12de5613027387e87a85a5fa12a7627ced042c139"
+            }
+        ],
+        "coverage": "Reviewed the retained index record, Ontario County archive record-index page and the related catalog lead; the original petition, signatures, and related catalog images were not inspected.",
+        "next_step": "Inspect original Gorham file 147, bin AM03-164, box 10702, then compare signatures and actual legal relationships before merging candidates.",
+        "rationale": "",
+        "expected_revision": 0
+    }
+]
