@@ -10,7 +10,7 @@ from datetime import date
 
 from attrs import evolve, frozen
 
-from kinship.analysis.history import HistoryEvent
+from kinship.analysis.history import HistoryEvent, date_window
 from kinship.domain.events import LifeEvent
 
 type EventKey = tuple[str, str, str, str, tuple[str, ...]]
@@ -159,6 +159,34 @@ def unique_life_events(records: tuple[LifeEvent, ...]) -> tuple[LifeEvent, ...]:
         target = candidates[0] if key not in result and len(candidates) == 1 else key
         result.setdefault(target, []).append(record)
     return tuple(_stable_union(rows[0], rows[1:]) for rows in result.values())
+
+
+def chronological_life_events(records: tuple[LifeEvent, ...]) -> tuple[LifeEvent, ...]:
+    """
+    Order one person's compiled cards oldest first, without changing original date labels.
+
+    Args:
+        records (tuple[LifeEvent, ...]): Already permitted observations.
+
+    Returns:
+        tuple[LifeEvent, ...]: Dated observations followed by undated, with stable ties.
+    """
+
+    def sort_key(record: LifeEvent) -> tuple[bool, float]:
+        """
+        Use the earliest known bound, or the only known bound for open dates.
+
+        Args:
+            record (LifeEvent): Observation with the originally reported date label.
+
+        Returns:
+            tuple[bool, float]: Undated flag and calendar ordering coordinate.
+        """
+        window = date_window(record.date)
+        bound = window.start if window.start is not None else window.end
+        return bound is None, bound if bound is not None else 0.0
+
+    return tuple(sorted(unique_life_events(records), key=sort_key))
 
 
 @frozen

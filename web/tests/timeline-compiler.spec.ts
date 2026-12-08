@@ -43,3 +43,13 @@ test('relationship-only obituary notes are absent from the family and individual
   await expect(page.locator('.timeline').getByText(/Cemetery transcription lists burial/)).toBeVisible();
   await expect(page.getByText('Predeceased daughter Janet.', { exact: true })).toHaveCount(0);
 });
+
+test('individual timeline orders oldest to newest with undated last, but family history stays newest first', async ({ page }) => {
+  await page.goto('/#view=tree&person=bonnie&tab=timeline&scope=all&details=1');
+  await expect(page.locator('.timeline > li > time')).toHaveText(['1950-12-28', '2026-10-15', 'Date not stated']);
+  await page.goto('/#view=tree&person=john-fackler&tab=timeline&scope=all&details=1');
+  await expect(page.locator('.timeline > li > time').first()).toHaveText('1915');
+  await expect(page.locator('.timeline > li > time').last()).toHaveText('Date not stated');
+  await page.goto('/#view=timeline&person=bonnie&scope=all&q=Bonnie+Fackler+Stremich');
+  await expect(page.locator('.history-events .history-event-meta > span').first()).toHaveText('2026-10-15');
+});

@@ -3,7 +3,7 @@ Verify that timeline compilation retains conflicts, people and provenance.
 """
 
 from kinship.analysis.history import HistoryEvent, date_window
-from kinship.compiler.timeline import compile_timeline, unique_life_events
+from kinship.compiler.timeline import chronological_life_events, compile_timeline, unique_life_events
 from kinship.domain.events import LifeEvent
 from kinship.domain.people import Person
 
@@ -75,3 +75,17 @@ def test_relationship_only_obituary_note_is_not_a_life_event() -> None:
     further_fact = LifeEvent("Before 2021", "Predeceased daughter Janet; buried in Yates.", "recorded", ["S38"])
     assert unique_life_events((omitted, exact, further_fact)) == (exact, further_fact)
     assert omitted.sources == ["S38"]
+
+
+def test_individual_order_uses_calendar_bounds_preserving_labels_and_ties() -> None:
+    """
+    Sort mixed date precision without upgrading it to invented exact dates.
+
+    Returns:
+        None: Chronological cards preserve labels, and ties and undated rows stay stable.
+    """
+    records = tuple(
+        LifeEvent(label, f"Review {index}.", "recorded", ["S09"])
+        for index, label in enumerate(("Undated", "2021-03", "1950", "Before 1950", "2021-03-03", "Date not stated", "2021-03"))
+    )
+    assert chronological_life_events(records) == tuple(records[i] for i in (2, 3, 1, 6, 4, 0, 5))
