@@ -158,3 +158,32 @@ test('search the existing roots, disambiguate names, and share Earl’s Ancestor
   await expect(picker).toHaveValue('Earl James Doyle');
   await expect(page.getByTestId('tree-map')).toBeVisible();
 });
+
+test('Close family searches for another root and shows that person’s immediate family', async ({ page, isMobile }) => {
+  await page.goto('/#view=tree&person=tree-proband&scope=nearby&details=1');
+  await expect(page.getByRole('complementary', { name: 'Person details' })).toBeVisible();
+  if (isMobile) await page.getByRole('separator', { name: 'Resize person details' }).tap();
+  const picker = page.getByRole('combobox', { name: 'Close family root' });
+  await expect(picker).toHaveValue('Emma Doyle');
+  const plot = page.getByTestId('tree-map');
+  const plottedPeople = () => plot.evaluate(element => {
+    const chart = element as HTMLElement & { data?: { customdata?: string[] }[] };
+    return chart.data?.find(trace => trace.customdata?.length)?.customdata ?? [];
+  });
+  await expect.poll(plottedPeople).toContain('tree-proband');
+  await picker.fill('Earl James');
+  const option = page.getByRole('option', { name: 'Earl James Doyle', exact: true });
+  await expect(option).toBeVisible();
+  if (isMobile) await option.tap();
+  else await picker.press('Enter');
+  await expect(page).toHaveURL(/person=earl-james-doyle&scope=nearby/);
+  await expect.poll(plottedPeople).toContain('earl-james-doyle');
+  await expect.poll(plottedPeople).toContain('janet-barry');
+  expect(await plottedPeople()).not.toContain('tree-proband');
+  await plot.press('Escape');
+  await expect(picker).toHaveValue('Earl James Doyle');
+  await expect(page).toHaveURL(/person=earl-james-doyle&scope=nearby/);
+  await page.reload();
+  await expect(picker).toHaveValue('Earl James Doyle');
+  await expect.poll(plottedPeople).toContain('earl-james-doyle');
+});

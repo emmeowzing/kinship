@@ -3,14 +3,14 @@ import { ChevronDown, Users } from 'lucide-react';
 import type { WebPerson } from './archive.generated';
 import './ancestor-picker.css';
 
-type Props = { people: readonly WebPerson[]; selected: string; onSelect: (person: string) => void };
+type Props = { label: string; people: readonly WebPerson[]; selected: string; onSelect: (person: string) => void };
 
 function withoutAccents(value: string) {
   return value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase();
 }
 
 /** Search the existing public root choices without changing the graph until a selection is made. */
-export function AncestorPicker({ people, selected, onSelect }: Props) {
+export function AncestorPicker({ label, people, selected, onSelect }: Props) {
   const listId = useId();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
@@ -51,7 +51,7 @@ export function AncestorPicker({ people, selected, onSelect }: Props) {
   return <div className="ancestor-picker">
     <div className="branch-select ancestor-picker-input">
       <Users size={15} aria-hidden="true" />
-      <input type="text" role="combobox" aria-label="Ancestor root" aria-autocomplete="list"
+      <input type="text" role="combobox" aria-label={label} aria-autocomplete="list"
         aria-expanded={open} aria-controls={listId}
         aria-activedescendant={open && activeOption ? `${listId}-${activeOption.person.id}` : undefined}
         autoComplete="off" spellCheck={false}
