@@ -10,7 +10,7 @@ import { historyGroups, selectHistory } from './history';
 import { DEFAULT_TREE_HREF, readRoute, routeHref } from './routes';
 import { filterLifeDates, lifespanSortLabel, sortDirectory, sortNames } from './directory';
 import type { LifeFilter, PeopleSort } from './directory';
-import { cousinLabel, cousinOptions, cousinsOf, matchesCousin } from './kinship';
+import { cousinLabel, cousinOptions, cousinsOf, matchesCousin, traceAncestry } from './kinship';
 import { branchColor } from './theme';
 import './directory-features.css';
 import './timeline-trays.css';
@@ -90,8 +90,12 @@ export function App({ archive }: { archive: WebArchive }) {
   const index = useMemo(() => indexArchive(archive), [archive]);
   const selected = index.people.get(route.person) ?? index.people.get('tree-proband') ?? archive.people[0];
   const selectedId = selected.person.id;
-  const view = useMemo(() => selectView(archive, index, selectedId, scope, branch), [archive, index, selectedId, scope, branch]);
+  const view = useMemo(() => selectView(archive, index, selectedId, scope, branch, reported), [archive, index, selectedId, scope, branch, reported]);
   const proband = index.people.get('tree-proband') ?? archive.people[0];
+  const ancestryHighlight = useMemo(() => scope === 'all' && (route.highlighted || selectedId !== proband.person.id)
+    ? traceAncestry(archive, selectedId, reported) : undefined, [archive, scope, route.highlighted, selectedId, proband.person.id, reported]);
+  const ancestryRoots = useMemo(() => [...archive.people].sort((a, b) =>
+    a.person.name.localeCompare(b.person.name) || a.person.id.localeCompare(b.person.id)), [archive.people]);
   const family = useMemo(() => cousinsOf(archive, proband.person.id, reported), [archive, proband.person.id, reported]);
   const familyOptions = useMemo(() => cousinOptions(family), [family]);
   const hasNumberedCousins = familyOptions.some(([key]) => key !== 'recorded');
@@ -115,7 +119,8 @@ export function App({ archive }: { archive: WebArchive }) {
   const resize = (side: 'left' | 'right', width: number) =>
     setTrayWidths(previous => ({ ...previous, [side]: width }));
   const branches = [...new Set(archive.people.map(row => row.person.branch))];
-  const link = (changes: Partial<Route>) => routeHref(route, changes);
+  const link = (changes: Partial<Route>) => routeHref(route, changes.person && changes.view === 'tree' && scope === 'all'
+    ? { highlighted: true, ...changes } : changes);
 
   // URL state owns navigation; typing replaces the current entry instead of flooding browser history.
   const navigate = useCallback((changes: Partial<Route>, replace = false) => {
@@ -146,9 +151,14 @@ export function App({ archive }: { archive: WebArchive }) {
   }, [defaultDetails, openDirectory]);
 
   const selectPerson = useCallback((id: string) => {
-    navigate({ view: 'tree', person: id, tab: 'overview', details: true, branch: '', query: '' });
+    navigate({ view: 'tree', person: id, tab: 'overview', details: true, branch: '', query: '', highlighted: scope === 'all' });
     setDirectoryOpen(false);
-  }, [navigate]);
+  }, [navigate, scope]);
+  const clearMapSelection = useCallback(() => {
+    if (!detailsOpen && !ancestryHighlight) return;
+    setFocus(0);
+    navigate({ ...(scope === 'all' ? { person: proband.person.id } : {}), highlighted: false, details: false, tab: 'overview' });
+  }, [detailsOpen, ancestryHighlight, navigate, proband.person.id, scope]);
   const share = async () => {
     const url = new URL(window.location.href);
     url.hash = routeHref(route);
@@ -235,10 +245,17 @@ export function App({ archive }: { archive: WebArchive }) {
           <div className="map-toolbar">
             <div className="scope-control" role="group" aria-label="Tree view">{([['nearby', 'Close family'], ['ancestors', 'Ancestors'], ['all', 'Whole tree']] as const).map(([id, label]) =>
               <a key={id} aria-current={scope === id ? 'true' : undefined} href={link({ scope: id, depth: 1 })} onClick={() => setFocus(0)}>{label}</a>)}</div>
+            {scope === 'ancestors' && <label className="branch-select"><Users size={15} aria-hidden="true" /><select aria-label="Ancestor root" value={selectedId}
+              onChange={event => { setFocus(0); navigate({ person: event.target.value, branch: '', query: '', tab: 'overview' }); }}>
+              {ancestryRoots.map(row => <option key={row.person.id} value={row.person.id}>{row.person.name}</option>)}
+            </select><ChevronDown size={14} aria-hidden="true" /></label>}
             <label className="branch-select"><SlidersHorizontal size={15} /><select aria-label="Family branch" value={branch} onChange={event => navigate({ branch: event.target.value })}><option value="">All branches</option>{branches.map(id => <option key={id} value={id}>{branchNames[id] ?? id}</option>)}</select><ChevronDown size={14} /></label>
           </div>
           <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{scope === 'nearby' ? ' and immediate family' : scope === 'ancestors' ? ' and recorded ancestry' : ' in the complete archive'}</span><a ref={detailToggle} id="detail-tray-toggle" aria-expanded={detailsOpen} aria-controls={detailsOpen ? "person-details-tray" : undefined} href={link({ details: !detailsOpen })}>{detailsOpen ? 'Hide details' : 'Show details'}</a></div>
-          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap view={view} selected={selectedId} onSelect={selectPerson} focus={focus} labels={labels} viewKey={`${scope}:${branch}:${scope === 'all' ? '' : selectedId}`} /></Suspense>
+          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap view={view} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} viewKey={`${scope}:${branch}:${scope === 'all' ? '' : selectedId}`} /></Suspense>
+          {scope === 'ancestors' && !branch && view.people.length === 1 && <p className="directory-hint">
+            No direct parent path is available for this person{reported ? '.' : ' from cited records. Use the directory’s family-reported filter to include provisional parent links.'}
+          </p>}
           <div className="map-legend"><span><i style={{ background: branchColor('maternal-misso-paolini') }} />Misso & Paolini</span><span><i style={{ background: branchColor('paternal-doyle') }} />Doyle & Barry</span><span><i className="uncertain-line" />Provisional / family reported</span><label><input type="checkbox" checked={labels} onChange={event => navigate({ labels: event.target.checked })} /> Names</label></div>
           <div className="map-footnote">Names appear where space permits; zoom in or hover to read more. Layout is for navigation; source details explain each relationship.</div>
         </>}

@@ -12,11 +12,11 @@ export type CousinFilter = string;
 const supported = new Set(['documented', 'transcription-supported']);
 const parentKinds = new Set(['parent-child', 'biological-parent-child', 'adoptive-parent-child']);
 
-function indexParents(archive: WebArchive, includeReported: boolean): ParentMap {
+function indexParents(archive: WebArchive, includeReported: boolean, biologicalOnly = false): ParentMap {
   const ids = new Set(archive.people.map(row => row.person.id));
   const parents: ParentMap = new Map();
   for (const edge of archive.edges) {
-    if (!parentKinds.has(edge.kind) || edge.a === edge.b || !ids.has(edge.a) || !ids.has(edge.b)) continue;
+    if (!parentKinds.has(edge.kind) || (biologicalOnly && edge.kind === 'adoptive-parent-child') || edge.a === edge.b || !ids.has(edge.a) || !ids.has(edge.b)) continue;
     const cited = edge.sources.length > 0 && supported.has(edge.status);
     if (!cited && !(includeReported && edge.status === 'family-reported')) continue;
     parents.set(edge.b, [...parents.get(edge.b) ?? [], edge]);
@@ -40,6 +40,14 @@ function ancestry(parents: ParentMap, start: string): Ancestry {
     }
   }
   return paths;
+}
+
+/** Trace only cited parent links, plus explicitly requested family reports. No household expansion. */
+export function traceAncestry(archive: WebArchive, root: string, includeReported = false) {
+  const parents = indexParents(archive, includeReported, true);
+  const people = new Set(ancestry(parents, root).keys());
+  const edges = new Set([...people].flatMap(id => (parents.get(id) ?? []).map(edge => edge.id)));
+  return { people, edges };
 }
 
 function matchCousin(left: Ancestry, right: Ancestry, id: string): CousinRelation | undefined {
