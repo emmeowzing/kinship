@@ -12,6 +12,12 @@ export type CousinFilter = string;
 const supported = new Set(['documented', 'transcription-supported']);
 const parentKinds = new Set(['parent-child', 'biological-parent-child', 'adoptive-parent-child']);
 
+/** A cited assertion names non-adjacent ancestors without asserting an intermediate parent. */
+export function isCitedAncestorGap(edge: WebEdge): boolean {
+  return (edge.kind === 'grandparent-grandchild' || edge.kind === 'great-grandparent-great-grandchild')
+    && supported.has(edge.status) && edge.sources.length > 0;
+}
+
 function indexParents(archive: WebArchive, includeReported: boolean, biologicalOnly = false): ParentMap {
   const ids = new Set(archive.people.map(row => row.person.id));
   const parents: ParentMap = new Map();
@@ -42,11 +48,17 @@ function ancestry(parents: ParentMap, start: string): Ancestry {
   return paths;
 }
 
-/** Trace only cited parent links, plus explicitly requested family reports. No household expansion. */
+/** Trace display evidence without fabricating a parent between cited generations. */
 export function traceAncestry(archive: WebArchive, root: string, includeReported = false) {
-  const parents = indexParents(archive, includeReported, true);
-  const people = new Set(ancestry(parents, root).keys());
-  const edges = new Set([...people].flatMap(id => (parents.get(id) ?? []).map(edge => edge.id)));
+  // Cousin degrees and removals still use only one individual parent assertion per step.
+  const links = indexParents(archive, includeReported, true);
+  const peopleIds = new Set(archive.people.map(row => row.person.id));
+  for (const edge of archive.edges) {
+    if (!isCitedAncestorGap(edge) || edge.a === edge.b || !peopleIds.has(edge.a) || !peopleIds.has(edge.b)) continue;
+    links.set(edge.b, [...links.get(edge.b) ?? [], edge]);
+  }
+  const people = new Set(ancestry(links, root).keys());
+  const edges = new Set([...people].flatMap(id => (links.get(id) ?? []).map(edge => edge.id)));
   return { people, edges };
 }
 

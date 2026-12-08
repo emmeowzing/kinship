@@ -346,3 +346,36 @@ test('recorded places retain county detail without merging homonyms or inventing
     { state: null, labels: ['Lettomanoppello, Pescara, Italy', 'Unresolved'] },
   ]);
 });
+
+test('Sadie’s cited grandparent link highlights only the known lineage and does not count as a parent step', () => {
+  const sadie = 'sadie-richard-grandchild';
+  const { people, edges } = traceAncestry(archive, sadie);
+  for (const id of [sadie, 'richard-miller', 'jesse-miller', 'mildred-robertson']) assert.ok(people.has(id), id);
+  assert.ok(!people.has('sharon-miller'));
+  const shown = archive.edges.filter(edge => edges.has(edge.id) && edge.b === sadie);
+  assert.deepEqual(shown.map(edge => [edge.a, edge.kind, edge.status, edge.sources]),
+    [['richard-miller', 'grandparent-grandchild', 'documented', ['S87']]]);
+  assert.ok(!cousinsOf(archive, sadie).has('richard-miller'));
+  const earl = traceAncestry(archive, 'earl-james-doyle');
+  assert.ok(earl.people.has('earl-james-doyle'));
+  assert.ok(!earl.people.has('janet-barry'));
+});
+
+test('display ancestry can traverse a cited two-generation gap but excludes weak and household-only jumps', () => {
+  const ids = ['root', 'older', 'oldest', 'uncited', 'candidate', 'reported', 'spouse'];
+  const people = ids.map(id => ({ person: { id } } as WebPerson));
+  const edge = (id: string, a: string, b: string, kind: string, status = 'documented', sources = ['S01']) =>
+    ({ id, a, b, kind, status, sources } as WebEdge);
+  const edges = [
+    edge('great-grandparent', 'older', 'root', 'great-grandparent-great-grandchild'),
+    edge('parent', 'oldest', 'older', 'parent-child'),
+    edge('uncited', 'uncited', 'root', 'grandparent-grandchild', 'documented', []),
+    edge('candidate', 'candidate', 'root', 'grandparent-grandchild', 'unresolved'),
+    edge('reported', 'reported', 'root', 'grandparent-grandchild', 'family-reported'),
+    edge('spouse', 'spouse', 'root', 'spouse'),
+    edge('group', 'household', 'root', 'grandparent-grandchild'),
+  ];
+  const ancestry = traceAncestry({ ...archive, people, edges }, 'root', true);
+  assert.deepEqual([...ancestry.people], ['root', 'older', 'oldest']);
+  assert.deepEqual([...ancestry.edges], ['great-grandparent', 'parent']);
+});
