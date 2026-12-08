@@ -9,7 +9,10 @@ Whole tree retains every independent identity, including disconnected candidates
 Drag to pan, scroll or pinch to zoom, and use Fit tree to recover the current view.
 The people directory provides the same selection path for keyboard users.
 
-The records library serves the archive's Markdown documents. Source links open the
+The records library serves family-specific research, person records, evidence studies,
+and the source register. Repository and developer guides remain in GitHub and are
+not included in the public site's search, document manifest or Markdown assets.
+An older link to an excluded guide shows the record chooser. Source links open the
 original archive or a retained file's GitHub raw URL at the site's exact Git revision.
 
 The [grave-location register](../pkg/kinship-data/src/kinship_data/research/burials.md)
@@ -120,9 +123,9 @@ database or application-server dependency.
 The website includes approved names and relationships for restricted subjects.
 Their aliases, places, event timelines, lifespan details, obituary bodies and
 research instructions are omitted from the browser profile. The existing reviewed
-public documents retain their own scope. The exporter allowlists tracked archive,
-study and guide files; it excludes raw journals, questionnaire response history,
-runtime caches, symlinks and credentials. Original scans remain linked to their
+public documents retain their own scope. The exporter allowlists tracked family
+records and evidence-study assets, not repository guides, operational research
+journals, or runtime question state. Original scans remain linked to their
 retained repository copies or cited custodians. Markdown cannot execute raw HTML;
 unsafe URL schemes are rejected and external images are links rather than automatic
 third-party requests.
