@@ -24,7 +24,7 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const clear = useRef(onClear), select = useRef(onSelect);
   const touchHandledAt = useRef(-Infinity);
-  const pendingClear = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const pendingPointer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => { clear.current = onClear; select.current = onSelect; }, [onClear, onSelect]);
   const [failure, setFailure] = useState('');
   const people = useMemo(() => view.people.filter(row => !unplaced.has(row.person.id)), [view, unplaced]);
@@ -109,7 +109,7 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
         if (performance.now() - touchHandledAt.current < 400) return;
         const id = event.points[0]?.customdata;
         if (typeof id === 'string') {
-          clearTimeout(pendingClear.current);
+          clearTimeout(pendingPointer.current);
           onSelect(id);
         }
       });
@@ -128,7 +128,7 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
   }, []);
 
   // Plotly captures mouse release on an overlay outside this node while panning.
-  // Wait for its point click before treating a stationary pointer gesture as blank.
+  // Wait for Plotly's point click, with geometric hit testing as a fallback.
   useEffect(() => {
     const div = element.current;
     if (!div) return;
@@ -149,14 +149,15 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
       if (down?.id !== event.pointerId) return;
       track(event);
       if (!down.moved && withinPlot(event)) {
-        // Plotly does not consistently emit a point click for a real touch tap.
+        // Plotly can omit a point click after a redraw or on touch.
         const chart = div as TouchChart;
         const trace = chart.data?.find(series => Array.isArray(series.customdata));
         const axes = chart._fullLayout;
-        if (event.pointerType === 'touch' && axes && trace && 'x' in trace && 'y' in trace
-          && Array.isArray(trace.x) && Array.isArray(trace.y) && Array.isArray(trace.customdata)) {
+        let selectedId: string | undefined;
+        if (axes && trace && 'x' in trace && 'y' in trace && Array.isArray(trace.x)
+          && Array.isArray(trace.y) && Array.isArray(trace.customdata)) {
           const box = div.getBoundingClientRect();
-          let nearest = 15, selectedId: string | undefined;
+          let nearest = event.pointerType === 'touch' ? 15 : 9;
           for (let i = 0; i < trace.customdata.length; i++) {
             const px = box.left + axes.xaxis._offset + axes.xaxis.d2p(Number(trace.x[i]));
             const py = box.top + axes.yaxis._offset + axes.yaxis.d2p(Number(trace.y[i]));
@@ -164,11 +165,13 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
             const id = trace.customdata[i];
             if (typeof id === 'string' && distance < nearest) { nearest = distance; selectedId = id; }
           }
+        }
+        const applyPointer = () => { if (selectedId) select.current(selectedId); else clear.current(); };
+        if (event.pointerType === 'touch') {
           touchHandledAt.current = performance.now();
-          if (selectedId) select.current(selectedId);
-          else clear.current();
+          applyPointer();
         } else {
-          pendingClear.current = setTimeout(() => clear.current(), 0);
+          pendingPointer.current = setTimeout(applyPointer, 0);
         }
       }
       down = null;
@@ -179,7 +182,7 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
     window.addEventListener('pointerup', finish, true);
     window.addEventListener('pointercancel', cancel, true);
     return () => {
-      clearTimeout(pendingClear.current);
+      clearTimeout(pendingPointer.current);
       div.removeEventListener('pointerdown', start, true);
       window.removeEventListener('pointermove', track, true);
       window.removeEventListener('pointerup', finish, true);

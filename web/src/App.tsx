@@ -1,6 +1,6 @@
 import "./lavenvale-footer.css";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, CalendarDays, Check, ChevronDown, FileJson, GitBranch, Library, List, Search, SlidersHorizontal, TreePine, Users, X } from 'lucide-react';
+import { BookOpen, CalendarDays, Check, ChevronDown, FileJson, GitBranch, Library, List, PanelLeft, PanelRight, Search, Share2, SlidersHorizontal, TreePine, Users, X } from 'lucide-react';
 import type { WebArchive } from './archive.generated';
 import { archiveDirectory, branchNames, indexArchive, lifeLabel, searchPeople, selectView } from './model';
 import { Details } from './Details';
@@ -14,6 +14,9 @@ import { cousinLabel, cousinOptions, cousinsOf, matchesCousin, traceAncestry } f
 import { branchColor } from './theme';
 import { unplacedResearchLeads } from './treeGeometry';
 import './directory-features.css';
+import './timeline-trays.css';
+import { TimelineTrayHandle } from './TimelineTray';
+import type { CSSProperties } from 'react';
 import type { Route } from './routes';
 
 const TreeMap = lazy(() => import('./TreeMap').then(module => ({ default: module.TreeMap })));
@@ -53,16 +56,33 @@ export function App({ archive }: { archive: WebArchive }) {
   const [directoryOpen, setDirectoryOpen] = useState(false);
   const [directoryCollapsed, setDirectoryCollapsed] = useState(false);
   const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 700px)').matches);
+  const [timelineIndexOpen, setTimelineIndexOpen] = useState(!compact);
+  const [timelineDetailsOpen, setTimelineDetailsOpen] = useState(() => window.innerWidth > 1000);
+  const [trayWidths, setTrayWidths] = useState({ left: 260, right: 270 });
+  const [viewport, setViewport] = useState(window.innerWidth);
+  const trayMin = 165, trayMax = Math.max(trayMin, Math.min(460, Math.floor(viewport * (compact ? .82 : .32))));
+  const leftWidth = Math.min(trayWidths.left, trayMax), rightWidth = Math.min(trayWidths.right, trayMax);
+  const timelineIndexToggle = useRef<HTMLButtonElement>(null), timelineDetailsToggle = useRef<HTMLButtonElement>(null);
   const directoryToggle = useRef<HTMLButtonElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
   const detailToggle = useRef<HTMLAnchorElement>(null);
-  const directoryVisible = compact ? directoryOpen : !directoryCollapsed;
+  const directoryVisible = route.view === 'timeline' ? timelineIndexOpen : compact ? directoryOpen : !directoryCollapsed;
   const openDirectory = useCallback(() => {
-    setDirectoryCollapsed(false);
-    setDirectoryOpen(true);
+    if (route.view === 'timeline') {
+      setTimelineIndexOpen(true);
+      if (compact) setTimelineDetailsOpen(false);
+    } else {
+      setDirectoryCollapsed(false);
+      setDirectoryOpen(true);
+    }
     requestAnimationFrame(() => searchInput.current?.focus());
-  }, []);
+  }, [compact, route.view]);
   const closeDirectory = () => {
+    if (route.view === 'timeline') {
+      setTimelineIndexOpen(false);
+      timelineIndexToggle.current?.focus();
+      return;
+    }
     if (compact) setDirectoryOpen(false); else setDirectoryCollapsed(true);
     directoryToggle.current?.focus();
   };
@@ -91,6 +111,16 @@ export function App({ archive }: { archive: WebArchive }) {
   const documents = archive.documents.filter(doc => `${doc.title} ${doc.path}`.toLowerCase().includes(query.toLowerCase()));
   const history = useMemo(() => selectHistory(archive.history, index.people, query, branch), [archive.history, index, query, branch]);
   const groups = useMemo(() => historyGroups(history), [history]);
+  const timelineSelection = route.event ? history.find(event => event.id === route.event
+    || event.references?.some(reference => reference.id === route.event)) : undefined;
+  const timelineYear = route.year ? groups.find(group => group.key === route.year) : undefined;
+  const closeTimelineDetails = () => { setTimelineDetailsOpen(false); timelineDetailsToggle.current?.focus(); };
+  const toggleTimelineDetails = () => {
+    if (timelineDetailsOpen) closeTimelineDetails();
+    else { setTimelineDetailsOpen(true); if (compact) setTimelineIndexOpen(false); }
+  };
+  const resize = (side: 'left' | 'right', width: number) =>
+    setTrayWidths(previous => ({ ...previous, [side]: width }));
   const branches = [...new Set(archive.people.map(row => row.person.branch))];
   const link = (changes: Partial<Route>) => routeHref(route, changes.person && changes.view === 'tree' && scope === 'all'
     ? { highlighted: true, ...changes } : changes);
@@ -107,6 +137,8 @@ export function App({ archive }: { archive: WebArchive }) {
     const changed = () => setRoute(readRoute(window.location.hash, defaultDetails));
     const media = window.matchMedia('(max-width: 700px)');
     const updateCompact = () => setCompact(media.matches);
+    const updateViewport = () => setViewport(window.innerWidth);
+    window.addEventListener('resize', updateViewport);
     media.addEventListener('change', updateCompact);
     if (!window.location.hash) window.history.replaceState(null, '', DEFAULT_TREE_HREF);
     const shortcut = (event: KeyboardEvent) => {
@@ -118,7 +150,7 @@ export function App({ archive }: { archive: WebArchive }) {
     window.addEventListener('hashchange', changed);
     window.addEventListener('popstate', changed);
     window.addEventListener('keydown', shortcut);
-    return () => { window.removeEventListener('hashchange', changed); window.removeEventListener('popstate', changed); window.removeEventListener('keydown', shortcut); media.removeEventListener('change', updateCompact); };
+    return () => { window.removeEventListener('hashchange', changed); window.removeEventListener('popstate', changed); window.removeEventListener('keydown', shortcut); media.removeEventListener('change', updateCompact); window.removeEventListener('resize', updateViewport); };
   }, [defaultDetails, openDirectory]);
 
   const selectPerson = useCallback((id: string) => {
@@ -146,9 +178,13 @@ export function App({ archive }: { archive: WebArchive }) {
         <a className={isTimeline ? 'active' : ''} aria-current={isTimeline ? 'page' : undefined} href={link({ view: 'timeline', query: '', branch: '', event: '', year: '' })}><CalendarDays size={17} />Timeline</a></nav>
       <div className="archive-label"><span className="archive-status" />A growing, sourced history</div>
     </header>
-    <div className={`workspace ${detailsOpen && isTree ? 'with-details' : ''} ${directoryOpen ? 'directory-open' : ''} ${!directoryVisible ? 'directory-collapsed' : ''}`}>
-      <aside id="directory-tray" className="directory" onKeyDown={event => { if (event.key === 'Escape' && compact) closeDirectory(); }} aria-label={isLibrary ? 'Document directory' : isTimeline ? 'Timeline directory' : 'People directory'}>
-        <div className="directory-heading"><span className="eyebrow">{isLibrary ? 'THE COLLECTION' : isTimeline ? 'THROUGH THE YEARS' : 'FIND YOUR FAMILY'}</span><button className="mobile-close" onClick={closeDirectory} aria-label="Close directory"><X size={18} /></button>
+    <div className={`workspace ${detailsOpen && isTree ? 'with-details' : ''} ${!isTimeline && directoryOpen ? 'directory-open' : ''} ${!directoryVisible ? 'directory-collapsed' : ''} ${isTimeline ? 'timeline-workspace' : ''}`}
+      style={isTimeline ? { '--timeline-left': timelineIndexOpen ? `${leftWidth}px` : '0px',
+        '--timeline-right': timelineDetailsOpen ? `${rightWidth}px` : '0px' } as CSSProperties : undefined}>
+      <aside id="directory-tray" className="directory" hidden={isTimeline && !timelineIndexOpen} onKeyDown={event => { if (event.key === 'Escape' && (isTimeline || compact)) closeDirectory(); }} aria-label={isLibrary ? 'Document directory' : isTimeline ? 'Timeline directory' : 'People directory'}>
+        <div className="directory-heading"><span className="eyebrow">{isLibrary ? 'THE COLLECTION' : isTimeline ? 'THROUGH THE YEARS' : 'FIND YOUR FAMILY'}</span>{isTimeline
+            ? <button className="timeline-tray-button timeline-dismiss" onClick={closeDirectory} aria-label="Dismiss timeline index" title="Dismiss timeline index"><X size={18} /></button>
+            : <button className="mobile-close" onClick={closeDirectory} aria-label="Close directory"><X size={18} /></button>}
           <h2>{isLibrary ? 'Records & research' : isTimeline ? 'One family history' : 'People'}</h2><p>{isLibrary ? `${archive.documents.length} linked documents` : isTimeline ? `${archive.history.length} source observations` : `${archive.people.length} lives, one shared story`}</p></div>
         <label className="search-box"><Search size={18} /><input ref={searchInput} type="search" value={query}
           onChange={event => navigate({ query: event.target.value, event: '', year: '' }, true)}
@@ -180,7 +216,7 @@ export function App({ archive }: { archive: WebArchive }) {
         <div className="directory-count" aria-live="polite">{isLibrary ? documents.length : isTimeline ? history.length : results.length} {isLibrary ? 'records' : isTimeline ? 'observations' : 'people'}<span>{query ? 'MATCHING SEARCH' : isTimeline ? 'NEWEST FIRST' : isTree ? sortNames[sort] : 'A-Z'}</span></div>
         <div className="directory-list">
           {isLibrary ? documents.map(doc => <a key={doc.path} className={`document-row ${route.doc === doc.path ? 'selected' : ''}`} href={link({ doc: doc.path, anchor: '' })} onClick={() => setDirectoryOpen(false)}><FileJson size={17} /><span>{doc.title}<small>{doc.path.startsWith('studies/') ? 'Study' : doc.path.includes('/sources/') ? 'Source document' : doc.path.includes('/trees/') ? 'Family record' : 'Research & guides'}</small></span></a>)
-            : isTimeline ? groups.map(group => <a key={group.key} className={`document-row ${route.year === group.key ? 'selected' : ''}`} href={link({ year: group.key, event: '' })} onClick={() => setDirectoryOpen(false)}><CalendarDays size={17} /><span>{group.key === 'undated' ? 'Undated records' : group.key}<small>{group.events.length} observations</small></span></a>)
+            : isTimeline ? groups.map(group => <a key={group.key} className={`document-row ${route.year === group.key ? 'selected' : ''}`} href={link({ year: group.key, event: '' })} onClick={() => { if (compact) closeDirectory(); }}><CalendarDays size={17} /><span>{group.key === 'undated' ? 'Undated records' : group.key}<small>{group.events.length} observations</small></span></a>)
             : results.map(row => <a key={row.person.id} className={`person-row ${selectedId === row.person.id ? 'selected' : ''}`} href={link({ view: 'tree', person: row.person.id, tab: 'overview', details: true, query: '', branch: '' })} onClick={() => { setDirectoryOpen(false); setFocus(value => value + 1); }} aria-label={`View ${row.person.name}`}>
               <span className="person-monogram" style={{ borderColor: branchColor(row.person.branch) }}>{row.person.name.split(' ').filter(Boolean).slice(0, 2).map(part => part[0]).join('')}</span>
               <span>{row.person.name}<small>{lifeLabel(row)}</small>
@@ -189,13 +225,24 @@ export function App({ archive }: { archive: WebArchive }) {
           {!(isLibrary ? documents.length : isTimeline ? history.length : results.length) && <p className="empty-search">No matches. Try another name or search term.</p>}
         </div>
         <footer className="directory-footer"><BookOpen size={16} /><span>Every connection has a story.<br /><strong>Explore the evidence behind it.</strong></span></footer>
+        {isTimeline && timelineIndexOpen && <TimelineTrayHandle side="left" controls="directory-tray" label="Resize timeline index"
+          width={leftWidth} min={trayMin} max={trayMax} onWidth={width => resize('left', width)} />}
       </aside>
       <main id="main-content" tabIndex={-1} className={isLibrary ? 'library-main' : isTimeline ? 'history-main' : 'explorer-main'}>
         <div className="view-heading"><div><span className="eyebrow">{isLibrary ? 'FOLLOW THE EVIDENCE' : isTimeline ? 'CONNECTED THROUGH TIME' : 'CONNECTED ACROSS GENERATIONS'}</span><h1>{isLibrary ? 'The records library' : isTimeline ? 'The family timeline' : 'The family tree'}</h1></div>
-          <button ref={directoryToggle} className="directory-toggle directory-dynamic-toggle" aria-controls="directory-tray" aria-expanded={directoryVisible} onClick={directoryVisible ? closeDirectory : openDirectory}><List size={18} />{isLibrary ? 'Records' : isTimeline ? 'Years' : 'People'}</button>
-          <button className="quiet-button share-button" onClick={() => void share()}>{copied ? <Check size={16} /> : <GitBranch size={16} />}{copied ? 'Link copied' : 'Copy view link'}</button></div>
+          {!isTimeline && <button ref={directoryToggle} className="directory-toggle directory-dynamic-toggle" aria-controls="directory-tray" aria-expanded={directoryVisible} onClick={directoryVisible ? closeDirectory : openDirectory}><List size={18} />{isLibrary ? 'Records' : 'People'}</button>}
+          <button className="quiet-button share-button" aria-label="Share" title={copied ? 'Link copied' : 'Share'}
+            onClick={() => void share()}>{copied ? <Check size={17} /> : <Share2 size={17} />}</button>
+          <span className="share-status-sr" role="status" aria-atomic="true">{copied ? 'Link copied' : ''}</span></div>
         {isLibrary ? <DocumentReader key={route.doc} path={route.doc} archive={archive} anchor={route.anchor} /> : isTimeline ? <>
-          <div className="history-toolbar"><label className="branch-select"><SlidersHorizontal size={15} /><select aria-label="Timeline family branch" value={branch} onChange={event => navigate({ branch: event.target.value, event: '', year: '' })}><option value="">All branches</option>{branches.map(id => <option key={id} value={id}>{branchNames[id] ?? id}</option>)}</select><ChevronDown size={14} /></label></div>
+          <div className="timeline-tools">
+            <button ref={timelineIndexToggle} className="timeline-tray-button" aria-controls="directory-tray" aria-expanded={timelineIndexOpen}
+              aria-label={timelineIndexOpen ? 'Collapse timeline index' : 'Open timeline index'} title="Timeline index"
+              onClick={timelineIndexOpen ? closeDirectory : openDirectory}><PanelLeft size={18} /></button>
+            <button ref={timelineDetailsToggle} className="timeline-tray-button" aria-controls="timeline-details-tray" aria-expanded={timelineDetailsOpen}
+              aria-label={timelineDetailsOpen ? 'Collapse timeline details' : 'Open timeline details'} title="Timeline details"
+              onClick={toggleTimelineDetails}><PanelRight size={18} /></button>
+          </div>
           <Timeline archive={archive} index={index} groups={groups} route={route} />
         </> : <>
           <div className="map-toolbar">
@@ -216,6 +263,21 @@ export function App({ archive }: { archive: WebArchive }) {
           <div className="map-footnote">Names appear where space permits; zoom in or hover to read more. Layout is for navigation; source details explain each relationship.</div>
         </>}
       </main>
+      {isTimeline && <aside id="timeline-details-tray" className="timeline-details" hidden={!timelineDetailsOpen}
+        aria-label="Timeline details" onKeyDown={event => { if (event.key === 'Escape') closeTimelineDetails(); }}>
+        <button className="timeline-tray-button timeline-dismiss" aria-label="Dismiss timeline details" title="Dismiss timeline details" onClick={closeTimelineDetails}><X size={18} /></button>
+        <div className="timeline-details-content">
+          <span className="eyebrow">TIMELINE VIEW</span><h2>Details & filters</h2>
+          <label className="branch-select"><SlidersHorizontal size={15} /><select aria-label="Timeline family branch" value={branch}
+            onChange={event => navigate({ branch: event.target.value, event: '', year: '' })}><option value="">All branches</option>
+            {branches.map(id => <option key={id} value={id}>{branchNames[id] ?? id}</option>)}</select><ChevronDown size={14} /></label>
+          {timelineSelection ? <p><strong>{index.people.get(timelineSelection.person_id)?.person.name}</strong><br />{timelineSelection.record.date}</p>
+            : timelineYear ? <p><strong>{timelineYear.key === 'undated' ? 'Undated records' : timelineYear.key}</strong><br />{timelineYear.events.length} observations</p>
+              : <p>{history.length} observations across {groups.length} date groups. Choose a date or observation to follow its sources.</p>}
+        </div>
+        {timelineDetailsOpen && <TimelineTrayHandle side="right" controls="timeline-details-tray" label="Resize timeline details"
+          width={rightWidth} min={trayMin} max={trayMax} onWidth={width => resize('right', width)} />}
+      </aside>}
       {detailsOpen && isTree && <Details key={selectedId} row={selected} archive={archive} index={index} route={route} onClose={() => requestAnimationFrame(() => detailToggle.current?.focus())} />}
     </div>
     <footer className="lavenvale-footer"><div className="lavenvale-footer__inner">

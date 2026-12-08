@@ -30,7 +30,8 @@ test('navigation comments stay hidden and citations open exact source entries', 
   expect(await github.locator('img').evaluate(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)).toBe(true);
   const bounds = await github.boundingBox();
   const viewport = page.viewportSize()!;
-  expect(bounds!.x).toBeGreaterThan(viewport.width - 70);
+  const footerContent = await page.locator('.lavenvale-footer__inner').boundingBox();
+  expect(bounds!.x + bounds!.width).toBeCloseTo(footerContent!.x + footerContent!.width, 0);
   expect(bounds!.y).toBeGreaterThan(viewport.height - 45);
   await page.screenshot({ path: testInfo.outputPath('source-links-and-footer.png'), fullPage: true });
 });
@@ -176,7 +177,7 @@ test('complete history scrolls and exact observations have shareable URLs', asyn
   await page.goBack();
   await expect(record).toBeInViewport();
 
-  if (testInfo.project.name === 'mobile') await page.getByRole('button', { name: 'Years', exact: true }).click();
+  if (testInfo.project.name === 'mobile') await page.getByRole('button', { name: 'Open timeline index', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search timeline', exact: true }).fill('S03');
   await expect(page).toHaveURL(/q=S03/);
   await expect.poll(() => page.locator('.history-event').count()).toBeLessThan(archive.history.length);
