@@ -49,11 +49,13 @@ def status_command(options: Options) -> int:
     from kinship_questions.workflow.state import load_state
 
     root = root_for(options)
-    progress = load_state(root).progress()
+    state = load_state(root)
+    progress = state.progress()
     docket = marriage_docket(root)
     emit(
         {
             **CONVERTER.unstructure(progress),
+            "profile_follow_ups": CONVERTER.unstructure(state.progress(follow_ups_only=True)),
             "marriage_research": {key: value for key, value in docket.items() if key not in {"couples", "household_leads"}},
             "complete": progress.complete and docket["complete"],
         }
@@ -92,6 +94,7 @@ def list_command(options: Options) -> int:
     """
     from kinship.storage.serialization import CONVERTER
 
+    from kinship_questions.workflow.followups import FOLLOWUP_PREFIX
     from kinship_questions.workflow.state import load_state
 
     state = load_state(root_for(options))
@@ -109,6 +112,7 @@ def list_command(options: Options) -> int:
             (options.person is None or key[0] == options.person)
             and (options.question is None or key[1] == options.question)
             and (options.status is None or status == options.status)
+            and (not options.follow_ups or key[1].startswith(FOLLOWUP_PREFIX))
         ):
             rows.append({"person_id": key[0], "question_id": key[1], "status": status})
     # Reuse one source snapshot and full-graph count for every selected review packet.

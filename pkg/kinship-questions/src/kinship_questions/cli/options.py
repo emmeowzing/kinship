@@ -37,6 +37,7 @@ class Options(argparse.Namespace):
     kind: str
     output: Path | None
     check: bool
+    follow_ups: bool
 
 
 def emit(value: object) -> None:
