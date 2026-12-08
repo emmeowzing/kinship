@@ -115,10 +115,15 @@ button:hover {
   min-height: 88px;
   background: var(--paper);
   border-bottom: 1px solid var(--line);
+  padding-inline: var(--lv-shell-gutter);
+}
+.app-header__inner {
+  max-width: var(--lv-shell-max);
+  margin-inline: auto;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 30px;
   gap: 24px;
 }
 .brand {
@@ -1252,9 +1257,6 @@ button:hover {
   .selection-strip {
     font-size: 0.73rem;
   }
-  .app-header {
-    padding: 0 22px;
-  }
   .map-tip {
     font-size: 0.64rem;
   }
@@ -1266,9 +1268,8 @@ button:hover {
   .app-header {
     height: 72px;
     min-height: 72px;
-    padding: 0 15px;
-    gap: 10px;
   }
+  .app-header__inner { gap: 10px; }
   .brand {
     font-size: calc(23px * var(--display-text-scale));
     gap: 9px;
