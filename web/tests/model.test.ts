@@ -278,3 +278,13 @@ test('tree routes same-generation links around intervening people and keeps adja
   const adjacent = view.edges.find(edge => edge.kind === 'spouse' && edge.a === 'leonard' && edge.b === 'elizabeth-dayworker')!;
   assert.equal(paths.get(adjacent.id)?.length, 2);
 });
+
+test('map controls reserve only their actual rectangle', () => {
+  const candidates = [
+    { id: 'top', name: 'Top', x: 230, y: 0 },
+    { id: 'bottom', name: 'Bottom', x: 230, y: 120 },
+  ];
+  const labels = readableLabels(candidates, 'top', 280, 220, text => text.length * 7,
+    [{ x: 200, y: 0, width: 80, height: 90 }]);
+  assert.deepEqual(labels.map(label => label.id), ['bottom']);
+});
