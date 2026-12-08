@@ -7023,9 +7023,10 @@
       "event": "Born in Medina.",
       "status": "recorded",
       "sources": [
+        "S150",
         "S04"
       ],
-      "basis": "",
+      "basis": "The state birth index lists Anna B. Misso, Medina, certificate no. 30461. The obituary (S04) confirms the date and place and separately identifies her parents. The certificate was not examined; the index does not name parents.",
       "related": [
         "john-misso",
         "antina-paolini"
@@ -7788,20 +7789,21 @@
       "status": "documented"
     },
     "record": {
-      "date": "1919-04",
+      "date": "1919-04-18",
       "event": "Born in Holley, New York.",
       "status": "recorded",
       "sources": [
+        "S149",
         "S11"
       ],
-      "basis": "",
+      "basis": "The state birth index lists Pearl I. Allis, Holley, certificate no. 30479. The place and month agree with the 2001 death notice (S11) and the 1930 Pearle household (S25). The certificate was not examined; the index does not name parents.",
       "related": [],
       "context_for": ""
     },
     "window": {
-      "start": 1919.2465753424658,
-      "end": 1919.3287671232877,
-      "kind": "month"
+      "start": 1919.2931506849316,
+      "end": 1919.2931506849316,
+      "kind": "exact"
     },
     "input": "timelines.json#pearl-allis/0"
   },

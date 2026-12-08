@@ -84,8 +84,8 @@
   ],
   "inputs": {
     "family.json": "767f0490f5c9cc8bb18b6b9c80eb6f3a0f534f85db1afefcb08f1fa192cecd2a",
-    "research/people.json": "e7739b87e01f5ed746775d25fad65a9b744e90e14fc8dab9b0889f209c2003ec",
-    "sources/README.md": "e457ba040ad99d9cba98b69b437f39959c288c71277d9f531f41018f97908c3c",
+    "research/people.json": "54f6e2f7c2c7f1aef6c608626dd725aed4f7e69c33cad6e0a2c4bea5fd8e32d1",
+    "sources/README.md": "3f4328c8f771f68ed36f9dc980337a532425d4d9edf182006358a423f7b6ccf9",
     "studies/fackler-leads/relationships.json": "7c0e7230640a83516401146cc8580ac74269c8ab8cdb236a077f7729ba3d7a55",
     "studies/network-overrides.json": "8e4939b670bc5cc02c7348c0dc9b2d1287ffc74d3d59ffb9bef35ced8393c06e"
   },
@@ -164,7 +164,7 @@
     "README.md": "f3bc801ed2d5a2e1cbadaee475070f6ba3c3f3f12bfe0f6897b95f9c848ae635",
     "directory.md": "bfca6f0a32a639ae5de89022a75e36574678c666af2354fd0eeaf0e5e7e6cd13",
     "family-tree.mmd": "d8e5a847546213c766a5f425f5dd6e2dfc4ffd6077fe37bb7f50c7f899a7ae6e",
-    "people.md": "c014fa03ab83753a96d3f6039e43a24d3de705ad7d4f3fadc14a781683339b4b"
+    "people.md": "0c37fe2112fc1910b35552949b74bbe6522bf5f78d123c35edb2886cd2dd23ae"
   },
   "people": [
     "abijah-lewis",

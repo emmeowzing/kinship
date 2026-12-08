@@ -13037,7 +13037,8 @@
         "status": "documented",
         "sources": [
           "S04",
-          "S13"
+          "S13",
+          "S150"
         ],
         "reasons": []
       },
@@ -15144,6 +15145,7 @@
           "S09",
           "S11",
           "S12",
+          "S149",
           "S16",
           "S25"
         ],
@@ -18741,7 +18743,7 @@
     "family.json": "767f0490f5c9cc8bb18b6b9c80eb6f3a0f534f85db1afefcb08f1fa192cecd2a",
     "studies/network-overrides.json": "8e4939b670bc5cc02c7348c0dc9b2d1287ffc74d3d59ffb9bef35ced8393c06e",
     "studies/fackler-leads/relationships.json": "7c0e7230640a83516401146cc8580ac74269c8ab8cdb236a077f7729ba3d7a55",
-    "research/people.json": "e7739b87e01f5ed746775d25fad65a9b744e90e14fc8dab9b0889f209c2003ec",
+    "research/people.json": "54f6e2f7c2c7f1aef6c608626dd725aed4f7e69c33cad6e0a2c4bea5fd8e32d1",
     "studies/lifetimes/lifespans.json": "ff659dd915670dc10fa3697ef62d92018cc950f46567e2428ab51a65d5f14552"
   }
 }
