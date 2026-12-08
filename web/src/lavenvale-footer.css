@@ -22,7 +22,7 @@ footer.lavenvale-footer {
   width: fit-content;
   align-items: center;
   gap: .7rem;
-  font-size: 1.22rem;
+  font-size: calc(1.22rem * var(--display-text-scale));
   font-weight: 650;
   line-height: 1;
 }
@@ -89,7 +89,7 @@ footer.lavenvale-footer {
 .app-shell .lavenvale-footer__properties a { min-height: 34px; }
 @media (max-width:640px) {
   .app-shell .lavenvale-footer { font-size: .76rem; }
-  .app-shell .lavenvale-footer__brand { font-size: 1rem; gap: .4rem; }
+  .app-shell .lavenvale-footer__brand { font-size: calc(1rem * var(--display-text-scale)); gap: .4rem; }
   .app-shell .lavenvale-footer__brand img { width: 34px; height: 34px; }
   .app-shell .lavenvale-footer__inner > div:first-child { display: flex; align-items: center; gap: .7rem; }
   .app-shell .lavenvale-footer__properties { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
