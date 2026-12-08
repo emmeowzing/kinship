@@ -40,7 +40,7 @@ export function Details({ row, archive, index, route, onClose }: Props) {
     </div>
     <div className="detail-body" role="tabpanel" aria-label={tabs.find(item => item.id === tab)?.label}>
       {tab === 'overview' && <>
-        {!row.profile.search_allowed && <p className="scope-note">This profile is limited to approved names and relationships.</p>}
+        {!row.profile.search_allowed && <p className="scope-note">Biographical details are intentionally omitted.</p>}
         <h3>The recorded story</h3><p><SourceText text={row.profile.summary ?? ''} archive={archive} /></p>{sourceChips(row.profile.sources ?? [])}
         {!!row.profile.places?.length && <><h3>Places in the records</h3><p>{row.profile.places.join(' · ')}</p></>}
         {!!row.lifespan?.note && <><h3>About these dates</h3><p><SourceText text={row.lifespan.note} archive={archive} /></p></>}
