@@ -28,6 +28,7 @@ def question_view(state: State, key: Key, *, progress: Progress | None = None) -
     from kinship.storage.serialization import CONVERTER
 
     from kinship_questions.domain.models import Response
+    from kinship_questions.workflow.birth import BIRTH_COVERAGE_TEMPLATE, BIRTH_QUESTION
     from kinship_questions.workflow.context import digest
 
     person_id, question_id = key
@@ -40,6 +41,7 @@ def question_view(state: State, key: Key, *, progress: Progress | None = None) -
         digest(CONVERTER.unstructure(question)),
         "partial",
         "",
+        coverage=BIRTH_COVERAGE_TEMPLATE if question_id == BIRTH_QUESTION and person.profile.search_allowed else "",
         next_step="",
         expected_revision=state.latest[key].sequence if key in state.latest else 0,
     )
