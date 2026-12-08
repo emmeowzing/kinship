@@ -691,7 +691,8 @@ button:hover {
   flex-wrap: wrap;
   margin: 10px 0;
 }
-.source-chips a {
+.source-chips a,
+.source-chip {
   padding: 3px 7px;
   background: var(--soft);
   border: 1px solid var(--line);
@@ -700,6 +701,8 @@ button:hover {
   color: var(--muted);
   text-decoration: none;
 }
+.source-chip { display: inline-block; line-height: 1.15; white-space: nowrap; }
+.source-chip.followup-source { white-space: normal; margin-block: 0.2rem; }
 .document-link {
   display: flex;
   align-items: center;
@@ -1517,6 +1520,7 @@ button:hover {
   font-size: 0.875rem;
 }
 .source-chips a,
+.source-chip,
 .evidence-tag,
 .document-link {
   font-size: 0.8125rem;

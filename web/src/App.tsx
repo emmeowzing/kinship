@@ -1,3 +1,4 @@
+import { AncestorPicker } from './AncestorPicker';
 import { RelationshipLegend } from './TreeRelationshipCard';
 import "./lavenvale-footer.css";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -268,10 +269,8 @@ export function App({ archive }: { archive: WebArchive }) {
           <div className="map-toolbar">
             <div className="scope-control" role="group" aria-label="Tree view">{([['nearby', 'Close family'], ['ancestors', 'Ancestors'], ['all', 'Whole tree']] as const).map(([id, label]) =>
               <a key={id} aria-current={scope === id ? 'true' : undefined} href={link({ scope: id, depth: 1 })} onClick={() => setFocus(0)}>{label}</a>)}</div>
-            {scope === 'ancestors' && <label className="branch-select"><Users size={15} aria-hidden="true" /><select aria-label="Ancestor root" value={selectedId}
-              onChange={event => { setFocus(0); navigate({ person: event.target.value, branch: '', query: '', tab: 'overview' }); }}>
-              {ancestryRoots.map(row => <option key={row.person.id} value={row.person.id}>{row.person.name}</option>)}
-            </select><ChevronDown size={14} aria-hidden="true" /></label>}
+            {scope !== 'all' && <AncestorPicker label={scope === 'ancestors' ? 'Ancestor root' : 'Close family root'} people={ancestryRoots} selected={selectedId}
+              onSelect={person => { setFocus(0); navigate({ person, branch: '', query: '', tab: 'overview' }); }} />}
             {scope === 'ancestors' && <label className="branch-select"><SlidersHorizontal size={15} aria-hidden="true" />
               <select aria-label="Ancestor evidence" value={ancestryEvidence}
                 onChange={event => { setFocus(0); navigate({ ancestryEvidence: event.target.value === 'sourced' ? 'sourced' : 'recorded' }); }}>
