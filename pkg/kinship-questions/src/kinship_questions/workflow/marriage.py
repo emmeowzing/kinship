@@ -60,8 +60,7 @@ def marriage_docket(root: Path) -> dict[str, object]:
     Returns:
         dict[str, object]: Full docket, disposition counts and binding completion state.
 
-    Raises:
-        ValueError: A duplicate or malformed marriage search is retained in the ledger.
+
     """
     path = data_root(root) / LEDGER
     return _compile(root, Codec(list[Search]).read(path) if path.exists() else [])
