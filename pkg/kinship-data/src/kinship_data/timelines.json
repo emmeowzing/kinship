@@ -762,7 +762,7 @@
     },
     {
       "date": "World War II, dates unverified",
-      "event": "Family recalls Earl guarding German prisoners of war in or around New York City.",
+      "event": "May have guarded German prisoners of war in or around New York City.",
       "status": "inferred",
       "sources": [
         "S93"
@@ -1234,11 +1234,13 @@
     },
     {
       "date": "1950",
-      "event": "Recorded in Albion with John and children.",
+      "event": "Recorded in the 1950 Albion farm household with husband John and daughter Phyllis.",
       "status": "recorded",
       "sources": [
-        "S12"
+        "S12",
+        "S09"
       ],
+      "basis": "The census records the household relationship; Bonnie Stremich’s obituary and family testimony corroborate it.",
       "related": [
         "john-fackler",
         "grandmother-link"
@@ -1254,18 +1256,17 @@
     },
     {
       "date": "2026-12-05",
-      "event": "The family identified Pearl Allis as the maternal grandmother of the next generation (Phyllis’s mother).",
+      "event": "Family testimony corroborates that Pearl Allis was Phyllis Fackler’s mother.",
       "status": "family-reported",
       "sources": [
         "S09",
-        "S12",
-        "S25"
+        "S12"
       ],
-      "basis": "Family recollection corroborates the 1950 household and sibling obituaries. The 1930 census separately places Pearle as Ida Pearl Mead’s daughter.",
+      "basis": "Recollection documented December 5, 2026; not a date in Pearl’s life.",
       "related": [
-        "grandmother-link",
-        "ida-mead"
-      ]
+        "grandmother-link"
+      ],
+      "context_for": "1950"
     },
     {
       "date": "Date not stated",

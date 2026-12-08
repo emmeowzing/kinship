@@ -52,7 +52,7 @@ export function Timeline({ archive, index, groups, route }: Props) {
             {options.additionalObservations && !!event.references?.length && <details className="event-evidence">
               <summary>Additional source observations ({event.references.length})</summary>
               <ul>{event.references.map(reference => <li key={reference.id}>
-                <strong>{reference.record.date}</strong>
+                <strong>{reference.record.context_for ? 'Source note, not a life event' : reference.record.date}</strong>
                 <TimelineRecord record={reference.record} personId={row.person.id} archive={archive} index={index} route={route} options={options} compactCitations />
               </li>)}</ul>
             </details>}

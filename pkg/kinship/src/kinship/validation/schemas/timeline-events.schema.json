@@ -6,6 +6,9 @@
         "basis": {
           "type": "string"
         },
+        "context_for": {
+          "type": "string"
+        },
         "date": {
           "type": "string"
         },

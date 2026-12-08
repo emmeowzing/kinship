@@ -56,6 +56,8 @@ def main(root: Path | None = None, debug: bool = False) -> int:
             assert series, (id, "missing timeline")
             lines += [f"### {labels[id]}", "", "| Date | Event | Evidence and related lives |", "| --- | --- | --- |"]
             for a in series:
+                if a.get("context_for"):
+                    continue
                 date = a["date"]
                 if a["status"] != "recorded":
                     date += r" \*"

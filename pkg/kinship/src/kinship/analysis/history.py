@@ -141,12 +141,13 @@ def date_window(value: str) -> DateWindow:
     return DateWindow(None, None, "undated")
 
 
-def load_history(root: Path) -> list[HistoryEvent]:
+def load_history(root: Path, *, include_context: bool = False) -> list[HistoryEvent]:
     """
     Read all life timelines, lifespan observations, travel and uncovered people.
 
     Args:
         root (Path): Existing repository root containing reviewed source records.
+        include_context (bool): Keep provenance-only rows for website link resolution, not plot dates.
 
     Returns:
         list[HistoryEvent]: Newest-first records followed by undated evidence.
@@ -187,6 +188,8 @@ def load_history(root: Path) -> list[HistoryEvent]:
 
     for person_id, series in timelines.items():
         for index, record in enumerate(series):
+            if record.context_for and not include_context:
+                continue
             append(person_id, f"timeline:{person_id}:{index}", f"timelines.json#{person_id}/{index}", record)
 
     # Keep register observations distinct from detailed events. A common year
