@@ -1,13 +1,13 @@
-.view-heading .directory-dynamic-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  flex-shrink: 0;
-  padding: 0.48rem 0.58rem;
+.side-directory-toggle {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  flex: 0 0 2.75rem;
+  min-height: 2.75rem;
   border: 1px solid var(--line);
   border-radius: 0.35rem;
   background: var(--paper, #fff);
-  font-size: 0.78rem;
+  color: var(--muted);
 }
 
 .workspace.directory-collapsed > .directory {
