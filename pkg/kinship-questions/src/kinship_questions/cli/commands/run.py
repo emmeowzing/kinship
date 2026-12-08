@@ -38,6 +38,7 @@ def run_command(options: Options) -> int:
     from kinship.storage.serialization import CONVERTER
 
     from kinship_questions.domain.models import Response
+    from kinship_questions.workflow.followups import FOLLOWUP_PREFIX
     from kinship_questions.workflow.marriage import marriage_docket
     from kinship_questions.workflow.mutations import record_responses, synchronize
     from kinship_questions.workflow.state import load_state
@@ -58,13 +59,26 @@ def run_command(options: Options) -> int:
             emit({"type": "complete", "progress": CONVERTER.unstructure(state.progress())})
             LOGGER.info("Every current person/question pair satisfies the completion policy")
             return 0
-        key = unresolved[0]
+        selected = tuple(key for key in unresolved if key[1].startswith(FOLLOWUP_PREFIX)) if options.follow_ups else unresolved
+        if not selected:
+            emit({
+                "type": "incomplete",
+                "next": "other-research",
+                "progress": CONVERTER.unstructure(state.progress()),
+                "profile_follow_ups": CONVERTER.unstructure(state.progress(follow_ups_only=True)),
+            })
+            return 1
+        key = selected[0]
         emit(question_view(state, key))
         LOGGER.info("Waiting for one JSON response; %d of %d obligations remain", len(unresolved), len(state.pairs()))
         line = sys.stdin.readline()
         if not line:
             LOGGER.warning("Input ended before completion; all committed progress is retained")
-            emit({"type": "incomplete", "progress": CONVERTER.unstructure(state.progress())})
+            emit({
+                "type": "incomplete",
+                "progress": CONVERTER.unstructure(state.progress()),
+                "profile_follow_ups": CONVERTER.unstructure(state.progress(follow_ups_only=True)),
+            })
             return 1
         try:
             response = Codec(Response).decode(json.loads(line))

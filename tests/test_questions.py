@@ -802,3 +802,78 @@ def test_personal_cli_uses_archive_owner_and_preserves_privacy(archive: Path, ca
     assert state.latest[("child", question.id)].response.rationale == "Name-only example scope."
     assert read_personal(archive) == (PersonalQuestions("child", (question,)),)
     assert files("kinship_questions").joinpath("catalog.json").read_bytes() == packaged
+
+
+def test_profile_followups_are_independent_and_retained(questionnaire: Path) -> None:
+    """
+    Keep discovered leads independently blocking and preserve committed history on edits.
+
+    Args:
+        questionnaire (Path): Synthetic family archive with initialized shared gates.
+
+    Returns:
+        None: Verifies scoped assignments, deduplication and append-only behavior.
+    """
+    from kinship_questions.workflow.followups import profile_followup
+
+    profiles = questionnaire / "research/people.json"
+    people: list[dict[str, str | list[str]]] = [
+        {"person_id": "parent-a", "next_steps": ["Inspect   the card.", "Inspect the card.", "Check the register."]},
+        {"person_id": "parent-b", "next_steps": ["Inspect the card."]},
+        {"person_id": "child"},
+    ]
+    write_json(profiles, people)
+    card = profile_followup("parent-a", "Inspect the card.")
+    register = profile_followup("parent-a", "Check the register.")
+    other = profile_followup("parent-b", "Inspect the card.")
+    state = load_state(questionnaire)
+    assert state.progress(follow_ups_only=True).by_status == {"missing": 3}
+    assert state.owners[card.id] == "parent-a"
+    assert ("parent-b", card.id) not in state.pairs()
+    assert ("parent-b", other.id) in state.pairs()
+
+    synchronize(questionnaire)
+    assert load_state(questionnaire).progress(follow_ups_only=True).by_status == {"pending": 3}
+    assert record_responses(questionnaire, (answer(questionnaire, "parent-a", card.id),), "test") == 1
+    state = load_state(questionnaire)
+    assert state.progress(follow_ups_only=True).by_status == {"answered": 1, "pending": 2}
+    assert ("parent-a", register.id) in state.unresolved()
+
+    people[0]["next_steps"] = []
+    write_json(profiles, people)
+    state = load_state(questionnaire)
+    assert state.owners[card.id] == "parent-a"
+    assert ("parent-a", card.id) in state.unresolved()
+    assert state.progress(follow_ups_only=True).total == 3
+    assert not state.progress().complete
+
+
+def test_focused_followup_run_remains_full_gate(questionnaire: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """
+    Show a generated profile gate in the blocking CLI and reject empty or exhausted focused completion.
+
+    Args:
+        questionnaire (Path): Synthetic family archive with unrelated unfinished obligations.
+        monkeypatch (pytest.MonkeyPatch): In-memory foreground input stream.
+
+    Returns:
+        None: Verifies selection and exit codes while unfinished work remains.
+    """
+    from kinship_questions.workflow.followups import profile_followup
+
+    write_json(questionnaire / "research/people.json", [
+        {"person_id": "parent-a"},
+        {"person_id": "parent-b"},
+        {"person_id": "child", "next_steps": ["Read the ledger."]},
+    ])
+    gate = profile_followup("child", "Read the ledger.")
+    monkeypatch.setattr(sys, "stdin", io.StringIO())
+    assert main(["--root", str(questionnaire), "run", "--actor", "test", "--follow-ups"]) == 1
+    state = load_state(questionnaire)
+    assert state.progress(follow_ups_only=True).by_status == {"pending": 1}
+    accepted = answer(questionnaire, "child", gate.id)
+    monkeypatch.setattr(sys, "stdin", io.StringIO(json.dumps(CONVERTER.unstructure(accepted)) + "\n"))
+    assert main(["--root", str(questionnaire), "run", "--actor", "test", "--follow-ups"]) == 1
+    state = load_state(questionnaire)
+    assert state.progress(follow_ups_only=True).complete
+    assert not state.progress().complete

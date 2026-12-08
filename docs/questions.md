@@ -66,6 +66,42 @@ disposition. EOF exits one while work remains. Ctrl-C exits 130 and preserves al
 committed responses. Invalid state exits two. No timeout, input failure or empty
 selection is treated as successful completion.
 
+## Work the profile follow-ups first
+
+Each distinct instruction under **Still to discover** is automatically a separate
+historical question for its profile's owner. These obligations appear immediately in
+`status` and are initialized durably by `sync` or `run`. Copying a profile instruction
+into the shared `evidence.next-record` answer never resolves the generated obligation.
+Whitespace-only edits and reordering do not change its ID; a materially changed
+instruction adds a new obligation. After a lead enters the journal, removing it
+from the profile cannot silently drop it; log a supported resolution instead.
+
+```sh
+poetry run kinship-questions --root . list --follow-ups --status pending --limit 100
+poetry run kinship-questions --root . run --follow-ups --actor researcher
+```
+
+A focused run selects unresolved profile follow-ups, but still returns exit one
+when the rest of the full research gate is incomplete. The existing privacy
+limits apply to every generated question. Seeding a scope limit documents that
+restriction; it does not establish a fact. Leads with additional searches pending
+remain partial or blocked according to the same rules as any other question.
+
+The [December 8 source-reviewed batch](../pkg/kinship-data/src/kinship_data/research/follow-up-reviews/2026-12-08.md)
+contains two partial results, not new pedigree claims. To reproduce the checked
+pass in an editable archive before these follow-ups have journal rows, run:
+
+```sh
+poetry run kinship-questions --root . record --actor researcher \
+  --input pkg/kinship-data/src/kinship_data/research/follow-up-reviews/2026-12-08.responses.json
+poetry run kinship-questions --root . seed
+poetry run kinship-questions --root . run --follow-ups --actor researcher
+```
+
+The reviewed batch is content-bound to the archive and refuses changed evidence
+or a conflicting newer revision. If the gate already has a journal row, inspect
+the current packet and re-review the finding before recording a new revision.
+
 ## Record findings in batches
 
 These read-only commands make the work accessible to an agent or another tool:

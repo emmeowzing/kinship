@@ -16,6 +16,7 @@ from kinship_questions.domain.models import PersonalQuestions, Progress, Questio
 from kinship_questions.exceptions import QuestionError
 from kinship_questions.storage.journal import append_records, atomic_write, locked
 from kinship_questions.workflow.context import digest
+from kinship_questions.workflow.followups import FOLLOWUP_PREFIX
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -48,10 +49,8 @@ def synchronize(root: Path) -> Progress:
     """
     archive = data_root(root)
     with locked(archive):
-        personal = read_personal(archive)
-        definitions = read_catalog(archive) + tuple(question for group in personal for question in group.questions)
-        retain_definitions(archive, definitions)
         state = load_state(archive)
+        retain_definitions(archive, state.questions)
         questions = {question.id: question for question in state.questions}
         additions = []
         for person_id, question_id in state.pairs():
@@ -111,6 +110,7 @@ def record_responses(root: Path, responses: Sequence[Response], actor: str) -> i
                 if response.expected_revision != expected:
                     raise QuestionError("Another response was committed; read its revision before revising this answer")
                 changes.append(response)
+        retain_definitions(archive, tuple(questions[item.question_id] for item in changes))
         return append_records(archive, state.history, changes, actor)
 
 
@@ -136,7 +136,7 @@ def put_questions(root: Path, additions: Sequence[Question]) -> int:
         state = load_state(archive)
         if len({question.id for question in additions}) != len(additions):
             raise QuestionError("Question batch repeats an ID")
-        if any(question.id in state.owners for question in additions):
+        if any(question.id in state.owners or question.id.startswith(FOLLOWUP_PREFIX) for question in additions):
             raise QuestionError("A person-specific ID cannot replace a shared question")
         merged = {question.id: question for question in read_catalog(archive)}
         changed = sum(merged.get(question.id) != question for question in additions)
@@ -171,6 +171,8 @@ def put_personal_questions(root: Path, person_id: str, additions: Sequence[Quest
         if person_id not in state.context.people:
             raise QuestionError("Person-specific questions require an existing independent person")
         validate_catalog(tuple(additions))
+        if any(question.id.startswith(FOLLOWUP_PREFIX) for question in additions):
+            raise QuestionError("Profile-follow-up IDs are reserved for generated questions")
         existing_ids = {question.id for question in state.questions}
         if any(question.id in existing_ids and state.owners.get(question.id) != person_id for question in additions):
             raise QuestionError("Question ID already belongs to the shared catalog or another person")

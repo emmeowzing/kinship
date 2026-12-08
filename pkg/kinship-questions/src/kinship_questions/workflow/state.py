@@ -16,6 +16,7 @@ from kinship_questions.domain.models import RESOLVED, Progress, Question, Record
 from kinship_questions.exceptions import QuestionError
 from kinship_questions.storage.journal import read_journal
 from kinship_questions.workflow.context import Context, digest, evidence_digest, load_context
+from kinship_questions.workflow.followups import FOLLOWUP_PREFIX, profile_followup, profile_followups
 
 if TYPE_CHECKING:
     pass
@@ -73,15 +74,21 @@ class State:
         pairs = [key for key in self.pairs() if key not in self.current or self.latest[key].response.status not in RESOLVED]
         return tuple(sorted(pairs, key=lambda key: self.latest[key].sequence if key in self.latest else 0))
 
-    def progress(self) -> Progress:
+    def progress(self, *, follow_ups_only: bool = False) -> Progress:
         """
-        Count full-graph completion independently of any display filters.
+        Count full-graph completion or the explicit profile-follow-up subsection.
+
+        Args:
+            follow_ups_only (bool): Count only generated profile-level gates when true.
 
         Returns:
             Progress: Current counts with dead ends and scope limits separated.
         """
         counts: Counter[str] = Counter()
-        for key in self.pairs():
+        pairs = self.pairs()
+        if follow_ups_only:
+            pairs = tuple(key for key in pairs if key[1].startswith(FOLLOWUP_PREFIX))
+        for key in pairs:
             if key not in self.latest:
                 counts["missing"] += 1
             elif key not in self.current:
@@ -89,10 +96,10 @@ class State:
             else:
                 counts[self.latest[key].response.status] += 1
         resolved = sum(counts[status] for status in RESOLVED)
-        total = len(self.pairs())
+        total = len(pairs)
         return Progress(
-            len(self.context.people),
-            len(self.questions),
+            len({key[0] for key in pairs}) if follow_ups_only else len(self.context.people),
+            total if follow_ups_only else len(self.questions),
             total,
             resolved,
             total - resolved,
@@ -122,14 +129,19 @@ def load_state(root: Path) -> State:
     if any(group.person_id not in context.people for group in personal):
         raise QuestionError("Person-specific questions require an existing independent person")
     questions = common + tuple(question for group in personal for question in group.questions)
-    validate_catalog(questions)
+    if any(question.id.startswith(FOLLOWUP_PREFIX) for question in questions):
+        raise QuestionError("Profile-follow-up IDs are reserved for generated questions")
     owners = {question.id: group.person_id for group in personal for question in group.questions}
-    by_id = {question.id: question for question in questions}
     history = read_journal(context.root)
-    if any(record.response.question_id not in by_id for record in history):
-        raise QuestionError("Previously asked questions cannot be silently removed from the catalog")
-    if any(owners.get(record.response.question_id, record.response.person_id) != record.response.person_id for record in history):
-        raise QuestionError("Previously asked questions cannot be reassigned to another person")
+    projected = profile_followups(context)
+    retained: dict[str, Question] = {}
+    for row in history:
+        question_id = row.response.question_id
+        if question_id.startswith(FOLLOWUP_PREFIX):
+            person_id = row.response.person_id
+            if question_id in owners and owners[question_id] != person_id:
+                raise QuestionError("Previously asked questions cannot be reassigned to another person")
+            owners[question_id] = person_id
     for identity, question_id in {(row.response.question_digest, row.response.question_id) for row in history}:
         snapshot = context.root / "research/questions/definitions" / f"{identity}.json"
         if len(identity) != 64 or any(character not in "0123456789abcdef" for character in identity) or not snapshot.is_file():
@@ -137,6 +149,25 @@ def load_state(root: Path) -> State:
         definition = Codec(Question).read(snapshot)
         if definition.id != question_id or digest(CONVERTER.unstructure(definition)) != identity:
             raise QuestionError("A retained question definition does not match its recorded digest")
+        if question_id.startswith(FOLLOWUP_PREFIX):
+            expected = profile_followup(owners[question_id], definition.prompt)
+            if expected.id != question_id or definition.scope != "historical":
+                raise QuestionError("A retained profile follow-up has an invalid owner, instruction or scope")
+            # Keep a committed lead even when edited out of the public profile.
+            # Rebuild its current policy instead of letting an old snapshot weaken it.
+            retained[question_id] = expected
+    for question_id, (person_id, question) in projected.items():
+        if question_id in owners and owners[question_id] != person_id:
+            raise QuestionError("A retained profile follow-up cannot change owners")
+        owners[question_id] = person_id
+        retained[question_id] = question
+    questions += tuple(retained[key] for key in sorted(retained))
+    validate_catalog(questions)
+    by_id = {question.id: question for question in questions}
+    if any(record.response.question_id not in by_id for record in history):
+        raise QuestionError("Previously asked questions cannot be silently removed from the catalog")
+    if any(owners.get(record.response.question_id, record.response.person_id) != record.response.person_id for record in history):
+        raise QuestionError("Previously asked questions cannot be reassigned to another person")
     latest = {(record.response.person_id, record.response.question_id): record for record in history}
     current: set[Key] = set()
     source_cache: dict[str, str | None] = {}
