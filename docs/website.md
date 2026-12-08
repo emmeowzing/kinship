@@ -101,6 +101,19 @@ local socket and process permissions. The browser configuration owns those
 environment inputs; tests consume explicit settings. A preview command does not
 deploy the site. Run `npm run preview --prefix web` after a build to review it.
 
+## OpenAPI and public discovery
+
+The [OpenAPI 3.1 description](https://kinship.lavenvale.com/openapi.json) covers
+the public static shell, project overview, crawler directives, sitemap, and
+descriptor itself. The browser-only `view` selector is documented as an enum in
+an extension, not as a callable HTTP parameter. Browsers do not send fragments
+to the server. There are no HTTP operations for family data, records, or
+timeline or research queries in this contract.
+
+The checked-in JSON is generated from an explicit allowlist, not from the
+archive export. Run `npm run openapi --prefix web -- --write` after changing the
+contract. The frontend checks reject stale generated output.
+
 ## Data and rendering
 
 `scripts/website/models.py` owns the attrs contract. The exporter validates the
