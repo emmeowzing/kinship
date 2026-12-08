@@ -5,7 +5,7 @@ import type { CSSProperties } from 'react';
 import type { WebArchive } from './archive.generated';
 import type { Index } from './model';
 import type { HistoryGroup } from './history';
-import { TimelineRecord } from './TimelineRecord';
+import { TimelineCardRecord } from './TimelineRecord';
 import { defaultTimelineRecordPreferences, TimelineRecordOptions } from './TimelineRecordOptions';
 import { routeHref } from './routes';
 import type { Route } from './routes';
@@ -48,14 +48,8 @@ export function Timeline({ archive, index, groups, route }: Props) {
           <article>
             <div className="history-event-meta"><span>{event.record.date}</span><a className="event-permalink" href={routeHref(route, { event: event.id, year: '' })} aria-label={`Link to ${row.person.name}: ${event.record.date}`} title="Link to this observation"><LinkIcon size={16} /></a></div>
             <h4><a href={routeHref(route, { view: 'tree', person: row.person.id, tab: row.profile.search_allowed ? 'timeline' : 'overview', details: true, query: '', branch: '' })}>{row.person.name}</a></h4>
-            <TimelineRecord record={event.record} personId={row.person.id} archive={archive} index={index} route={route} kind={kind} options={options} />
-            {options.additionalObservations && !!event.references?.length && <details className="event-evidence">
-              <summary>Additional source observations ({event.references.length})</summary>
-              <ul>{event.references.map(reference => <li key={reference.id}>
-                <strong>{reference.record.context_for ? 'Source note, not a life event' : reference.record.date}</strong>
-                <TimelineRecord record={reference.record} personId={row.person.id} archive={archive} index={index} route={route} options={options} compactCitations />
-              </li>)}</ul>
-            </details>}
+            <TimelineCardRecord record={event.record} references={event.references} personId={row.person.id} archive={archive}
+              index={index} route={route} kind={kind} options={options} />
           </article>
         </li>;
       })}</ol>
