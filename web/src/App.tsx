@@ -12,6 +12,7 @@ import { filterLifeDates, lifespanSortLabel, sortDirectory, sortNames } from './
 import type { LifeFilter, PeopleSort } from './directory';
 import { cousinLabel, cousinOptions, cousinsOf, matchesCousin, traceAncestry } from './kinship';
 import { branchColor } from './theme';
+import { unplacedResearchLeads } from './treeGeometry';
 import './directory-features.css';
 import './timeline-trays.css';
 import { TimelineTrayHandle } from './TimelineTray';
@@ -88,8 +89,10 @@ export function App({ archive }: { archive: WebArchive }) {
   const [focus, setFocus] = useState(0);
   const [copied, setCopied] = useState(false);
   const index = useMemo(() => indexArchive(archive), [archive]);
+  const unplaced = useMemo(() => new Set(unplacedResearchLeads(archive.people, archive.edges).map(row => row.person.id)), [archive]);
   const selected = index.people.get(route.person) ?? index.people.get('tree-proband') ?? archive.people[0];
   const selectedId = selected.person.id;
+  const selectedUnplaced = unplaced.has(selectedId);
   const view = useMemo(() => selectView(archive, index, selectedId, scope, branch, reported), [archive, index, selectedId, scope, branch, reported]);
   const proband = index.people.get('tree-proband') ?? archive.people[0];
   const ancestryHighlight = useMemo(() => scope === 'all' && (route.highlighted || selectedId !== proband.person.id)
@@ -251,8 +254,8 @@ export function App({ archive }: { archive: WebArchive }) {
             </select><ChevronDown size={14} aria-hidden="true" /></label>}
             <label className="branch-select"><SlidersHorizontal size={15} /><select aria-label="Family branch" value={branch} onChange={event => navigate({ branch: event.target.value })}><option value="">All branches</option>{branches.map(id => <option key={id} value={id}>{branchNames[id] ?? id}</option>)}</select><ChevronDown size={14} /></label>
           </div>
-          <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{scope === 'nearby' ? ' and immediate family' : scope === 'ancestors' ? ' and recorded ancestry' : ' in the complete archive'}</span><a ref={detailToggle} id="detail-tray-toggle" aria-expanded={detailsOpen} aria-controls={detailsOpen ? "person-details-tray" : undefined} href={link({ details: !detailsOpen })}>{detailsOpen ? 'Hide details' : 'Show details'}</a></div>
-          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap view={view} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} viewKey={`${scope}:${branch}:${scope === 'all' ? '' : selectedId}`} /></Suspense>
+          <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{selectedUnplaced ? ' · Unplaced research lead. No family relationship has been established.' : scope === 'nearby' ? ' and immediate family' : scope === 'ancestors' ? ' and recorded ancestry' : ' in the complete archive'}</span><a ref={detailToggle} id="detail-tray-toggle" aria-expanded={detailsOpen} aria-controls={detailsOpen ? "person-details-tray" : undefined} href={link({ details: !detailsOpen })}>{detailsOpen ? 'Hide details' : 'Show details'}</a></div>
+          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap view={view} unplaced={unplaced} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} viewKey={`${scope}:${branch}:${scope === 'all' ? '' : selectedId}`} /></Suspense>
           {scope === 'ancestors' && !branch && view.people.length === 1 && <p className="directory-hint">
             No direct parent path is available for this person{reported ? '.' : ' from cited records. Use the directory’s family-reported filter to include provisional parent links.'}
           </p>}
