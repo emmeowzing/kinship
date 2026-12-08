@@ -1,3 +1,4 @@
+import { traceAncestry } from './kinship.ts';
 import type { WebArchive, WebEdge, WebPerson } from './archive.generated';
 
 export type Scope = 'nearby' | 'ancestors' | 'all';
@@ -78,9 +79,9 @@ export function traverse(adjacency: Map<string, Set<string>>, start: string, dep
 }
 
 /** Select a view while retaining the full source archive and parallel edge statements. */
-export function selectView(archive: WebArchive, index: Index, selected: string, scope: Scope, branch: string) {
+export function selectView(archive: WebArchive, index: Index, selected: string, scope: Scope, branch: string, reported = false) {
   const ids = scope === 'all' ? new Set(index.people.keys())
-    : scope === 'ancestors' ? traverse(index.parents, selected, Infinity) : closeFamily(archive, index, selected);
+    : scope === 'ancestors' ? traceAncestry(archive, selected, reported).people : closeFamily(archive, index, selected);
   const people = archive.people.filter(row => ids.has(row.person.id) && (!branch || row.person.branch === branch));
   const visible = new Set(people.map(row => row.person.id));
   const households = archive.households.filter(group => scope === 'nearby'
