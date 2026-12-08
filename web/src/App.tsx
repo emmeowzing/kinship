@@ -47,7 +47,7 @@ function DocumentReader({ path, archive, anchor }: { path: string; archive: WebA
 export function App({ archive }: { archive: WebArchive }) {
   const [defaultDetails] = useState(() => window.matchMedia('(min-width: 1001px)').matches);
   const [route, setRoute] = useState(() => readRoute(window.location.hash, defaultDetails));
-  const { scope, branch, depth, labels, query, details: detailsOpen, sort, lifeFilter, cousins, reported } = route;
+  const { scope, branch, labels, query, details: detailsOpen, sort, lifeFilter, cousins, reported } = route;
   const [filtersExpanded, setFiltersExpanded] = useState(() => Boolean(lifeFilter || cousins || reported));
   const [directoryOpen, setDirectoryOpen] = useState(false);
   const [directoryCollapsed, setDirectoryCollapsed] = useState(false);
@@ -70,7 +70,7 @@ export function App({ archive }: { archive: WebArchive }) {
   const index = useMemo(() => indexArchive(archive), [archive]);
   const selected = index.people.get(route.person) ?? index.people.get('tree-proband') ?? archive.people[0];
   const selectedId = selected.person.id;
-  const view = useMemo(() => selectView(archive, index, selectedId, scope, branch, depth), [archive, index, selectedId, scope, branch, depth]);
+  const view = useMemo(() => selectView(archive, index, selectedId, scope, branch), [archive, index, selectedId, scope, branch]);
   const proband = index.people.get('tree-proband') ?? archive.people[0];
   const family = useMemo(() => cousinsOf(archive, proband.person.id, reported), [archive, proband.person.id, reported]);
   const familyOptions = useMemo(() => cousinOptions(family), [family]);
@@ -187,12 +187,11 @@ export function App({ archive }: { archive: WebArchive }) {
         </> : <>
           <div className="map-toolbar">
             <div className="scope-control" role="group" aria-label="Tree view">{([['nearby', 'Close family'], ['ancestors', 'Ancestors'], ['all', 'Whole tree']] as const).map(([id, label]) =>
-              <a key={id} aria-current={scope === id ? 'true' : undefined} href={link({ scope: id })} onClick={() => setFocus(0)}>{label}</a>)}</div>
+              <a key={id} aria-current={scope === id ? 'true' : undefined} href={link({ scope: id, depth: 1 })} onClick={() => setFocus(0)}>{label}</a>)}</div>
             <label className="branch-select"><SlidersHorizontal size={15} /><select aria-label="Family branch" value={branch} onChange={event => navigate({ branch: event.target.value })}><option value="">All branches</option>{branches.map(id => <option key={id} value={id}>{branchNames[id] ?? id}</option>)}</select><ChevronDown size={14} /></label>
-            {scope === 'nearby' && <label className="depth-select">Reach<select aria-label="Relationship steps" value={depth} onChange={event => navigate({ depth: Number(event.target.value) })}><option value={1}>1 step</option><option value={2}>2 steps</option><option value={3}>3 steps</option></select></label>}
           </div>
-          <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{scope === 'nearby' ? ' and nearby connections' : scope === 'ancestors' ? ' and recorded ancestry' : ' in the complete archive'}</span><a ref={detailToggle} id="detail-tray-toggle" aria-expanded={detailsOpen} aria-controls={detailsOpen ? "person-details-tray" : undefined} href={link({ details: !detailsOpen })}>{detailsOpen ? 'Hide details' : 'Show details'}</a></div>
-          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap view={view} selected={selectedId} onSelect={selectPerson} focus={focus} labels={labels} viewKey={`${scope}:${branch}:${depth}:${scope === 'all' ? '' : selectedId}`} /></Suspense>
+          <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{scope === 'nearby' ? ' and immediate family' : scope === 'ancestors' ? ' and recorded ancestry' : ' in the complete archive'}</span><a ref={detailToggle} id="detail-tray-toggle" aria-expanded={detailsOpen} aria-controls={detailsOpen ? "person-details-tray" : undefined} href={link({ details: !detailsOpen })}>{detailsOpen ? 'Hide details' : 'Show details'}</a></div>
+          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap view={view} selected={selectedId} onSelect={selectPerson} focus={focus} labels={labels} viewKey={`${scope}:${branch}:${scope === 'all' ? '' : selectedId}`} /></Suspense>
           <div className="map-legend"><span><i style={{ background: branchColor('maternal-misso-paolini') }} />Misso & Paolini</span><span><i style={{ background: branchColor('paternal-doyle') }} />Doyle & Barry</span><span><i className="uncertain-line" />Provisional / family reported</span><label><input type="checkbox" checked={labels} onChange={event => navigate({ labels: event.target.checked })} /> Names</label></div>
           <div className="map-footnote">Names appear where space permits; zoom in or hover to read more. Layout is for navigation; source details explain each relationship.</div>
         </>}

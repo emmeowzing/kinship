@@ -26,7 +26,7 @@ test('citation tokens keep exact IDs, surrounding punctuation and unknown text',
 });
 
 test('whole-tree navigation retains every identity, disconnected leads and parallel source edges', () => {
-  const view = selectView(archive, index, 'tree-proband', 'all', '', 2);
+  const view = selectView(archive, index, 'tree-proband', 'all', '');
   assert.deepEqual(view.people.map(row => row.person.id), archive.people.map(row => row.person.id));
   assert.deepEqual(view.edges, archive.edges);
   assert.equal(new Set(view.people.map(row => row.person.id)).size, archive.people.length);
@@ -96,7 +96,7 @@ test('deep links round-trip navigation state and retain original person/document
 test('all navigation scopes keep each visible couple on opposite sides of its connector', () => {
   for (const scope of ['nearby', 'ancestors', 'all'] as const) {
     for (const row of archive.people) {
-      const view = selectView(archive, index, row.person.id, scope, '', 2);
+      const view = selectView(archive, index, row.person.id, scope, '');
       const points = new Map(view.people.map(person => [person.person.id, person.position]));
       for (const group of view.households) {
         const members = group.members.map(id => points.get(id));
@@ -136,10 +136,10 @@ test('complete history groups retain every observation, privacy boundary and dat
 test('person selection, scope and branch filters never mutate the full archive', () => {
   const before = JSON.stringify(archive);
   for (const row of archive.people) {
-    const focused = selectView(archive, index, row.person.id, 'nearby', '', 1);
+    const focused = selectView(archive, index, row.person.id, 'nearby', '');
     assert.ok(focused.people.some(person => person.person.id === row.person.id));
   }
-  const maternal = selectView(archive, index, 'tree-proband', 'all', 'maternal-misso-paolini', 2);
+  const maternal = selectView(archive, index, 'tree-proband', 'all', 'maternal-misso-paolini');
   assert.ok(maternal.people.length < archive.people.length);
   assert.ok(maternal.people.every(row => row.person.branch === 'maternal-misso-paolini'));
   assert.equal(JSON.stringify(archive), before);
@@ -223,4 +223,13 @@ test('cousins have symmetric degree and removal with parallel routes, but not in
   const lead = cousinsOf(graph, 'a', true).get('lead');
   assert.ok(lead?.kind === 'calculated');
   assert.equal(lead.basis, 'family-reported');
+});
+
+test('Close family contains the two recorded parents and three siblings, not aunt or cousin links', () => {
+  const close = selectView(archive, index, 'tree-proband', 'nearby', '');
+  assert.deepEqual(new Set(close.people.map(row => row.person.id)),
+    new Set(['tree-proband', 'maternal-link', 'doyle-start', 'lindsey-doyle', 'serena-doyle', 'jillian-doyle']));
+  assert.ok(close.edges.every(edge => edge.kind !== 'cousin' && edge.kind !== 'niece-nephew-aunt-uncle'));
+  const whole = selectView(archive, index, 'tree-proband', 'all', '');
+  assert.ok(whole.edges.some(edge => edge.kind === 'cousin' && edge.a === 'tree-proband'));
 });
