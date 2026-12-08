@@ -28,3 +28,9 @@ The [county clerk](https://www.orleanscountyny.gov/government/county_clerk/index
 - Both are manual discovery routes for now. No supported programmatic contract or anonymous bulk download was established. No family-name queries, copy requests or payments were made.
 
 Keep source jurisdiction, county geography, index availability and accessible images as separate fields. The county-wide role is confirmed; online document coverage is not.
+
+### Historical archives (separate from current portals)
+
+The [New York State Archives real-property guide](https://www.archives.nysed.gov/research/res_tools_real_property_pathfinder) identifies county clerks as deed custodians and describes digitized older county deeds and mortgages. [FamilySearch’s statewide land-record collection](https://www.familysearch.org/en/search/collection/2078654) and its [Orleans County browse waypoint](https://www.familysearch.org/en/search/image/index?cc=2078654&owc=M7HG-R6J%3A358135301%3Fcc%3D2078654) provide a historical discovery route separate from the county’s current portals. The [Orleans deed catalog locator](https://www.familysearch.org/search/catalog/235186) is a lead; individual volume holdings, access and returned images were not verified. Record verified index and corresponding deed identifiers together before marking a volume usable.
+
+The Library of Congress [1859 map of Niagara and Orleans counties](https://www.loc.gov/item/2013593264/) can help locate historical places. A map label is not proof of a transfer or of current title.
