@@ -8,6 +8,7 @@ import hashlib
 import json
 import logging
 import os
+import signal
 import textwrap
 from itertools import combinations
 from pathlib import Path
@@ -15,6 +16,7 @@ from pathlib import Path
 import graphviz
 import networkx as nx
 from attrs import asdict
+from graphviz.backend import CalledProcessError
 
 from kinship.analysis.evidence import ResearchEvidence, research_evidence
 from kinship.domain.events import Lifespan
@@ -35,6 +37,18 @@ from kinship.research.inventory import profiles
 from kinship.storage.schema import Codec
 
 __all__ = ["_render_view", "render_complete_kinship", "PALETTE"]
+
+
+def _layout_json(graph: graphviz.Digraph, *, neato_no_op: int | None = None) -> dict:
+    """Retry a native orthogonal router crash without moving pinned positions."""
+    try:
+        return json.loads(graph.pipe(format="json", neato_no_op=neato_no_op))
+    except CalledProcessError as error:
+        if error.returncode not in {-signal.SIGABRT, -signal.SIGSEGV}:
+            raise
+        logging.warning("Orthogonal Graphviz router crashed (%s); retrying with polyline routing", error.returncode)
+        graph.attr(splines="polyline")
+        return json.loads(graph.pipe(format="json", neato_no_op=neato_no_op))
 
 
 def _render_view(
@@ -240,7 +254,7 @@ def _render_view(
         graph.number_of_edges(),
         display.number_of_edges(),
     )
-    initial = json.loads(dot.pipe(format="json"))
+    initial = _layout_json(dot)
     initial_nodes = {item["name"]: item for item in initial["objects"] if "pos" in item}
     positions = {name: (*map(float, item["pos"].split(",")), float(item["width"]) * 72) for name, item in initial_nodes.items()}
     aligned = aligned_partner_positions(positions, blocks)
@@ -284,7 +298,7 @@ def _render_view(
             if display.nodes[endpoint]["node_type"] in {"household", "partnership", "drawing-stem"}:
                 attributes[option] = "false"
         routing.edge(left, right, **attributes)
-    layout = json.loads(routing.pipe(format="json", neato_no_op=2))
+    layout = _layout_json(routing, neato_no_op=2)
     nodes = {item["name"]: item for item in layout["objects"] if "pos" in item}
     assert set(nodes) == set(display), "Graphviz omitted a displayed node"
     layout["edges"] = [edge for edge in layout["edges"] if edge.get("id") not in ordering_edges]

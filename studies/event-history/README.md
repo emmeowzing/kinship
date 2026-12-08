@@ -17,7 +17,7 @@ One tall timeline merges every person's recorded events, lifespan observations a
 
 ## Read the timeline
 
-[Open the full zoomable timeline](family-event-history.svg) | [Download PNG](family-event-history.png)
+[Open the full zoomable timeline](family-event-history.svg)
 
 Open the SVG and zoom to follow one life or compare several. Each annotation names its person, original date expression, event, source IDs and qualifications. Names with existing profiles link to them.[^evidence]
 

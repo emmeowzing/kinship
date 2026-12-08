@@ -1,8 +1,8 @@
 """
 Render every person's recorded history along one linear calendar spine.
 
-The SVG is the full-resolution reading copy. The PNG is a tall overview, and
-the JSON export preserves input locations, precision and the coverage receipt.
+The SVG is the full-resolution reading copy. The JSON export preserves
+input locations, precision and the coverage receipt.
 """
 
 from __future__ import annotations
@@ -34,6 +34,7 @@ BACKGROUND = "#F7F9FC"
 INK = "#183049"
 MUTED = "#41546A"
 COLORS = {"maternal-misso-paolini": "#227D6A", "paternal-doyle": "#4668A2", "both": "#665987", "fackler-leads": "#986623"}
+ARTIFACTS = ("family-event-history.svg", "events.json")
 INPUTS = (
     "pkg/kinship/src/kinship/storage/paths.py",
     "pkg/kinship/src/kinship/domain/types.py",
@@ -241,8 +242,7 @@ def render(root: Path) -> dict[str, object]:
         color=MUTED,
     )
     check_labels(fig)
-    for extension in ("svg", "png"):
-        save_figure(fig, destination / f"family-event-history.{extension}", dpi=80)
+    save_figure(fig, destination / ARTIFACTS[0], dpi=80)
     plt.close(fig)
     (destination / "events.json").write_text(json.dumps(unstructure(events), ensure_ascii=False, indent=2) + "\n")
     receipt: dict[str, object] = {
@@ -256,15 +256,12 @@ def render(root: Path) -> dict[str, object]:
         "calendar_scale": "linear; labels displaced with leaders",
         "size_inches": [17, total_height],
         "inputs": {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in INPUTS},
-        "artifacts": {
-            name: hashlib.sha256((destination / name).read_bytes()).hexdigest()
-            for name in ("family-event-history.svg", "family-event-history.png", "events.json")
-        },
+        "artifacts": {name: hashlib.sha256((destination / name).read_bytes()).hexdigest() for name in ARTIFACTS},
         "people_ids": sorted(names),
         "layout": positions,
     }
     (destination / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
-    LOGGER.info("Wrote SVG, PNG, events and receipt; label collision and boundary checks passed")
+    LOGGER.info("Wrote SVG, events and receipt; label collision and boundary checks passed")
     return receipt
 
 
@@ -290,6 +287,8 @@ def main(root: Path | None = None, debug: bool = False, check: bool = False) -> 
         for name, digest in receipt["inputs"].items():
             if hashlib.sha256((root / name).read_bytes()).hexdigest() != digest:
                 raise ValueError(f"History source changed: {name}; regenerate the plot")
+        if set(receipt["artifacts"]) != set(ARTIFACTS):
+            raise ValueError("History artifact coverage changed; regenerate the plot")
         for name, digest in receipt["artifacts"].items():
             if hashlib.sha256((destination / name).read_bytes()).hexdigest() != digest:
                 raise ValueError(f"History artifact changed: {name}; regenerate the plot")

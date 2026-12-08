@@ -1,0 +1,121 @@
+[
+  {
+    "person_id": "john-m-doyle",
+    "date": "1950",
+    "claim": "Recorded in the Albion household with spouse and five sons.",
+    "source_id": "S06",
+    "summary": "The 1950 U.S. census lists John, age 64, with his wife and five sons.",
+    "place": "147 McKinstry, Albion, Orleans County, New York",
+    "locator": "Enumeration district 37-6, sheet 10, line 6; dwelling 84",
+    "related": [
+      "frances-e-doyle",
+      "william-doyle",
+      "stanley-doyle",
+      "edward-doyle",
+      "thomas-doyle",
+      "jay-doyle"
+    ]
+  },
+  {
+    "person_id": "frances-e-doyle",
+    "date": "1950",
+    "claim": "Recorded in the Albion household with spouse and five sons.",
+    "source_id": "S06",
+    "summary": "The 1950 U.S. census lists Frances, age 56, with her husband and five sons.",
+    "place": "147 McKinstry, Albion, Orleans County, New York",
+    "locator": "Enumeration district 37-6, sheet 10, line 7; dwelling 84",
+    "related": [
+      "john-m-doyle",
+      "william-doyle",
+      "stanley-doyle",
+      "edward-doyle",
+      "thomas-doyle",
+      "jay-doyle"
+    ]
+  },
+  {
+    "person_id": "william-doyle",
+    "date": "1950",
+    "claim": "Recorded in the same family household in Albion.",
+    "source_id": "S06",
+    "summary": "The 1950 U.S. census lists him in his parents’ household with four brothers.",
+    "place": "147 McKinstry, Albion, Orleans County, New York",
+    "locator": "Enumeration district 37-6, sheet 10, line 8; dwelling 84",
+    "related": [
+      "john-m-doyle",
+      "frances-e-doyle",
+      "stanley-doyle",
+      "edward-doyle",
+      "thomas-doyle",
+      "jay-doyle"
+    ]
+  },
+  {
+    "person_id": "stanley-doyle",
+    "date": "1950",
+    "claim": "Recorded in the same family household in Albion.",
+    "source_id": "S06",
+    "summary": "The 1950 U.S. census lists him in his parents’ household with four brothers.",
+    "place": "147 McKinstry, Albion, Orleans County, New York",
+    "locator": "Enumeration district 37-6, sheet 10, line 9; dwelling 84",
+    "related": [
+      "john-m-doyle",
+      "frances-e-doyle",
+      "william-doyle",
+      "edward-doyle",
+      "thomas-doyle",
+      "jay-doyle"
+    ]
+  },
+  {
+    "person_id": "edward-doyle",
+    "date": "1950",
+    "claim": "Recorded in the same family household in Albion.",
+    "source_id": "S06",
+    "summary": "The 1950 U.S. census lists him in his parents’ household with four brothers.",
+    "place": "147 McKinstry, Albion, Orleans County, New York",
+    "locator": "Enumeration district 37-6, sheet 10, line 10; dwelling 84",
+    "related": [
+      "john-m-doyle",
+      "frances-e-doyle",
+      "william-doyle",
+      "stanley-doyle",
+      "thomas-doyle",
+      "jay-doyle"
+    ]
+  },
+  {
+    "person_id": "thomas-doyle",
+    "date": "1950",
+    "claim": "Recorded in the same family household in Albion.",
+    "source_id": "S06",
+    "summary": "The 1950 U.S. census lists him in his parents’ household with four brothers.",
+    "place": "147 McKinstry, Albion, Orleans County, New York",
+    "locator": "Enumeration district 37-6, sheet 10, line 11; dwelling 84",
+    "related": [
+      "john-m-doyle",
+      "frances-e-doyle",
+      "william-doyle",
+      "stanley-doyle",
+      "edward-doyle",
+      "jay-doyle"
+    ]
+  },
+  {
+    "person_id": "jay-doyle",
+    "date": "1950",
+    "claim": "Age 16, recorded with John and Frances and older brothers.",
+    "source_id": "S06",
+    "summary": "The 1950 U.S. census lists him in his parents’ household with four brothers.",
+    "place": "147 McKinstry, Albion, Orleans County, New York",
+    "locator": "Enumeration district 37-6, sheet 10, line 12; dwelling 84",
+    "related": [
+      "john-m-doyle",
+      "frances-e-doyle",
+      "william-doyle",
+      "stanley-doyle",
+      "edward-doyle",
+      "thomas-doyle"
+    ]
+  }
+]

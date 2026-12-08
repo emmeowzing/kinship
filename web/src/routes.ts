@@ -9,7 +9,7 @@ export type Route = {
   view: ViewName; person: string; doc: string; anchor: string; tab: DetailTab;
   scope: Scope; branch: string; depth: number; labels: boolean; details: boolean;
   query: string; event: string; year: string;
-  sort: PeopleSort; lifeFilter: LifeFilter; cousins: string; reported: boolean;
+  sort: PeopleSort; lifeFilter: LifeFilter; cousins: string; reported: boolean; highlighted: boolean;
 };
 
 /** Decode shareable view state, accepting the original person/doc links and bounded control values. */
@@ -39,6 +39,7 @@ export function readRoute(hash: string, defaultDetails = false): Route {
     lifeFilter: lifeFilter === 'birth' || lifeFilter === 'complete' || lifeFilter === 'unknown' ? lifeFilter : '',
     cousins: /^(any|recorded|[1-9]\d*:\d+)$/.test(cousins) ? cousins : '',
     reported: params.get('reported') === '1',
+    highlighted: params.get('highlight') === '1',
   };
 }
 
@@ -58,6 +59,7 @@ export function routeHref(route: Route, changes: Partial<Route> = {}): string {
   if (next.lifeFilter) params.set('life', next.lifeFilter);
   if (next.cousins) params.set('cousins', next.cousins);
   if (next.reported) params.set('reported', '1');
+  if (next.highlighted && next.view === 'tree' && next.scope === 'all') params.set('highlight', '1');
   if (next.view === 'library') {
     if (next.doc) params.set('doc', next.doc);
     if (next.anchor) params.set('anchor', next.anchor);

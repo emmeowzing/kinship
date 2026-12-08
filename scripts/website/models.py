@@ -161,6 +161,32 @@ class WebHistoryEvent:
 
 
 @frozen
+class TimelineDetail:
+    """
+    Attach a separately reviewed transcription to one exact cited timeline observation.
+
+    Attributes:
+        person_id (str): Person to whom this exact observation applies.
+        date (str): Date wording of the source observation.
+        claim (str): Original event wording, not a fuzzy or year-only match.
+        source_id (str): Registered citation supporting the enrichment.
+        summary (str): Concise source-backed summary.
+        place (str): Historical location as established by this record.
+        locator (str): Page, line or equivalent position in the cited document.
+        related (tuple[str, ...]): Other public historical profiles named by the record.
+    """
+
+    person_id: str
+    date: str
+    claim: str
+    source_id: str
+    summary: str
+    place: str
+    locator: str
+    related: tuple[str, ...]
+
+
+@frozen
 class WebArchive:
     """
     Describe the complete static tree, its documents and source-bound provenance.
@@ -175,6 +201,7 @@ class WebArchive:
         edges (tuple[WebEdge, ...]): Every original source edge, without deduplication.
         sources (tuple[Source, ...]): Citation register rows.
         history (tuple[WebHistoryEvent, ...]): Complete permitted observations, newest first and then undated.
+        timeline_details (tuple[TimelineDetail, ...]): Reviewed supplementary evidence keyed to a cited observation.
         documents (tuple[Document, ...]): Allowlisted document index; content is loaded on demand.
         files (tuple[str, ...]): Tracked, public archive paths available through source links.
         input_sha256 (dict[str, str]): Reviewed input hashes for rebuild/freshness checks.
@@ -189,6 +216,7 @@ class WebArchive:
     edges: tuple[WebEdge, ...]
     sources: tuple[Source, ...]
     history: tuple[WebHistoryEvent, ...]
+    timeline_details: tuple[TimelineDetail, ...]
     documents: tuple[Document, ...]
     files: tuple[str, ...]
     input_sha256: dict[str, str]

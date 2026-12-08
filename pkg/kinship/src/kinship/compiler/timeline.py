@@ -90,6 +90,9 @@ def compile_timeline(events: list[HistoryEvent], reviewed: tuple[ReviewedSummary
     Returns:
         list[tuple[HistoryEvent, ...]]: Canonical record first, followed by
             original observations that corroborate or summarize the same event.
+
+    Raises:
+        ValueError: A source-only note does not identify exactly one dated event.
     """
     groups: dict[tuple[str, EventKey], list[HistoryEvent]] = {}
     for event in events:

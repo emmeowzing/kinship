@@ -1,5 +1,5 @@
 {
-  "statement_sha256": "1f27b31191633d6cd1020913bb4705e97997dbd98af2f1729d4b2817aa6d354c",
+  "statement_sha256": "33b6cc53da2e16c69d0d01820d0f476f6dfd9a8b5061caf6ccbd38831c9d2141",
   "selected_people": [
     "abijah-lewis",
     "alan-miller",
@@ -1529,6 +1529,25 @@
     {
       "relation": {
         "a": "tree-proband",
+        "b": "kaitlyn-panek",
+        "kind": "cousin",
+        "status": "family-reported",
+        "sources": [
+          "S147",
+          "S03",
+          "S87"
+        ],
+        "label": "",
+        "basis": "",
+        "date": ""
+      },
+      "left": "Emma Doyle",
+      "right": "Kaitlyn Panek",
+      "person_id": ""
+    },
+    {
+      "relation": {
+        "a": "tree-proband",
         "b": "lindsey-doyle",
         "kind": "sibling",
         "status": "family-reported",
@@ -1558,6 +1577,25 @@
       },
       "left": "Emma Doyle",
       "right": "Roger Misso III",
+      "person_id": ""
+    },
+    {
+      "relation": {
+        "a": "tree-proband",
+        "b": "scott-miller",
+        "kind": "cousin",
+        "status": "family-reported",
+        "sources": [
+          "S147",
+          "S03",
+          "S87"
+        ],
+        "label": "",
+        "basis": "",
+        "date": ""
+      },
+      "left": "Emma Doyle",
+      "right": "Scott Miller",
       "person_id": ""
     },
     {
@@ -1998,6 +2036,24 @@
       },
       "left": "James Earl Doyle",
       "right": "John Doyle",
+      "person_id": ""
+    },
+    {
+      "relation": {
+        "a": "doyle-start",
+        "b": "maternal-link",
+        "kind": "spouse",
+        "status": "family-reported",
+        "sources": [
+          "S147",
+          "S03"
+        ],
+        "label": "",
+        "basis": "",
+        "date": ""
+      },
+      "left": "James Earl Doyle",
+      "right": "Patricia Ann Doyle",
       "person_id": ""
     },
     {
@@ -4696,6 +4752,24 @@
     {
       "relation": {
         "a": "roger",
+        "b": "maternal-link",
+        "kind": "parent-child",
+        "status": "documented",
+        "sources": [
+          "S03",
+          "S147"
+        ],
+        "label": "",
+        "basis": "",
+        "date": ""
+      },
+      "left": "Roger L. Misso",
+      "right": "Patricia Ann Doyle",
+      "person_id": ""
+    },
+    {
+      "relation": {
+        "a": "roger",
         "b": "grandmother-link",
         "kind": "spouse",
         "status": "documented",
@@ -4848,6 +4922,24 @@
     },
     {
       "relation": {
+        "a": "roger-misso-ii",
+        "b": "sandra-misso",
+        "kind": "spouse",
+        "status": "family-reported",
+        "sources": [
+          "S147",
+          "S03"
+        ],
+        "label": "",
+        "basis": "",
+        "date": ""
+      },
+      "left": "Roger Misso II",
+      "right": "Sandra (Misso family)",
+      "person_id": ""
+    },
+    {
+      "relation": {
         "a": "roger-misso-iii",
         "b": "christy-misso",
         "kind": "listed-companion",
@@ -4891,6 +4983,60 @@
       "left": "Ruth W. Fackler",
       "right": "No recorded relationship",
       "person_id": "ruth-fackler"
+    },
+    {
+      "relation": {
+        "a": "sandra-misso",
+        "b": "erica-gardner",
+        "kind": "parent-child",
+        "status": "family-reported",
+        "sources": [
+          "S147",
+          "S148"
+        ],
+        "label": "",
+        "basis": "",
+        "date": ""
+      },
+      "left": "Sandra (Misso family)",
+      "right": "Erica Gardner",
+      "person_id": ""
+    },
+    {
+      "relation": {
+        "a": "sandra-misso",
+        "b": "josh-misso",
+        "kind": "parent-child",
+        "status": "family-reported",
+        "sources": [
+          "S147",
+          "S148"
+        ],
+        "label": "",
+        "basis": "",
+        "date": ""
+      },
+      "left": "Sandra (Misso family)",
+      "right": "Josh Misso",
+      "person_id": ""
+    },
+    {
+      "relation": {
+        "a": "sandra-misso",
+        "b": "roger-misso-iii",
+        "kind": "parent-child",
+        "status": "family-reported",
+        "sources": [
+          "S147",
+          "S148"
+        ],
+        "label": "",
+        "basis": "",
+        "date": ""
+      },
+      "left": "Sandra (Misso family)",
+      "right": "Roger Misso III",
+      "person_id": ""
     },
     {
       "relation": null,
@@ -4988,6 +5134,25 @@
       },
       "left": "Sharon Miller",
       "right": "Kaitlyn Panek",
+      "person_id": ""
+    },
+    {
+      "relation": {
+        "a": "sharon-miller",
+        "b": "richard-miller",
+        "kind": "spouse",
+        "status": "family-reported",
+        "sources": [
+          "S147",
+          "S03",
+          "S87"
+        ],
+        "label": "",
+        "basis": "",
+        "date": ""
+      },
+      "left": "Sharon Miller",
+      "right": "Richard S. Miller",
       "person_id": ""
     },
     {
@@ -5202,6 +5367,6 @@
   ],
   "plot": {
     "stem": "relationships",
-    "count": 326
+    "count": 335
   }
 }

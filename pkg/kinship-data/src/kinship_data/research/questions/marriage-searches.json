@@ -1,0 +1,110 @@
+[
+  {
+    "people": [
+      "mary-ann-beach",
+      "oliver-graves-allis"
+    ],
+    "searched_on": "2026-12-07",
+    "disposition": "other-evidence",
+    "source": "https://www.seekingmyroots.com/members/files/G000035.pdf#page=125",
+    "locator": "Horatio Dana Allis, The Allis Genealogy (1919), printed page 105",
+    "coverage": "Reviewed the couple-specific compiled genealogy entry; the 1823 date falls before the statewide marriage index.",
+    "finding": "The compiled entry reports a marriage on February 10, 1823. The original local church or civil entry was not inspected."
+  },
+  {
+    "people": [
+      "elizabeth-dayworker",
+      "leonard"
+    ],
+    "searched_on": "2026-12-07",
+    "disposition": "other-evidence",
+    "source": "https://orleans.nygenweb.net/marriages/marrd.htm",
+    "locator": "Orleans County marriage transcription, D entries (S33)",
+    "coverage": "Exact pair in the Orleans County transcription; original certificate not inspected.",
+    "finding": "Transcribed marriage dated July 24, 1891, Albion. Use the date and locality to target the original."
+  },
+  {
+    "people": [
+      "jonathan-jr",
+      "mary-cook"
+    ],
+    "searched_on": "2026-12-07",
+    "disposition": "other-evidence",
+    "source": "https://orleans.nygenweb.net/marriages/marrf.htm",
+    "locator": "Orleans County marriage transcription, Fackler entries (S32/S51)",
+    "coverage": "Exact 1903 Shelby lead in county compilation, not an inspected original.",
+    "finding": "County transcription reports the marriage in Shelby in 1903."
+  },
+  {
+    "people": [
+      "jonathan-jr",
+      "mary-cook"
+    ],
+    "searched_on": "2026-12-07",
+    "disposition": "search-incomplete",
+    "source": "https://archive.org/details/New_York_State_Marriage_Index_1903",
+    "locator": "New York State Marriage Index, 1903, public OCR",
+    "coverage": "Fackler exact surname in 1903 OCR only; page images not checked.",
+    "finding": "No exact OCR hit found. Inspect the 1903 images and variant surname entries before concluding a no-match."
+  },
+  {
+    "people": [
+      "dimmis-allis-childs",
+      "enos-childs"
+    ],
+    "searched_on": "2026-12-07",
+    "disposition": "other-evidence",
+    "source": "https://www.libraryweb.org/~digitized/books/History_of_Ontario_County_New_York.pdf#page=828",
+    "locator": "History of Ontario County (1893), Part 2, page 828 (S28)",
+    "coverage": "Pair-specific compiled local history; statewide civil index does not cover the proposed era.",
+    "finding": "History explicitly reports the couple was married without giving a date; original record not inspected."
+  },
+  {
+    "people": [
+      "anna",
+      "joseph-piazza-sr"
+    ],
+    "searched_on": "2026-12-07",
+    "disposition": "other-evidence",
+    "source": "https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419",
+    "locator": "Anna Bernice Piazza funeral-home obituary (S04)",
+    "coverage": "Pair-specific published obituary; Brooklyn association is not the certificate venue.",
+    "finding": "Obituary reports a 1946 marriage. The certificate and its jurisdiction are unverified."
+  },
+  {
+    "people": [
+      "frances-e-doyle",
+      "john-m-doyle"
+    ],
+    "searched_on": "2026-12-08",
+    "disposition": "index-match",
+    "source": "https://archive.org/details/New_York_State_Marriage_Index_1911_Grooms/page/n173/mode/1up",
+    "locator": "1911 grooms index, image n173",
+    "coverage": "Inspected the public statewide index image and matched the reciprocal bride/groom entry by date, venue and certificate number.",
+    "finding": "John M. Doyle and Frances E. Pratt, April 17, 1911, Palmyra, Wayne County, New York, certificate no. 13917. Full certificate not inspected."
+  },
+  {
+    "people": [
+      "frances-e-doyle",
+      "john-m-doyle"
+    ],
+    "searched_on": "2026-12-08",
+    "disposition": "index-match",
+    "source": "https://archive.org/details/New_York_State_Marriage_Index_1911_Brides/page/n587/mode/1up",
+    "locator": "1911 brides index, image n587 (stamped 5488)",
+    "coverage": "Inspected the public statewide index image and matched the reciprocal bride/groom entry by date, venue and certificate number.",
+    "finding": "John M. Doyle and Frances E. Pratt, April 17, 1911, Palmyra, Wayne County, New York, certificate no. 13917. Full certificate not inspected."
+  },
+  {
+    "people": [
+      "frances-e-doyle",
+      "john-m-doyle"
+    ],
+    "searched_on": "2026-12-08",
+    "disposition": "coverage-or-access-gap",
+    "source": "https://www.familysearch.org/en/search/catalog/291756",
+    "locator": "Wayne County marriages, county-original catalog",
+    "coverage": "Catalog identified; the image collection requests sign-in.",
+    "finding": "County original unavailable in the reviewed public path. A local Palmyra record is possible only if issued there."
+  }
+]

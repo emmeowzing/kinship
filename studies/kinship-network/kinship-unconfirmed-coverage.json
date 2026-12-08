@@ -367,6 +367,7 @@
     "studies/network-overrides.json#extra_edges/186",
     "studies/network-overrides.json#extra_edges/14",
     "studies/network-overrides.json#extra_edges/84",
+    "studies/network-overrides.json#extra_edges/253",
     "studies/network-overrides.json#extra_edges/15",
     "studies/network-overrides.json#extra_edges/112",
     "studies/network-overrides.json#extra_edges/11",
@@ -530,6 +531,7 @@
     "studies/network-overrides.json#extra_edges/165",
     "studies/network-overrides.json#extra_edges/210",
     "studies/network-overrides.json#extra_edges/211",
+    "studies/network-overrides.json#extra_edges/256",
     "studies/network-overrides.json#extra_edges/8",
     "studies/network-overrides.json#extra_edges/48",
     "studies/network-overrides.json#extra_edges/51",
@@ -549,15 +551,20 @@
     "studies/network-overrides.json#extra_edges/82",
     "studies/network-overrides.json#extra_edges/113",
     "studies/network-overrides.json#extra_edges/61",
+    "studies/network-overrides.json#extra_edges/251",
     "studies/network-overrides.json#extra_edges/65",
     "studies/network-overrides.json#extra_edges/77",
     "studies/network-overrides.json#extra_edges/101",
+    "studies/network-overrides.json#extra_edges/248",
+    "studies/network-overrides.json#extra_edges/249",
+    "studies/network-overrides.json#extra_edges/250",
     "studies/network-overrides.json#extra_edges/226",
     "studies/network-overrides.json#extra_edges/228",
     "studies/network-overrides.json#extra_edges/151",
     "studies/network-overrides.json#extra_edges/96",
     "studies/network-overrides.json#extra_edges/212",
     "studies/network-overrides.json#extra_edges/213",
+    "studies/network-overrides.json#extra_edges/252",
     "studies/network-overrides.json#extra_edges/196",
     "studies/network-overrides.json#extra_edges/150",
     "studies/network-overrides.json#extra_edges/187",
@@ -570,6 +577,8 @@
     "studies/network-overrides.json#extra_edges/66",
     "studies/network-overrides.json#extra_edges/68",
     "studies/network-overrides.json#extra_edges/70",
+    "studies/network-overrides.json#extra_edges/254",
+    "studies/network-overrides.json#extra_edges/255",
     "studies/network-overrides.json#extra_edges/33",
     "studies/network-overrides.json#extra_edges/25",
     "studies/network-overrides.json#extra_edges/19"
@@ -647,9 +656,9 @@
   ],
   "memberships": 46,
   "nodes": 306,
-  "edges": 378,
-  "display_nodes": 435,
-  "display_edges": 455,
+  "edges": 387,
+  "display_nodes": 446,
+  "display_edges": 473,
   "statement_accounting": {
     "studies/network-overrides.json#extra_edges/84": {
       "mode": "relationship retained in statement register; existing ancestry path shown",
@@ -717,21 +726,21 @@
     "studies/network-overrides.json#extra_edges/57": {
       "mode": "relationship retained in statement register; existing ancestry path shown",
       "source_path": [
-        "family.json#branches/maternal-misso-paolini/people/maternal-link",
+        "studies/network-overrides.json#extra_edges/256",
         "studies/network-overrides.json#extra_edges/56"
       ]
     },
     "studies/network-overrides.json#extra_edges/60": {
       "mode": "relationship retained in statement register; existing ancestry path shown",
       "source_path": [
-        "family.json#branches/maternal-misso-paolini/people/maternal-link",
+        "studies/network-overrides.json#extra_edges/256",
         "studies/network-overrides.json#extra_edges/59"
       ]
     },
     "studies/network-overrides.json#extra_edges/63": {
       "mode": "relationship retained in statement register; existing ancestry path shown",
       "source_path": [
-        "family.json#branches/maternal-misso-paolini/people/maternal-link",
+        "studies/network-overrides.json#extra_edges/256",
         "studies/network-overrides.json#extra_edges/62"
       ]
     },
@@ -1067,13 +1076,20 @@
     "studies/network-overrides.json#extra_edges/14": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-50"
+        "parents-layout-partners-ccd5fa06a9e0e800-tree-proband-parent-child-family-reported"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/253": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "partners-layout-partners-ccd5fa06a9e0e800-doyle-start",
+        "partners-layout-partners-ccd5fa06a9e0e800-maternal-link"
       ]
     },
     "family.json#branches/paternal-doyle/people/doyle-start": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-51"
+        "line-52"
       ]
     },
     "studies/network-overrides.json#extra_edges/15": {
@@ -1086,7 +1102,7 @@
     "studies/network-overrides.json#extra_edges/112": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-53"
+        "line-54"
       ]
     },
     "studies/network-overrides.json#extra_edges/11": {
@@ -1123,19 +1139,19 @@
     "studies/network-overrides.json#couples/thomas-allis-household/elizabeth-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-59"
+        "line-60"
       ]
     },
     "studies/network-overrides.json#couples/leonard-household/elizabeth-dayworker": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-60"
+        "line-61"
       ]
     },
     "studies/network-overrides.json#couples/fackler-sr-household/elizabeth-older": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-61"
+        "line-62"
       ]
     },
     "studies/network-overrides.json#extra_edges/238": {
@@ -1147,31 +1163,31 @@
     "studies/network-overrides.json#extra_edges/78": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-63"
+        "line-64"
       ]
     },
     "studies/network-overrides.json#extra_edges/188": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-64"
+        "line-65"
       ]
     },
     "studies/network-overrides.json#couples/doyle-parents/frances-e-doyle": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-65"
+        "line-66"
       ]
     },
     "studies/network-overrides.json#extra_edges/10": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-66"
+        "line-67"
       ]
     },
     "studies/network-overrides.json#couples/blissett-tilling/francis-blissett": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-67"
+        "line-68"
       ]
     },
     "studies/network-overrides.json#extra_edges/41": {
@@ -1196,37 +1212,37 @@
     "studies/network-overrides.json#extra_edges/9": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-71"
+        "line-72"
       ]
     },
     "studies/network-overrides.json#extra_edges/102": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-72"
+        "line-73"
       ]
     },
     "studies/network-overrides.json#extra_edges/105": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-73"
+        "line-74"
       ]
     },
     "studies/network-overrides.json#extra_edges/108": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-74"
+        "line-75"
       ]
     },
     "studies/network-overrides.json#extra_edges/225": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-75"
+        "line-76"
       ]
     },
     "studies/network-overrides.json#couples/dayworker-household/hannah-fisher": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-76"
+        "line-77"
       ]
     },
     "studies/network-overrides.json#extra_edges/22": {
@@ -1244,7 +1260,7 @@
     "studies/network-overrides.json#couples/blissett-talbot/hannah-talbot": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-78"
+        "line-79"
       ]
     },
     "studies/network-overrides.json#extra_edges/40": {
@@ -1256,7 +1272,7 @@
     "studies/network-overrides.json#couples/blissett-tilling/hannah-tilling": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-80"
+        "line-81"
       ]
     },
     "studies/network-overrides.json#extra_edges/42": {
@@ -1274,7 +1290,7 @@
     "studies/network-overrides.json#couples/lewis-blissett/harriet-blissett": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-83"
+        "line-84"
       ]
     },
     "studies/network-overrides.json#extra_edges/32": {
@@ -1286,7 +1302,7 @@
     "studies/network-overrides.json#couples/oliver-allis-household/hettie-coy": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-85"
+        "line-86"
       ]
     },
     "studies/network-overrides.json#extra_edges/7": {
@@ -1299,19 +1315,19 @@
     "studies/network-overrides.json#extra_edges/43": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-87"
+        "line-88"
       ]
     },
     "studies/network-overrides.json#couples/clement-allis-household/ida-mead": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-88"
+        "line-89"
       ]
     },
     "studies/network-overrides.json#couples/lewis-earlier/ishiah-lewis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-89"
+        "line-90"
       ]
     },
     "studies/network-overrides.json#extra_edges/35": {
@@ -1323,19 +1339,19 @@
     "studies/network-overrides.json#couples/barry-lewis/ivan-barry": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-91"
+        "line-92"
       ]
     },
     "studies/network-overrides.json#couples/james-allis-household/james-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-92"
+        "line-93"
       ]
     },
     "studies/network-overrides.json#couples/barry-bullock/james-barry-1799": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-93"
+        "line-94"
       ]
     },
     "studies/network-overrides.json#extra_edges/27": {
@@ -1347,19 +1363,19 @@
     "studies/network-overrides.json#extra_edges/104": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-95"
+        "line-96"
       ]
     },
     "studies/network-overrides.json#extra_edges/107": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-96"
+        "line-97"
       ]
     },
     "studies/network-overrides.json#extra_edges/110": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-97"
+        "line-98"
       ]
     },
     "studies/network-overrides.json#extra_edges/126": {
@@ -1372,37 +1388,37 @@
     "studies/network-overrides.json#extra_edges/127": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-99"
+        "line-100"
       ]
     },
     "studies/network-overrides.json#extra_edges/128": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-100"
+        "line-101"
       ]
     },
     "studies/network-overrides.json#extra_edges/174": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-101"
+        "line-102"
       ]
     },
     "studies/network-overrides.json#extra_edges/44": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-102"
+        "line-103"
       ]
     },
     "studies/network-overrides.json#extra_edges/16": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-103"
+        "line-104"
       ]
     },
     "studies/network-overrides.json#extra_edges/83": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-104"
+        "line-105"
       ]
     },
     "studies/network-overrides.json#extra_edges/86": {
@@ -1415,25 +1431,25 @@
     "studies/network-overrides.json#extra_edges/99": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-106"
+        "line-107"
       ]
     },
     "studies/network-overrides.json#extra_edges/100": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-107"
+        "line-108"
       ]
     },
     "studies/network-overrides.json#extra_edges/117": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-108"
+        "line-109"
       ]
     },
     "studies/network-overrides.json#couples/barry-aber/jeanette-aber": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-109"
+        "line-110"
       ]
     },
     "studies/network-overrides.json#extra_edges/26": {
@@ -1445,37 +1461,37 @@
     "studies/network-overrides.json#extra_edges/118": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-111"
+        "line-112"
       ]
     },
     "studies/network-overrides.json#extra_edges/214": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-112"
+        "line-113"
       ]
     },
     "studies/fackler-leads/relationships.json#edges/8": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-113"
+        "line-114"
       ]
     },
     "studies/network-overrides.json#extra_edges/224": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-114"
+        "line-115"
       ]
     },
     "studies/network-overrides.json#extra_edges/85": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-115"
+        "line-116"
       ]
     },
     "studies/network-overrides.json#couples/fackler-allis/john-fackler": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-116"
+        "line-117"
       ]
     },
     "studies/network-overrides.json#extra_edges/166": {
@@ -1506,79 +1522,79 @@
     "studies/network-overrides.json#extra_edges/176": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-121"
+        "line-122"
       ]
     },
     "studies/network-overrides.json#extra_edges/177": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-122"
+        "line-123"
       ]
     },
     "studies/network-overrides.json#extra_edges/178": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-123"
+        "line-124"
       ]
     },
     "studies/network-overrides.json#extra_edges/179": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-124"
+        "line-125"
       ]
     },
     "studies/network-overrides.json#extra_edges/181": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-125"
+        "line-126"
       ]
     },
     "studies/network-overrides.json#extra_edges/182": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-126"
+        "line-127"
       ]
     },
     "studies/network-overrides.json#extra_edges/183": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-127"
+        "line-128"
       ]
     },
     "studies/network-overrides.json#extra_edges/184": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-128"
+        "line-129"
       ]
     },
     "studies/network-overrides.json#extra_edges/185": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-129"
+        "line-130"
       ]
     },
     "studies/network-overrides.json#couples/doyle-parents/john-m-doyle": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-130"
+        "line-131"
       ]
     },
     "studies/network-overrides.json#couples/misso-paolini/john-misso": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-131"
+        "line-132"
       ]
     },
     "studies/fackler-leads/relationships.json#edges/9": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-132"
+        "line-133"
       ]
     },
     "studies/network-overrides.json#couples/fackler-jr-household/jonathan-jr": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-133"
+        "line-134"
       ]
     },
     "studies/network-overrides.json#extra_edges/17": {
@@ -1596,20 +1612,20 @@
     "studies/fackler-leads/relationships.json#edges/4": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-133",
-        "line-175"
+        "line-134",
+        "line-176"
       ]
     },
     "studies/network-overrides.json#couples/fackler-sr-household/jonathan-sr": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-136"
+        "line-137"
       ]
     },
     "studies/network-overrides.json#couples/hile-tucker/joseph-hile": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-137"
+        "line-138"
       ]
     },
     "studies/network-overrides.json#extra_edges/37": {
@@ -1639,56 +1655,56 @@
     "studies/network-overrides.json#extra_edges/111": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-142"
+        "line-143"
       ]
     },
     "studies/network-overrides.json#extra_edges/76": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-143"
+        "line-144"
       ]
     },
     "studies/network-overrides.json#extra_edges/199": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-144"
+        "line-145"
       ]
     },
     "studies/network-overrides.json#extra_edges/153": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-145"
+        "line-146"
       ]
     },
     "studies/network-overrides.json#extra_edges/201": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-146"
+        "line-147"
       ]
     },
     "studies/network-overrides.json#couples/leonard-household/leonard": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-147"
+        "line-148"
       ]
     },
     "studies/fackler-leads/relationships.json#edges/5": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-60",
-        "line-147"
+        "line-61",
+        "line-148"
       ]
     },
     "studies/fackler-leads/relationships.json#edges/14": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-149"
+        "line-150"
       ]
     },
     "studies/network-overrides.json#couples/barry-plummer/lillian-plummer": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-150"
+        "line-151"
       ]
     },
     "studies/network-overrides.json#extra_edges/24": {
@@ -1700,13 +1716,13 @@
     "studies/network-overrides.json#extra_edges/79": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-152"
+        "line-153"
       ]
     },
     "studies/network-overrides.json#couples/aber-household/lorenzo-aber": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-153"
+        "line-154"
       ]
     },
     "studies/network-overrides.json#extra_edges/0": {
@@ -1749,7 +1765,7 @@
     "studies/network-overrides.json#couples/aber-household/lydia-ann-aber": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-160"
+        "line-161"
       ]
     },
     "studies/network-overrides.json#extra_edges/1": {
@@ -1816,7 +1832,7 @@
     "studies/network-overrides.json#couples/hile-tucker/marriet-tucker": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-171"
+        "line-172"
       ]
     },
     "studies/network-overrides.json#extra_edges/38": {
@@ -1828,7 +1844,7 @@
     "studies/network-overrides.json#couples/barry-bullock/martha-bullock": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-173"
+        "line-174"
       ]
     },
     "studies/network-overrides.json#extra_edges/28": {
@@ -1840,7 +1856,7 @@
     "studies/network-overrides.json#couples/fackler-jr-household/mary-cook": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-175"
+        "line-176"
       ]
     },
     "studies/network-overrides.json#extra_edges/18": {
@@ -1864,25 +1880,25 @@
     "studies/network-overrides.json#extra_edges/13": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-178"
+        "parents-layout-partners-ccd5fa06a9e0e800-tree-proband-parent-child-family-reported"
       ]
     },
     "studies/network-overrides.json#extra_edges/200": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-179"
+        "line-180"
       ]
     },
     "studies/network-overrides.json#extra_edges/215": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-180"
+        "line-181"
       ]
     },
     "studies/network-overrides.json#couples/oliver-allis-household/oliver-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-181"
+        "line-182"
       ]
     },
     "studies/network-overrides.json#extra_edges/242": {
@@ -1895,73 +1911,79 @@
     "studies/network-overrides.json#extra_edges/6": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-183"
+        "line-184"
       ]
     },
     "studies/network-overrides.json#couples/barry-lewis/pauline-lewis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-184"
+        "line-185"
       ]
     },
     "studies/network-overrides.json#couples/fackler-allis/pearl-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-185"
+        "line-186"
       ]
     },
     "studies/network-overrides.json#extra_edges/173": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-186"
+        "line-187"
       ]
     },
     "studies/network-overrides.json#extra_edges/147": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-187"
+        "line-188"
       ]
     },
     "studies/network-overrides.json#extra_edges/148": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-188"
+        "line-189"
       ]
     },
     "studies/network-overrides.json#extra_edges/149": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-189"
+        "line-190"
       ]
     },
     "studies/network-overrides.json#extra_edges/154": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-190"
+        "line-191"
       ]
     },
     "studies/network-overrides.json#extra_edges/155": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-191"
+        "line-192"
       ]
     },
     "studies/network-overrides.json#extra_edges/210": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-192"
+        "line-193"
       ]
     },
     "studies/network-overrides.json#extra_edges/211": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-193"
+        "line-194"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/maternal-link": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-194"
+        "line-195"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/256": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-196"
       ]
     },
     "studies/network-overrides.json#extra_edges/8": {
@@ -1974,55 +1996,80 @@
     "studies/network-overrides.json#extra_edges/56": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-196"
+        "line-198"
       ]
     },
     "studies/network-overrides.json#extra_edges/59": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-197"
+        "line-199"
       ]
     },
     "studies/network-overrides.json#extra_edges/62": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-198"
+        "line-200"
       ]
     },
     "studies/network-overrides.json#extra_edges/113": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-199"
+        "line-201"
       ]
     },
     "studies/network-overrides.json#extra_edges/61": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-200"
+        "line-202"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/251": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "partners-layout-partners-b0471b44fb642402-roger-misso-ii",
+        "partners-layout-partners-b0471b44fb642402-sandra-misso"
       ]
     },
     "studies/network-overrides.json#extra_edges/65": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-201"
+        "parents-layout-partners-b0471b44fb642402-roger-misso-iii-parent-child-family-reported"
       ]
     },
     "studies/network-overrides.json#extra_edges/77": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-202"
+        "line-205"
       ]
     },
     "studies/network-overrides.json#extra_edges/101": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-203"
+        "line-206"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/248": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "parents-layout-partners-b0471b44fb642402-roger-misso-iii-parent-child-family-reported"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/249": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-208"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/250": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-209"
       ]
     },
     "studies/network-overrides.json#couples/james-allis-household/sarah-wheeler": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-204"
+        "line-210"
       ]
     },
     "studies/network-overrides.json#extra_edges/226": {
@@ -2041,109 +2088,128 @@
     "studies/network-overrides.json#extra_edges/151": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-207"
+        "line-213"
       ]
     },
     "studies/network-overrides.json#extra_edges/96": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-208"
+        "line-214"
       ]
     },
     "studies/network-overrides.json#extra_edges/212": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-209"
+        "line-215"
       ]
     },
     "studies/network-overrides.json#extra_edges/213": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-210"
+        "line-216"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/252": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "partners-layout-partners-2390035097430680-richard-miller",
+        "partners-layout-partners-2390035097430680-sharon-miller"
       ]
     },
     "studies/network-overrides.json#extra_edges/196": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-211"
+        "line-218"
       ]
     },
     "studies/network-overrides.json#extra_edges/150": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-212"
+        "line-219"
       ]
     },
     "studies/network-overrides.json#extra_edges/187": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-213"
+        "line-220"
       ]
     },
     "studies/network-overrides.json#couples/thomas-allis-household/thomas-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-214"
+        "line-221"
       ]
     },
     "studies/network-overrides.json#extra_edges/129": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-215"
+        "line-222"
       ]
     },
     "studies/network-overrides.json#extra_edges/175": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-216"
+        "line-223"
       ]
     },
     "studies/network-overrides.json#extra_edges/47": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-217"
+        "line-224"
       ]
     },
     "studies/network-overrides.json#extra_edges/50": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-218"
+        "line-225"
       ]
     },
     "studies/network-overrides.json#extra_edges/53": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-219"
+        "line-226"
       ]
     },
     "studies/network-overrides.json#extra_edges/58": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-220"
+        "line-227"
       ]
     },
     "studies/network-overrides.json#extra_edges/66": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-221"
+        "line-228"
       ]
     },
     "studies/network-overrides.json#extra_edges/68": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-222"
+        "line-229"
       ]
     },
     "studies/network-overrides.json#extra_edges/70": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-223"
+        "line-230"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/254": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-231"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/255": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-232"
       ]
     },
     "studies/network-overrides.json#couples/lewis-hile/walter-lewis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-224"
+        "line-233"
       ]
     },
     "studies/network-overrides.json#extra_edges/33": {
@@ -2155,7 +2221,7 @@
     "studies/network-overrides.json#couples/barry-aber/wesley-barry": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-226"
+        "line-235"
       ]
     },
     "studies/network-overrides.json#extra_edges/25": {
@@ -2167,7 +2233,7 @@
     "studies/network-overrides.json#couples/william-cook-household/william-cook": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-228"
+        "line-237"
       ]
     },
     "studies/network-overrides.json#extra_edges/19": {
@@ -2179,3487 +2245,3553 @@
     "family.json#branches/maternal-misso-paolini/people/celeste": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-230"
+        "line-239"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/otto": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-231"
+        "line-240"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/anna": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-232"
+        "line-241"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/mildred": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-233"
+        "line-242"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/john-jr": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-234"
+        "line-243"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/norman": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-235"
+        "line-244"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/nelson": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-236"
+        "line-245"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/irene": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-237"
+        "line-246"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/roger": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-238"
+        "line-247"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/grandmother-link": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-239"
+        "line-248"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/marguerite": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-240"
+        "line-249"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/mariea": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-241"
+        "line-250"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/bonnie": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-242"
+        "line-251"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/james-f": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-243"
+        "line-252"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/james-allis-household": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-244"
+        "line-253"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/oliver-allis-household": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-245"
+        "line-254"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/ruth-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-246"
+        "line-255"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/ej-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-247"
+        "line-256"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/seth-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-248"
+        "line-257"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/clark-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-249"
+        "line-258"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/clement-allis-household": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-250"
+        "line-259"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/herbert-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-251"
+        "line-260"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/may-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-252"
+        "line-261"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/fackler-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-253"
+        "line-262"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/morris-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-254"
+        "line-263"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/albert-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-255"
+        "line-264"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/irvin-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-256"
+        "line-265"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/gordon-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-257"
+        "line-266"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/viola-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-258"
+        "line-267"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/erma-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-259"
+        "line-268"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/arlene-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-260"
+        "line-269"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/edna-allis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-261"
+        "line-270"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/fackler-jr-household": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-262"
+        "line-271"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/leonard-household": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-263"
+        "line-272"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/lizzie-fackler": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-264"
+        "line-273"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/robert-fackler": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-265"
+        "line-274"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/dorothy": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-266"
+        "line-275"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/ruth-fackler": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-267"
+        "line-276"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/helen-m-fackler": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-268"
+        "line-277"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/carl-fackler": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-269"
+        "line-278"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/helen-infant-fackler": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-270"
+        "line-279"
       ]
     },
     "family.json#branches/maternal-misso-paolini/people/herbert-fackler": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-271"
+        "line-280"
       ]
     },
     "family.json#branches/paternal-doyle/people/earl-james-doyle": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-272"
+        "line-281"
       ]
     },
     "family.json#branches/paternal-doyle/people/william-doyle": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-273"
+        "line-282"
       ]
     },
     "family.json#branches/paternal-doyle/people/irene-doyle": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-274"
+        "line-283"
       ]
     },
     "family.json#branches/paternal-doyle/people/stanley-doyle": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-275"
+        "line-284"
       ]
     },
     "family.json#branches/paternal-doyle/people/edward-doyle": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-276"
+        "line-285"
       ]
     },
     "family.json#branches/paternal-doyle/people/thomas-doyle": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-277"
+        "line-286"
       ]
     },
     "family.json#branches/paternal-doyle/people/jay-doyle": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-278"
+        "line-287"
       ]
     },
     "family.json#branches/paternal-doyle/people/jean-catherine-doyle": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-279"
+        "line-288"
       ]
     },
     "family.json#branches/paternal-doyle/people/jerry-vernon-doyle": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-280"
+        "line-289"
       ]
     },
     "family.json#branches/paternal-doyle/people/john-f-doyle": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-281"
+        "line-290"
       ]
     },
     "family.json#branches/paternal-doyle/people/janet-barry": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-282"
+        "line-291"
       ]
     },
     "family.json#branches/paternal-doyle/people/floyd-barry": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-283"
+        "line-292"
       ]
     },
     "family.json#branches/paternal-doyle/people/david-laverne-barry": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-284"
+        "line-293"
       ]
     },
     "family.json#branches/paternal-doyle/people/lola-barry": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-285"
+        "line-294"
       ]
     },
     "family.json#branches/paternal-doyle/people/byron-barry": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-286"
+        "line-295"
       ]
     },
     "family.json#branches/paternal-doyle/people/margie-barry": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-287"
+        "line-296"
       ]
     },
     "family.json#branches/paternal-doyle/people/jeanette-barry": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-288"
+        "line-297"
       ]
     },
     "family.json#branches/paternal-doyle/people/melvin-barry": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-289"
+        "line-298"
       ]
     },
     "family.json#branches/paternal-doyle/people/louis-lorenzo-barry": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-290"
+        "line-299"
       ]
     },
     "family.json#branches/paternal-doyle/people/edward-barry-infant": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-291"
+        "line-300"
       ]
     },
     "family.json#branches/paternal-doyle/people/walter-aber-infant": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-292"
+        "line-301"
       ]
     },
     "family.json#branches/paternal-doyle/people/marjorie-lewis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-293"
+        "line-302"
       ]
     },
     "family.json#branches/paternal-doyle/people/laverne-lewis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-294"
+        "line-303"
       ]
     },
     "family.json#branches/paternal-doyle/people/sylvester-lewis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-295"
+        "line-304"
       ]
     },
     "family.json#branches/paternal-doyle/people/delphia-lewis": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-296"
-      ]
-    },
-    "studies/network-overrides.json#extra_edges/140": {
-      "mode": "drawn bundle",
-      "display_edges": [
-        "line-297",
-        "line-298"
-      ]
-    },
-    "studies/network-overrides.json#extra_edges/141": {
-      "mode": "drawn bundle",
-      "display_edges": [
-        "line-297",
-        "line-299"
-      ]
-    },
-    "studies/network-overrides.json#extra_edges/142": {
-      "mode": "drawn bundle",
-      "display_edges": [
-        "line-297",
-        "line-300"
-      ]
-    },
-    "studies/network-overrides.json#extra_edges/143": {
-      "mode": "drawn bundle",
-      "display_edges": [
-        "line-297",
-        "line-301"
-      ]
-    },
-    "studies/network-overrides.json#extra_edges/144": {
-      "mode": "drawn bundle",
-      "display_edges": [
-        "line-297",
-        "line-302"
-      ]
-    },
-    "studies/network-overrides.json#extra_edges/145": {
-      "mode": "drawn bundle",
-      "display_edges": [
-        "line-303",
-        "line-304"
-      ]
-    },
-    "studies/network-overrides.json#extra_edges/146": {
-      "mode": "drawn bundle",
-      "display_edges": [
-        "line-303",
         "line-305"
       ]
     },
-    "studies/network-overrides.json#extra_edges/119": {
+    "studies/network-overrides.json#extra_edges/140": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-306",
         "line-307"
       ]
     },
-    "studies/network-overrides.json#extra_edges/120": {
+    "studies/network-overrides.json#extra_edges/141": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-306",
         "line-308"
       ]
     },
-    "studies/network-overrides.json#extra_edges/121": {
+    "studies/network-overrides.json#extra_edges/142": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-306",
         "line-309"
       ]
     },
-    "studies/network-overrides.json#extra_edges/122": {
+    "studies/network-overrides.json#extra_edges/143": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-306",
         "line-310"
       ]
     },
-    "studies/network-overrides.json#extra_edges/123": {
+    "studies/network-overrides.json#extra_edges/144": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-306",
         "line-311"
       ]
     },
+    "studies/network-overrides.json#extra_edges/145": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-312",
+        "line-313"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/146": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-312",
+        "line-314"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/119": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-315",
+        "line-316"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/120": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-315",
+        "line-317"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/121": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-315",
+        "line-318"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/122": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-315",
+        "line-319"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/123": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-315",
+        "line-320"
+      ]
+    },
     "studies/network-overrides.json#extra_edges/124": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-306",
-        "line-312"
+        "line-315",
+        "line-321"
       ]
     },
     "studies/network-overrides.json#extra_edges/131": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-313",
-        "line-314"
+        "line-322",
+        "line-323"
       ]
     },
     "studies/network-overrides.json#extra_edges/132": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-313",
-        "line-315"
+        "line-322",
+        "line-324"
       ]
     },
     "studies/network-overrides.json#extra_edges/49": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-316",
-        "line-317"
+        "line-325",
+        "line-326"
       ]
     },
     "studies/network-overrides.json#extra_edges/52": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-316",
-        "line-318"
+        "line-325",
+        "line-327"
       ]
     },
     "studies/network-overrides.json#extra_edges/55": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-316",
-        "line-319"
-      ]
-    },
-    "studies/network-overrides.json#extra_edges/87": {
-      "mode": "drawn bundle",
-      "display_edges": [
-        "line-320",
-        "line-321"
-      ]
-    },
-    "studies/network-overrides.json#extra_edges/88": {
-      "mode": "drawn bundle",
-      "display_edges": [
-        "line-320",
-        "line-322"
-      ]
-    },
-    "studies/network-overrides.json#extra_edges/89": {
-      "mode": "drawn bundle",
-      "display_edges": [
-        "line-320",
-        "line-323"
-      ]
-    },
-    "studies/network-overrides.json#extra_edges/90": {
-      "mode": "drawn bundle",
-      "display_edges": [
-        "line-320",
-        "line-324"
-      ]
-    },
-    "studies/network-overrides.json#extra_edges/91": {
-      "mode": "drawn bundle",
-      "display_edges": [
-        "line-320",
-        "line-325"
-      ]
-    },
-    "studies/network-overrides.json#extra_edges/92": {
-      "mode": "drawn bundle",
-      "display_edges": [
-        "line-320",
-        "line-326"
-      ]
-    },
-    "studies/network-overrides.json#extra_edges/93": {
-      "mode": "drawn bundle",
-      "display_edges": [
-        "line-320",
-        "line-327"
-      ]
-    },
-    "studies/network-overrides.json#extra_edges/94": {
-      "mode": "drawn bundle",
-      "display_edges": [
-        "line-320",
+        "line-325",
         "line-328"
       ]
     },
-    "studies/network-overrides.json#extra_edges/189": {
+    "studies/network-overrides.json#extra_edges/87": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-329",
         "line-330"
       ]
     },
-    "studies/network-overrides.json#extra_edges/190": {
+    "studies/network-overrides.json#extra_edges/88": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-329",
         "line-331"
       ]
     },
-    "studies/network-overrides.json#extra_edges/191": {
+    "studies/network-overrides.json#extra_edges/89": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-329",
         "line-332"
       ]
     },
-    "studies/network-overrides.json#extra_edges/192": {
+    "studies/network-overrides.json#extra_edges/90": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-329",
         "line-333"
       ]
     },
-    "studies/network-overrides.json#extra_edges/193": {
+    "studies/network-overrides.json#extra_edges/91": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-329",
         "line-334"
       ]
     },
-    "studies/network-overrides.json#extra_edges/194": {
+    "studies/network-overrides.json#extra_edges/92": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-329",
         "line-335"
       ]
     },
-    "studies/network-overrides.json#extra_edges/195": {
+    "studies/network-overrides.json#extra_edges/93": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-329",
         "line-336"
       ]
     },
-    "studies/network-overrides.json#extra_edges/220": {
+    "studies/network-overrides.json#extra_edges/94": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-329",
         "line-337"
       ]
     },
-    "studies/network-overrides.json#extra_edges/202": {
+    "studies/network-overrides.json#extra_edges/189": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-338",
         "line-339"
       ]
     },
-    "studies/network-overrides.json#extra_edges/203": {
+    "studies/network-overrides.json#extra_edges/190": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-338",
         "line-340"
       ]
     },
-    "studies/network-overrides.json#extra_edges/204": {
+    "studies/network-overrides.json#extra_edges/191": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-338",
         "line-341"
       ]
     },
-    "studies/network-overrides.json#extra_edges/205": {
+    "studies/network-overrides.json#extra_edges/192": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-338",
         "line-342"
       ]
     },
-    "studies/network-overrides.json#extra_edges/206": {
+    "studies/network-overrides.json#extra_edges/193": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-338",
         "line-343"
       ]
     },
-    "studies/network-overrides.json#extra_edges/207": {
+    "studies/network-overrides.json#extra_edges/194": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-338",
         "line-344"
       ]
     },
-    "studies/network-overrides.json#extra_edges/208": {
+    "studies/network-overrides.json#extra_edges/195": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-338",
         "line-345"
       ]
     },
-    "studies/network-overrides.json#extra_edges/209": {
+    "studies/network-overrides.json#extra_edges/220": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-338",
         "line-346"
       ]
     },
-    "studies/network-overrides.json#extra_edges/156": {
+    "studies/network-overrides.json#extra_edges/202": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-347",
         "line-348"
       ]
     },
-    "studies/network-overrides.json#extra_edges/157": {
+    "studies/network-overrides.json#extra_edges/203": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-347",
         "line-349"
       ]
     },
-    "studies/network-overrides.json#extra_edges/158": {
+    "studies/network-overrides.json#extra_edges/204": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-347",
         "line-350"
       ]
     },
-    "studies/network-overrides.json#extra_edges/159": {
+    "studies/network-overrides.json#extra_edges/205": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-347",
         "line-351"
       ]
     },
-    "studies/network-overrides.json#extra_edges/160": {
+    "studies/network-overrides.json#extra_edges/206": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-347",
         "line-352"
       ]
     },
-    "studies/network-overrides.json#extra_edges/161": {
+    "studies/network-overrides.json#extra_edges/207": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-347",
         "line-353"
       ]
     },
-    "studies/network-overrides.json#extra_edges/162": {
+    "studies/network-overrides.json#extra_edges/208": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-347",
         "line-354"
       ]
     },
-    "studies/network-overrides.json#extra_edges/163": {
+    "studies/network-overrides.json#extra_edges/209": {
       "mode": "drawn bundle",
       "display_edges": [
         "line-347",
         "line-355"
       ]
     },
+    "studies/network-overrides.json#extra_edges/156": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-356",
+        "line-357"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/157": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-356",
+        "line-358"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/158": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-356",
+        "line-359"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/159": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-356",
+        "line-360"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/160": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-356",
+        "line-361"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/161": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-356",
+        "line-362"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/162": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-356",
+        "line-363"
+      ]
+    },
+    "studies/network-overrides.json#extra_edges/163": {
+      "mode": "drawn bundle",
+      "display_edges": [
+        "line-356",
+        "line-364"
+      ]
+    },
     "studies/network-overrides.json#extra_edges/164": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-347",
-        "line-356"
+        "line-356",
+        "line-365"
       ]
     },
     "studies/network-overrides.json#extra_edges/165": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-347",
-        "line-357"
+        "line-356",
+        "line-366"
       ]
     },
     "studies/network-overrides.json#extra_edges/48": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-358",
-        "line-359"
+        "line-367",
+        "line-368"
       ]
     },
     "studies/network-overrides.json#extra_edges/51": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-358",
-        "line-360"
+        "line-367",
+        "line-369"
       ]
     },
     "studies/network-overrides.json#extra_edges/54": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-358",
-        "line-361"
+        "line-367",
+        "line-370"
       ]
     },
     "studies/network-overrides.json#extra_edges/69": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-358",
-        "line-362"
+        "line-367",
+        "line-371"
       ]
     },
     "studies/network-overrides.json#extra_edges/71": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-358",
-        "line-363"
+        "line-367",
+        "line-372"
       ]
     },
     "studies/network-overrides.json#extra_edges/74": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-358",
-        "line-364"
+        "line-367",
+        "line-373"
       ]
     },
     "studies/network-overrides.json#extra_edges/75": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-358",
-        "line-365"
+        "line-367",
+        "line-374"
       ]
     },
     "studies/network-overrides.json#extra_edges/80": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-366",
-        "line-367"
+        "line-375",
+        "line-376"
       ]
     },
     "studies/network-overrides.json#extra_edges/81": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-366",
-        "line-368"
+        "line-375",
+        "line-377"
       ]
     },
     "studies/network-overrides.json#extra_edges/82": {
       "mode": "drawn bundle",
       "display_edges": [
-        "line-366",
-        "line-369"
+        "line-375",
+        "line-378"
       ]
     }
   },
-  "dot_sha256": "c6ef445a7d565784922bb602bea6470670f8d348b67753ecd70681789db6ac24",
+  "dot_sha256": "4c896efd49d9cf9daee196b3212d2fc30d0ba7a7de09cb6f18dc779e96adb3cd",
   "layout_bounds_points": [
-    -0.9982000000000113,
-    -1.0,
-    8006.3112,
-    8999.4188
+    -1.0007999999999981,
+    -6.9188,
+    9900.0008,
+    9185.0012
   ],
   "graphviz_bounds_points": [
-    0.0018,
     0.0,
-    8005.3,
-    8998.4
+    -5.9188,
+    9899.0,
+    9184.0
   ],
   "node_bounds_points": {
     "abijah-lewis": [
-      1093.0167999999999,
-      5020.6812,
-      1256.1832,
-      5103.7188
+      1203.9992,
+      5199.9988,
+      1395.0008,
+      5284.0012
     ],
     "alan-miller": [
-      1082.8899999999999,
-      15.001200000000004,
-      1266.31,
-      98.03880000000001
+      1194.9992,
+      14.998799999999996,
+      1404.0008,
+      99.00120000000001
     ],
     "alan-panek": [
-      1082.8899999999999,
-      2226.3812000000003,
-      1266.31,
-      2309.4188
+      1194.9992,
+      2222.4988,
+      1404.0008,
+      2306.5012
     ],
     "albert-allis": [
-      1123.3899999999999,
-      3388.08,
-      1225.81,
-      3456.12
+      1241.5004,
+      3562.50012,
+      1357.4996,
+      3631.49988
     ],
     "albert-panek-brother": [
-      1082.8899999999999,
-      189.0388,
-      1266.31,
-      287.08119999999997
+      1194.9992,
+      190.0,
+      1404.0008,
+      289.0
     ],
     "albert-panek-sr": [
-      1082.8899999999999,
-      3874.6787999999997,
-      1266.31,
-      3972.7212
+      1194.9992,
+      4050.0,
+      1404.0008,
+      4149.0
     ],
     "alice-panek": [
-      1082.8899999999999,
-      2052.3812000000003,
-      1266.31,
-      2135.4188
+      1194.9992,
+      2397.4988,
+      1404.0008,
+      2481.5012
     ],
     "amanda-cooper": [
-      1748.8899999999999,
-      15.001200000000004,
-      1932.31,
-      98.03880000000001
+      2397.9992,
+      14.998799999999996,
+      2607.0008,
+      99.00120000000001
     ],
     "amelia-misso": [
-      3959.89,
-      2226.3812000000003,
-      4143.3099999999995,
-      2309.4188
+      5482.9992,
+      2222.4988,
+      5692.0008,
+      2306.5012
     ],
     "andrew-fackler": [
-      1082.8899999999999,
-      1059.2812,
-      1266.31,
-      1142.3188
+      1194.9992,
+      1064.9988,
+      1404.0008,
+      1149.0012
     ],
     "andrew-jr-fackler-grandchild": [
-      1082.8899999999999,
-      885.1988,
-      1266.31,
-      983.2412
+      1194.9992,
+      715.0,
+      1404.0008,
+      814.0
     ],
     "ann-hile": [
-      1093.0167999999999,
-      5987.8812,
-      1256.1832,
-      6070.9187999999995
+      1203.9992,
+      6167.4988,
+      1395.0008,
+      6251.5012
     ],
     "anna": [
-      1079.1388,
-      2895.2812000000004,
-      1270.0611999999999,
-      2978.3188
+      1194.4988,
+      3067.4988,
+      1404.5012,
+      3151.5012
     ],
     "anna-panek-sister": [
-      3966.89,
-      189.0388,
-      4150.3099999999995,
-      287.08119999999997
+      4524.9992,
+      190.0,
+      4734.0008,
+      289.0
     ],
     "anna-polak": [
-      2028.8899999999999,
-      3882.1812,
-      2212.31,
-      3965.2187999999996
+      2035.9992,
+      4057.4988,
+      2245.0008,
+      4141.5012
     ],
     "anna-richard-grandchild": [
-      1082.8899999999999,
-      363.0788,
-      1266.31,
-      461.12120000000004
+      1194.9992,
+      365.0,
+      1404.0008,
+      464.0
     ],
     "antina-paolina-lettomanoppello": [
-      1092.6388,
-      3061.7788,
-      1256.5611999999999,
-      3159.8212000000003
+      1207.0016,
+      3235.0,
+      1391.9984,
+      3334.0
     ],
     "antina-paolini": [
-      1094.1399999999999,
-      3708.1812,
-      1255.06,
-      3791.2187999999996
+      1208.4992,
+      3882.4988,
+      1390.5008,
+      3966.5012
     ],
     "arlene-allis": [
-      1123.3899999999999,
-      3548.48,
-      1225.81,
-      3616.52
+      1241.5004,
+      3722.50012,
+      1357.4996,
+      3791.49988
     ],
     "arthur-barry": [
-      1093.0167999999999,
-      5180.4812,
-      1256.1832,
-      5263.5188
+      1203.9992,
+      5359.9988,
+      1395.0008,
+      5444.0012
     ],
     "augusta-lindke": [
-      1093.0167999999999,
-      4527.8812,
-      1256.1832,
-      4610.9187999999995
+      1203.9992,
+      4704.9988,
+      1395.0008,
+      4789.0012
     ],
     "barbara-shuler": [
-      2415.6412,
-      2895.2812000000004,
-      2591.5588,
-      2978.3188
+      2599.4992,
+      3067.4988,
+      2799.5008,
+      3151.5012
     ],
     "ben-cooper": [
-      1082.8899999999999,
-      1878.2812,
-      1266.31,
-      1961.3188
+      1194.9992,
+      2054.9988,
+      1404.0008,
+      2139.0012
     ],
     "bernard-allen": [
-      4057.8900000000003,
-      15.001200000000004,
-      4241.31,
-      98.03880000000001
+      3883.9992,
+      14.998799999999996,
+      4093.0008,
+      99.00120000000001
     ],
     "bethany-bentivegna": [
-      2122.89,
-      196.5412,
-      2306.31,
-      279.5788
+      2497.9992,
+      197.4988,
+      2707.0008,
+      281.5012
     ],
     "bethany-ricci": [
-      1082.8899999999999,
-      1704.2812,
-      1266.31,
-      1787.3188
+      1194.9992,
+      1887.4988,
+      1404.0008,
+      1971.5012
     ],
     "beverly-fackler": [
-      2325.89,
-      189.0388,
-      2509.31,
-      287.08119999999997
+      2726.9992,
+      190.0,
+      2936.0008,
+      289.0
     ],
     "bonnie": [
-      1087.7644,
-      1545.18,
-      1261.4355999999998,
-      1613.22
+      1202.5016,
+      1567.50012,
+      1396.4984,
+      1636.49988
     ],
     "bradley-klotzbach": [
-      6060.89,
-      2052.3812000000003,
-      6244.31,
-      2135.4188
+      7411.9992,
+      2397.4988,
+      7621.0008,
+      2481.5012
     ],
     "brandon-ricci": [
-      2022.8899999999999,
-      15.001200000000004,
-      2206.31,
-      98.03880000000001
+      2683.9992,
+      14.998799999999996,
+      2893.0008,
+      99.00120000000001
     ],
     "breianna-fatta": [
-      6642.89,
-      1878.2812,
-      6826.31,
-      1961.3188
+      7201.9992,
+      2054.9988,
+      7411.0008,
+      2139.0012
     ],
     "byron-barry": [
-      2737.0168,
-      3715.68,
-      2900.1832,
-      3783.72
+      2886.9992,
+      3890.00012,
+      3078.0008,
+      3958.99988
     ],
     "carl-fackler": [
-      1110.2644,
-      4374.98,
-      1238.9355999999998,
-      4443.02
+      1227.5,
+      4552.50012,
+      1371.5,
+      4621.49988
     ],
     "carla-miller": [
-      6177.89,
-      196.5412,
-      6361.31,
-      279.5788
+      6969.9992,
+      197.4988,
+      7179.0008,
+      281.5012
     ],
     "carson-gardner": [
-      4162.89,
-      2226.3812000000003,
-      4346.31,
-      2309.4188
+      5711.9992,
+      2222.4988,
+      5921.0008,
+      2306.5012
     ],
     "catherine-lewis": [
-      1093.0167999999999,
-      6475.8812,
-      1256.1832,
-      6558.9187999999995
+      1203.9992,
+      6654.9988,
+      1395.0008,
+      6739.0012
     ],
     "cathleen-mastrodicasa": [
-      3383.89,
-      2226.3812000000003,
-      3567.31,
-      2309.4188
+      5151.9992,
+      2397.4988,
+      5361.0008,
+      2481.5012
     ],
     "celeste": [
-      1090.3888,
-      3235.88,
-      1258.8111999999999,
-      3303.92
+      1207.9988,
+      3410.00012,
+      1391.0012,
+      3478.99988
     ],
     "celeste-damato": [
-      3613.6387999999997,
-      3874.6787999999997,
-      3777.5612,
-      3972.7212
+      3868.0016,
+      4050.0,
+      4052.9984,
+      4149.0
     ],
     "charles-blissett": [
-      1094.1399999999999,
-      5821.3812,
-      1255.06,
-      5904.4187999999995
+      1208.4992,
+      5999.9988,
+      1390.5008,
+      6084.0012
     ],
     "charles-dayworker": [
-      861.0068,
-      5340.8812,
-      1024.1732,
-      5423.9187999999995
+      791.9992,
+      5519.9988,
+      983.0008,
+      5604.0012
     ],
     "charlie-bonnie-grandchild": [
-      1765.8899999999999,
-      885.1988,
-      1949.31,
-      983.2412
+      1194.9992,
+      890.0,
+      1404.0008,
+      989.0
     ],
     "christine-miller": [
-      5899.89,
-      15.001200000000004,
-      6083.31,
-      98.03880000000001
+      6386.9992,
+      14.998799999999996,
+      6596.0008,
+      99.00120000000001
     ],
     "christopher-panek": [
-      4828.89,
-      2226.3812000000003,
-      5012.31,
-      2309.4188
+      6319.9992,
+      2222.4988,
+      6529.0008,
+      2306.5012
     ],
     "christy-misso": [
-      3272.89,
-      196.5412,
-      3456.31,
-      279.5788
+      4210.9992,
+      197.4988,
+      4420.0008,
+      281.5012
     ],
     "clark-allis": [
-      7404.2632,
-      5187.98,
-      7526.9368,
-      5256.02
+      7170.0012,
+      5367.50012,
+      7310.9988,
+      5436.49988
     ],
     "clement-allis": [
-      1094.1399999999999,
-      4207.7812,
-      1255.06,
-      4290.8188
+      1208.4992,
+      4384.9988,
+      1390.5008,
+      4469.0012
     ],
     "colleen-lathrop": [
-      1082.8899999999999,
-      2393.5812,
-      1266.31,
-      2476.6187999999997
+      1194.9992,
+      2564.9988,
+      1404.0008,
+      2649.0012
     ],
     "collin-fackler-grandchild": [
-      1082.8899999999999,
-      711.1587999999999,
-      1266.31,
-      809.2012
+      1658.9992,
+      715.0,
+      1868.0008,
+      814.0
     ],
     "colson-richard-grandchild": [
-      1082.8899999999999,
-      537.1188,
-      1266.31,
-      635.1612
+      1194.9992,
+      540.0,
+      1404.0008,
+      639.0
     ],
     "cora-bonnie-grandchild": [
-      1968.8899999999999,
-      885.1988,
-      2152.31,
-      983.2412
+      1969.9992,
+      890.0,
+      2179.0008,
+      989.0
     ],
     "cory-will": [
-      5170.89,
-      2052.3812000000003,
-      5354.31,
-      2135.4188
+      6597.9992,
+      2397.4988,
+      6807.0008,
+      2481.5012
     ],
     "courtney-kleinbach": [
-      6929.89,
-      1878.2812,
-      7113.31,
-      1961.3188
+      7430.9992,
+      2054.9988,
+      7640.0008,
+      2139.0012
     ],
     "daniel-bale": [
-      7337.638800000001,
-      0.0,
-      7501.5612,
-      113.04
+      7909.0016,
+      0.0012000000000043087,
+      8093.9984,
+      113.99879999999999
     ],
     "daniel-bale-son": [
-      1085.1399999999999,
-      7595.2788,
-      1264.06,
-      7693.3212
+      1198.0016,
+      7775.0,
+      1400.9984,
+      7874.0
     ],
     "daniel-ganson-aber": [
-      1454.0156,
-      5995.379999999999,
-      1611.1843999999999,
-      6063.42
+      5044.5016,
+      6175.00012,
+      5220.4984,
+      6243.99988
     ],
     "david-g-pratt": [
-      5924.638800000001,
-      4695.1812,
-      6088.5612,
-      4778.2188
+      5070.0016,
+      4872.4988,
+      5254.9984,
+      4956.5012
     ],
     "david-laverne-barry": [
-      2559.0168,
-      3889.68,
-      2722.1832,
-      3957.72
+      2599.9992,
+      4065.00012,
+      2791.0008,
+      4133.99988
     ],
     "delphia-lewis": [
-      5103.2644,
-      4702.679999999999,
-      5231.935600000001,
-      4770.72
+      4223.5,
+      4880.00012,
+      4367.5,
+      4948.99988
     ],
     "derek-kleinbach": [
-      7032.89,
-      196.5412,
-      7216.31,
-      279.5788
+      7928.9992,
+      197.4988,
+      8138.0008,
+      281.5012
     ],
     "diane-fackler": [
-      6509.6412,
-      22.500000000000007,
-      6685.558800000001,
-      90.53999999999999
+      6166.4992,
+      22.500120000000003,
+      6366.5008,
+      91.49987999999999
     ],
     "dimmis-allis-childs": [
-      1094.1399999999999,
-      7436.2812,
-      1255.06,
-      7519.3188
+      1208.4992,
+      7614.9988,
+      1390.5008,
+      7699.0012
     ],
     "dorothy": [
-      287.3812,
-      3548.48,
-      467.79879999999997,
-      3616.52
+      352.0016,
+      3722.50012,
+      554.9984,
+      3791.49988
     ],
     "dorothy-allen": [
-      4169.89,
-      196.5412,
-      4353.31,
-      279.5788
+      4753.9992,
+      197.4988,
+      4963.0008,
+      281.5012
     ],
     "doyle-start": [
-      2045.0156,
-      2052.3812000000003,
-      2220.1844,
-      2135.4188
+      2413.5,
+      2215.0,
+      2611.5,
+      2314.0
     ],
     "dudley-panek": [
-      5691.89,
-      2226.3812000000003,
-      5875.31,
-      2309.4188
+      7431.9992,
+      2222.4988,
+      7641.0008,
+      2306.5012
     ],
     "earl-james-doyle": [
-      1094.1399999999999,
-      2728.0812,
-      1255.06,
-      2811.1187999999997
+      1208.4992,
+      2899.9988,
+      1390.5008,
+      2984.0012
     ],
     "edna-allis": [
-      3431.2632,
-      2735.58,
-      3553.9368,
-      2803.62
+      4851.0012,
+      2907.50012,
+      4991.9988,
+      2976.49988
     ],
     "edward-barry-infant": [
-      1394.2644,
-      5028.179999999999,
-      1522.9355999999998,
-      5096.22
+      1457.5,
+      5207.50012,
+      1601.5,
+      5276.49988
     ],
     "edward-doyle": [
-      3248.3912,
-      3388.08,
-      3374.8088,
-      3456.12
+      7409.0012,
+      3562.50012,
+      7549.9988,
+      3631.49988
     ],
     "edward-fackler-later": [
-      886.6312,
-      22.500000000000007,
-      1062.5488,
-      90.53999999999999
+      954.4992,
+      22.500120000000003,
+      1154.5008,
+      91.49987999999999
     ],
     "ej-allis": [
-      7547.138800000001,
-      5187.98,
-      7648.0612,
-      5256.02
+      7336.5012,
+      5367.50012,
+      7450.4988,
+      5436.49988
     ],
     "elijah-a-childs": [
-      1116.2656,
-      6964.58,
-      1232.9343999999999,
-      7032.620000000001
+      1234.9988,
+      7142.50012,
+      1364.0012,
+      7211.49988
     ],
     "elijah-allis": [
-      1094.1399999999999,
-      8421.8812,
-      1255.06,
-      8504.9188
+      1208.4992,
+      8604.9988,
+      1390.5008,
+      8689.0012
     ],
     "elijah-allis-1802": [
-      1092.6388,
-      7116.8812,
-      1256.5611999999999,
-      7199.9187999999995
+      1207.0016,
+      7294.9988,
+      1391.9984,
+      7379.0012
     ],
     "elizabeth-allis": [
-      1094.1399999999999,
-      7276.5812000000005,
-      1255.06,
-      7359.6188
+      1208.4992,
+      7454.9988,
+      1390.5008,
+      7539.0012
     ],
     "elizabeth-dayworker": [
-      1093.0167999999999,
-      4861.6812,
-      1256.1832,
-      4944.7188
+      1203.9992,
+      5039.9988,
+      1395.0008,
+      5124.0012
     ],
     "elizabeth-jayne-klotzbach": [
-      5895.515600000001,
-      2226.3812000000003,
-      6079.6844,
-      2309.4188
+      7683.9992,
+      2397.4988,
+      7893.0008,
+      2481.5012
     ],
     "elizabeth-older": [
-      284.0068,
-      6475.8812,
-      447.17319999999995,
-      6558.9187999999995
+      333.9992,
+      6654.9988,
+      525.0008,
+      6739.0012
     ],
     "ellie-panek": [
-      6263.89,
-      2052.3812000000003,
-      6447.31,
-      2135.4188
+      7912.9992,
+      2397.4988,
+      8122.0008,
+      2481.5012
     ],
     "emily-cooper": [
-      7235.89,
-      196.5412,
-      7419.31,
-      279.5788
+      8157.9992,
+      197.4988,
+      8367.0008,
+      281.5012
     ],
     "emma-bonnie-grandchild": [
-      1709.8899999999999,
-      711.1587999999999,
-      1893.31,
-      809.2012
+      2114.9992,
+      715.0,
+      2324.0008,
+      814.0
     ],
     "enos-childs": [
-      1094.1399999999999,
-      8262.8812,
-      1255.06,
-      8345.9188
+      1208.4992,
+      8444.9988,
+      1390.5008,
+      8529.0012
     ],
     "erica-gardner": [
-      4013.8887999999997,
-      2059.88,
-      4155.3112,
-      2127.92
+      4988.4992,
+      2230.00012,
+      5152.5008,
+      2298.99988
     ],
     "erma-allis": [
-      2267.1387999999997,
-      3388.08,
-      2368.0612,
-      3456.12
+      2320.5012,
+      3562.50012,
+      2434.4988,
+      3631.49988
     ],
     "ethan-stremich": [
-      2214.89,
-      892.7012,
-      2398.31,
-      975.7388000000001
+      2249.9992,
+      897.4988,
+      2459.0008,
+      981.5012
     ],
     "eulalie-panek": [
-      6141.89,
-      2226.3812000000003,
-      6325.31,
-      2309.4188
+      7738.9992,
+      2222.4988,
+      7948.0008,
+      2306.5012
     ],
     "florence-rodon": [
-      4268.89,
-      15.001200000000004,
-      4452.31,
-      98.03880000000001
+      4113.9992,
+      14.998799999999996,
+      4323.0008,
+      99.00120000000001
     ],
     "floyd-barry": [
-      2930.0168,
-      3715.68,
-      3093.1832,
-      3783.72
+      3097.9992,
+      3890.00012,
+      3289.0008,
+      3958.99988
     ],
     "frances-e-doyle": [
-      5750.14,
-      4207.7812,
-      5911.06,
-      4290.8188
+      7219.4992,
+      4384.9988,
+      7401.5008,
+      4469.0012
     ],
     "frances-father": [
-      6127.2644,
-      4687.6788,
-      6291.935600000001,
-      4785.7212
+      5294.5012,
+      4865.0,
+      5480.4988,
+      4964.0
     ],
     "francis-blissett": [
-      866.13,
-      6636.2812,
-      1027.05,
-      6719.3188
+      821.4992,
+      6814.9988,
+      1003.5008,
+      6899.0012
     ],
     "frank-panek": [
-      4415.89,
-      196.5412,
-      4599.31,
-      279.5788
+      5025.9992,
+      197.4988,
+      5235.0008,
+      281.5012
     ],
     "frederick-francis-blissett": [
-      2126.0168,
-      5980.3787999999995,
-      2289.1832,
-      6078.4212
+      9117.9992,
+      6160.0,
+      9309.0008,
+      6259.0
     ],
     "gary-will": [
-      5696.89,
-      15.001200000000004,
-      5880.31,
-      98.03880000000001
+      5716.9992,
+      14.998799999999996,
+      5926.0008,
+      99.00120000000001
     ],
     "george-n-aber": [
-      1720.5156,
-      5995.379999999999,
-      1850.6843999999999,
-      6063.42
+      7055.5,
+      6175.00012,
+      7199.5,
+      6243.99988
     ],
     "gina-yaskivich": [
-      1309.8899999999999,
-      196.5412,
-      1493.31,
-      279.5788
+      1447.9992,
+      197.4988,
+      1657.0008,
+      281.5012
     ],
     "gordon-allis": [
-      2396.39,
-      3388.08,
-      2498.81,
-      3456.12
+      2462.5004,
+      3562.50012,
+      2578.4996,
+      3631.49988
     ],
     "grace-richard-grandchild": [
-      3137.89,
-      363.0788,
-      3321.31,
-      461.12120000000004
+      3628.9992,
+      365.0,
+      3838.0008,
+      464.0
     ],
     "grady-panek": [
-      6466.89,
-      2052.3812000000003,
-      6650.31,
-      2135.4188
+      8184.9992,
+      2397.4988,
+      8394.0008,
+      2481.5012
     ],
     "grandmother-link": [
-      1094.1399999999999,
-      2560.7812000000004,
-      1255.06,
-      2643.8188
+      1208.4992,
+      2732.4988,
+      1390.5008,
+      2816.5012
     ],
     "guinevere-panek": [
-      2368.89,
-      15.001200000000004,
-      2552.31,
-      98.03880000000001
+      2940.9992,
+      14.998799999999996,
+      3150.0008,
+      99.00120000000001
     ],
     "hannah-collier-mother": [
-      2720.0144,
-      6475.8812,
-      2889.1856,
-      6558.9187999999995
+      9614.4996,
+      6654.9988,
+      9804.5004,
+      6739.0012
     ],
     "hannah-fisher": [
-      1093.0167999999999,
-      5501.2812,
-      1256.1832,
-      5584.3188
+      1203.9992,
+      5679.9988,
+      1395.0008,
+      5764.0012
     ],
     "hannah-richard-grandchild": [
-      3340.89,
-      363.0788,
-      3524.31,
-      461.12120000000004
+      3865.9992,
+      365.0,
+      4075.0008,
+      464.0
     ],
     "hannah-talbot": [
-      2879.0168,
-      5020.6812,
-      3060.1832,
-      5103.7188
+      2816.0008,
+      5199.9988,
+      3020.9992,
+      5284.0012
     ],
     "hannah-tilling": [
-      903.13,
-      6475.8812,
-      1064.05,
-      6558.9187999999995
+      993.4992,
+      6654.9988,
+      1175.5008,
+      6739.0012
     ],
     "harriet-blissett": [
-      4405.0168,
-      4367.4812,
-      4568.1832,
-      4450.5188
+      5626.9992,
+      4544.9988,
+      5818.0008,
+      4629.0012
     ],
     "helen-infant-fackler": [
-      2661.2644,
-      4215.28,
-      2789.9356,
-      4283.320000000001
+      3330.5,
+      4392.50012,
+      3474.5,
+      4461.49988
     ],
     "helen-m-fackler": [
-      506.0068,
-      3548.48,
-      669.1732000000001,
-      3616.52
+      574.9992,
+      3722.50012,
+      766.0008,
+      3791.49988
     ],
     "henry-bonnie-grandchild": [
-      1912.8899999999999,
-      711.1587999999999,
-      2096.31,
-      809.2012
+      2343.9992,
+      715.0,
+      2553.0008,
+      814.0
     ],
     "herbert-allis": [
-      5524.0132,
-      4215.28,
-      5651.1868,
-      4283.320000000001
+      6985.5,
+      4392.50012,
+      7129.5,
+      4461.49988
     ],
     "herbert-fackler": [
-      3502.64,
-      4215.28,
-      3636.56,
-      4283.320000000001
+      4454.5012,
+      4392.50012,
+      4604.4988,
+      4461.49988
     ],
     "hettie-coy": [
-      7635.14,
-      5340.8812,
-      7796.06,
-      5423.9187999999995
+      7457.4992,
+      5519.9988,
+      7639.5008,
+      5604.0012
     ],
     "hezekiah-bullock": [
-      1896.1399999999999,
-      7116.8812,
-      2057.06,
-      7199.9187999999995
+      1924.4992,
+      7294.9988,
+      2106.5008,
+      7379.0012
     ],
     "ida-mead": [
-      849.13,
-      4527.8812,
-      1010.0500000000001,
-      4610.9187999999995
+      934.4992,
+      4704.9988,
+      1116.5008,
+      4789.0012
     ],
     "irene": [
-      1883.3899999999999,
-      2735.58,
-      1985.81,
-      2803.62
+      3195.5004,
+      2907.50012,
+      3311.4996,
+      2976.49988
     ],
     "irene-doyle": [
-      3395.1387999999997,
-      3388.08,
-      3532.0612,
-      3456.12
+      7700.0,
+      3562.50012,
+      7853.0,
+      3631.49988
     ],
     "irvin-allis": [
-      2170.2632,
-      3548.48,
-      2292.9368,
-      3616.52
+      2267.0012,
+      3722.50012,
+      2407.9988,
+      3791.49988
     ],
     "ishiah-lewis": [
-      2199.0168,
-      6636.2812,
-      2362.1832,
-      6719.3188
+      9081.9992,
+      6814.9988,
+      9273.0008,
+      6899.0012
     ],
     "ivan-barry": [
-      5081.14,
-      4207.7812,
-      5242.06,
-      4290.8188
+      6569.4992,
+      4384.9988,
+      6751.5008,
+      4469.0012
     ],
     "j-arthur-elson": [
-      387.88,
-      4695.1812,
-      571.3,
-      4778.2188
+      364.9992,
+      4872.4988,
+      574.0008,
+      4956.5012
     ],
     "jack-coffey": [
-      6380.89,
-      196.5412,
-      6564.31,
-      279.5788
+      7198.9992,
+      197.4988,
+      7408.0008,
+      281.5012
     ],
     "jack-maines": [
-      506.63120000000004,
-      22.500000000000007,
-      682.5488,
-      90.53999999999999
+      5946.4992,
+      22.500120000000003,
+      6146.5008,
+      91.49987999999999
     ],
     "jackson-bonnie-grandchild": [
-      2460.89,
-      885.1988,
-      2644.31,
-      983.2412
+      2607.9992,
+      890.0,
+      2817.0008,
+      989.0
     ],
     "jackson-lathrop": [
-      4174.89,
-      2052.3812000000003,
-      4358.31,
-      2135.4188
+      5423.9992,
+      2397.4988,
+      5633.0008,
+      2481.5012
     ],
     "jaiden-richard-grandchild": [
-      3556.89,
-      537.1188,
-      3740.31,
-      635.1612
+      4087.9992,
+      540.0,
+      4297.0008,
+      639.0
     ],
     "james-allis": [
-      1772.1399999999999,
-      6315.4812,
-      1933.06,
-      6398.5188
+      6502.4992,
+      6494.9988,
+      6684.5008,
+      6579.0012
     ],
     "james-barry-1799": [
-      1093.0167999999999,
-      8103.7812,
-      1256.1832,
-      8186.8188
+      1203.9992,
+      8284.9988,
+      1395.0008,
+      8369.0012
     ],
     "james-f": [
-      1094.1399999999999,
-      1378.6812,
-      1255.06,
-      1461.7188
+      1208.4992,
+      1399.9988,
+      1390.5008,
+      1484.0012
     ],
     "james-panek": [
-      6590.89,
-      2226.3812000000003,
-      6774.31,
-      2309.4188
+      8254.9992,
+      2222.4988,
+      8464.0008,
+      2306.5012
     ],
     "james-talbot": [
-      7863.888800000001,
-      5508.78,
-      8005.3112,
-      5576.820000000001
+      9444.4992,
+      5687.50012,
+      9608.5008,
+      5756.49988
     ],
     "james-wooldridge-grandchild": [
-      7174.8912,
-      1870.7788,
-      7364.308800000001,
-      1968.8211999999999
+      4103.9992,
+      1880.0,
+      4313.0008,
+      1979.0
     ],
     "james-wooldridge-sr": [
-      7054.8912,
-      0.0,
-      7244.308800000001,
-      113.04
+      7593.9992,
+      0.0012000000000043087,
+      7803.0008,
+      113.99879999999999
     ],
     "janet-barry": [
-      4253.14,
-      2553.2788,
-      4414.06,
-      2651.3212000000003
+      5862.4992,
+      2725.0,
+      6044.5008,
+      2824.0
     ],
     "jason-lathrop": [
-      2984.89,
-      196.5412,
-      3168.31,
-      279.5788
+      3667.9992,
+      197.4988,
+      3877.0008,
+      281.5012
     ],
     "jason-stremich": [
-      1695.8899999999999,
-      1059.2812,
-      1879.31,
-      1142.3188
+      1871.9992,
+      1064.9988,
+      2081.0008,
+      1149.0012
     ],
     "jay-doyle": [
-      3794.39,
-      2735.58,
-      3896.81,
-      2803.62
+      5249.5004,
+      2907.50012,
+      5365.4996,
+      2976.49988
     ],
     "jean-catherine-doyle": [
-      3916.7644,
-      2735.58,
-      4072.4356,
-      2803.62
+      5385.4996,
+      2907.50012,
+      5557.5004,
+      2976.49988
     ],
     "jeanette-aber": [
-      1350.0167999999999,
-      5821.3812,
-      1513.1832,
-      5904.4187999999995
+      1476.9992,
+      5999.9988,
+      1668.0008,
+      6084.0012
     ],
     "jeanette-barry": [
-      3290.5155999999997,
-      3715.68,
-      3420.6844,
-      3783.72
+      3440.5,
+      3890.00012,
+      3584.5,
+      3958.99988
     ],
     "jeff-rybicki": [
-      3838.89,
-      15.001200000000004,
-      4022.31,
-      98.03880000000001
+      3652.9992,
+      14.998799999999996,
+      3862.0008,
+      99.00120000000001
     ],
     "jennifer-ratajczak": [
-      1082.8899999999999,
-      1218.9812,
-      1266.31,
-      1302.0188
+      1194.9992,
+      1232.4988,
+      1404.0008,
+      1316.5012
     ],
     "jennifer-rose": [
-      2528.89,
-      196.5412,
-      2712.31,
-      279.5788
+      2955.9992,
+      197.4988,
+      3165.0008,
+      281.5012
     ],
     "jerry-vernon-doyle": [
-      3311.8887999999997,
-      2902.78,
-      3453.3112,
-      2970.82
+      3563.9992,
+      3075.00012,
+      3719.0008,
+      3143.99988
     ],
     "jesse-miller": [
-      3654.89,
-      1378.6812,
-      3838.31,
-      1461.7188
+      5744.9992,
+      1399.9988,
+      5954.0008,
+      1484.0012
     ],
     "jessica-panek": [
-      5398.89,
-      196.5412,
-      5582.31,
-      279.5788
+      6112.9992,
+      197.4988,
+      6322.0008,
+      281.5012
     ],
     "jillian-doyle": [
-      2758.8887999999997,
-      1711.78,
-      2900.3112,
-      1779.82
+      2385.4992,
+      1895.00012,
+      2549.5008,
+      1963.99988
     ],
     "john-1903": [
-      702.6288000000001,
-      7.49880000000001,
-      866.5512,
-      105.5412
+      708.0016,
+      7.5,
+      892.9984,
+      106.5
     ],
     "john-collier": [
-      2684.0144,
-      6636.2812,
-      2835.1856,
-      6719.3188
+      9572.0016,
+      6814.9988,
+      9738.9984,
+      6899.0012
     ],
     "john-doyle-uncle": [
-      6979.89,
-      2052.3812000000003,
-      7163.31,
-      2135.4188
+      8812.9992,
+      2397.4988,
+      9022.0008,
+      2481.5012
     ],
     "john-f-doyle": [
-      3415.8887999999997,
-      3548.48,
-      3557.3112,
-      3616.52
+      3948.4992,
+      3722.50012,
+      4112.5008,
+      3791.49988
     ],
     "john-fackler": [
-      789.13,
-      3540.9812,
-      950.0500000000001,
-      3624.0188
+      871.4992,
+      3714.9988,
+      1053.5008,
+      3799.0012
     ],
     "john-francis-panek": [
-      2122.89,
-      2887.7788,
-      2306.31,
-      2985.8212000000003
+      2280.9992,
+      3060.0,
+      2490.0008,
+      3159.0
     ],
     "john-jr": [
-      1534.7631999999999,
-      2902.78,
-      1648.4368,
-      2970.82
+      1672.9992,
+      3075.00012,
+      1792.0008,
+      3143.99988
     ],
     "john-m-doyle": [
-      6028.14,
-      4527.8812,
-      6189.06,
-      4610.9187999999995
+      7391.4992,
+      4704.9988,
+      7573.5008,
+      4789.0012
     ],
     "john-misso": [
-      828.13,
-      4695.1812,
-      989.0500000000001,
-      4778.2188
+      780.4992,
+      4872.4988,
+      962.5008,
+      4956.5012
     ],
     "john-p-1903": [
-      745.6288000000001,
-      189.0388,
-      909.5512,
-      287.08119999999997
+      658.0016,
+      190.0,
+      842.9984,
+      289.0
     ],
     "jonathan-jr": [
-      0.0017999999999886995,
-      5020.6812,
-      163.1682,
-      5103.7188
+      -0.0007999999999981355,
+      5199.9988,
+      191.0008,
+      5284.0012
     ],
     "jonathan-sr": [
-      467.0068,
-      6475.8812,
-      630.1732000000001,
-      6558.9187999999995
+      544.9992,
+      6654.9988,
+      736.0008,
+      6739.0012
     ],
     "joseph-anna-grandchild": [
-      1776.8899999999999,
-      2226.3812000000003,
-      1960.31,
-      2309.4188
+      3312.9992,
+      2397.4988,
+      3522.0008,
+      2481.5012
     ],
     "joseph-hile": [
-      2385.14,
-      6636.2812,
-      2546.06,
-      6719.3188
+      9344.4992,
+      6814.9988,
+      9526.5008,
+      6899.0012
     ],
     "joseph-piazza-jr": [
-      2604.89,
-      2226.3812000000003,
-      2788.31,
-      2309.4188
+      3769.9992,
+      2222.4988,
+      3979.0008,
+      2306.5012
     ],
     "joseph-piazza-sr": [
-      2857.89,
-      7.49880000000001,
-      3041.31,
-      105.5412
+      3183.9992,
+      7.5,
+      3393.0008,
+      106.5
     ],
     "josephine-panek": [
-      4475.89,
-      15.001200000000004,
-      4659.31,
-      98.03880000000001
+      4342.9992,
+      14.998799999999996,
+      4552.0008,
+      99.00120000000001
     ],
     "josh-misso": [
-      3713.8887999999997,
-      2233.88,
-      3855.3112,
-      2301.92
+      5214.4992,
+      2230.00012,
+      5378.5008,
+      2298.99988
     ],
     "judy-maines": [
-      1295.6412,
-      22.500000000000007,
-      1471.5587999999998,
-      90.53999999999999
+      1608.4992,
+      22.500120000000003,
+      1808.5008,
+      91.49987999999999
     ],
     "julia-gabriel": [
-      4661.89,
-      196.5412,
-      4845.31,
-      279.5788
+      5297.9992,
+      197.4988,
+      5507.0008,
+      281.5012
     ],
     "juliana-anna-greatgrandchild": [
-      3311.89,
-      2044.8788000000002,
-      3495.31,
-      2142.9212
+      4271.9992,
+      2390.0,
+      4481.0008,
+      2489.0
     ],
     "kaitlyn-panek": [
-      2536.6412,
-      726.16,
-      2712.5588,
-      794.1999999999999
+      2744.4992,
+      730.00012,
+      2944.5008,
+      798.99988
     ],
     "karalyn-klotzbach": [
-      6387.89,
-      2226.3812000000003,
-      6571.31,
-      2309.4188
+      8006.9992,
+      2222.4988,
+      8216.0008,
+      2306.5012
     ],
     "kathryn-klotzbach": [
-      5373.89,
-      2052.3812000000003,
-      5557.31,
-      2135.4188
+      6826.9992,
+      2397.4988,
+      7036.0008,
+      2481.5012
     ],
     "kathy-gabby": [
-      6705.89,
-      15.001200000000004,
-      6889.31,
-      98.03880000000001
+      7192.9992,
+      14.998799999999996,
+      7402.0008,
+      99.00120000000001
     ],
     "kayla-janet-grandchild": [
-      4112.89,
-      1696.7788,
-      4296.31,
-      1794.8211999999999
+      4358.9992,
+      1880.0,
+      4568.0008,
+      1979.0
     ],
     "kerry-panek": [
-      5644.89,
-      196.5412,
-      5828.31,
-      279.5788
+      6384.9992,
+      197.4988,
+      6594.0008,
+      281.5012
     ],
     "kevin-miller": [
-      5974.89,
-      196.5412,
-      6158.31,
-      279.5788
+      6740.9992,
+      197.4988,
+      6950.0008,
+      281.5012
     ],
     "kim-panek": [
-      5110.89,
-      196.5412,
-      5294.31,
-      279.5788
+      5798.9992,
+      197.4988,
+      6008.0008,
+      281.5012
     ],
     "kristin-will": [
-      5116.89,
-      2226.3812000000003,
-      5300.31,
-      2309.4188
+      6591.9992,
+      2222.4988,
+      6801.0008,
+      2306.5012
     ],
     "laverne-lewis": [
-      2759.0168,
-      3388.08,
-      2922.1832,
-      3456.12
+      2954.9992,
+      3562.50012,
+      3146.0008,
+      3631.49988
     ],
     "lena-richard-grandchild": [
-      3848.89,
-      537.1188,
-      4032.31,
-      635.1612
+      4413.9992,
+      540.0,
+      4623.0008,
+      639.0
     ],
     "leonard": [
-      100.0068,
-      5180.4812,
-      263.1732,
-      5263.5188
+      126.9992,
+      5359.9988,
+      318.0008,
+      5444.0012
     ],
     "lillian-plummer": [
-      7816.0168,
-      5340.8812,
-      7979.1832,
-      5423.9187999999995
+      7659.9992,
+      5519.9988,
+      7851.0008,
+      5604.0012
     ],
     "lindsey-doyle": [
-      2855.8887999999997,
-      1885.78,
-      2997.3112,
-      1953.82
+      2653.4992,
+      1895.00012,
+      2817.5008,
+      1963.99988
     ],
     "lizzie-fackler": [
-      283.2544,
-      5187.98,
-      411.9256,
-      5256.02
+      338.5,
+      5367.50012,
+      482.5,
+      5436.49988
     ],
     "lola-barry": [
-      5383.2644,
-      4374.98,
-      5511.935600000001,
-      4443.02
+      6851.5,
+      4552.50012,
+      6995.5,
+      4621.49988
     ],
     "lorenzo-aber": [
-      673.0068,
-      7116.8812,
-      836.1732000000001,
-      7199.9187999999995
+      664.9992,
+      7294.9988,
+      856.0008,
+      7379.0012
     ],
     "lorijean-panek": [
-      5493.89,
-      15.001200000000004,
-      5677.31,
-      98.03880000000001
+      5487.9992,
+      14.998799999999996,
+      5697.0008,
+      99.00120000000001
     ],
     "louis-lorenzo-barry": [
-      1570.0167999999999,
-      5028.179999999999,
-      1733.1832,
-      5096.22
+      1625.9992,
+      5207.50012,
+      1817.0008,
+      5276.49988
     ],
     "lucius-allis-1737": [
-      1094.1399999999999,
-      8915.3812,
-      1255.06,
-      8998.4188
+      1208.4992,
+      9099.9988,
+      1390.5008,
+      9184.0012
     ],
     "lydia-ann-aber": [
-      683.0068,
-      6636.2812,
-      846.1732000000001,
-      6719.3188
+      609.9992,
+      6814.9988,
+      801.0008,
+      6899.0012
     ],
     "lydia-richard-grandchild": [
-      3543.89,
-      363.0788,
-      3727.31,
-      461.12120000000004
+      4098.9992,
+      365.0,
+      4308.0008,
+      464.0
     ],
     "lydia-warren": [
-      1358.1399999999999,
-      8262.8812,
-      1519.06,
-      8345.9188
+      1479.4992,
+      8444.9988,
+      1661.5008,
+      8529.0012
     ],
     "lynde-ellis-1815": [
-      7521.638800000001,
-      7.49880000000001,
-      7685.5612,
-      105.5412
+      8114.0016,
+      7.5,
+      8298.9984,
+      106.5
     ],
     "madelyn-richard-grandchild": [
-      4161.89,
-      537.1188,
-      4345.31,
-      635.1612
+      4757.9992,
+      540.0,
+      4967.0008,
+      639.0
     ],
     "margie-barry": [
-      2909.2644,
-      3889.68,
-      3037.9356,
-      3957.72
+      3002.5,
+      4065.00012,
+      3146.5,
+      4133.99988
     ],
     "marguerite": [
-      1332.0156,
-      2560.7812000000004,
-      1471.1843999999999,
-      2643.8188
+      1515.9992,
+      2732.4988,
+      1671.0008,
+      2816.5012
     ],
     "mariea": [
-      1511.1399999999999,
-      2401.08,
-      1672.06,
-      2469.12
+      2819.0004,
+      2572.50012,
+      2997.9996,
+      2641.49988
     ],
     "marilyn-fackler": [
-      549.6312,
-      204.04000000000002,
-      725.5488,
-      272.08
+      437.4992,
+      205.00012,
+      637.5008,
+      273.99988
     ],
     "marina-anna-grandchild": [
-      2702.89,
-      2044.8788000000002,
-      2886.31,
-      2142.9212
+      3541.9992,
+      2390.0,
+      3751.0008,
+      2489.0
     ],
     "marjorie-lewis": [
-      2854.0168,
-      3548.48,
-      3017.1832,
-      3616.52
+      3141.9992,
+      3722.50012,
+      3333.0008,
+      3791.49988
     ],
     "marriet-tucker": [
-      2539.14,
-      6475.8812,
-      2700.06,
-      6558.9187999999995
+      9412.4992,
+      6654.9988,
+      9594.5008,
+      6739.0012
     ],
     "martha-bullock": [
-      2051.0168,
-      6796.6812,
-      2214.1832,
-      6879.7188
+      2137.9992,
+      6974.9988,
+      2329.0008,
+      7059.0012
     ],
     "mary-ann-beach": [
-      893.13,
-      7116.8812,
-      1054.05,
-      7199.9187999999995
+      876.4992,
+      7294.9988,
+      1058.5008,
+      7379.0012
     ],
     "mary-barry": [
-      345.88,
-      196.5412,
-      529.3,
-      279.5788
+      207.9992,
+      197.4988,
+      417.0008,
+      281.5012
     ],
     "mary-cook": [
-      1093.0167999999999,
-      4048.7812000000004,
-      1256.1832,
-      4131.8188
+      1203.9992,
+      4224.9988,
+      1395.0008,
+      4309.0012
     ],
     "mary-sumeriski": [
-      4680.89,
-      15.001200000000004,
-      4864.31,
-      98.03880000000001
+      4571.9992,
+      14.998799999999996,
+      4781.0008,
+      99.00120000000001
     ],
     "mary-wells-allis": [
-      1094.1399999999999,
-      8741.2788,
-      1255.06,
-      8839.321199999998
+      1208.4992,
+      8925.0,
+      1390.5008,
+      9024.0
     ],
     "maternal-link": [
-      1371.0156,
-      2226.3812000000003,
-      1546.1843999999999,
-      2309.4188
+      1639.5,
+      2390.0,
+      1837.5,
+      2489.0
     ],
     "matt-gardner": [
-      3631.89,
-      15.001200000000004,
-      3815.31,
-      98.03880000000001
+      3419.9992,
+      14.998799999999996,
+      3629.0008,
+      99.00120000000001
     ],
     "matthew-panek": [
-      5319.89,
-      2226.3812000000003,
-      5503.31,
-      2309.4188
+      6820.9992,
+      2222.4988,
+      7030.0008,
+      2306.5012
     ],
     "may-allis": [
-      5672.2632,
-      4374.98,
-      5794.9368,
-      4443.02
+      7146.0012,
+      4552.50012,
+      7286.9988,
+      4621.49988
     ],
     "megan-miller": [
-      3678.89,
-      196.5412,
-      3862.31,
-      279.5788
+      3395.9992,
+      197.4988,
+      3605.0008,
+      281.5012
     ],
     "melvin-barry": [
-      1642.2644,
-      5187.98,
-      1770.9355999999998,
-      5256.02
+      6770.5,
+      5367.50012,
+      6914.5,
+      5436.49988
     ],
     "michele-panek": [
-      5290.89,
-      15.001200000000004,
-      5474.31,
-      98.03880000000001
+      5258.9992,
+      14.998799999999996,
+      5468.0008,
+      99.00120000000001
     ],
     "mildred": [
-      2021.2644,
-      2728.0812,
-      2131.9356,
-      2811.1187999999997
+      3347.9984,
+      2899.9988,
+      3469.0016,
+      2984.0012
     ],
     "mildred-robertson": [
-      3364.89,
-      1537.6812,
-      3548.31,
-      1620.7188
+      5811.9992,
+      1559.9988,
+      6021.0008,
+      1644.0012
     ],
     "morris-allis": [
-      2314.2644,
-      3548.48,
-      2442.9356,
-      3616.52
+      2428.5,
+      3722.50012,
+      2572.5,
+      3791.49988
     ],
     "nellie-panek": [
-      1980.6412,
-      3388.08,
-      2156.5588,
-      3456.12
+      2007.4992,
+      3562.50012,
+      2207.5008,
+      3631.49988
     ],
     "nelson": [
-      1852.1399999999999,
-      2902.78,
-      1977.06,
-      2970.82
+      1998.4996,
+      3075.00012,
+      2134.5004,
+      3143.99988
     ],
     "norman": [
-      2159.3887999999997,
-      2735.58,
-      2273.8112,
-      2803.62
+      3497.0004,
+      2907.50012,
+      3621.9996,
+      2976.49988
     ],
     "oliver-allis": [
-      2326.14,
-      5020.6812,
-      2487.06,
-      5103.7188
+      2268.4992,
+      5199.9988,
+      2450.5008,
+      5284.0012
     ],
     "oliver-graves-allis": [
-      1960.1399999999999,
-      7276.5812000000005,
-      2121.06,
-      7359.6188
+      5899.4992,
+      7454.9988,
+      6081.5008,
+      7539.0012
     ],
     "otto": [
-      1528.1388,
-      3076.78,
-      1629.0611999999999,
-      3144.82
+      1675.5012,
+      3250.00012,
+      1789.4988,
+      3318.99988
     ],
     "patience-irons": [
-      2266.14,
-      7276.5812000000005,
-      2427.06,
-      7359.6188
+      6227.4992,
+      7454.9988,
+      6409.5008,
+      7539.0012
     ],
     "paula-miller": [
-      3810.89,
-      718.6612,
-      3994.31,
-      801.6987999999999
+      4571.9992,
+      722.4988,
+      4781.0008,
+      806.5012
     ],
     "pauline-lewis": [
-      2942.14,
-      3380.5812,
-      3103.06,
-      3463.6187999999997
+      3179.4992,
+      3554.9988,
+      3361.5008,
+      3639.0012
     ],
     "pearl-allis": [
-      2463.14,
-      3540.9812,
-      2624.06,
-      3624.0188
+      2592.4992,
+      3714.9988,
+      2774.5008,
+      3799.0012
     ],
     "peter-panek": [
-      6712.89,
-      2052.3812000000003,
-      6896.31,
-      2135.4188
+      8498.9992,
+      2397.4988,
+      8708.0008,
+      2481.5012
     ],
     "philip-panek": [
-      5661.6412,
-      2059.88,
-      5837.558800000001,
-      2127.92
+      7050.4992,
+      2230.00012,
+      7250.5008,
+      2298.99988
     ],
     "preston-panek": [
-      4546.89,
-      2052.3812000000003,
-      4730.31,
-      2135.4188
+      5905.9992,
+      2397.4988,
+      6115.0008,
+      2481.5012
     ],
     "preston-richard-grandchild": [
-      3768.89,
-      363.0788,
-      3952.31,
-      461.12120000000004
+      4351.9992,
+      365.0,
+      4561.0008,
+      464.0
     ],
     "raymond-ratajczak": [
-      1560.8899999999999,
-      189.0388,
-      1744.31,
-      287.08119999999997
+      1723.9992,
+      190.0,
+      1933.0008,
+      289.0
     ],
     "rebecca-grillo": [
-      4176.89,
-      892.7012,
-      4360.31,
-      975.7388000000001
+      6026.9992,
+      897.4988,
+      6236.0008,
+      981.5012
     ],
     "richard-miller": [
-      3778.89,
-      1218.9812,
-      3962.31,
-      1302.0188
+      5881.9992,
+      1225.0,
+      6091.0008,
+      1324.0
     ],
     "richard-rodon": [
-      6305.89,
-      15.001200000000004,
-      6489.31,
-      98.03880000000001
+      6946.9992,
+      14.998799999999996,
+      7156.0008,
+      99.00120000000001
     ],
     "robert-fackler": [
-      371.88,
-      5028.179999999999,
-      501.29999999999995,
-      5096.22
+      633.5,
+      5207.50012,
+      777.5,
+      5276.49988
     ],
     "roger": [
-      2298.14,
-      2728.0812,
-      2459.06,
-      2811.1187999999997
+      3646.4992,
+      2899.9988,
+      3828.5008,
+      2984.0012
     ],
     "roger-fackler": [
-      1926.6412,
-      204.04000000000002,
-      2102.5588,
-      272.08
+      2277.4992,
+      205.00012,
+      2477.5008,
+      273.99988
     ],
     "roger-misso-ii": [
-      2343.8887999999997,
-      2401.08,
-      2485.3112,
-      2469.12
+      3859.4992,
+      2564.9988,
+      4041.5008,
+      2649.0012
     ],
     "roger-misso-iii": [
-      3053.8887999999997,
-      2233.88,
-      3195.3112,
-      2301.92
+      3417.4992,
+      2062.50012,
+      3581.5008,
+      2131.49988
     ],
     "ronnie-barry": [
-      6829.89,
-      196.5412,
-      7013.31,
-      279.5788
+      7699.9992,
+      197.4988,
+      7909.0008,
+      281.5012
     ],
     "ruth-allis": [
-      7709.2644,
-      5187.98,
-      7837.935600000001,
-      5256.02
+      7515.5,
+      5367.50012,
+      7659.5,
+      5436.49988
     ],
     "ruth-fackler": [
-      787.0068,
-      3388.08,
-      950.1732000000001,
-      3456.12
+      888.9992,
+      3562.50012,
+      1080.0008,
+      3631.49988
     ],
     "ryan-klotzbach": [
-      4884.89,
-      15.001200000000004,
-      5068.31,
-      98.03880000000001
+      4800.9992,
+      14.998799999999996,
+      5010.0008,
+      99.00120000000001
     ],
     "sabrina-goodyear": [
-      2905.89,
-      2052.3812000000003,
-      3089.31,
-      2135.4188
+      3770.9992,
+      2397.4988,
+      3980.0008,
+      2481.5012
     ],
     "sadie-richard-grandchild": [
-      4424.89,
-      537.1188,
-      4608.31,
-      635.1612
+      5047.9992,
+      540.0,
+      5257.0008,
+      639.0
     ],
     "sandra-messina": [
-      2807.89,
-      2226.3812000000003,
-      2991.31,
-      2309.4188
+      4000.9992,
+      2222.4988,
+      4210.0008,
+      2306.5012
     ],
     "sandra-misso": [
-      3475.89,
-      196.5412,
-      3659.31,
-      279.5788
+      3981.9992,
+      190.0,
+      4191.0008,
+      289.0
     ],
     "sarah-collier": [
-      2564.0168,
-      6315.4812,
-      2727.1832,
-      6398.5188
+      9339.9992,
+      6494.9988,
+      9531.0008,
+      6579.0012
     ],
     "sarah-wheeler": [
-      2011.1399999999999,
-      6636.2812,
-      2172.06,
-      6719.3188
+      8871.4992,
+      6814.9988,
+      9053.5008,
+      6899.0012
     ],
     "saverio-paolini": [
-      3985.6387999999997,
-      3700.6787999999997,
-      4149.5612,
-      3798.7212
+      7763.0016,
+      3875.0,
+      7947.9984,
+      3974.0
     ],
     "scott-miller": [
-      2732.6412,
-      726.16,
-      2908.5588,
-      794.1999999999999
+      3007.4992,
+      730.00012,
+      3207.5008,
+      798.99988
     ],
     "scott-stremich": [
-      1983.8899999999999,
-      1059.2812,
-      2167.31,
-      1142.3188
+      2186.9992,
+      1064.9988,
+      2396.0008,
+      1149.0012
     ],
     "sean-maher": [
-      5087.89,
-      15.001200000000004,
-      5271.31,
-      98.03880000000001
+      5029.9992,
+      14.998799999999996,
+      5239.0008,
+      99.00120000000001
     ],
     "serena-doyle": [
-      2962.8887999999997,
-      1711.78,
-      3104.3112,
-      1779.82
+      2837.4992,
+      1895.00012,
+      3001.5008,
+      1963.99988
     ],
     "seth-allis": [
-      2572.1387999999997,
-      5028.179999999999,
-      2673.0612,
-      5096.22
+      2514.5012,
+      5207.50012,
+      2628.4988,
+      5276.49988
     ],
     "shane-cooper": [
-      7457.89,
-      1878.2812,
-      7641.31,
-      1961.3188
+      7744.9992,
+      2054.9988,
+      7954.0008,
+      2139.0012
     ],
     "shane-janet-grandchild": [
-      4406.89,
-      1696.7788,
-      4590.31,
-      1794.8211999999999
+      4650.9992,
+      1880.0,
+      4860.0008,
+      1979.0
     ],
     "sharon-miller": [
-      2513.6412,
-      2568.28,
-      2689.5588,
-      2636.32
+      4108.4992,
+      2732.4988,
+      4308.5008,
+      2816.5012
     ],
     "shaun-panek": [
-      5857.89,
-      2052.3812000000003,
-      6041.31,
-      2135.4188
+      7182.9992,
+      2397.4988,
+      7392.0008,
+      2481.5012
     ],
     "sophia-anna-greatgrandchild": [
-      2358.89,
-      2218.8788,
-      2542.31,
-      2316.9212
+      3484.9992,
+      2215.0,
+      3694.0008,
+      2314.0
     ],
     "spence-stremich": [
-      1509.8899999999999,
-      15.001200000000004,
-      1693.31,
-      98.03880000000001
+      2055.9992,
+      14.998799999999996,
+      2265.0008,
+      99.00120000000001
     ],
     "stanley-doyle": [
-      3677.3912,
-      3388.08,
-      3803.8088,
-      3456.12
+      8122.0012,
+      3562.50012,
+      8262.9988,
+      3631.49988
     ],
     "stephanie-doyle": [
-      6583.89,
-      196.5412,
-      6767.31,
-      279.5788
+      7427.9992,
+      197.4988,
+      7637.0008,
+      281.5012
     ],
     "stephen-anna-grandchild": [
-      2064.5168,
-      2226.3812000000003,
-      2254.6832,
-      2309.4188
+      3230.9996,
+      2222.4988,
+      3448.0004,
+      2306.5012
     ],
     "stephen-piazza": [
-      3557.89,
-      2052.3812000000003,
-      3741.31,
-      2135.4188
+      4669.9992,
+      2397.4988,
+      4879.0008,
+      2481.5012
     ],
     "steven-miller": [
-      4013.8900000000003,
-      718.6612,
-      4197.31,
-      801.6987999999999
+      4800.9992,
+      722.4988,
+      5010.0008,
+      806.5012
     ],
     "susan-coffey": [
-      4907.89,
-      196.5412,
-      5091.31,
-      279.5788
+      5569.9992,
+      197.4988,
+      5779.0008,
+      281.5012
     ],
     "susie-miller": [
-      6102.89,
-      15.001200000000004,
-      6286.31,
-      98.03880000000001
+      6683.9992,
+      14.998799999999996,
+      6893.0008,
+      99.00120000000001
     ],
     "sylvester-lewis": [
-      5344.0168,
-      4535.379999999999,
-      5507.1832,
-      4603.42
+      4674.9992,
+      4712.50012,
+      4866.0008,
+      4781.49988
     ],
     "thomas-allis": [
-      863.13,
-      7602.7812,
-      1024.05,
-      7685.8188
+      908.4992,
+      7782.4988,
+      1090.5008,
+      7866.5012
     ],
     "thomas-doyle": [
-      3473.7632,
-      2902.78,
-      3587.4368,
-      2970.82
+      3739.0004,
+      3075.00012,
+      3863.9996,
+      3143.99988
     ],
     "tim-fackler": [
-      1417.8899999999999,
-      1218.9812,
-      1601.31,
-      1302.0188
+      1567.9992,
+      1232.4988,
+      1777.0008,
+      1316.5012
     ],
     "todd-panek": [
-      6836.89,
-      2226.3812000000003,
-      7020.31,
-      2309.4188
+      8541.9992,
+      2222.4988,
+      8751.0008,
+      2306.5012
     ],
     "tree-proband": [
-      1929.5156,
-      1704.2812,
-      2095.6844,
-      1787.3188
+      1205.5004,
+      1719.9988,
+      1393.4996,
+      1804.0012
     ],
     "valerie-anna-grandchild": [
-      3108.89,
-      2044.8788000000002,
-      3292.31,
-      2142.9212
+      4042.9992,
+      2390.0,
+      4252.0008,
+      2489.0
     ],
     "viola-allis": [
-      2566.2644,
-      3388.08,
-      2694.9356,
-      3456.12
+      2646.5,
+      3562.50012,
+      2790.5,
+      3631.49988
     ],
     "walter-aber-infant": [
-      5978.2644,
-      5508.78,
-      6106.935600000001,
-      5576.820000000001
+      7334.5,
+      5687.50012,
+      7478.5,
+      5756.49988
     ],
     "walter-lewis": [
-      1813.0167999999999,
-      5821.3812,
-      1976.1832,
-      5904.4187999999995
+      1984.9992,
+      5999.9988,
+      2176.0008,
+      6084.0012
     ],
     "wesley-alpheus-aber": [
-      1584.6388,
-      5828.879999999999,
-      1748.5611999999999,
-      5896.92
+      1736.0016,
+      6007.50012,
+      1920.9984,
+      6076.49988
     ],
     "wesley-barry": [
-      2719.0168,
-      6155.0812000000005,
-      2882.1832,
-      6238.1188
+      9707.9992,
+      6334.9988,
+      9899.0008,
+      6419.0012
     ],
     "william-cook": [
-      6251.0168,
-      4527.8812,
-      6414.1832,
-      4610.9187999999995
+      7635.9992,
+      4704.9988,
+      7827.0008,
+      4789.0012
     ],
     "william-doyle": [
-      3661.2644,
-      3548.48,
-      3789.9356,
-      3616.52
+      6774.0012,
+      3722.50012,
+      6914.9988,
+      3791.49988
     ],
     "misso-paolini": [
-      1414.3128,
-      3379.9008,
-      1558.6872,
-      3464.2992
+      1556.5,
+      3554.9988,
+      1700.5,
+      3639.0012
     ],
     "fackler-allis": [
-      471.1028,
-      2727.4008,
-      615.4771999999999,
-      2811.7992
+      634.25,
+      2899.9988,
+      778.25,
+      2984.0012
     ],
     "thomas-allis-household": [
-      1787.3128,
-      6475.2008,
-      1931.6872,
-      6559.5992
+      8707.5,
+      6654.9988,
+      8851.5,
+      6739.0012
     ],
     "james-allis-household": [
-      7343.3128,
-      5500.6008,
-      7487.6872,
-      5584.9992
+      9021.5,
+      5679.9988,
+      9165.5,
+      5764.0012
     ],
     "oliver-allis-household": [
-      5530.8252,
-      4694.5008,
-      5658.574799999999,
-      4778.8992
+      4648.4992,
+      4872.4988,
+      4776.5008,
+      4956.5012
     ],
     "clement-allis-household": [
-      1498.474,
-      3881.5008,
-      1642.7259999999999,
-      3965.8992
+      1650.5,
+      4057.4988,
+      1794.5,
+      4141.5012
     ],
     "fackler-sr-household": [
-      489.56520000000006,
-      5340.2008,
-      617.3148000000001,
-      5424.5992
+      430.4992,
+      5519.9988,
+      558.5008,
+      5604.0012
     ],
     "fackler-jr-household": [
-      490.6564,
-      3707.5008,
-      618.2836,
-      3791.8992
+      595.4992,
+      3882.4988,
+      723.5008,
+      3966.5012
     ],
     "leonard-household": [
-      493.56520000000006,
-      4527.2008,
-      621.3148000000001,
-      4611.5992
+      461.4992,
+      4704.9988,
+      589.5008,
+      4789.0012
     ],
     "william-cook-household": [
-      1781.9640000000002,
-      4366.8008,
-      1909.836,
-      4451.1992
+      1774.4992,
+      4544.9988,
+      1902.5008,
+      4629.0012
     ],
     "dayworker-household": [
-      699.7864,
-      5179.8008,
-      867.9136000000001,
-      5264.1992
+      788.5012,
+      5359.9988,
+      956.4988,
+      5444.0012
     ],
     "doyle-parents": [
-      3263.5364,
-      3881.5008,
-      3431.6636,
-      3965.8992
+      3389.5012,
+      4057.4988,
+      3557.4988,
+      4141.5012
     ],
     "barry-lewis": [
-      2774.0252,
-      2894.6008,
-      2901.7748,
-      2978.9992
+      2997.6992,
+      3067.4988,
+      3125.7007999999996,
+      3151.5012
     ],
     "barry-plummer": [
-      4785.836399999999,
-      4527.2008,
-      4953.9636,
-      4611.5992
+      4217.5012,
+      4704.9988,
+      4385.4988,
+      4789.0012
     ],
     "barry-aber": [
-      1273.6752,
-      5340.2008,
-      1441.9248,
-      5424.5992
+      1215.5012,
+      5519.9988,
+      1383.4988,
+      5604.0012
     ],
     "barry-bullock": [
-      1293.6252,
-      6635.6008,
-      1421.3748,
-      6719.9992
+      1235.4992,
+      6814.9988,
+      1363.5008,
+      6899.0012
     ],
     "aber-household": [
-      1273.9012,
-      6154.4008,
-      1441.8988000000002,
-      6238.7992
+      1215.5012,
+      6334.9988,
+      1383.4988,
+      6419.0012
     ],
     "lewis-blissett": [
-      2385.6252,
-      3707.5008,
-      2513.3748,
-      3791.8992
+      2527.4992,
+      3882.4988,
+      2655.5008,
+      3966.5012
     ],
     "lewis-hile": [
-      1552.6252,
-      5500.6008,
-      1680.3748,
-      5584.9992
+      1720.4992,
+      5679.9988,
+      1848.5008,
+      5764.0012
     ],
     "lewis-earlier": [
-      2347.6752,
-      6154.4008,
-      2515.9248000000002,
-      6238.7992
+      9308.5012,
+      6334.9988,
+      9476.4988,
+      6419.0012
     ],
     "hile-tucker": [
-      2253.8251999999998,
-      6314.8008,
-      2381.5748,
-      6399.1992
+      8943.4992,
+      6494.9988,
+      9071.5008,
+      6579.0012
     ],
     "blissett-talbot": [
-      1276.864,
-      4694.5008,
-      1404.7359999999999,
-      4778.8992
+      1235.4992,
+      4872.4988,
+      1363.5008,
+      4956.5012
     ],
     "blissett-tilling": [
-      1272.7251999999999,
-      6314.8008,
-      1400.4748,
-      6399.1992
+      1235.4992,
+      6494.9988,
+      1363.5008,
+      6579.0012
     ],
     "layout-descendants-0": [
-      1783.2656,
-      2408.57988,
-      1935.9343999999999,
-      2461.62012
+      3204.0,
+      2580.0,
+      3375.0,
+      2634.0
     ],
     "layout-descendants-1": [
-      1663.2656,
-      2575.77988,
-      1815.9343999999999,
-      2628.8201200000003
+      3005.0,
+      2747.5,
+      3176.0,
+      2801.5
     ],
     "layout-descendants-2": [
-      2229.2655999999997,
-      1074.27988,
-      2381.9344,
-      1127.3201199999999
+      2459.0,
+      1080.0,
+      2630.0,
+      1134.0
     ],
     "layout-descendants-3": [
-      1481.2656,
-      1074.27988,
-      1633.9343999999999,
-      1127.3201199999999
+      1633.0,
+      1080.0,
+      1804.0,
+      1134.0
     ],
     "layout-descendants-4": [
-      7433.265600000001,
-      2067.37988,
-      7585.9344,
-      2120.42012
+      8902.0,
+      2237.5,
+      9073.0,
+      2291.5
     ],
     "layout-descendants-5": [
-      7258.265600000001,
-      2241.37988,
-      7410.9344,
-      2294.42012
+      9093.0,
+      2237.5,
+      9264.0,
+      2291.5
     ],
     "layout-descendants-6": [
-      3213.2655999999997,
-      2575.77988,
-      3365.9344,
-      2628.8201200000003
+      4838.0,
+      2747.5,
+      5009.0,
+      2801.5
     ],
     "layout-descendants-7": [
-      3468.2655999999997,
-      2575.77988,
-      3620.9344,
-      2628.8201200000003
+      5102.0,
+      2747.5,
+      5273.0,
+      2801.5
     ],
     "layout-descendants-8": [
-      4464.265600000001,
-      907.69988,
-      4616.9344,
-      960.74012
+      6341.0,
+      912.5,
+      6512.0,
+      966.5
     ],
     "layout-descendants-9": [
-      2637.2655999999997,
-      2408.57988,
-      2789.9344,
-      2461.62012
+      4247.0,
+      2580.0,
+      4418.0,
+      2634.0
     ],
     "layout-descendants-10": [
-      3392.2655999999997,
-      2408.57988,
-      3544.9344,
-      2461.62012
+      5092.0,
+      2580.0,
+      5263.0,
+      2634.0
     ],
     "layout-partners-67c0e8b237f19574": [
-      2046.2607999999998,
-      2560.1008,
-      2164.1391999999996,
-      2644.4992
+      3504.7996000000003,
+      2732.4988,
+      3622.8004,
+      2816.5012
     ],
     "layout-partners-851ca017681dc848": [
-      6658.7608,
-      2392.9008,
-      6776.6392,
-      2477.2992
+      8392.799599999998,
+      2564.9988,
+      8510.8004,
+      2649.0012
     ],
     "layout-partners-39a4b49fce4b25a6": [
-      1879.3608,
-      1218.3008,
-      1997.2392,
-      1302.6992
+      2082.2996000000003,
+      1232.4988,
+      2200.3004,
+      1316.5012
     ],
     "layout-partners-01d588a20d1c8ecb": [
-      3993.9512,
-      3540.3008,
-      4121.4488,
-      3624.6992
+      8402.4992,
+      3714.9988,
+      8530.5008,
+      3799.0012
     ],
     "layout-partners-c614d8bd674dac5a": [
-      1299.5608,
-      7776.2008,
-      1417.4392,
-      7860.5992
+      1240.1996000000001,
+      7957.4988,
+      1358.2004,
+      8041.5012
     ],
     "layout-partners-5bf25b8cfa13d4f2": [
-      1608.8252,
-      7275.9008,
-      1736.5748,
-      7360.2992
+      5531.2992,
+      7454.9988,
+      5659.3008,
+      7539.0012
+    ],
+    "layout-partners-ccd5fa06a9e0e800": [
+      1846.4996,
+      2054.9988,
+      1964.5004,
+      2139.0012
     ],
     "layout-partners-4c3949ca1130ab7b": [
-      2402.7608,
-      2051.7008,
-      2520.6391999999996,
-      2136.0992
+      2879.4996,
+      2222.4988,
+      2997.5004,
+      2306.5012
     ],
     "layout-partners-a6cf1a77e0018350": [
-      1272.7640000000001,
-      7943.4008,
-      1400.636,
-      8027.7992
+      1235.4992,
+      8124.9988,
+      1363.5008,
+      8209.0012
     ],
     "layout-partners-e9a60da74ea3fd84": [
-      1298.9608,
-      5661.0008,
-      1416.8392000000001,
-      5745.3992
+      1240.4996,
+      5839.9988,
+      1358.5004,
+      5924.0012
     ],
     "layout-partners-567f4f99c7dd19f0": [
-      1702.9608,
-      2051.7008,
-      1820.8392000000001,
-      2136.0992
+      2870.4996,
+      2397.4988,
+      2988.5004,
+      2481.5012
     ],
     "layout-partners-855cd5b799606ba6": [
-      1889.7608,
-      6956.4008,
-      2007.6392,
-      7040.7992
+      1972.4996,
+      7134.9988,
+      2090.5004,
+      7219.0012
     ],
     "layout-partners-86b96c7c1eed8bfd": [
-      7707.3608,
-      2225.7008,
-      7825.2392,
-      2310.0992
+      9482.299599999998,
+      2397.4988,
+      9600.3004,
+      2481.5012
     ],
     "layout-partners-5697f17819c07c6c": [
-      1272.5991999999999,
-      8580.900800000001,
-      1400.6008,
-      8665.2992
+      1235.4992,
+      8764.9988,
+      1363.5008,
+      8849.0012
     ],
     "layout-partners-8e9fc25d1ba47f18": [
-      1290.5608,
-      6796.0008,
-      1408.4392,
-      6880.3992
+      1240.4996,
+      6974.9988,
+      1358.5004,
+      7059.0012
+    ],
+    "layout-partners-2390035097430680": [
+      4576.1996,
+      897.4988,
+      4694.2004,
+      981.5012
+    ],
+    "layout-partners-b0471b44fb642402": [
+      4452.6996,
+      2222.4988,
+      4570.7004,
+      2306.5012
     ],
     "occurrence-d9dee1b2b03c7709": [
-      2202.7168,
-      3715.68,
-      2365.8832,
-      3783.72
+      2315.9992,
+      3890.00012,
+      2507.0008,
+      3958.99988
     ],
     "occurrence-7646c4f615ba178e": [
-      2533.0168,
-      3715.68,
-      2696.1832,
-      3783.72
+      2675.9992,
+      3890.00012,
+      2867.0008,
+      3958.99988
     ],
     "occurrence-de2d93c5289378ab": [
-      1369.7168,
-      5508.78,
-      1532.8832,
-      5576.820000000001
+      1508.9992,
+      5687.50012,
+      1700.0008,
+      5756.49988
     ],
     "occurrence-10c78b889c5a0f47": [
-      1700.0167999999999,
-      5508.78,
-      1863.1832,
-      5576.820000000001
+      1868.9992,
+      5687.50012,
+      2060.0008,
+      5756.49988
     ],
     "occurrence-a79ec3742ab8591e": [
-      1835.6388,
-      2568.28,
-      2026.5611999999999,
-      2636.32
+      3274.4988,
+      2740.00012,
+      3484.5012,
+      2808.99988
     ],
     "occurrence-32a888c3dd2a8be3": [
-      2183.89,
-      2560.7812000000004,
-      2367.31,
-      2643.8188
+      3642.9992,
+      2732.4988,
+      3852.0008,
+      2816.5012
     ],
     "occurrence-e2d82ee3e28f6a60": [
-      1252.4144000000001,
-      3388.08,
-      1394.5855999999999,
-      3456.12
+      1378.5016,
+      3562.50012,
+      1536.4984,
+      3631.49988
     ],
     "occurrence-e23bd9d075dc8bfb": [
-      1578.5144,
-      3388.08,
-      1720.6855999999998,
-      3456.12
+      1720.5016,
+      3562.50012,
+      1878.4984,
+      3631.49988
     ],
     "occurrence-d2b99cacb325246e": [
-      4602.5168,
-      4535.379999999999,
-      4765.6832,
-      4603.42
+      4005.9992,
+      4712.50012,
+      4197.0008,
+      4781.49988
     ],
     "occurrence-8ca87793e52cf474": [
-      4974.0168,
-      4535.379999999999,
-      5137.1832,
-      4603.42
+      4405.9992,
+      4712.50012,
+      4597.0008,
+      4781.49988
     ],
     "occurrence-4fbd965a4e72fd9d": [
-      1598.6168,
-      4374.98,
-      1761.7832,
-      4443.02
+      1562.9992,
+      4552.50012,
+      1754.0008,
+      4621.49988
     ],
     "occurrence-91dcc77fc460d037": [
-      1930.0167999999999,
-      4374.98,
-      2093.1832,
-      4443.02
+      1922.9992,
+      4552.50012,
+      2114.0008,
+      4621.49988
     ],
     "occurrence-3ffa04c36af4fae9": [
-      6462.6412,
-      2401.08,
-      6638.558800000001,
-      2469.12
+      8172.4992,
+      2572.50012,
+      8372.5008,
+      2641.49988
     ],
     "occurrence-e44f42c33a5950a6": [
-      6796.89,
-      2393.5812,
-      6980.31,
-      2476.6187999999997
+      8530.9992,
+      2564.9988,
+      8740.0008,
+      2649.0012
     ],
     "occurrence-d78fc26d72d2874c": [
-      1675.69,
-      1218.9812,
-      1859.1100000000001,
-      1302.0188
+      1852.9992,
+      1232.4988,
+      2062.0008,
+      1316.5012
     ],
     "occurrence-f0e388ff03286112": [
-      2017.5144,
-      1226.48,
-      2159.6856,
-      1294.52
+      2220.5016,
+      1240.00012,
+      2378.4984,
+      1308.99988
     ],
     "occurrence-407af98c9fa20b4c": [
-      2164.5168,
-      6162.58,
-      2327.6832,
-      6230.620000000001
+      9096.9992,
+      6342.50012,
+      9288.0008,
+      6411.49988
     ],
     "occurrence-7b59649c5cd10275": [
-      2536.0168,
-      6162.58,
-      2699.1832,
-      6230.620000000001
+      9496.9992,
+      6342.50012,
+      9688.0008,
+      6411.49988
     ],
     "occurrence-bf909f0b34bf162e": [
-      3809.8388,
-      3540.9812,
-      3973.7612000000004,
-      3624.0188
+      8197.0016,
+      3714.9988,
+      8381.9984,
+      3799.0012
     ],
     "occurrence-9d42d2a5cf4d843b": [
-      4141.638800000001,
-      3540.9812,
-      4305.5612,
-      3624.0188
+      8551.0016,
+      3714.9988,
+      8735.9984,
+      3799.0012
     ],
     "occurrence-1d2202a3f83ece8e": [
-      1110.6388,
-      4702.679999999999,
-      1256.5611999999999,
-      4770.72
+      1049.9988,
+      4880.00012,
+      1215.0012,
+      4948.99988
     ],
     "occurrence-fae505e8772e0464": [
-      1425.0167999999999,
-      4702.679999999999,
-      1606.1832,
-      4770.72
+      1384.0008,
+      4880.00012,
+      1588.9992,
+      4948.99988
     ],
     "occurrence-90dc04167d5a36a4": [
-      516.5268,
-      5187.98,
-      679.6932,
-      5256.02
+      576.9992,
+      5367.50012,
+      768.0008,
+      5436.49988
     ],
     "occurrence-736d85eeb165aea9": [
-      888.0068,
-      5187.98,
-      1051.1732,
-      5256.02
+      976.9992,
+      5367.50012,
+      1168.0008,
+      5436.49988
     ],
     "occurrence-f72a66b4de3adafb": [
-      1336.5144,
-      3889.68,
-      1478.6855999999998,
-      3957.72
+      1472.5016,
+      4065.00012,
+      1630.4984,
+      4133.99988
     ],
     "occurrence-4816856ba457abb0": [
-      1662.5144,
-      3889.68,
-      1804.6855999999998,
-      3957.72
+      1814.5016,
+      4065.00012,
+      1972.4984,
+      4133.99988
     ],
     "occurrence-a8fb3570502efe6b": [
-      1115.6388,
-      7769.3787999999995,
-      1279.5611999999999,
-      7867.4212
+      1035.0016,
+      7950.0,
+      1219.9984,
+      8049.0
     ],
     "occurrence-e7557fe875da6f70": [
-      1437.5144,
-      7784.379999999999,
-      1579.6855999999998,
-      7852.42
+      1378.5016,
+      7965.00012,
+      1536.4984,
+      8033.99988
     ],
     "occurrence-fae3124298d526a4": [
-      1446.7143999999998,
-      7284.08,
-      1588.8856,
-      7352.120000000001
+      5352.0012,
+      7462.50012,
+      5510.9988,
+      7531.49988
     ],
     "occurrence-78ffa8cf7939b421": [
-      1756.5144,
-      7284.08,
-      1898.6855999999998,
-      7352.120000000001
+      5679.5016,
+      7462.50012,
+      5837.4984,
+      7531.49988
+    ],
+    "occurrence-3d5d0b4fb2516134": [
+      1628.5,
+      2054.9988,
+      1826.5,
+      2139.0012
+    ],
+    "occurrence-d84507be6f810048": [
+      1984.5,
+      2054.9988,
+      2182.5,
+      2139.0012
     ],
     "occurrence-c80dacbe2f079f19": [
-      2240.6144,
-      2059.88,
-      2382.7855999999997,
-      2127.92
+      2701.5016,
+      2230.00012,
+      2859.4984,
+      2298.99988
     ],
     "occurrence-8195810565e0c33a": [
-      2540.5144,
-      2052.3812000000003,
-      2682.6856,
-      2135.4188
+      3017.5016,
+      2222.4988,
+      3175.4984,
+      2306.5012
     ],
     "occurrence-29c6bf6c257d6f46": [
-      1110.6144,
-      7951.58,
-      1252.7856000000002,
-      8019.620000000001
+      1057.5016,
+      8132.50012,
+      1215.4984,
+      8201.49988
     ],
     "occurrence-9e48be7ff2e830ae": [
-      1420.5144,
-      7951.58,
-      1562.6855999999998,
-      8019.620000000001
+      1383.5016,
+      8132.50012,
+      1541.4984,
+      8201.49988
     ],
     "occurrence-0a48c2a1b577a307": [
-      1625.4144000000001,
-      6483.379999999999,
-      1767.5855999999999,
-      6551.42
+      8529.5016,
+      6662.50012,
+      8687.4984,
+      6731.49988
     ],
     "occurrence-2880f17db6de9f24": [
-      1951.5144,
-      6483.379999999999,
-      2093.6856,
-      6551.42
+      8871.5016,
+      6662.50012,
+      9029.4984,
+      6731.49988
     ],
     "occurrence-edd0ec99f87c60ae": [
-      310.71680000000003,
-      4535.379999999999,
-      473.8832,
-      4603.42
+      249.9992,
+      4712.50012,
+      441.0008,
+      4781.49988
     ],
     "occurrence-b32e86d0e2c0f597": [
-      641.0068,
-      4535.379999999999,
-      804.1732000000001,
-      4603.42
+      609.9992,
+      4712.50012,
+      801.0008,
+      4781.49988
     ],
     "occurrence-00f6dbadb3ce23ff": [
-      306.71680000000003,
-      5348.379999999999,
-      469.8832,
-      5416.42
+      218.9992,
+      5527.50012,
+      410.0008,
+      5596.49988
     ],
     "occurrence-83a54777e0563aca": [
-      637.0068,
-      5348.379999999999,
-      800.1732000000001,
-      5416.42
+      578.9992,
+      5527.50012,
+      770.0008,
+      5596.49988
     ],
     "occurrence-3fce879dcb84ed28": [
-      3101.5144,
-      3889.68,
-      3243.6856,
-      3957.72
+      3211.5016,
+      4065.00012,
+      3369.4984,
+      4133.99988
     ],
     "occurrence-b40f20fdffcc3c0e": [
-      3451.5144,
-      3889.68,
-      3593.6856,
-      3957.72
+      3577.5016,
+      4065.00012,
+      3735.4984,
+      4133.99988
     ],
     "occurrence-84fed5bdc07c5269": [
-      1110.7143999999998,
-      6322.98,
-      1252.8856,
-      6391.02
+      1057.5016,
+      6502.50012,
+      1215.4984,
+      6571.49988
     ],
     "occurrence-44fc1d848551f6e5": [
-      1420.3899999999999,
-      6322.98,
-      1576.81,
-      6391.02
+      1383.5008,
+      6502.50012,
+      1561.4992,
+      6571.49988
     ],
     "occurrence-66ebce77ca428cb5": [
-      1115.6168,
-      5661.6812,
-      1278.7832,
-      5744.7188
+      1028.9992,
+      5839.9988,
+      1220.0008,
+      5924.0012
     ],
     "occurrence-120db6ce5124d090": [
-      1437.0167999999999,
-      5669.179999999999,
-      1600.1832,
-      5737.22
+      1378.9992,
+      5847.50012,
+      1570.0008,
+      5916.49988
     ],
     "occurrence-9654d5e0f84d45d3": [
-      1530.6656,
-      2059.88,
-      1683.3344,
-      2127.92
+      2682.5012,
+      2405.00012,
+      2850.4988,
+      2473.99988
     ],
     "occurrence-3b75a8374a09a5cc": [
-      1840.5144,
-      2059.88,
-      1982.6855999999998,
-      2127.92
+      3008.5016,
+      2405.00012,
+      3166.4984,
+      2473.99988
     ],
     "occurrence-81363a6dcaba430c": [
-      5368.7144,
-      4702.679999999999,
-      5510.8856000000005,
-      4770.72
+      4470.5016,
+      4880.00012,
+      4628.4984,
+      4948.99988
     ],
     "occurrence-a7df2fc19d82433a": [
-      5678.5144,
-      4702.679999999999,
-      5820.685600000001,
-      4770.72
+      4796.5016,
+      4880.00012,
+      4954.4984,
+      4948.99988
     ],
     "occurrence-65a95a28c6ac5058": [
-      1727.6144,
-      6964.58,
-      1869.7856000000002,
-      7032.620000000001
+      1794.5016,
+      7142.50012,
+      1952.4984,
+      7211.49988
     ],
     "occurrence-9f0ff55ba63d2cf4": [
-      2027.5144,
-      6964.58,
-      2169.6856,
-      7032.620000000001
+      2110.5016,
+      7142.50012,
+      2268.4984,
+      7211.49988
     ],
     "occurrence-57decfc7efc429ad": [
-      2611.7144000000003,
-      2902.78,
-      2753.8856,
-      2970.82
+      2819.5016,
+      3075.00012,
+      2977.4984,
+      3143.99988
     ],
     "occurrence-146fbced6fdf1a32": [
-      2921.89,
-      2902.78,
-      3069.31,
-      2970.82
+      3145.9996,
+      3075.00012,
+      3309.0004,
+      3143.99988
     ],
     "occurrence-a49eb9de7ec3d1b8": [
-      7181.4144,
-      5508.78,
-      7323.5856,
-      5576.820000000001
+      8843.5016,
+      5687.50012,
+      9001.4984,
+      5756.49988
     ],
     "occurrence-334d2a7a525867bc": [
-      7507.5144,
-      5508.78,
-      7649.685600000001,
-      5576.820000000001
+      9185.5016,
+      5687.50012,
+      9343.4984,
+      5756.49988
     ],
     "occurrence-184d6f40ddded710": [
-      1110.7168,
-      6643.78,
-      1273.8832,
-      6711.820000000001
+      1023.9992,
+      6822.50012,
+      1215.0008,
+      6891.49988
     ],
     "occurrence-fb644d5a165922b1": [
-      1441.0167999999999,
-      6643.78,
-      1604.1832,
-      6711.820000000001
+      1383.9992,
+      6822.50012,
+      1575.0008,
+      6891.49988
     ],
     "occurrence-1249db1217f650c7": [
-      7497.691199999999,
-      2218.8788,
-      7687.1088,
-      2316.9212
+      9252.9992,
+      2390.0,
+      9462.0008,
+      2489.0
     ],
     "occurrence-81101f6e61de5d09": [
-      7845.5144,
-      2226.3812000000003,
-      7987.685600000001,
-      2309.4188
+      9620.5016,
+      2397.4988,
+      9778.4984,
+      2481.5012
     ],
     "occurrence-fd84b2bb6157db41": [
-      1090.5167999999999,
-      5348.379999999999,
-      1253.6832,
-      5416.42
+      1003.9992,
+      5527.50012,
+      1195.0008,
+      5596.49988
     ],
     "occurrence-eca36a4507684e00": [
-      1462.0167999999999,
-      5348.379999999999,
-      1625.1832,
-      5416.42
+      1403.9992,
+      5527.50012,
+      1595.0008,
+      5596.49988
     ],
     "occurrence-36a961ea81e96fdc": [
-      298.4056,
-      2735.58,
-      451.0744,
-      2803.62
+      447.0016,
+      2907.50012,
+      613.9984,
+      2976.49988
     ],
     "occurrence-e0cae7f3332228b9": [
-      635.5044,
-      2735.58,
-      777.6756,
-      2803.62
+      798.5016,
+      2907.50012,
+      956.4984,
+      2976.49988
     ],
     "occurrence-12a07a16c2a92e3c": [
-      307.7768,
-      3715.68,
-      470.94320000000005,
-      3783.72
+      383.9992,
+      3890.00012,
+      575.0008,
+      3958.99988
     ],
     "occurrence-b7993769ed2efc95": [
-      638.0068,
-      3715.68,
-      801.1732000000001,
-      3783.72
+      743.9992,
+      3890.00012,
+      935.0008,
+      3958.99988
     ],
     "occurrence-d9e55d2bf4909f12": [
-      2091.7144000000003,
-      6322.98,
-      2233.8856,
-      6391.02
+      8765.5016,
+      6502.50012,
+      8923.4984,
+      6571.49988
     ],
     "occurrence-1b288e76cadf623f": [
-      2401.5144,
-      6322.98,
-      2543.6856,
-      6391.02
+      9091.5016,
+      6502.50012,
+      9249.4984,
+      6571.49988
     ],
     "occurrence-6ddfce9c18694d08": [
-      1090.6168,
-      6162.58,
-      1253.7832,
-      6230.620000000001
+      1003.9992,
+      6342.50012,
+      1195.0008,
+      6411.49988
     ],
     "occurrence-6a30c03b13d2d602": [
-      1462.0167999999999,
-      6162.58,
-      1625.1832,
-      6230.620000000001
+      1403.9992,
+      6342.50012,
+      1595.0008,
+      6411.49988
     ],
     "occurrence-65cad0ed3fa96135": [
-      1110.6144,
-      8589.08,
-      1252.7856000000002,
-      8657.12
+      1057.5016,
+      8772.50012,
+      1215.4984,
+      8841.49988
     ],
     "occurrence-2eee7018cc113582": [
-      1420.5144,
-      8581.5812,
-      1562.6855999999998,
-      8664.6188
+      1383.5016,
+      8764.9988,
+      1541.4984,
+      8849.0012
     ],
     "occurrence-a49aebe08b6a2a8f": [
-      1115.6388,
-      6804.179999999999,
-      1270.5611999999999,
-      6872.22
+      1046.4988,
+      6982.50012,
+      1220.5012,
+      7051.49988
     ],
     "occurrence-ee5afff01684fa9c": [
-      1428.5144,
-      6804.179999999999,
-      1570.6855999999998,
-      6872.22
+      1378.5016,
+      6982.50012,
+      1536.4984,
+      7051.49988
+    ],
+    "occurrence-4195a9ae3fad4e4a": [
+      4346.9992,
+      897.4988,
+      4556.0008,
+      981.5012
+    ],
+    "occurrence-6dad09ff845d10f4": [
+      4714.4992,
+      905.00012,
+      4914.5008,
+      973.99988
+    ],
+    "occurrence-c6fb0f327a8eb8aa": [
+      4274.5016,
+      2230.00012,
+      4432.4984,
+      2298.99988
+    ],
+    "occurrence-a3589013d1fde45e": [
+      4590.9992,
+      2222.4988,
+      4800.0008,
+      2306.5012
     ],
     "drawing-stem-aber-household": [
-      1356.899992,
-      6129.399992,
-      1358.900008,
-      6131.400008
+      1298.499992,
+      6309.999992,
+      1300.500008,
+      6312.000008
     ],
     "drawing-stem-barry-aber": [
-      1356.799992,
-      5315.199992,
-      1358.800008,
-      5317.200008
+      1298.499992,
+      5494.999992,
+      1300.500008,
+      5497.000008
     ],
     "drawing-stem-barry-bullock": [
-      1356.499992,
-      6610.599992,
-      1358.500008,
-      6612.600008
+      1298.499992,
+      6789.999992,
+      1300.500008,
+      6792.000008
     ],
     "drawing-stem-barry-lewis": [
-      2836.899992,
-      2869.599992,
-      2838.900008,
-      2871.600008
+      3060.699992,
+      3042.499992,
+      3062.700008,
+      3044.500008
     ],
     "drawing-stem-barry-plummer": [
-      4868.899992,
-      4502.199992,
-      4870.900008,
-      4504.200008
+      4300.499992,
+      4679.999992,
+      4302.500008,
+      4682.000008
     ],
     "drawing-stem-blissett-talbot": [
-      1339.799992,
-      4669.499992,
-      1341.800008,
-      4671.500008
+      1298.499992,
+      4847.499992,
+      1300.500008,
+      4849.500008
     ],
     "drawing-stem-blissett-tilling": [
-      1335.599992,
-      6289.799992,
-      1337.600008,
-      6291.800008
+      1298.499992,
+      6469.999992,
+      1300.500008,
+      6472.000008
     ],
     "drawing-stem-clement-allis-household": [
-      1569.599992,
-      3856.499992,
-      1571.600008,
-      3858.500008
+      1721.499992,
+      4032.499992,
+      1723.500008,
+      4034.500008
     ],
     "drawing-stem-dayworker-household": [
-      782.849992,
-      5154.799992,
-      784.850008,
-      5156.800008
+      871.499992,
+      5334.999992,
+      873.500008,
+      5337.000008
     ],
     "drawing-stem-doyle-parents": [
-      3346.599992,
-      3856.499992,
-      3348.600008,
-      3858.500008
+      3472.499992,
+      4032.499992,
+      3474.500008,
+      4034.500008
     ],
     "drawing-stem-fackler-allis": [
-      542.289992,
-      2702.399992,
-      544.290008,
-      2704.400008
+      705.249992,
+      2874.999992,
+      707.250008,
+      2877.000008
     ],
     "drawing-stem-fackler-jr-household": [
-      553.469992,
-      3682.499992,
-      555.470008,
-      3684.500008
+      658.499992,
+      3857.499992,
+      660.500008,
+      3859.500008
     ],
     "drawing-stem-fackler-sr-household": [
-      552.4399920000001,
-      5315.199992,
-      554.440008,
-      5317.200008
+      493.499992,
+      5494.999992,
+      495.500008,
+      5497.000008
     ],
     "drawing-stem-hile-tucker": [
-      2316.699992,
-      6289.799992,
-      2318.700008,
-      6291.800008
+      9006.499992,
+      6469.999992,
+      9008.500008,
+      6472.000008
     ],
     "drawing-stem-james-allis-household": [
-      7414.499992,
-      5475.599992,
-      7416.500008,
-      5477.600008
+      9092.499992,
+      5654.999992,
+      9094.500008,
+      5657.000008
     ],
     "drawing-stem-layout-partners-01d588a20d1c8ecb": [
-      4056.699992,
-      3515.299992,
-      4058.700008,
-      3517.300008
+      8465.499992,
+      3689.999992,
+      8467.500008,
+      3692.000008
     ],
     "drawing-stem-layout-partners-5697f17819c07c6c": [
-      1335.599992,
-      8555.899991999999,
-      1337.600008,
-      8557.900008
+      1298.499992,
+      8739.999992,
+      1300.500008,
+      8742.000008
     ],
     "drawing-stem-layout-partners-5bf25b8cfa13d4f2": [
-      1671.699992,
-      7250.899992,
-      1673.700008,
-      7252.900008
+      5594.299992,
+      7429.999992,
+      5596.300008,
+      7432.000008
     ],
     "drawing-stem-layout-partners-67c0e8b237f19574": [
-      2104.199992,
-      2535.099992,
-      2106.200008,
-      2537.100008
+      3562.799992,
+      2707.499992,
+      3564.800008,
+      2709.500008
     ],
     "drawing-stem-layout-partners-851ca017681dc848": [
-      6716.699992,
-      2367.899992,
-      6718.700008,
-      2369.900008
+      8450.799991999998,
+      2539.999992,
+      8452.800008,
+      2542.000008
     ],
     "drawing-stem-layout-partners-a6cf1a77e0018350": [
-      1335.699992,
-      7918.399992,
-      1337.700008,
-      7920.400008
+      1298.499992,
+      8099.999992,
+      1300.500008,
+      8102.000008
+    ],
+    "drawing-stem-layout-partners-b0471b44fb642402": [
+      4510.699992,
+      2197.499992,
+      4512.700008,
+      2199.500008
     ],
     "drawing-stem-layout-partners-c614d8bd674dac5a": [
-      1357.499992,
-      7744.399992,
-      1359.500008,
-      7746.400008
+      1298.199992,
+      7924.999992,
+      1300.200008,
+      7927.000008
+    ],
+    "drawing-stem-layout-partners-ccd5fa06a9e0e800": [
+      1904.499992,
+      2029.999992,
+      1906.500008,
+      2032.000008
     ],
     "drawing-stem-leonard-household": [
-      556.4399920000001,
-      4502.199992,
-      558.440008,
-      4504.200008
+      524.499992,
+      4679.999992,
+      526.500008,
+      4682.000008
     ],
     "drawing-stem-lewis-blissett": [
-      2448.499992,
-      3682.499992,
-      2450.500008,
-      3684.500008
+      2590.499992,
+      3857.499992,
+      2592.500008,
+      3859.500008
     ],
     "drawing-stem-lewis-earlier": [
-      2430.799992,
-      6129.399992,
-      2432.800008,
-      6131.400008
+      9391.499992,
+      6309.999992,
+      9393.500008,
+      6312.000008
     ],
     "drawing-stem-lewis-hile": [
-      1615.499992,
-      5475.599992,
-      1617.500008,
-      5477.600008
+      1783.499992,
+      5654.999992,
+      1785.500008,
+      5657.000008
     ],
     "drawing-stem-misso-paolini": [
-      1485.499992,
-      3354.899992,
-      1487.500008,
-      3356.900008
+      1627.499992,
+      3529.999992,
+      1629.500008,
+      3532.000008
     ],
     "drawing-stem-oliver-allis-household": [
-      5593.699992,
-      4669.499992,
-      5595.700008,
-      4671.500008
+      4711.499992,
+      4847.499992,
+      4713.500008,
+      4849.500008
     ],
     "drawing-stem-thomas-allis-household": [
-      1858.499992,
-      6450.199992,
-      1860.500008,
-      6452.200008
+      8778.499992,
+      6629.999992,
+      8780.500008,
+      6632.000008
     ],
     "drawing-stem-william-cook-household": [
-      1844.899992,
-      4341.799992,
-      1846.900008,
-      4343.800008
+      1837.499992,
+      4519.999992,
+      1839.500008,
+      4522.000008
     ]
   },
-  "png_dpi": 57.724805957711695,
+  "png_dpi": 58.177662175919316,
   "presentation": "original Matplotlib evidence palette and rounded cards; Graphviz geometry only",
   "layout_mode": "chronological",
   "rank_direction": "earliest-to-latest-top-down",
   "layout_levels": {
     "aber-household": 10,
     "abijah-lewis": 14,
-    "alan-miller": 30,
+    "alan-miller": 31,
     "alan-panek": 24,
     "albert-allis": 20,
-    "albert-panek-brother": 30,
+    "albert-panek-brother": 31,
     "albert-panek-sr": 19,
     "alice-panek": 24,
-    "amanda-cooper": 30,
+    "amanda-cooper": 31,
     "amelia-misso": 24,
-    "andrew-fackler": 27,
-    "andrew-jr-fackler-grandchild": 28,
+    "andrew-fackler": 28,
+    "andrew-jr-fackler-grandchild": 29,
     "ann-hile": 11,
     "anna": 22,
-    "anna-panek-sister": 30,
+    "anna-panek-sister": 31,
     "anna-polak": 19,
-    "anna-richard-grandchild": 29,
+    "anna-richard-grandchild": 30,
     "antina-paolina-lettomanoppello": 21,
     "antina-paolini": 19,
     "arlene-allis": 20,
@@ -5671,19 +5803,19 @@
     "barry-lewis": 22,
     "barry-plummer": 16,
     "ben-cooper": 25,
-    "bernard-allen": 30,
-    "bethany-bentivegna": 30,
+    "bernard-allen": 31,
+    "bethany-bentivegna": 31,
     "bethany-ricci": 25,
-    "beverly-fackler": 30,
+    "beverly-fackler": 31,
     "blissett-talbot": 16,
     "blissett-tilling": 10,
-    "bonnie": 26,
+    "bonnie": 27,
     "bradley-klotzbach": 24,
-    "brandon-ricci": 30,
+    "brandon-ricci": 31,
     "breianna-fatta": 25,
     "byron-barry": 19,
     "carl-fackler": 17,
-    "carla-miller": 30,
+    "carla-miller": 31,
     "carson-gardner": 24,
     "catherine-lewis": 9,
     "cathleen-mastrodicasa": 24,
@@ -5691,31 +5823,31 @@
     "celeste-damato": 19,
     "charles-blissett": 11,
     "charles-dayworker": 13,
-    "charlie-bonnie-grandchild": 28,
-    "christine-miller": 30,
+    "charlie-bonnie-grandchild": 29,
+    "christine-miller": 31,
     "christopher-panek": 24,
-    "christy-misso": 30,
+    "christy-misso": 31,
     "clark-allis": 14,
     "clement-allis": 17,
     "clement-allis-household": 19,
     "colleen-lathrop": 23,
-    "collin-fackler-grandchild": 28,
-    "colson-richard-grandchild": 29,
-    "cora-bonnie-grandchild": 28,
+    "collin-fackler-grandchild": 29,
+    "colson-richard-grandchild": 30,
+    "cora-bonnie-grandchild": 29,
     "cory-will": 24,
     "courtney-kleinbach": 25,
-    "daniel-bale": 30,
+    "daniel-bale": 31,
     "daniel-bale-son": 6,
     "daniel-ganson-aber": 11,
     "david-g-pratt": 16,
     "david-laverne-barry": 19,
     "dayworker-household": 14,
     "delphia-lewis": 16,
-    "derek-kleinbach": 30,
-    "diane-fackler": 30,
+    "derek-kleinbach": 31,
+    "diane-fackler": 31,
     "dimmis-allis-childs": 6,
     "dorothy": 20,
-    "dorothy-allen": 30,
+    "dorothy-allen": 31,
     "doyle-parents": 19,
     "doyle-start": 24,
     "dudley-panek": 24,
@@ -5723,7 +5855,7 @@
     "edna-allis": 22,
     "edward-barry-infant": 14,
     "edward-doyle": 20,
-    "edward-fackler-later": 30,
+    "edward-fackler-later": 31,
     "ej-allis": 14,
     "elijah-a-childs": 8,
     "elijah-allis": 3,
@@ -5733,40 +5865,40 @@
     "elizabeth-jayne-klotzbach": 24,
     "elizabeth-older": 9,
     "ellie-panek": 24,
-    "emily-cooper": 30,
-    "emma-bonnie-grandchild": 28,
+    "emily-cooper": 31,
+    "emma-bonnie-grandchild": 29,
     "enos-childs": 4,
     "erica-gardner": 24,
     "erma-allis": 20,
-    "ethan-stremich": 28,
+    "ethan-stremich": 29,
     "eulalie-panek": 24,
     "fackler-allis": 22,
     "fackler-jr-household": 19,
     "fackler-sr-household": 13,
-    "florence-rodon": 30,
+    "florence-rodon": 31,
     "floyd-barry": 19,
     "frances-e-doyle": 17,
     "frances-father": 16,
     "francis-blissett": 9,
-    "frank-panek": 30,
+    "frank-panek": 31,
     "frederick-francis-blissett": 11,
-    "gary-will": 30,
+    "gary-will": 31,
     "george-n-aber": 11,
-    "gina-yaskivich": 30,
+    "gina-yaskivich": 31,
     "gordon-allis": 20,
-    "grace-richard-grandchild": 29,
+    "grace-richard-grandchild": 30,
     "grady-panek": 24,
     "grandmother-link": 23,
-    "guinevere-panek": 30,
+    "guinevere-panek": 31,
     "hannah-collier-mother": 9,
     "hannah-fisher": 13,
-    "hannah-richard-grandchild": 29,
+    "hannah-richard-grandchild": 30,
     "hannah-talbot": 14,
     "hannah-tilling": 9,
     "harriet-blissett": 17,
     "helen-infant-fackler": 17,
     "helen-m-fackler": 20,
-    "henry-bonnie-grandchild": 28,
+    "henry-bonnie-grandchild": 29,
     "herbert-allis": 17,
     "herbert-fackler": 17,
     "hettie-coy": 13,
@@ -5779,34 +5911,34 @@
     "ishiah-lewis": 9,
     "ivan-barry": 17,
     "j-arthur-elson": 16,
-    "jack-coffey": 30,
-    "jack-maines": 30,
-    "jackson-bonnie-grandchild": 28,
+    "jack-coffey": 31,
+    "jack-maines": 31,
+    "jackson-bonnie-grandchild": 29,
     "jackson-lathrop": 24,
-    "jaiden-richard-grandchild": 29,
+    "jaiden-richard-grandchild": 30,
     "james-allis": 10,
     "james-allis-household": 13,
     "james-barry-1799": 4,
-    "james-f": 26,
+    "james-f": 27,
     "james-panek": 24,
     "james-talbot": 13,
     "james-wooldridge-grandchild": 25,
-    "james-wooldridge-sr": 30,
+    "james-wooldridge-sr": 31,
     "janet-barry": 23,
-    "jason-lathrop": 30,
-    "jason-stremich": 27,
+    "jason-lathrop": 31,
+    "jason-stremich": 28,
     "jay-doyle": 22,
     "jean-catherine-doyle": 22,
     "jeanette-aber": 11,
     "jeanette-barry": 19,
-    "jeff-rybicki": 30,
-    "jennifer-ratajczak": 27,
-    "jennifer-rose": 30,
+    "jeff-rybicki": 31,
+    "jennifer-ratajczak": 28,
+    "jennifer-rose": 31,
     "jerry-vernon-doyle": 22,
-    "jesse-miller": 26,
-    "jessica-panek": 30,
+    "jesse-miller": 27,
+    "jessica-panek": 31,
     "jillian-doyle": 25,
-    "john-1903": 30,
+    "john-1903": 31,
     "john-collier": 9,
     "john-doyle-uncle": 24,
     "john-f-doyle": 20,
@@ -5815,41 +5947,42 @@
     "john-jr": 22,
     "john-m-doyle": 16,
     "john-misso": 16,
-    "john-p-1903": 30,
+    "john-p-1903": 31,
     "jonathan-jr": 14,
     "jonathan-sr": 9,
     "joseph-anna-grandchild": 24,
     "joseph-hile": 9,
     "joseph-piazza-jr": 24,
-    "joseph-piazza-sr": 30,
-    "josephine-panek": 30,
+    "joseph-piazza-sr": 31,
+    "josephine-panek": 31,
     "josh-misso": 24,
-    "judy-maines": 30,
-    "julia-gabriel": 30,
+    "judy-maines": 31,
+    "julia-gabriel": 31,
     "juliana-anna-greatgrandchild": 24,
-    "kaitlyn-panek": 28,
+    "kaitlyn-panek": 29,
     "karalyn-klotzbach": 24,
     "kathryn-klotzbach": 24,
-    "kathy-gabby": 30,
+    "kathy-gabby": 31,
     "kayla-janet-grandchild": 25,
-    "kerry-panek": 30,
-    "kevin-miller": 30,
-    "kim-panek": 30,
+    "kerry-panek": 31,
+    "kevin-miller": 31,
+    "kim-panek": 31,
     "kristin-will": 24,
     "laverne-lewis": 20,
     "layout-descendants-0": 23,
     "layout-descendants-1": 23,
     "layout-descendants-10": 23,
-    "layout-descendants-2": 27,
-    "layout-descendants-3": 27,
+    "layout-descendants-2": 28,
+    "layout-descendants-3": 28,
     "layout-descendants-4": 24,
     "layout-descendants-5": 24,
     "layout-descendants-6": 23,
     "layout-descendants-7": 23,
-    "layout-descendants-8": 28,
+    "layout-descendants-8": 29,
     "layout-descendants-9": 23,
     "layout-partners-01d588a20d1c8ecb": 20,
-    "layout-partners-39a4b49fce4b25a6": 27,
+    "layout-partners-2390035097430680": 29,
+    "layout-partners-39a4b49fce4b25a6": 28,
     "layout-partners-4c3949ca1130ab7b": 24,
     "layout-partners-567f4f99c7dd19f0": 24,
     "layout-partners-5697f17819c07c6c": 2,
@@ -5860,9 +5993,11 @@
     "layout-partners-86b96c7c1eed8bfd": 24,
     "layout-partners-8e9fc25d1ba47f18": 8,
     "layout-partners-a6cf1a77e0018350": 5,
+    "layout-partners-b0471b44fb642402": 24,
     "layout-partners-c614d8bd674dac5a": 5,
+    "layout-partners-ccd5fa06a9e0e800": 25,
     "layout-partners-e9a60da74ea3fd84": 12,
-    "lena-richard-grandchild": 29,
+    "lena-richard-grandchild": 30,
     "leonard": 14,
     "leonard-household": 16,
     "lewis-blissett": 19,
@@ -5873,36 +6008,36 @@
     "lizzie-fackler": 14,
     "lola-barry": 17,
     "lorenzo-aber": 7,
-    "lorijean-panek": 30,
+    "lorijean-panek": 31,
     "louis-lorenzo-barry": 14,
     "lucius-allis-1737": 0,
     "lydia-ann-aber": 9,
-    "lydia-richard-grandchild": 29,
+    "lydia-richard-grandchild": 30,
     "lydia-warren": 4,
-    "lynde-ellis-1815": 30,
-    "madelyn-richard-grandchild": 29,
+    "lynde-ellis-1815": 31,
+    "madelyn-richard-grandchild": 30,
     "margie-barry": 19,
     "marguerite": 23,
     "mariea": 23,
-    "marilyn-fackler": 30,
+    "marilyn-fackler": 31,
     "marina-anna-grandchild": 24,
     "marjorie-lewis": 20,
     "marriet-tucker": 9,
     "martha-bullock": 8,
     "mary-ann-beach": 7,
-    "mary-barry": 30,
+    "mary-barry": 31,
     "mary-cook": 18,
-    "mary-sumeriski": 30,
+    "mary-sumeriski": 31,
     "mary-wells-allis": 1,
     "maternal-link": 24,
-    "matt-gardner": 30,
+    "matt-gardner": 31,
     "matthew-panek": 24,
     "may-allis": 17,
-    "megan-miller": 30,
+    "megan-miller": 31,
     "melvin-barry": 14,
-    "michele-panek": 30,
+    "michele-panek": 31,
     "mildred": 22,
-    "mildred-robertson": 26,
+    "mildred-robertson": 27,
     "misso-paolini": 20,
     "morris-allis": 20,
     "nellie-panek": 20,
@@ -5925,9 +6060,11 @@
     "occurrence-334d2a7a525867bc": 13,
     "occurrence-36a961ea81e96fdc": 22,
     "occurrence-3b75a8374a09a5cc": 24,
+    "occurrence-3d5d0b4fb2516134": 25,
     "occurrence-3fce879dcb84ed28": 19,
     "occurrence-3ffa04c36af4fae9": 23,
     "occurrence-407af98c9fa20b4c": 10,
+    "occurrence-4195a9ae3fad4e4a": 29,
     "occurrence-44fc1d848551f6e5": 10,
     "occurrence-4816856ba457abb0": 19,
     "occurrence-4fbd965a4e72fd9d": 17,
@@ -5936,6 +6073,7 @@
     "occurrence-65cad0ed3fa96135": 2,
     "occurrence-66ebce77ca428cb5": 12,
     "occurrence-6a30c03b13d2d602": 10,
+    "occurrence-6dad09ff845d10f4": 29,
     "occurrence-6ddfce9c18694d08": 10,
     "occurrence-736d85eeb165aea9": 14,
     "occurrence-7646c4f615ba178e": 19,
@@ -5953,6 +6091,7 @@
     "occurrence-9d42d2a5cf4d843b": 20,
     "occurrence-9e48be7ff2e830ae": 5,
     "occurrence-9f0ff55ba63d2cf4": 8,
+    "occurrence-a3589013d1fde45e": 24,
     "occurrence-a49aebe08b6a2a8f": 8,
     "occurrence-a49eb9de7ec3d1b8": 13,
     "occurrence-a79ec3742ab8591e": 23,
@@ -5962,9 +6101,11 @@
     "occurrence-b40f20fdffcc3c0e": 19,
     "occurrence-b7993769ed2efc95": 19,
     "occurrence-bf909f0b34bf162e": 20,
+    "occurrence-c6fb0f327a8eb8aa": 24,
     "occurrence-c80dacbe2f079f19": 24,
     "occurrence-d2b99cacb325246e": 16,
-    "occurrence-d78fc26d72d2874c": 27,
+    "occurrence-d78fc26d72d2874c": 28,
+    "occurrence-d84507be6f810048": 25,
     "occurrence-d9dee1b2b03c7709": 19,
     "occurrence-d9e55d2bf4909f12": 10,
     "occurrence-de2d93c5289378ab": 13,
@@ -5976,7 +6117,7 @@
     "occurrence-eca36a4507684e00": 13,
     "occurrence-edd0ec99f87c60ae": 16,
     "occurrence-ee5afff01684fa9c": 8,
-    "occurrence-f0e388ff03286112": 27,
+    "occurrence-f0e388ff03286112": 28,
     "occurrence-f72a66b4de3adafb": 19,
     "occurrence-fae3124298d526a4": 7,
     "occurrence-fae505e8772e0464": 16,
@@ -5987,36 +6128,36 @@
     "oliver-graves-allis": 7,
     "otto": 21,
     "patience-irons": 7,
-    "paula-miller": 28,
+    "paula-miller": 29,
     "pauline-lewis": 20,
     "pearl-allis": 20,
     "peter-panek": 24,
     "philip-panek": 24,
     "preston-panek": 24,
-    "preston-richard-grandchild": 29,
-    "raymond-ratajczak": 30,
-    "rebecca-grillo": 28,
-    "richard-miller": 27,
-    "richard-rodon": 30,
+    "preston-richard-grandchild": 30,
+    "raymond-ratajczak": 31,
+    "rebecca-grillo": 29,
+    "richard-miller": 28,
+    "richard-rodon": 31,
     "robert-fackler": 14,
     "roger": 22,
-    "roger-fackler": 30,
+    "roger-fackler": 31,
     "roger-misso-ii": 23,
-    "roger-misso-iii": 24,
-    "ronnie-barry": 30,
+    "roger-misso-iii": 25,
+    "ronnie-barry": 31,
     "ruth-allis": 14,
     "ruth-fackler": 20,
-    "ryan-klotzbach": 30,
+    "ryan-klotzbach": 31,
     "sabrina-goodyear": 24,
-    "sadie-richard-grandchild": 29,
+    "sadie-richard-grandchild": 30,
     "sandra-messina": 24,
-    "sandra-misso": 30,
+    "sandra-misso": 31,
     "sarah-collier": 10,
     "sarah-wheeler": 9,
     "saverio-paolini": 19,
-    "scott-miller": 28,
-    "scott-stremich": 27,
-    "sean-maher": 30,
+    "scott-miller": 29,
+    "scott-stremich": 28,
+    "sean-maher": 31,
     "serena-doyle": 25,
     "seth-allis": 14,
     "shane-cooper": 25,
@@ -6024,21 +6165,21 @@
     "sharon-miller": 23,
     "shaun-panek": 24,
     "sophia-anna-greatgrandchild": 24,
-    "spence-stremich": 30,
+    "spence-stremich": 31,
     "stanley-doyle": 20,
-    "stephanie-doyle": 30,
+    "stephanie-doyle": 31,
     "stephen-anna-grandchild": 24,
     "stephen-piazza": 24,
-    "steven-miller": 28,
-    "susan-coffey": 30,
-    "susie-miller": 30,
+    "steven-miller": 29,
+    "susan-coffey": 31,
+    "susie-miller": 31,
     "sylvester-lewis": 16,
     "thomas-allis": 6,
     "thomas-allis-household": 9,
     "thomas-doyle": 22,
-    "tim-fackler": 27,
+    "tim-fackler": 28,
     "todd-panek": 24,
-    "tree-proband": 25,
+    "tree-proband": 26,
     "valerie-anna-grandchild": 24,
     "viola-allis": 20,
     "walter-aber-infant": 13,
@@ -6069,7 +6210,9 @@
     "drawing-stem-layout-partners-67c0e8b237f19574": 23,
     "drawing-stem-layout-partners-851ca017681dc848": 23,
     "drawing-stem-layout-partners-a6cf1a77e0018350": 5,
+    "drawing-stem-layout-partners-b0471b44fb642402": 24,
     "drawing-stem-layout-partners-c614d8bd674dac5a": 5,
+    "drawing-stem-layout-partners-ccd5fa06a9e0e800": 25,
     "drawing-stem-leonard-household": 16,
     "drawing-stem-lewis-blissett": 19,
     "drawing-stem-lewis-earlier": 10,
@@ -6328,13 +6471,16 @@
     "occurrence-1249db1217f650c7": 48,
     "layout-partners-86b96c7c1eed8bfd": 48,
     "occurrence-81101f6e61de5d09": 48,
-    "occurrence-9654d5e0f84d45d3": 49,
-    "layout-partners-567f4f99c7dd19f0": 49,
-    "occurrence-3b75a8374a09a5cc": 49,
+    "occurrence-c6fb0f327a8eb8aa": 49,
+    "layout-partners-b0471b44fb642402": 49,
+    "occurrence-a3589013d1fde45e": 49,
+    "occurrence-9654d5e0f84d45d3": 48,
+    "layout-partners-567f4f99c7dd19f0": 48,
+    "occurrence-3b75a8374a09a5cc": 48,
     "occurrence-c80dacbe2f079f19": 49,
     "layout-partners-4c3949ca1130ab7b": 49,
     "occurrence-8195810565e0c33a": 49,
-    "carson-gardner": 48,
+    "carson-gardner": 49,
     "cathleen-mastrodicasa": 48,
     "doyle-start": 49,
     "elizabeth-jayne-klotzbach": 48,
@@ -6343,148 +6489,154 @@
     "layout-descendants-4": 49,
     "maternal-link": 48,
     "philip-panek": 49,
-    "roger-misso-iii": 48,
-    "sabrina-goodyear": 49,
-    "stephen-anna-grandchild": 48,
-    "jackson-lathrop": 49,
-    "josh-misso": 48,
-    "preston-panek": 49,
-    "alan-panek": 48,
-    "alice-panek": 49,
-    "amelia-misso": 48,
-    "bradley-klotzbach": 49,
-    "christopher-panek": 48,
-    "cory-will": 49,
-    "dudley-panek": 48,
-    "ellie-panek": 49,
-    "eulalie-panek": 48,
-    "grady-panek": 49,
-    "james-panek": 48,
-    "john-doyle-uncle": 49,
-    "joseph-piazza-jr": 48,
-    "juliana-anna-greatgrandchild": 49,
-    "karalyn-klotzbach": 48,
-    "kathryn-klotzbach": 49,
-    "kristin-will": 48,
-    "marina-anna-grandchild": 49,
-    "matthew-panek": 48,
-    "peter-panek": 49,
-    "sandra-messina": 48,
-    "shaun-panek": 49,
-    "sophia-anna-greatgrandchild": 48,
-    "stephen-piazza": 49,
-    "todd-panek": 48,
-    "valerie-anna-grandchild": 49,
-    "layout-descendants-5": 48,
-    "james-wooldridge-grandchild": 50,
+    "sabrina-goodyear": 48,
+    "stephen-anna-grandchild": 49,
+    "jackson-lathrop": 48,
+    "josh-misso": 49,
+    "preston-panek": 48,
+    "alan-panek": 49,
+    "alice-panek": 48,
+    "amelia-misso": 49,
+    "bradley-klotzbach": 48,
+    "christopher-panek": 49,
+    "cory-will": 48,
+    "dudley-panek": 49,
+    "ellie-panek": 48,
+    "eulalie-panek": 49,
+    "grady-panek": 48,
+    "james-panek": 49,
+    "john-doyle-uncle": 48,
+    "joseph-piazza-jr": 49,
+    "juliana-anna-greatgrandchild": 48,
+    "karalyn-klotzbach": 49,
+    "kathryn-klotzbach": 48,
+    "kristin-will": 49,
+    "marina-anna-grandchild": 48,
+    "matthew-panek": 49,
+    "peter-panek": 48,
+    "sandra-messina": 49,
+    "shaun-panek": 48,
+    "sophia-anna-greatgrandchild": 49,
+    "stephen-piazza": 48,
+    "todd-panek": 49,
+    "valerie-anna-grandchild": 48,
+    "layout-descendants-5": 49,
+    "occurrence-3d5d0b4fb2516134": 50,
+    "layout-partners-ccd5fa06a9e0e800": 50,
+    "occurrence-d84507be6f810048": 50,
+    "james-wooldridge-grandchild": 51,
     "jillian-doyle": 51,
-    "lindsey-doyle": 50,
+    "lindsey-doyle": 51,
+    "roger-misso-iii": 50,
     "serena-doyle": 51,
     "courtney-kleinbach": 50,
-    "tree-proband": 51,
     "ben-cooper": 50,
     "bethany-ricci": 51,
     "breianna-fatta": 50,
     "kayla-janet-grandchild": 51,
     "shane-cooper": 50,
     "shane-janet-grandchild": 51,
-    "bonnie": 52,
-    "jesse-miller": 53,
-    "mildred-robertson": 52,
-    "james-f": 53,
-    "occurrence-d78fc26d72d2874c": 54,
-    "layout-partners-39a4b49fce4b25a6": 54,
-    "occurrence-f0e388ff03286112": 54,
-    "layout-descendants-2": 55,
-    "layout-descendants-3": 55,
-    "jennifer-ratajczak": 54,
-    "andrew-fackler": 55,
-    "jason-stremich": 55,
-    "richard-miller": 54,
-    "scott-stremich": 55,
-    "tim-fackler": 54,
-    "andrew-jr-fackler-grandchild": 56,
-    "kaitlyn-panek": 57,
-    "layout-descendants-8": 56,
-    "scott-miller": 57,
-    "charlie-bonnie-grandchild": 56,
-    "collin-fackler-grandchild": 57,
-    "cora-bonnie-grandchild": 56,
-    "emma-bonnie-grandchild": 57,
-    "ethan-stremich": 56,
-    "henry-bonnie-grandchild": 57,
-    "jackson-bonnie-grandchild": 56,
-    "paula-miller": 57,
-    "rebecca-grillo": 56,
-    "steven-miller": 57,
-    "madelyn-richard-grandchild": 58,
-    "preston-richard-grandchild": 59,
-    "colson-richard-grandchild": 58,
-    "hannah-richard-grandchild": 59,
-    "jaiden-richard-grandchild": 58,
-    "anna-richard-grandchild": 59,
-    "grace-richard-grandchild": 59,
-    "lena-richard-grandchild": 58,
-    "lydia-richard-grandchild": 59,
-    "sadie-richard-grandchild": 58,
-    "albert-panek-brother": 60,
-    "amanda-cooper": 61,
-    "anna-panek-sister": 60,
-    "bernard-allen": 61,
-    "beverly-fackler": 60,
-    "brandon-ricci": 61,
-    "carla-miller": 60,
-    "christine-miller": 61,
-    "christy-misso": 60,
-    "daniel-bale": 61,
-    "derek-kleinbach": 60,
-    "edward-fackler-later": 61,
-    "emily-cooper": 60,
-    "guinevere-panek": 61,
-    "jack-coffey": 60,
-    "james-wooldridge-sr": 61,
-    "jason-lathrop": 60,
-    "jeff-rybicki": 61,
-    "jessica-panek": 60,
-    "judy-maines": 61,
-    "kerry-panek": 60,
-    "lorijean-panek": 61,
-    "mary-barry": 60,
-    "matt-gardner": 61,
-    "megan-miller": 60,
-    "michele-panek": 61,
-    "raymond-ratajczak": 60,
-    "richard-rodon": 61,
-    "roger-fackler": 60,
-    "ryan-klotzbach": 61,
-    "sandra-misso": 60,
-    "spence-stremich": 61,
-    "stephanie-doyle": 60,
-    "susie-miller": 61,
-    "bethany-bentivegna": 60,
-    "josephine-panek": 61,
-    "kim-panek": 60,
-    "lynde-ellis-1815": 61,
-    "marilyn-fackler": 60,
-    "alan-miller": 61,
-    "diane-fackler": 61,
-    "dorothy-allen": 60,
-    "florence-rodon": 61,
-    "frank-panek": 60,
-    "gary-will": 61,
-    "gina-yaskivich": 60,
-    "jack-maines": 61,
-    "jennifer-rose": 60,
-    "john-1903": 61,
-    "john-p-1903": 60,
-    "joseph-piazza-sr": 61,
-    "julia-gabriel": 60,
-    "kathy-gabby": 61,
-    "kevin-miller": 60,
-    "mary-sumeriski": 61,
-    "ronnie-barry": 60,
-    "sean-maher": 61,
-    "susan-coffey": 60,
+    "tree-proband": 52,
+    "bonnie": 54,
+    "jesse-miller": 55,
+    "mildred-robertson": 54,
+    "james-f": 55,
+    "occurrence-d78fc26d72d2874c": 56,
+    "layout-partners-39a4b49fce4b25a6": 56,
+    "occurrence-f0e388ff03286112": 56,
+    "layout-descendants-2": 57,
+    "layout-descendants-3": 57,
+    "jennifer-ratajczak": 56,
+    "andrew-fackler": 57,
+    "jason-stremich": 57,
+    "richard-miller": 56,
+    "scott-stremich": 57,
+    "tim-fackler": 56,
+    "occurrence-4195a9ae3fad4e4a": 58,
+    "layout-partners-2390035097430680": 58,
+    "occurrence-6dad09ff845d10f4": 58,
+    "andrew-jr-fackler-grandchild": 59,
+    "kaitlyn-panek": 59,
+    "layout-descendants-8": 58,
+    "scott-miller": 59,
+    "charlie-bonnie-grandchild": 58,
+    "collin-fackler-grandchild": 59,
+    "cora-bonnie-grandchild": 58,
+    "emma-bonnie-grandchild": 59,
+    "ethan-stremich": 58,
+    "henry-bonnie-grandchild": 59,
+    "jackson-bonnie-grandchild": 58,
+    "paula-miller": 59,
+    "rebecca-grillo": 58,
+    "steven-miller": 59,
+    "madelyn-richard-grandchild": 60,
+    "preston-richard-grandchild": 61,
+    "colson-richard-grandchild": 60,
+    "hannah-richard-grandchild": 61,
+    "jaiden-richard-grandchild": 60,
+    "anna-richard-grandchild": 61,
+    "grace-richard-grandchild": 61,
+    "lena-richard-grandchild": 60,
+    "lydia-richard-grandchild": 61,
+    "sadie-richard-grandchild": 60,
+    "albert-panek-brother": 62,
+    "amanda-cooper": 63,
+    "anna-panek-sister": 62,
+    "bernard-allen": 63,
+    "beverly-fackler": 62,
+    "brandon-ricci": 63,
+    "carla-miller": 62,
+    "christine-miller": 63,
+    "christy-misso": 62,
+    "daniel-bale": 63,
+    "derek-kleinbach": 62,
+    "edward-fackler-later": 63,
+    "emily-cooper": 62,
+    "guinevere-panek": 63,
+    "jack-coffey": 62,
+    "james-wooldridge-sr": 63,
+    "jason-lathrop": 62,
+    "jeff-rybicki": 63,
+    "jessica-panek": 62,
+    "judy-maines": 63,
+    "kerry-panek": 62,
+    "lorijean-panek": 63,
+    "mary-barry": 62,
+    "matt-gardner": 63,
+    "megan-miller": 62,
+    "michele-panek": 63,
+    "raymond-ratajczak": 62,
+    "richard-rodon": 63,
+    "roger-fackler": 62,
+    "ryan-klotzbach": 63,
+    "sandra-misso": 62,
+    "spence-stremich": 63,
+    "stephanie-doyle": 62,
+    "susie-miller": 63,
+    "bethany-bentivegna": 62,
+    "josephine-panek": 63,
+    "kim-panek": 62,
+    "lynde-ellis-1815": 63,
+    "marilyn-fackler": 62,
+    "alan-miller": 63,
+    "diane-fackler": 63,
+    "dorothy-allen": 62,
+    "florence-rodon": 63,
+    "frank-panek": 62,
+    "gary-will": 63,
+    "gina-yaskivich": 62,
+    "jack-maines": 63,
+    "jennifer-rose": 62,
+    "john-1903": 63,
+    "john-p-1903": 62,
+    "joseph-piazza-sr": 63,
+    "julia-gabriel": 62,
+    "kathy-gabby": 63,
+    "kevin-miller": 62,
+    "mary-sumeriski": 63,
+    "ronnie-barry": 62,
+    "sean-maher": 63,
+    "susan-coffey": 62,
     "drawing-stem-aber-household": 21,
     "drawing-stem-barry-aber": 27,
     "drawing-stem-barry-bullock": 18,
@@ -6506,7 +6658,9 @@
     "drawing-stem-layout-partners-67c0e8b237f19574": 46,
     "drawing-stem-layout-partners-851ca017681dc848": 47,
     "drawing-stem-layout-partners-a6cf1a77e0018350": 10,
+    "drawing-stem-layout-partners-b0471b44fb642402": 49,
     "drawing-stem-layout-partners-c614d8bd674dac5a": 11,
+    "drawing-stem-layout-partners-ccd5fa06a9e0e800": 50,
     "drawing-stem-leonard-household": 33,
     "drawing-stem-lewis-blissett": 39,
     "drawing-stem-lewis-earlier": 21,
@@ -6518,7 +6672,7 @@
   },
   "generation_lenience": 1,
   "generation_count": 11,
-  "display_row_count": 55,
+  "display_row_count": 56,
   "node_font_size": 14,
   "unplaced": [
     "alan-miller",
@@ -6641,6 +6795,7 @@
     "layout-descendants-7",
     "layout-descendants-8",
     "layout-descendants-9",
+    "layout-partners-2390035097430680",
     "layout-partners-39a4b49fce4b25a6",
     "layout-partners-4c3949ca1130ab7b",
     "layout-partners-567f4f99c7dd19f0",
@@ -6649,7 +6804,9 @@
     "layout-partners-855cd5b799606ba6",
     "layout-partners-86b96c7c1eed8bfd",
     "layout-partners-8e9fc25d1ba47f18",
+    "layout-partners-b0471b44fb642402",
     "layout-partners-c614d8bd674dac5a",
+    "layout-partners-ccd5fa06a9e0e800",
     "layout-partners-e9a60da74ea3fd84",
     "lena-richard-grandchild",
     "lindsey-doyle",
@@ -6675,18 +6832,24 @@
     "occurrence-1249db1217f650c7",
     "occurrence-32a888c3dd2a8be3",
     "occurrence-3b75a8374a09a5cc",
+    "occurrence-3d5d0b4fb2516134",
     "occurrence-3ffa04c36af4fae9",
+    "occurrence-4195a9ae3fad4e4a",
     "occurrence-65a95a28c6ac5058",
     "occurrence-66ebce77ca428cb5",
+    "occurrence-6dad09ff845d10f4",
     "occurrence-81101f6e61de5d09",
     "occurrence-8195810565e0c33a",
     "occurrence-9654d5e0f84d45d3",
     "occurrence-9f0ff55ba63d2cf4",
+    "occurrence-a3589013d1fde45e",
     "occurrence-a49aebe08b6a2a8f",
     "occurrence-a79ec3742ab8591e",
     "occurrence-a8fb3570502efe6b",
+    "occurrence-c6fb0f327a8eb8aa",
     "occurrence-c80dacbe2f079f19",
     "occurrence-d78fc26d72d2874c",
+    "occurrence-d84507be6f810048",
     "occurrence-e44f42c33a5950a6",
     "occurrence-e7557fe875da6f70",
     "occurrence-ee5afff01684fa9c",
@@ -6810,6 +6973,11 @@
       "occurrence-78ffa8cf7939b421"
     ],
     [
+      "occurrence-3d5d0b4fb2516134",
+      "layout-partners-ccd5fa06a9e0e800",
+      "occurrence-d84507be6f810048"
+    ],
+    [
       "occurrence-c80dacbe2f079f19",
       "layout-partners-4c3949ca1130ab7b",
       "occurrence-8195810565e0c33a"
@@ -6918,6 +7086,16 @@
       "occurrence-a49aebe08b6a2a8f",
       "layout-partners-8e9fc25d1ba47f18",
       "occurrence-ee5afff01684fa9c"
+    ],
+    [
+      "occurrence-4195a9ae3fad4e4a",
+      "layout-partners-2390035097430680",
+      "occurrence-6dad09ff845d10f4"
+    ],
+    [
+      "occurrence-c6fb0f327a8eb8aa",
+      "layout-partners-b0471b44fb642402",
+      "occurrence-a3589013d1fde45e"
     ]
   ],
   "partner_adjacency_checked": true,
@@ -6951,6 +7129,7 @@
     "layout-partners-01d588a20d1c8ecb": "spouse\nChild born 1900",
     "layout-partners-c614d8bd674dac5a": "spouse\nDate unknown",
     "layout-partners-5bf25b8cfa13d4f2": "spouse\nChild born 1816",
+    "layout-partners-ccd5fa06a9e0e800": "spouse\nDate unknown",
     "layout-partners-4c3949ca1130ab7b": "spouse\nDate unknown",
     "layout-partners-a6cf1a77e0018350": "spouse\nChild born 1796",
     "layout-partners-e9a60da74ea3fd84": "spouse\nDate unknown",
@@ -6958,7 +7137,9 @@
     "layout-partners-855cd5b799606ba6": "spouse\nDate unknown",
     "layout-partners-86b96c7c1eed8bfd": "spouse\nDate unknown",
     "layout-partners-5697f17819c07c6c": "spouse\nChild born 1773",
-    "layout-partners-8e9fc25d1ba47f18": "spouse\nDate unknown"
+    "layout-partners-8e9fc25d1ba47f18": "spouse\nDate unknown",
+    "layout-partners-2390035097430680": "spouse\nDate unknown",
+    "layout-partners-b0471b44fb642402": "spouse\nDate unknown"
   },
   "couple_label_clearance_checked": true,
   "shared_stems": {
@@ -6983,7 +7164,9 @@
     "drawing-stem-layout-partners-67c0e8b237f19574": "layout-partners-67c0e8b237f19574",
     "drawing-stem-layout-partners-851ca017681dc848": "layout-partners-851ca017681dc848",
     "drawing-stem-layout-partners-a6cf1a77e0018350": "layout-partners-a6cf1a77e0018350",
+    "drawing-stem-layout-partners-b0471b44fb642402": "layout-partners-b0471b44fb642402",
     "drawing-stem-layout-partners-c614d8bd674dac5a": "layout-partners-c614d8bd674dac5a",
+    "drawing-stem-layout-partners-ccd5fa06a9e0e800": "layout-partners-ccd5fa06a9e0e800",
     "drawing-stem-leonard-household": "leonard-household",
     "drawing-stem-lewis-blissett": "lewis-blissett",
     "drawing-stem-lewis-earlier": "lewis-earlier",
@@ -6994,7 +7177,7 @@
     "drawing-stem-william-cook-household": "william-cook-household"
   },
   "branch_endpoints": {
-    "line-292": {
+    "line-301": {
       "original_endpoints": [
         "aber-household",
         "walter-aber-infant"
@@ -7034,7 +7217,7 @@
       "stem": "drawing-stem-aber-household",
       "owner_caption": ""
     },
-    "line-289": {
+    "line-298": {
       "original_endpoints": [
         "barry-aber",
         "melvin-barry"
@@ -7042,7 +7225,7 @@
       "stem": "drawing-stem-barry-aber",
       "owner_caption": ""
     },
-    "line-290": {
+    "line-299": {
       "original_endpoints": [
         "barry-aber",
         "louis-lorenzo-barry"
@@ -7050,7 +7233,7 @@
       "stem": "drawing-stem-barry-aber",
       "owner_caption": ""
     },
-    "line-291": {
+    "line-300": {
       "original_endpoints": [
         "barry-aber",
         "edward-barry-infant"
@@ -7074,7 +7257,7 @@
       "stem": "drawing-stem-barry-bullock",
       "owner_caption": ""
     },
-    "line-282": {
+    "line-291": {
       "original_endpoints": [
         "barry-lewis",
         "janet-barry"
@@ -7082,7 +7265,7 @@
       "stem": "drawing-stem-barry-lewis",
       "owner_caption": ""
     },
-    "line-283": {
+    "line-292": {
       "original_endpoints": [
         "barry-plummer",
         "floyd-barry"
@@ -7090,7 +7273,7 @@
       "stem": "drawing-stem-barry-plummer",
       "owner_caption": ""
     },
-    "line-284": {
+    "line-293": {
       "original_endpoints": [
         "barry-plummer",
         "david-laverne-barry"
@@ -7098,7 +7281,7 @@
       "stem": "drawing-stem-barry-plummer",
       "owner_caption": ""
     },
-    "line-285": {
+    "line-294": {
       "original_endpoints": [
         "barry-plummer",
         "lola-barry"
@@ -7106,7 +7289,7 @@
       "stem": "drawing-stem-barry-plummer",
       "owner_caption": ""
     },
-    "line-286": {
+    "line-295": {
       "original_endpoints": [
         "barry-plummer",
         "byron-barry"
@@ -7114,7 +7297,7 @@
       "stem": "drawing-stem-barry-plummer",
       "owner_caption": ""
     },
-    "line-287": {
+    "line-296": {
       "original_endpoints": [
         "barry-plummer",
         "margie-barry"
@@ -7122,7 +7305,7 @@
       "stem": "drawing-stem-barry-plummer",
       "owner_caption": ""
     },
-    "line-288": {
+    "line-297": {
       "original_endpoints": [
         "barry-plummer",
         "jeanette-barry"
@@ -7162,7 +7345,7 @@
       "stem": "drawing-stem-blissett-tilling",
       "owner_caption": ""
     },
-    "line-253": {
+    "line-262": {
       "original_endpoints": [
         "clement-allis-household",
         "pearl-allis"
@@ -7170,7 +7353,7 @@
       "stem": "drawing-stem-clement-allis-household",
       "owner_caption": ""
     },
-    "line-254": {
+    "line-263": {
       "original_endpoints": [
         "clement-allis-household",
         "morris-allis"
@@ -7178,7 +7361,7 @@
       "stem": "drawing-stem-clement-allis-household",
       "owner_caption": ""
     },
-    "line-255": {
+    "line-264": {
       "original_endpoints": [
         "clement-allis-household",
         "albert-allis"
@@ -7186,7 +7369,7 @@
       "stem": "drawing-stem-clement-allis-household",
       "owner_caption": ""
     },
-    "line-256": {
+    "line-265": {
       "original_endpoints": [
         "clement-allis-household",
         "irvin-allis"
@@ -7194,7 +7377,7 @@
       "stem": "drawing-stem-clement-allis-household",
       "owner_caption": ""
     },
-    "line-257": {
+    "line-266": {
       "original_endpoints": [
         "clement-allis-household",
         "gordon-allis"
@@ -7202,7 +7385,7 @@
       "stem": "drawing-stem-clement-allis-household",
       "owner_caption": ""
     },
-    "line-258": {
+    "line-267": {
       "original_endpoints": [
         "clement-allis-household",
         "viola-allis"
@@ -7210,7 +7393,7 @@
       "stem": "drawing-stem-clement-allis-household",
       "owner_caption": ""
     },
-    "line-259": {
+    "line-268": {
       "original_endpoints": [
         "clement-allis-household",
         "erma-allis"
@@ -7218,7 +7401,7 @@
       "stem": "drawing-stem-clement-allis-household",
       "owner_caption": ""
     },
-    "line-260": {
+    "line-269": {
       "original_endpoints": [
         "clement-allis-household",
         "arlene-allis"
@@ -7226,7 +7409,7 @@
       "stem": "drawing-stem-clement-allis-household",
       "owner_caption": ""
     },
-    "line-261": {
+    "line-270": {
       "original_endpoints": [
         "clement-allis-household",
         "edna-allis"
@@ -7242,7 +7425,7 @@
       "stem": "drawing-stem-dayworker-household",
       "owner_caption": ""
     },
-    "line-272": {
+    "line-281": {
       "original_endpoints": [
         "doyle-parents",
         "earl-james-doyle"
@@ -7250,7 +7433,7 @@
       "stem": "drawing-stem-doyle-parents",
       "owner_caption": ""
     },
-    "line-273": {
+    "line-282": {
       "original_endpoints": [
         "doyle-parents",
         "william-doyle"
@@ -7258,7 +7441,7 @@
       "stem": "drawing-stem-doyle-parents",
       "owner_caption": ""
     },
-    "line-274": {
+    "line-283": {
       "original_endpoints": [
         "doyle-parents",
         "irene-doyle"
@@ -7266,7 +7449,7 @@
       "stem": "drawing-stem-doyle-parents",
       "owner_caption": ""
     },
-    "line-275": {
+    "line-284": {
       "original_endpoints": [
         "doyle-parents",
         "stanley-doyle"
@@ -7274,7 +7457,7 @@
       "stem": "drawing-stem-doyle-parents",
       "owner_caption": ""
     },
-    "line-276": {
+    "line-285": {
       "original_endpoints": [
         "doyle-parents",
         "edward-doyle"
@@ -7282,7 +7465,7 @@
       "stem": "drawing-stem-doyle-parents",
       "owner_caption": ""
     },
-    "line-277": {
+    "line-286": {
       "original_endpoints": [
         "doyle-parents",
         "thomas-doyle"
@@ -7290,7 +7473,7 @@
       "stem": "drawing-stem-doyle-parents",
       "owner_caption": ""
     },
-    "line-278": {
+    "line-287": {
       "original_endpoints": [
         "doyle-parents",
         "jay-doyle"
@@ -7298,7 +7481,7 @@
       "stem": "drawing-stem-doyle-parents",
       "owner_caption": ""
     },
-    "line-279": {
+    "line-288": {
       "original_endpoints": [
         "doyle-parents",
         "jean-catherine-doyle"
@@ -7306,7 +7489,7 @@
       "stem": "drawing-stem-doyle-parents",
       "owner_caption": ""
     },
-    "line-280": {
+    "line-289": {
       "original_endpoints": [
         "doyle-parents",
         "jerry-vernon-doyle"
@@ -7314,7 +7497,7 @@
       "stem": "drawing-stem-doyle-parents",
       "owner_caption": ""
     },
-    "line-281": {
+    "line-290": {
       "original_endpoints": [
         "doyle-parents",
         "john-f-doyle"
@@ -7322,7 +7505,7 @@
       "stem": "drawing-stem-doyle-parents",
       "owner_caption": ""
     },
-    "line-239": {
+    "line-248": {
       "original_endpoints": [
         "fackler-allis",
         "grandmother-link"
@@ -7330,7 +7513,7 @@
       "stem": "drawing-stem-fackler-allis",
       "owner_caption": ""
     },
-    "line-240": {
+    "line-249": {
       "original_endpoints": [
         "fackler-allis",
         "marguerite"
@@ -7338,7 +7521,7 @@
       "stem": "drawing-stem-fackler-allis",
       "owner_caption": ""
     },
-    "line-241": {
+    "line-250": {
       "original_endpoints": [
         "fackler-allis",
         "mariea"
@@ -7346,7 +7529,7 @@
       "stem": "drawing-stem-fackler-allis",
       "owner_caption": ""
     },
-    "line-242": {
+    "line-251": {
       "original_endpoints": [
         "fackler-allis",
         "bonnie"
@@ -7354,7 +7537,7 @@
       "stem": "drawing-stem-fackler-allis",
       "owner_caption": ""
     },
-    "line-243": {
+    "line-252": {
       "original_endpoints": [
         "fackler-allis",
         "james-f"
@@ -7362,7 +7545,7 @@
       "stem": "drawing-stem-fackler-allis",
       "owner_caption": ""
     },
-    "line-266": {
+    "line-275": {
       "original_endpoints": [
         "fackler-jr-household",
         "dorothy"
@@ -7370,7 +7553,7 @@
       "stem": "drawing-stem-fackler-jr-household",
       "owner_caption": ""
     },
-    "line-267": {
+    "line-276": {
       "original_endpoints": [
         "fackler-jr-household",
         "ruth-fackler"
@@ -7378,7 +7561,7 @@
       "stem": "drawing-stem-fackler-jr-household",
       "owner_caption": ""
     },
-    "line-268": {
+    "line-277": {
       "original_endpoints": [
         "fackler-jr-household",
         "helen-m-fackler"
@@ -7394,7 +7577,7 @@
       "stem": "drawing-stem-fackler-jr-household",
       "owner_caption": ""
     },
-    "line-262": {
+    "line-271": {
       "original_endpoints": [
         "fackler-sr-household",
         "jonathan-jr"
@@ -7402,7 +7585,7 @@
       "stem": "drawing-stem-fackler-sr-household",
       "owner_caption": ""
     },
-    "line-263": {
+    "line-272": {
       "original_endpoints": [
         "fackler-sr-household",
         "leonard"
@@ -7410,7 +7593,7 @@
       "stem": "drawing-stem-fackler-sr-household",
       "owner_caption": ""
     },
-    "line-264": {
+    "line-273": {
       "original_endpoints": [
         "fackler-sr-household",
         "lizzie-fackler"
@@ -7418,7 +7601,7 @@
       "stem": "drawing-stem-fackler-sr-household",
       "owner_caption": ""
     },
-    "line-265": {
+    "line-274": {
       "original_endpoints": [
         "fackler-sr-household",
         "robert-fackler"
@@ -7434,7 +7617,7 @@
       "stem": "drawing-stem-hile-tucker",
       "owner_caption": ""
     },
-    "line-245": {
+    "line-254": {
       "original_endpoints": [
         "james-allis-household",
         "oliver-allis"
@@ -7442,7 +7625,7 @@
       "stem": "drawing-stem-james-allis-household",
       "owner_caption": ""
     },
-    "line-246": {
+    "line-255": {
       "original_endpoints": [
         "james-allis-household",
         "ruth-allis"
@@ -7450,7 +7633,7 @@
       "stem": "drawing-stem-james-allis-household",
       "owner_caption": ""
     },
-    "line-247": {
+    "line-256": {
       "original_endpoints": [
         "james-allis-household",
         "ej-allis"
@@ -7458,7 +7641,7 @@
       "stem": "drawing-stem-james-allis-household",
       "owner_caption": ""
     },
-    "line-248": {
+    "line-257": {
       "original_endpoints": [
         "james-allis-household",
         "seth-allis"
@@ -7466,7 +7649,7 @@
       "stem": "drawing-stem-james-allis-household",
       "owner_caption": ""
     },
-    "line-249": {
+    "line-258": {
       "original_endpoints": [
         "james-allis-household",
         "clark-allis"
@@ -7578,6 +7761,14 @@
       "stem": "drawing-stem-layout-partners-a6cf1a77e0018350",
       "owner_caption": ""
     },
+    "parents-layout-partners-b0471b44fb642402-roger-misso-iii-parent-child-family-reported": {
+      "original_endpoints": [
+        "layout-partners-b0471b44fb642402",
+        "roger-misso-iii"
+      ],
+      "stem": "drawing-stem-layout-partners-b0471b44fb642402",
+      "owner_caption": ""
+    },
     "parents-layout-partners-c614d8bd674dac5a-daniel-bale-son-parent-child-unresolved": {
       "original_endpoints": [
         "layout-partners-c614d8bd674dac5a",
@@ -7586,7 +7777,15 @@
       "stem": "drawing-stem-layout-partners-c614d8bd674dac5a",
       "owner_caption": ""
     },
-    "line-269": {
+    "parents-layout-partners-ccd5fa06a9e0e800-tree-proband-parent-child-family-reported": {
+      "original_endpoints": [
+        "layout-partners-ccd5fa06a9e0e800",
+        "tree-proband"
+      ],
+      "stem": "drawing-stem-layout-partners-ccd5fa06a9e0e800",
+      "owner_caption": ""
+    },
+    "line-278": {
       "original_endpoints": [
         "leonard-household",
         "carl-fackler"
@@ -7594,7 +7793,7 @@
       "stem": "drawing-stem-leonard-household",
       "owner_caption": ""
     },
-    "line-270": {
+    "line-279": {
       "original_endpoints": [
         "leonard-household",
         "helen-infant-fackler"
@@ -7602,7 +7801,7 @@
       "stem": "drawing-stem-leonard-household",
       "owner_caption": ""
     },
-    "line-271": {
+    "line-280": {
       "original_endpoints": [
         "leonard-household",
         "herbert-fackler"
@@ -7610,7 +7809,7 @@
       "stem": "drawing-stem-leonard-household",
       "owner_caption": ""
     },
-    "line-293": {
+    "line-302": {
       "original_endpoints": [
         "lewis-blissett",
         "marjorie-lewis"
@@ -7618,7 +7817,7 @@
       "stem": "drawing-stem-lewis-blissett",
       "owner_caption": ""
     },
-    "line-294": {
+    "line-303": {
       "original_endpoints": [
         "lewis-blissett",
         "laverne-lewis"
@@ -7642,7 +7841,7 @@
       "stem": "drawing-stem-lewis-earlier",
       "owner_caption": ""
     },
-    "line-295": {
+    "line-304": {
       "original_endpoints": [
         "lewis-hile",
         "sylvester-lewis"
@@ -7650,7 +7849,7 @@
       "stem": "drawing-stem-lewis-hile",
       "owner_caption": ""
     },
-    "line-296": {
+    "line-305": {
       "original_endpoints": [
         "lewis-hile",
         "delphia-lewis"
@@ -7666,7 +7865,7 @@
       "stem": "drawing-stem-lewis-hile",
       "owner_caption": ""
     },
-    "line-230": {
+    "line-239": {
       "original_endpoints": [
         "misso-paolini",
         "celeste"
@@ -7674,7 +7873,7 @@
       "stem": "drawing-stem-misso-paolini",
       "owner_caption": ""
     },
-    "line-231": {
+    "line-240": {
       "original_endpoints": [
         "misso-paolini",
         "otto"
@@ -7682,7 +7881,7 @@
       "stem": "drawing-stem-misso-paolini",
       "owner_caption": ""
     },
-    "line-232": {
+    "line-241": {
       "original_endpoints": [
         "misso-paolini",
         "anna"
@@ -7690,7 +7889,7 @@
       "stem": "drawing-stem-misso-paolini",
       "owner_caption": ""
     },
-    "line-233": {
+    "line-242": {
       "original_endpoints": [
         "misso-paolini",
         "mildred"
@@ -7698,7 +7897,7 @@
       "stem": "drawing-stem-misso-paolini",
       "owner_caption": ""
     },
-    "line-234": {
+    "line-243": {
       "original_endpoints": [
         "misso-paolini",
         "john-jr"
@@ -7706,7 +7905,7 @@
       "stem": "drawing-stem-misso-paolini",
       "owner_caption": ""
     },
-    "line-235": {
+    "line-244": {
       "original_endpoints": [
         "misso-paolini",
         "norman"
@@ -7714,7 +7913,7 @@
       "stem": "drawing-stem-misso-paolini",
       "owner_caption": ""
     },
-    "line-236": {
+    "line-245": {
       "original_endpoints": [
         "misso-paolini",
         "nelson"
@@ -7722,7 +7921,7 @@
       "stem": "drawing-stem-misso-paolini",
       "owner_caption": ""
     },
-    "line-237": {
+    "line-246": {
       "original_endpoints": [
         "misso-paolini",
         "irene"
@@ -7730,7 +7929,7 @@
       "stem": "drawing-stem-misso-paolini",
       "owner_caption": ""
     },
-    "line-238": {
+    "line-247": {
       "original_endpoints": [
         "misso-paolini",
         "roger"
@@ -7738,7 +7937,7 @@
       "stem": "drawing-stem-misso-paolini",
       "owner_caption": ""
     },
-    "line-250": {
+    "line-259": {
       "original_endpoints": [
         "oliver-allis-household",
         "clement-allis"
@@ -7746,7 +7945,7 @@
       "stem": "drawing-stem-oliver-allis-household",
       "owner_caption": ""
     },
-    "line-251": {
+    "line-260": {
       "original_endpoints": [
         "oliver-allis-household",
         "herbert-allis"
@@ -7754,7 +7953,7 @@
       "stem": "drawing-stem-oliver-allis-household",
       "owner_caption": ""
     },
-    "line-252": {
+    "line-261": {
       "original_endpoints": [
         "oliver-allis-household",
         "may-allis"
@@ -7762,7 +7961,7 @@
       "stem": "drawing-stem-oliver-allis-household",
       "owner_caption": ""
     },
-    "line-244": {
+    "line-253": {
       "original_endpoints": [
         "thomas-allis-household",
         "james-allis"
@@ -7987,6 +8186,7 @@
     "layout-descendants-8": 1950,
     "layout-descendants-9": 1925,
     "layout-partners-01d588a20d1c8ecb": 1900,
+    "layout-partners-2390035097430680": 1950,
     "layout-partners-39a4b49fce4b25a6": 1950,
     "layout-partners-4c3949ca1130ab7b": 1925,
     "layout-partners-567f4f99c7dd19f0": 1925,
@@ -7998,7 +8198,9 @@
     "layout-partners-86b96c7c1eed8bfd": 1925,
     "layout-partners-8e9fc25d1ba47f18": 1800,
     "layout-partners-a6cf1a77e0018350": 1775,
+    "layout-partners-b0471b44fb642402": 1925,
     "layout-partners-c614d8bd674dac5a": 1775,
+    "layout-partners-ccd5fa06a9e0e800": 1925,
     "layout-partners-e9a60da74ea3fd84": 1825,
     "lena-richard-grandchild": 1950,
     "leonard": 1850,
@@ -8063,9 +8265,11 @@
     "occurrence-334d2a7a525867bc": 1850,
     "occurrence-36a961ea81e96fdc": 1925,
     "occurrence-3b75a8374a09a5cc": 1925,
+    "occurrence-3d5d0b4fb2516134": 1925,
     "occurrence-3fce879dcb84ed28": 1900,
     "occurrence-3ffa04c36af4fae9": 1925,
     "occurrence-407af98c9fa20b4c": 1825,
+    "occurrence-4195a9ae3fad4e4a": 1950,
     "occurrence-44fc1d848551f6e5": 1825,
     "occurrence-4816856ba457abb0": 1900,
     "occurrence-4fbd965a4e72fd9d": 1875,
@@ -8074,6 +8278,7 @@
     "occurrence-65cad0ed3fa96135": 1750,
     "occurrence-66ebce77ca428cb5": 1825,
     "occurrence-6a30c03b13d2d602": 1825,
+    "occurrence-6dad09ff845d10f4": 1950,
     "occurrence-6ddfce9c18694d08": 1825,
     "occurrence-736d85eeb165aea9": 1850,
     "occurrence-7646c4f615ba178e": 1900,
@@ -8091,6 +8296,7 @@
     "occurrence-9d42d2a5cf4d843b": 1900,
     "occurrence-9e48be7ff2e830ae": 1775,
     "occurrence-9f0ff55ba63d2cf4": 1800,
+    "occurrence-a3589013d1fde45e": 1925,
     "occurrence-a49aebe08b6a2a8f": 1800,
     "occurrence-a49eb9de7ec3d1b8": 1850,
     "occurrence-a79ec3742ab8591e": 1925,
@@ -8100,9 +8306,11 @@
     "occurrence-b40f20fdffcc3c0e": 1900,
     "occurrence-b7993769ed2efc95": 1900,
     "occurrence-bf909f0b34bf162e": 1900,
+    "occurrence-c6fb0f327a8eb8aa": 1925,
     "occurrence-c80dacbe2f079f19": 1925,
     "occurrence-d2b99cacb325246e": 1875,
     "occurrence-d78fc26d72d2874c": 1950,
+    "occurrence-d84507be6f810048": 1925,
     "occurrence-d9dee1b2b03c7709": 1900,
     "occurrence-d9e55d2bf4909f12": 1825,
     "occurrence-de2d93c5289378ab": 1850,
@@ -11008,6 +11216,27 @@
       ],
       "input": "studies/lifetimes/lifespans.json#elijah-a-childs/birth_year"
     },
+    "layout-partners-ccd5fa06a9e0e800": {
+      "year": null,
+      "label": "Date unknown",
+      "basis": "No dated partnership or linked child observation",
+      "sources": [],
+      "input": ""
+    },
+    "occurrence-3d5d0b4fb2516134": {
+      "year": null,
+      "label": "Date unknown",
+      "basis": "No dated partnership or linked child observation",
+      "sources": [],
+      "input": ""
+    },
+    "occurrence-d84507be6f810048": {
+      "year": null,
+      "label": "Date unknown",
+      "basis": "No dated partnership or linked child observation",
+      "sources": [],
+      "input": ""
+    },
     "layout-partners-4c3949ca1130ab7b": {
       "year": null,
       "label": "Date unknown",
@@ -11632,6 +11861,48 @@
       "sources": [],
       "input": ""
     },
+    "layout-partners-2390035097430680": {
+      "year": null,
+      "label": "Date unknown",
+      "basis": "No dated partnership or linked child observation",
+      "sources": [],
+      "input": ""
+    },
+    "occurrence-4195a9ae3fad4e4a": {
+      "year": null,
+      "label": "Date unknown",
+      "basis": "No dated partnership or linked child observation",
+      "sources": [],
+      "input": ""
+    },
+    "occurrence-6dad09ff845d10f4": {
+      "year": null,
+      "label": "Date unknown",
+      "basis": "No dated partnership or linked child observation",
+      "sources": [],
+      "input": ""
+    },
+    "layout-partners-b0471b44fb642402": {
+      "year": null,
+      "label": "Date unknown",
+      "basis": "No dated partnership or linked child observation",
+      "sources": [],
+      "input": ""
+    },
+    "occurrence-c6fb0f327a8eb8aa": {
+      "year": null,
+      "label": "Date unknown",
+      "basis": "No dated partnership or linked child observation",
+      "sources": [],
+      "input": ""
+    },
+    "occurrence-a3589013d1fde45e": {
+      "year": null,
+      "label": "Date unknown",
+      "basis": "No dated partnership or linked child observation",
+      "sources": [],
+      "input": ""
+    },
     "layout-descendants-0": {
       "year": null,
       "label": "Date unknown",
@@ -11919,7 +12190,8 @@
       "dorothy-allen"
     ],
     "doyle-start": [
-      "doyle-start"
+      "doyle-start",
+      "occurrence-3d5d0b4fb2516134"
     ],
     "dudley-panek": [
       "dudley-panek"
@@ -12394,7 +12666,8 @@
       "occurrence-2eee7018cc113582"
     ],
     "maternal-link": [
-      "maternal-link"
+      "maternal-link",
+      "occurrence-d84507be6f810048"
     ],
     "matt-gardner": [
       "matt-gardner"
@@ -12477,7 +12750,8 @@
       "rebecca-grillo"
     ],
     "richard-miller": [
-      "richard-miller"
+      "richard-miller",
+      "occurrence-4195a9ae3fad4e4a"
     ],
     "richard-rodon": [
       "richard-rodon"
@@ -12493,7 +12767,8 @@
       "roger-fackler"
     ],
     "roger-misso-ii": [
-      "roger-misso-ii"
+      "roger-misso-ii",
+      "occurrence-c6fb0f327a8eb8aa"
     ],
     "roger-misso-iii": [
       "roger-misso-iii"
@@ -12520,7 +12795,8 @@
       "sandra-messina"
     ],
     "sandra-misso": [
-      "sandra-misso"
+      "sandra-misso",
+      "occurrence-a3589013d1fde45e"
     ],
     "sarah-collier": [
       "sarah-collier",
@@ -12556,7 +12832,8 @@
       "shane-janet-grandchild"
     ],
     "sharon-miller": [
-      "sharon-miller"
+      "sharon-miller",
+      "occurrence-6dad09ff845d10f4"
     ],
     "shaun-panek": [
       "shaun-panek"
@@ -12635,7 +12912,7 @@
       "william-doyle"
     ]
   },
-  "repeated_cards": 74,
+  "repeated_cards": 80,
   "chronology_note": "Calendar bands order reviewed observations. Undated placement follows relationships and does not establish a date.",
   "evidence_review": {
     "people": {
@@ -17612,12 +17889,103 @@
           "One cited source"
         ]
       },
+      "studies/network-overrides.json#extra_edges/248": {
+        "status": "family-reported",
+        "sources": [
+          "S147",
+          "S148"
+        ],
+        "reasons": [
+          "Family report"
+        ]
+      },
+      "studies/network-overrides.json#extra_edges/249": {
+        "status": "family-reported",
+        "sources": [
+          "S147",
+          "S148"
+        ],
+        "reasons": [
+          "Family report"
+        ]
+      },
       "studies/network-overrides.json#extra_edges/25": {
         "status": "transcription-supported",
         "sources": [
           "S64",
           "S65",
           "S72"
+        ],
+        "reasons": []
+      },
+      "studies/network-overrides.json#extra_edges/250": {
+        "status": "family-reported",
+        "sources": [
+          "S147",
+          "S148"
+        ],
+        "reasons": [
+          "Family report"
+        ]
+      },
+      "studies/network-overrides.json#extra_edges/251": {
+        "status": "family-reported",
+        "sources": [
+          "S03",
+          "S147"
+        ],
+        "reasons": [
+          "Family report"
+        ]
+      },
+      "studies/network-overrides.json#extra_edges/252": {
+        "status": "family-reported",
+        "sources": [
+          "S03",
+          "S147",
+          "S87"
+        ],
+        "reasons": [
+          "Family report"
+        ]
+      },
+      "studies/network-overrides.json#extra_edges/253": {
+        "status": "family-reported",
+        "sources": [
+          "S03",
+          "S147"
+        ],
+        "reasons": [
+          "Family report"
+        ]
+      },
+      "studies/network-overrides.json#extra_edges/254": {
+        "status": "family-reported",
+        "sources": [
+          "S03",
+          "S147",
+          "S87"
+        ],
+        "reasons": [
+          "Family report"
+        ]
+      },
+      "studies/network-overrides.json#extra_edges/255": {
+        "status": "family-reported",
+        "sources": [
+          "S03",
+          "S147",
+          "S87"
+        ],
+        "reasons": [
+          "Family report"
+        ]
+      },
+      "studies/network-overrides.json#extra_edges/256": {
+        "status": "documented",
+        "sources": [
+          "S03",
+          "S147"
         ],
         "reasons": []
       },
@@ -18371,7 +18739,7 @@
   "review_policy": "All registered identities and source edges are retained. Highlights identify explicit uncertainty or fewer than two distinct citations. Person counts use profile citations. Multiple citations do not establish independent corroboration; unmarked records are context.",
   "input_sha256": {
     "family.json": "767f0490f5c9cc8bb18b6b9c80eb6f3a0f534f85db1afefcb08f1fa192cecd2a",
-    "studies/network-overrides.json": "e6ba86751bb693dd4560f1fc4a0748efba6d1a6ad1546b8d283c43f9dcfc6dc6",
+    "studies/network-overrides.json": "8e4939b670bc5cc02c7348c0dc9b2d1287ffc74d3d59ffb9bef35ced8393c06e",
     "studies/fackler-leads/relationships.json": "7c0e7230640a83516401146cc8580ac74269c8ab8cdb236a077f7729ba3d7a55",
     "research/people.json": "e7739b87e01f5ed746775d25fad65a9b744e90e14fc8dab9b0889f209c2003ec",
     "studies/lifetimes/lifespans.json": "ff659dd915670dc10fa3697ef62d92018cc950f46567e2428ab51a65d5f14552"

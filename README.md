@@ -82,7 +82,7 @@ The descendant register includes Emma's sisters Lindsey, Serena and Jillian Doyl
 
 The country-by-country review and question journal retain those gaps. Official record routes include all 50 U.S. state business registries, Canada and the referenced European countries; a cataloged repository is still a route to research, not a completed search.[^open]
 
-[Every person's research status](pkg/kinship-data/src/kinship_data/research/README.md) | [All studies](studies/README.md) | [Source register](pkg/kinship-data/src/kinship_data/sources/README.md)
+[Every person's research status](pkg/kinship-data/src/kinship_data/research/README.md) | [All studies](studies/README.md) | [County land-record inventory](studies/land-records/README.md) | [Source register](pkg/kinship-data/src/kinship_data/sources/README.md)
 
 ## Contribute
 

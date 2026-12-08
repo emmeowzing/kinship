@@ -740,6 +740,16 @@
       <data key="d11" />
       <data key="d12" />
     </edge>
+    <edge source="doyle-start" target="maternal-link" id="studies/network-overrides.json#extra_edges/253">
+      <data key="d5">spouse</data>
+      <data key="d6">family-reported</data>
+      <data key="d7">S147,S03</data>
+      <data key="d8" />
+      <data key="d9">studies/network-overrides.json#extra_edges/253</data>
+      <data key="d10">claim</data>
+      <data key="d11" />
+      <data key="d12" />
+    </edge>
     <edge source="earl-james-doyle" target="doyle-start" id="family.json#branches/paternal-doyle/people/doyle-start">
       <data key="d5">ancestry-layout</data>
       <data key="d6">family-reported</data>
@@ -1448,6 +1458,16 @@
       <data key="d9">family.json#branches/maternal-misso-paolini/people/maternal-link</data>
       <data key="d10">lineage</data>
       <data key="d11">Original directory lineage; no extra biological-parent claim</data>
+      <data key="d12" />
+    </edge>
+    <edge source="roger" target="maternal-link" id="studies/network-overrides.json#extra_edges/256">
+      <data key="d5">parent-child</data>
+      <data key="d6">documented</data>
+      <data key="d7">S03,S147</data>
+      <data key="d8" />
+      <data key="d9">studies/network-overrides.json#extra_edges/256</data>
+      <data key="d10">claim</data>
+      <data key="d11" />
       <data key="d12" />
     </edge>
     <edge source="roger" target="grandmother-link" id="studies/network-overrides.json#extra_edges/8">
