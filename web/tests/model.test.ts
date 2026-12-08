@@ -4,6 +4,7 @@ import test from 'node:test';
 import { indexArchive, lifeLabel, personEdges, plotText, resolveLink, searchPeople, selectView, traverse } from '../src/model.ts';
 import type { WebArchive } from '../src/archive.generated';
 import { readableLabels } from '../src/labels.ts';
+import { groupPlaceTags } from '../src/placeTags.ts';
 import { treeGeometry, unplacedResearchLeads } from '../src/treeGeometry.ts';
 import { isProvisional, nearbyRelationships, relationshipLabel, relationshipStyle } from '../src/treeRelationships.ts';
 import { sourceHref, sourceParts } from '../src/sourceReferences.ts';
@@ -320,4 +321,16 @@ test('Ancestors includes existing parent testimony unless explicitly filtered to
   assert.equal(legacy.reported, false);
   assert.deepEqual(readRoute(routeHref(legacy)), legacy);
   assert.equal(readRoute('#view=tree&person=tree-proband&scope=ancestors&details=1').ancestryEvidence, 'recorded');
+});
+
+test('recorded places retain county detail without merging homonyms or inventing states', () => {
+  assert.deepEqual(groupPlaceTags([
+    'Gorham, NY', 'Gorham, Ontario County, New York', 'gorham, ONTARIO COUNTY, NY',
+    'Albion, Orleans County, New York', 'Albion, Oswego County, NY',
+    'Gorham, Maine', 'Lettomanoppello, Pescara, Italy', 'Unresolved', 'Unresolved',
+  ]), [
+    { state: 'New York', labels: ['Gorham, Ontario County', 'Albion, Orleans County', 'Albion, Oswego County'] },
+    { state: 'Maine', labels: ['Gorham'] },
+    { state: null, labels: ['Lettomanoppello, Pescara, Italy', 'Unresolved'] },
+  ]);
 });
