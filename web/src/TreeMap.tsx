@@ -93,7 +93,7 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
       const compact = div.clientWidth < 600;
       const labelSize = compact ? 12 : 14;
       if (context) context.font = `${labelSize}px system-ui`;
-      if (compact) await Plotly.restyle(chart, { 'textfont.size': labelSize }, [data.length - 1]);
+      if (compact) await Plotly.restyle(chart, { 'textfont.size': labelSize } as Data, [data.length - 1]);
       if (cancelled) return;
       const updateLabels = () => {
         const x = chart.layout.xaxis?.range, y = chart.layout.yaxis?.range;
