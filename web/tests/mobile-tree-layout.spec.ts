@@ -8,8 +8,8 @@ async function bounds(locator: Locator) {
   return box;
 }
 
-for (const [width, height] of [[375, 667], [390, 844], [430, 932]]) {
-  test(`whole tree controls, legend, footer and trays fit at ${width}×${height}`, async ({ page }) => {
+for (const [width, height] of [[375, 667], [390, 664], [390, 844], [430, 932]]) {
+  test(`whole tree controls, legend, footer and trays fit at ${width}×${height}`, async ({ page, isMobile }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/');
     await expect(page.getByRole('link', { name: 'Whole tree' })).toHaveAttribute('aria-current', 'true');
@@ -52,7 +52,14 @@ for (const [width, height] of [[375, 667], [390, 844], [430, 932]]) {
     const details = page.getByRole('complementary', { name: 'Person details' });
     await expect(directory).toBeHidden();
     await expect(details).toBeHidden();
-    await page.getByRole('button', { name: 'Open people directory' }).click();
+    const directoryTrigger = page.getByRole('button', { name: 'Open people directory' });
+    if (isMobile) {
+      await page.clock.install();
+      await directoryTrigger.dispatchEvent('pointerover', { pointerType: 'mouse' });
+      await page.clock.fastForward(300);
+      await expect(directory).toBeHidden(); // A compatibility mouse event is not a tap.
+    }
+    await directoryTrigger.click();
     const panel = await bounds(directory);
     const workBox = await bounds(workspace);
     expect(panel.x).toBeGreaterThanOrEqual(0);
