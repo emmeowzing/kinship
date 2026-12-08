@@ -188,7 +188,6 @@ def load_state(root: Path) -> State:
             question_id == BIRTH_QUESTION
             and question.scope == "historical"
             and response.status == "scope-limited"
-            and record.actor == "kinship-questions:retained-import"
             and len(response.evidence) == 1
             and response.evidence[0].reference.startswith("research/people.json#/")
             and not person.profile.search_allowed
