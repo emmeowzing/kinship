@@ -38,7 +38,7 @@ export function sourceReferences({ ids, register }: { ids: ReadonlySet<string>; 
         if (child.type === 'element') visit(child);
         if (child.type !== 'text') return [child];
         return sourceParts(child.value, ids).map(part => part.id ? {
-          type: 'element', tagName: 'a', properties: { href: `/${sourceDocument}#source-${part.id}` },
+          type: 'element', tagName: 'a', properties: { href: `/${sourceDocument}#source-${part.id}`, className: ['source-chip'], ariaLabel: `View source ${part.id}` },
           children: [{ type: 'text', value: part.text }],
         } : { type: 'text', value: part.text });
       });

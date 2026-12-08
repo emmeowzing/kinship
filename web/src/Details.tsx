@@ -6,6 +6,8 @@ import type { Index } from './model';
 import { Markdown, SourceText } from './Markdown';
 import { TimelineRecord } from './TimelineRecord';
 import { defaultTimelineRecordPreferences, TimelineRecordOptions } from './TimelineRecordOptions';
+import { followupSources } from './followupSources';
+import { PlaceTags } from './PlaceTags';
 import { CousinPanel } from './CousinPanel';
 import { sourceHref } from './sourceReferences';
 import { routeHref } from './routes';
@@ -44,9 +46,12 @@ export function Details({ row, archive, index, route, hidden, onClose }: Props) 
       {tab === 'overview' && <>
         {!row.profile.search_allowed && <p className="scope-note">Biographical details are intentionally omitted.</p>}
         <h3>The recorded story</h3><p><SourceText text={row.profile.summary ?? ''} archive={archive} /></p>{sourceChips(row.profile.sources ?? [])}
-        {!!row.profile.places?.length && <><h3>Places in the records</h3><p>{row.profile.places.join(' · ')}</p></>}
+        <PlaceTags places={row.profile.places ?? []} />
         {!!row.lifespan?.note && <><h3>About these dates</h3><p><SourceText text={row.lifespan.note} archive={archive} /></p></>}
-        {!!row.profile.next_steps?.length && <><h3>Still to discover</h3><ul>{row.profile.next_steps.map(step => <li key={step}><SourceText text={step} archive={archive} /></li>)}</ul></>}
+        {!!row.profile.next_steps?.length && <><h3>Still to discover</h3><ul>{row.profile.next_steps.map(step => <li key={step}>
+          <SourceText text={step} archive={archive} />{followupSources(row.person.id, step).map(source =>
+            <span key={source.href}> <a className="source-chip followup-source" href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a></span>)}
+        </li>)}</ul></>}
         {row.person.folder && <a className="document-link" href={`#${new URLSearchParams({ doc: `${archiveDirectory}/${row.person.folder}/README.md` })}`}><BookOpen size={18} /> Read the family record <ExternalLink size={14} /></a>}
         <CousinPanel archive={archive} index={index} person={row.person.id} route={route} compact />
         <p className="quiet-note">Evidence belongs to each individual statement. A named relative or shared household does not prove a missing connection.</p>

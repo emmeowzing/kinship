@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { indexArchive, lifeLabel, personEdges, plotText, resolveLink, searchPeople, selectView, traverse } from '../src/model.ts';
 import type { WebArchive } from '../src/archive.generated';
+import { groupPlaceTags } from '../src/placeTags.ts';
 import { readableLabels } from '../src/labels.ts';
 import { treeGeometry, unplacedResearchLeads } from '../src/treeGeometry.ts';
 import { isProvisional, nearbyRelationships, relationshipLabel, relationshipStyle } from '../src/treeRelationships.ts';
@@ -332,4 +333,16 @@ test('relationship display URLs canonicalize recognized kinds without changing a
   const lineage = selectView(archive, index, filtered.person, 'ancestors', '');
   assert.ok(lineage.people.some(row => row.person.id === 'maternal-link'));
   assert.ok(lineage.edges.some(edge => edge.status === 'family-reported'));
+});
+
+test('recorded places retain county detail without merging homonyms or inventing states', () => {
+  assert.deepEqual(groupPlaceTags([
+    'Gorham, NY', 'Gorham, Ontario County, New York', 'gorham, ONTARIO COUNTY, NY',
+    'Albion, Orleans County, New York', 'Albion, Oswego County, NY',
+    'Gorham, Maine', 'Lettomanoppello, Pescara, Italy', 'Unresolved', 'Unresolved',
+  ]), [
+    { state: 'New York', labels: ['Gorham, Ontario County', 'Albion, Orleans County', 'Albion, Oswego County'] },
+    { state: 'Maine', labels: ['Gorham'] },
+    { state: null, labels: ['Lettomanoppello, Pescara, Italy', 'Unresolved'] },
+  ]);
 });
