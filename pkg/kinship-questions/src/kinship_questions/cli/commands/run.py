@@ -38,6 +38,7 @@ def run_command(options: Options) -> int:
     from kinship.storage.serialization import CONVERTER
 
     from kinship_questions.domain.models import Response
+    from kinship_questions.workflow.marriage import marriage_docket
     from kinship_questions.workflow.mutations import record_responses, synchronize
     from kinship_questions.workflow.state import load_state
 
@@ -50,6 +51,10 @@ def run_command(options: Options) -> int:
             state = load_state(root)
         unresolved = state.unresolved()
         if not unresolved:
+            docket = marriage_docket(root)
+            if not docket["complete"]:
+                emit({"type": "incomplete", "next": "marriages", "marriage_research": docket})
+                return 1
             emit({"type": "complete", "progress": CONVERTER.unstructure(state.progress())})
             LOGGER.info("Every current person/question pair satisfies the completion policy")
             return 0

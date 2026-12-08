@@ -280,3 +280,48 @@ INFO audit logs go to stderr; JSON output stays on stdout. Add top-level `--debu
 for diagnostic logging. The foreground runner makes no paid calls, contacts no
 archives and launches no background researcher. External research uses the
 existing approved tools and is inserted through the reviewed response contract.
+
+## Required New York public marriage-record search
+
+The shared `family.marriages` question is supplemented by a blocking, pair-level
+docket. A spouse or former-spouse relationship contributes one pair of exact,
+sorted person IDs, even if both profiles or more than one relationship claim
+mention that couple. Cohabitation, a household connector, or a companion label
+does not establish marriage. A New York place from a profile prompts a public
+records search; it does not establish the marriage venue. Couples without a
+locality clue stay in the docket for explicit review instead of being dropped.
+
+```sh
+poetry run kinship-questions --root . marriages
+poetry run kinship-questions --root . marriages --check
+```
+
+Record actual checked sources in
+[`marriage-searches.json`](../pkg/kinship-data/src/kinship_data/research/questions/marriage-searches.json).
+Each array entry uses the two sorted `people` IDs, ISO `searched_on`, an HTTPS
+`source`, `locator`, bounded `coverage`, and a factual `finding`. Preserve earlier
+checks by adding a new entry. Keep each source's reported spelling and jurisdiction
+distinct from aliases and search assumptions.
+
+- `original-inspected`: directly inspected the public certificate or original
+  register entry. Only this disposition marks an original verified.
+- `index-match`: a pair-specific index entry matches; this does not mean a
+  certificate image was inspected. Distinguish license date from ceremony date.
+- `other-evidence`: an obituary, news notice, household record or family report;
+  this alone does not complete the required public search.
+- `search-incomplete`: a distinctly bounded partial search (for example, OCR
+  without the page images). This does not satisfy the public-search gate.
+- `searched-no-match`: searched a named public collection for the stated place,
+  names and date range without matching a record. Not evidence no marriage occurred.
+- `coverage-or-access-gap`: verified a specific public coverage or lawful
+  access limit relevant to the pair. Not a searched full index or certificate.
+- `outside-ny`: a cited marriage venue establishes that this search belongs
+  outside New York. A non-New York residence is not enough.
+
+The gate measures whether the public search has a bounded disposition, not the
+fraction with certificates. Normal `validate` permits open searches while
+rejecting invalid or duplicate ledger entries; `check` and a completed
+foreground `run` cannot pass while the couple docket is open. A closed gap can
+be reopened by revisiting the relevant public collection or narrowing its range.
+Do not bypass account, access or eligibility controls or copy private dates,
+addresses, certificate numbers, or other extraneous personal information.

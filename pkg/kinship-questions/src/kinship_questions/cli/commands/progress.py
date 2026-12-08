@@ -45,11 +45,20 @@ def status_command(options: Options) -> int:
     """
     from kinship.storage.serialization import CONVERTER
 
+    from kinship_questions.workflow.marriage import marriage_docket
     from kinship_questions.workflow.state import load_state
 
-    progress = load_state(root_for(options)).progress()
-    emit(CONVERTER.unstructure(progress))
-    return int(options.check and not progress.complete)
+    root = root_for(options)
+    progress = load_state(root).progress()
+    docket = marriage_docket(root)
+    emit(
+        {
+            **CONVERTER.unstructure(progress),
+            "marriage_research": {key: value for key, value in docket.items() if key not in {"couples", "household_leads"}},
+            "complete": progress.complete and docket["complete"],
+        }
+    )
+    return int(options.check and not (progress.complete and docket["complete"]))
 
 
 def seed_command(options: Options) -> int:
