@@ -3,7 +3,6 @@ import { useEffect, useRef } from 'react';
 import { Link as LinkIcon } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import type { WebArchive } from './archive.generated';
-import { resolveLink } from './model';
 import type { Index } from './model';
 import type { HistoryGroup } from './history';
 import { SourceText } from './Markdown';
@@ -25,7 +24,6 @@ export function Timeline({ archive, index, groups, route }: Props) {
     if (id) document.getElementById(id)?.scrollIntoView({ block: 'start' });
     else reader.current?.scrollTo({ top: 0 });
   }, [selected, route.year, groups]);
-  const study = resolveLink('studies/event-history/family-event-history.svg', 'README.md', archive);
   return <div className="history-reader" ref={reader} tabIndex={0} aria-label="Complete family timeline">
     <div className="history-intro">
       <p className="eyebrow">ONE FAMILY HISTORY</p>
@@ -33,7 +31,6 @@ export function Timeline({ archive, index, groups, route }: Props) {
       <p>{count} timeline entries across {new Set(groups.flatMap(group => group.events.map(event => event.person_id))).size} people.</p>
       <p className="quiet-note">Newest first, with undated records below. Dates and evidence limits retain their original wording.
         Spacing follows the text, not elapsed time. Open date bounds are grouped by their stated limit.</p>
-      {study && <a href={study} target="_blank" rel="noopener noreferrer">Open the full-size linear calendar study</a>}
     </div>
     {!found && <p role="status" className="scope-note">This observation is not available in the current timeline view.</p>}
     {!count && <p className="empty-search">No matching observations. Try another name, date or source ID.</p>}

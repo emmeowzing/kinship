@@ -72,14 +72,12 @@ footer.lavenvale-footer {
   .lavenvale-footer__properties [role="list"] { justify-content: flex-start; }
 }
 
-/* Kinship keeps the visualization and the footer inside its fixed-height shell. */
+/* Keep vertical spacing compact in Kinship’s fixed-height shell. Width follows the shared footer above. */
 .app-shell > footer.lavenvale-footer {
   flex: none;
   margin-top: 0;
-  padding-inline: clamp(12px, 2vw, 25px);
 }
 .app-shell .lavenvale-footer__inner {
-  max-width: none;
   padding-block: .45rem 0;
   row-gap: .2rem;
 }
