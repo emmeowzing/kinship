@@ -13,7 +13,7 @@ from pathlib import Path
 
 from attrs import evolve, frozen
 from cattrs import Converter
-from kinship.compiler.timeline import unique_life_events
+from kinship.compiler.timeline import chronological_life_events
 from kinship.domain.events import LifeEvent, Lifespan
 from kinship.graph.hierarchy import hierarchy_levels
 from kinship.graph.topology import Topology, load_topology, validate_topology
@@ -301,7 +301,7 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
             WebPerson(
                 person,
                 profile,
-                unique_life_events(timelines.get(person.id, ())) if historical else (),
+                chronological_life_events(timelines.get(person.id, ())) if historical else (),
                 lifespans.get(person.id) if historical else None,
                 points[person.id],
             )
