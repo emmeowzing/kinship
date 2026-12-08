@@ -34,9 +34,13 @@ jobs:
         working-directory: web
         run: |
           echo 'INFO Preparing the pinned browser test runtime' >&2
-          npx --no-install playwright install --with-deps chromium
+          npx --no-install playwright install --with-deps chromium firefox
+          google-chrome --version
       - name: Exercise the built website on desktop and mobile
         run: npm run test:browser --prefix web
+      - name: Verify every public endpoint in branded Chrome and Firefox
+        working-directory: web
+        run: npx --no-install playwright test --config playwright.endpoints.config.ts
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2, node24
         if: failure()
         with:
