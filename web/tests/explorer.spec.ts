@@ -30,7 +30,8 @@ test('navigation comments stay hidden and citations open exact source entries', 
   expect(await github.locator('img').evaluate(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)).toBe(true);
   const bounds = await github.boundingBox();
   const viewport = page.viewportSize()!;
-  expect(bounds!.x).toBeGreaterThan(viewport.width - 70);
+  const footerContent = await page.locator('.lavenvale-footer__inner').boundingBox();
+  expect(bounds!.x + bounds!.width).toBeCloseTo(footerContent!.x + footerContent!.width, 0);
   expect(bounds!.y).toBeGreaterThan(viewport.height - 45);
   await page.screenshot({ path: testInfo.outputPath('source-links-and-footer.png'), fullPage: true });
 });

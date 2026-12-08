@@ -51,3 +51,25 @@ test('timeline trays dismiss, reopen and resize without altering the view link',
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
   }
 });
+
+test('shared footer is centered without narrowing the whole-tree workspace', async ({ page }, info) => {
+  await page.goto('/#view=tree&person=tree-proband&scope=all');
+  await expect(page.locator('.tree-plot.js-plotly-plot')).toBeVisible();
+  const footer = page.locator('.lavenvale-footer__inner');
+  await expect(footer).toBeVisible();
+  const layout = await footer.evaluate(element => {
+    const outer = element.closest('footer')!.getBoundingClientRect();
+    const inner = element.getBoundingClientRect();
+    const workspace = document.querySelector('.workspace')!.getBoundingClientRect();
+    const rootRem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const gutter = Math.max(rootRem, innerWidth * .04);
+    return { viewport: innerWidth, outerWidth: outer.width, workspaceWidth: workspace.width,
+      expected: Math.min(72 * rootRem, outer.width - 2 * gutter), innerWidth: inner.width,
+      left: inner.left - outer.left, right: outer.right - inner.right };
+  });
+  expect(layout.outerWidth).toBeCloseTo(layout.viewport, 0);
+  expect(layout.workspaceWidth).toBeCloseTo(layout.viewport, 0);
+  expect(layout.innerWidth).toBeCloseTo(layout.expected, 0);
+  expect(layout.left).toBeCloseTo(layout.right, 0);
+  await page.screenshot({ path: info.outputPath('whole-tree-shared-footer.png') });
+});
