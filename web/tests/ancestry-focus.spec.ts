@@ -4,12 +4,14 @@ test('choose the root person of Ancestors and share the result', async ({ page }
   await page.goto('/#view=tree&person=tree-proband&scope=all');
   await page.getByRole('link', { name: 'Ancestors', exact: true }).click();
   const picker = page.getByRole('combobox', { name: 'Ancestor root' });
-  await expect(picker).toHaveValue('tree-proband');
-  await picker.selectOption('leonard');
+  await expect(picker).toHaveValue('Emma Doyle');
+  await picker.fill('Leonard Fackler');
+  await expect(page.getByRole('option', { name: 'Leonard Fackler' })).toBeVisible();
+  await picker.press('Enter');
   await expect(page).toHaveURL(/person=leonard.*scope=ancestors/);
   await expect(page.getByTestId('tree-map')).toHaveAttribute('aria-label', /showing 3 people/);
   await page.reload();
-  await expect(picker).toHaveValue('leonard');
+  await expect(picker).toHaveValue('Leonard Fackler');
 });
 
 test('selecting a person highlights ancestors; empty space clears but drag does not', async ({ page, isMobile }) => {
@@ -120,4 +122,39 @@ test('the direct-linked Ancestors view includes the proband’s parent paths and
   await page.goto(`${exact}&reported=0`);
   await expect(evidence).toHaveValue('sourced');
   await expect.poll(plottedPeople).toEqual(['tree-proband']);
+});
+
+test('search the existing roots, disambiguate names, and share Earl’s Ancestors view', async ({ page, isMobile }) => {
+  await page.goto('/#view=tree&person=tree-proband&scope=ancestors&details=1');
+  await expect(page.getByRole('complementary', { name: 'Person details' })).toBeVisible();
+  if (isMobile) await page.getByRole('separator', { name: 'Resize person details' }).tap();
+  const picker = page.getByRole('combobox', { name: 'Ancestor root' });
+  await expect(picker).toHaveValue('Emma Doyle');
+
+  await picker.fill('no person matches this');
+  await expect(page.getByText('No matching people', { exact: true })).toBeVisible();
+  await expect(page.locator('.ancestor-picker').getByRole('option')).toHaveCount(0);
+  await picker.press('Escape');
+  await expect(picker).toHaveValue('Emma Doyle');
+  await expect(page).toHaveURL(/person=tree-proband&scope=ancestors/);
+
+  await picker.click();
+  await picker.fill('Éarl Dóyle');
+  const options = page.getByRole('listbox', { name: 'Matching people' });
+  await expect(options.getByRole('option')).toHaveText(['Earl James Doyle', 'James Earl Doyle']);
+  await picker.press('ArrowDown');
+  const james = options.getByRole('option', { name: 'James Earl Doyle', exact: true });
+  await expect(picker).toHaveAttribute('aria-activedescendant', (await james.getAttribute('id'))!);
+  await picker.press('ArrowUp');
+  const earl = options.getByRole('option', { name: 'Earl James Doyle', exact: true });
+  await expect(picker).toHaveAttribute('aria-activedescendant', (await earl.getAttribute('id'))!);
+  if (isMobile) await earl.tap();
+  else await picker.press('Enter');
+
+  await expect(page).toHaveURL(/person=earl-james-doyle&scope=ancestors/);
+  await expect(picker).toHaveValue('Earl James Doyle');
+  await expect(options).toBeHidden();
+  await page.reload();
+  await expect(picker).toHaveValue('Earl James Doyle');
+  await expect(page.getByTestId('tree-map')).toBeVisible();
 });
