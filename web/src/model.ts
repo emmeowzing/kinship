@@ -79,15 +79,17 @@ export function traverse(adjacency: Map<string, Set<string>>, start: string, dep
 }
 
 /** Select a view while retaining the full source archive and parallel edge statements. */
-export function selectView(archive: WebArchive, index: Index, selected: string, scope: Scope, branch: string, reported = false) {
-  const ids = scope === 'all' ? new Set(index.people.keys())
-    : scope === 'ancestors' ? traceAncestry(archive, selected, reported).people : closeFamily(archive, index, selected);
+export function selectView(archive: WebArchive, index: Index, selected: string, scope: Scope, branch: string, includeReportedAncestors = true) {
+  const lineage = scope === 'ancestors' ? traceAncestry(archive, selected, includeReportedAncestors) : undefined;
+  const ids = lineage?.people ?? (scope === 'all' ? new Set(index.people.keys()) : closeFamily(archive, index, selected));
   const people = archive.people.filter(row => ids.has(row.person.id) && (!branch || row.person.branch === branch));
   const visible = new Set(people.map(row => row.person.id));
-  const households = archive.households.filter(group => scope === 'nearby'
+  // A household or other relationship is not evidence of a biological parent link.
+  const households = lineage ? [] : archive.households.filter(group => scope === 'nearby'
     ? group.members.length > 0 && group.members.every(id => visible.has(id)) : group.members.some(id => visible.has(id)));
   for (const group of households) visible.add(group.id);
   const edges = archive.edges.filter(edge => visible.has(edge.a) && visible.has(edge.b)
+    && (!lineage || lineage.edges.has(edge.id))
     && (scope !== 'nearby' || (immediateEvidence.has(edge.status)
       && (immediateParents.has(edge.kind) || immediatePeers.has(edge.kind) || edge.kind === 'lineage')) || edge.kind === 'membership'));
   if (scope === 'all') return { people, households, edges };

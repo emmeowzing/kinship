@@ -94,3 +94,30 @@ test('selecting a person highlights ancestors; empty space clears but drag does 
   await plot.press('Escape');
   await expect(page).toHaveURL(/person=tree-proband/);
 });
+
+test('the direct-linked Ancestors view includes the proband’s parent paths and can show sourced links only', async ({ page, isMobile }) => {
+  const exact = '/#view=tree&person=tree-proband&scope=ancestors&details=1';
+  await page.goto(exact);
+  const plot = page.getByTestId('tree-map');
+  const plottedPeople = () => plot.evaluate(element => {
+    const chart = element as HTMLElement & { data?: { customdata?: string[] }[] };
+    return chart.data?.find(trace => trace.customdata?.includes('tree-proband'))?.customdata ?? [];
+  });
+  await expect.poll(plottedPeople).toEqual(expect.arrayContaining(['tree-proband', 'maternal-link', 'doyle-start', 'roger', 'janet-barry']));
+  expect(await plottedPeople()).not.toContain('lindsey-doyle');
+  expect(await plottedPeople()).not.toContain('leonard');
+  await expect(page.getByText('Provisional / family reported', { exact: true })).toBeVisible();
+
+  if (isMobile) await page.getByRole('separator', { name: 'Resize person details' }).tap();
+  const evidence = page.getByRole('combobox', { name: 'Ancestor evidence' });
+  await expect(evidence).toHaveValue('recorded');
+  await evidence.selectOption('sourced');
+  await expect(page).toHaveURL(/ancestry=sourced/);
+  await expect.poll(plottedPeople).toEqual(['tree-proband']);
+  await page.reload();
+  await expect(evidence).toHaveValue('sourced');
+
+  await page.goto(`${exact}&reported=0`);
+  await expect(evidence).toHaveValue('sourced');
+  await expect.poll(plottedPeople).toEqual(['tree-proband']);
+});
