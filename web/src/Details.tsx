@@ -4,7 +4,7 @@ import type { WebArchive, WebPerson } from './archive.generated';
 import { archiveDirectory, branchNames, lifeLabel, personEdges, sourceDocument } from './model';
 import type { Index } from './model';
 import { Markdown, SourceText } from './Markdown';
-import { TimelineRecord } from './TimelineRecord';
+import { TimelineCardRecord } from './TimelineRecord';
 import { defaultTimelineRecordPreferences, TimelineRecordOptions } from './TimelineRecordOptions';
 import { followupSources } from './followupSources';
 import { PlaceTags } from './PlaceTags';
@@ -71,10 +71,15 @@ export function Details({ row, archive, index, route, hidden, onClose }: Props) 
       {tab === 'timeline' && <>
         <h3>Life in the records</h3><p className="quiet-note">Source observations retain their original dates and qualifications.</p>
         <TimelineRecordOptions options={timelineOptions} onChange={setTimelineOptions} />
-        <ol className="timeline">{row.events.map((event, i) => <li key={i}>
-          <time>{event.date}</time>
-          <TimelineRecord record={event} personId={row.person.id} archive={archive} index={index} route={route} options={timelineOptions} />
-        </li>)}</ol>
+        <ol className="timeline">{row.events.map((event, i) => {
+          const grouped = archive.history.find(candidate => candidate.person_id === row.person.id &&
+            candidate.record.date === event.date && candidate.record.event === event.event);
+          return <li key={i}>
+            <time>{event.date}</time>
+            <TimelineCardRecord record={grouped?.record ?? event} references={grouped?.references} personId={row.person.id}
+              archive={archive} index={index} route={route} options={timelineOptions} />
+          </li>;
+        })}</ol>
         {!row.events.length && <p>{row.profile.search_allowed ? 'No dated observations have been attached yet.' : 'Life details are outside this profile’s name-and-relationship scope.'}</p>}
       </>}
       {tab === 'sources' && <>
