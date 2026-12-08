@@ -16,6 +16,7 @@ from cattrs import Converter
 from kinship.compiler.timeline import chronological_life_events
 from kinship.domain.events import LifeEvent, Lifespan
 from kinship.graph.hierarchy import hierarchy_levels
+from kinship.graph.inference import infer_relationships
 from kinship.graph.topology import Topology, load_topology, validate_topology
 from kinship.research.inventory import profiles, source_urls
 from kinship.storage.paths import data_root
@@ -102,6 +103,38 @@ def source_edges(topology: Topology) -> tuple[WebEdge, ...]:
         for member in group.members
     )
     return tuple(edges)
+
+
+def inferred_edges(topology: Topology, eligible: frozenset[str], sources: frozenset[str]) -> tuple[WebEdge, ...]:
+    """
+    Export derived leads separately from original source edges and layout constraints.
+
+    Args:
+        topology (Topology): Validated reviewed archive.
+        eligible (frozenset[str]): People whose evidence can appear in public without additional approval.
+        sources (frozenset[str]): Valid registered citation identifiers.
+
+    Returns:
+        tuple[WebEdge, ...]: Inferred edges with the rule and exact supporting claim selectors.
+    """
+    labels = {
+        "two-shared-recorded-parents": "Shares two recorded parents",
+        "reviewed-shared-biological-parent": "Shared biological parent from reviewed sibling evidence",
+    }
+    return tuple(
+        WebEdge(
+            f"derived/{lead.rule}/{lead.a}/{lead.b}",
+            lead.a,
+            lead.b,
+            lead.kind,
+            "inferred",
+            labels[lead.rule],
+            "Derived lead, not an original record. Supporting claims: " + "; ".join(lead.premises),
+            "",
+            lead.sources,
+        )
+        for lead in infer_relationships(topology, eligible, sources)
+    )
 
 
 def quote(value: str) -> str:
@@ -279,8 +312,14 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
     reviewed = profiles(root)
     timelines = Codec(dict[str, tuple[LifeEvent, ...]]).read(archive_root / "timelines.json")
     lifespans = Codec(dict[str, Lifespan]).read(archive_root / "studies/lifetimes/lifespans.json")
-    edges = source_edges(topology)
-    points = positions(topology, edges)
+    recorded_edges = source_edges(topology)
+    points = positions(topology, recorded_edges)
+    inferred = inferred_edges(
+        topology,
+        frozenset(person_id for person_id, profile in reviewed.items() if profile.search_allowed),
+        frozenset(source.id for source in sources),
+    )
+    edges = recorded_edges + inferred
     people: list[WebPerson] = []
 
     # Apply the public scope at this boundary even if an input later gains extra fields.
@@ -340,5 +379,11 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
     validate_value(plain, WebArchive)
     (output / "archive.json").write_text(json.dumps(plain, ensure_ascii=True, separators=(",", ":")) + "\n")
     (output / "schema.json").write_text(json.dumps(schema_for(WebArchive), indent=2) + "\n")
-    LOGGER.info("Exported %d people, %d source edges and %d documents", len(people), len(edges), len(documents))
+    LOGGER.info(
+        "Exported %d people, %d source edges, %d inferred leads and %d documents",
+        len(people),
+        len(recorded_edges),
+        len(inferred),
+        len(documents),
+    )
     return payload
