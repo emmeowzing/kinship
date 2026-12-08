@@ -90,6 +90,12 @@ def _compile(root: Path, searches: list[Search]) -> dict[str, object]:
             left, right = sorted((edge.a, edge.b))
             pairs[left, right].update(edge.sources)
 
+    # Exact record evidence can identify a couple before the graph is updated.
+    for search in searches:
+        left, right = search.people
+        if search.disposition in {"original-inspected", "index-match"} and left < right and left in people and right in people:
+            pairs.setdefault(search.people, set())
+
     evidence: dict[tuple[str, str], list[Search]] = defaultdict(list)
     seen: set[tuple[tuple[str, str], str, str, str, Disposition]] = set()
     for search in searches:
