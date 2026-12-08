@@ -62,6 +62,7 @@ def build_parser() -> argparse.ArgumentParser:
     listing = commands.add_parser("list", help="Page or filter obligations without changing the full completion gate")
     listing.set_defaults(handler=list_command)
     add_filters(listing)
+    listing.add_argument("--follow-ups", action="store_true", help="Show only profile follow-ups; keep full progress")
     listing.add_argument("--details", action="store_true", help="Include review context and current response templates for this page")
     listing.add_argument(
         "--status", choices=["missing", "stale", "pending", "partial", "blocked", "answered", "dead-end", "not-applicable", "scope-limited"]
@@ -110,5 +111,6 @@ def build_parser() -> argparse.ArgumentParser:
     schema.set_defaults(handler=schema_command)
     run = commands.add_parser("run", help="Block for responses until every person and question is resolved")
     run.add_argument("--actor", required=True)
+    run.add_argument("--follow-ups", action="store_true", help="Work profile follow-ups first; the full completion gate still applies")
     run.set_defaults(handler=run_command)
     return parser
