@@ -20,7 +20,8 @@ type Chart = PlotlyHTMLElement & { removeAllListeners: (name: string) => void };
 type TouchChart = HTMLDivElement & { _fullLayout?: { xaxis: PlotAxis; yaxis: PlotAxis };
   data?: { customdata?: unknown; x?: unknown; y?: unknown }[] };
 type Card = { ids: string[]; x: number; y: number; pinned: boolean; browsing?: boolean };
-const cardDelay = 850;
+const cardHoverDwell = 150;
+const cardDismissGrace = 850;
 const config = { responsive: true, scrollZoom: true, displayModeBar: false, displaylogo: false, doubleClick: 'reset' as const };
 
 /** Own Plotly's imperative lifecycle and retain camera state across detail-only selections. */
@@ -52,7 +53,7 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
   }, [holdCard]);
   const leaveCard = useCallback(() => {
     if (!cardState.current || cardState.current.pinned || dismiss.current) return;
-    dismiss.current = setTimeout(() => showCard(null), cardDelay);
+    dismiss.current = setTimeout(() => showCard(null), cardDismissGrace);
   }, [showCard]);
   const closeCard = () => {
     const browsing = cardState.current?.browsing;
@@ -185,7 +186,16 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
       return !!box && event.clientX >= box.left && event.clientX <= box.right
         && event.clientY >= box.top && event.clientY <= box.bottom;
     };
+    let pendingHover: Card | undefined;
+    let hoverTimer: ReturnType<typeof setTimeout> | undefined;
+    let frame = 0;
+    const cancelHover = () => {
+      clearTimeout(hoverTimer);
+      pendingHover = undefined;
+    };
     const start = (event: PointerEvent) => {
+      cancelHover();
+      cancelAnimationFrame(frame);
       down = event.isPrimary && event.button === 0 && withinPlot(event)
         ? { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false } : null;
     };
@@ -222,20 +232,26 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
     const track = (event: PointerEvent) => {
       if (down?.id === event.pointerId && Math.hypot(event.clientX - down.x, event.clientY - down.y) > 6) down.moved = true;
     };
-    let frame = 0;
     const preview = (event: PointerEvent) => {
       if (event.pointerType === 'touch' || down || cardState.current?.pinned) return;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
         if (down || cardState.current?.pinned) return;
         const { cursor, ids } = withinPlot(event) ? hit(event) : {};
-        if (!cursor || !ids?.length) { leaveCard(); return; }
-        holdCard();
-        if (cardState.current?.ids[0] === ids[0]) return;
-        showCard({ ids, x: cursor.x, y: cursor.y, pinned: false });
+        if (!cursor || !ids?.length) { cancelHover(); leaveCard(); return; }
+        if (cardState.current?.ids[0] === ids[0]) { cancelHover(); holdCard(); return; }
+        const candidate = { ids, x: cursor.x, y: cursor.y, pinned: false };
+        if (pendingHover?.ids[0] === ids[0]) { pendingHover = candidate; return; }
+        cancelHover();
+        pendingHover = candidate;
+        hoverTimer = setTimeout(() => {
+          const settled = pendingHover;
+          pendingHover = undefined;
+          if (settled && !down && !cardState.current?.pinned) showCard(settled);
+        }, cardHoverDwell);
       });
     };
-    const stopPreview = () => { cancelAnimationFrame(frame); leaveCard(); };
+    const stopPreview = () => { cancelAnimationFrame(frame); cancelHover(); leaveCard(); };
     const finish = (event: PointerEvent) => {
       if (down?.id !== event.pointerId) return;
       track(event);
@@ -268,6 +284,7 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
     return () => {
       clearTimeout(pendingPointer.current);
       holdCard();
+      cancelHover();
       cancelAnimationFrame(frame);
       div.removeEventListener('pointermove', preview);
       div.removeEventListener('pointerleave', stopPreview);

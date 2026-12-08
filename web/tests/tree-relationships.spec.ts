@@ -17,9 +17,21 @@ test('marriage line opens a stable, cited card by pointer and touch', async ({ p
     return { x: bounds.left + xaxis._offset + xaxis.d2p(0.68 * trace.x[a] + 0.32 * trace.x[b]),
       y: bounds.top + yaxis._offset + yaxis.d2p(trace.y[a]) };
   });
-  if (isMobile) await page.touchscreen.tap(xy.x, xy.y);
-  else await page.mouse.move(xy.x, xy.y);
   const card = page.getByRole('region', { name: 'Relationship details' });
+  if (isMobile) await page.touchscreen.tap(xy.x, xy.y);
+  else {
+    await page.clock.install();
+    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await page.mouse.move(xy.x, xy.y);
+    await page.clock.runFor(45);
+    await expect(card).toHaveCount(0);
+    await page.mouse.move(2, 2);
+    await page.clock.runFor(220);
+    await expect(card).toHaveCount(0);
+    await page.mouse.move(xy.x, xy.y);
+    await page.clock.runFor(220);
+    await page.clock.resume();
+  }
   await expect(card).toContainText('Spouses');
   await expect(card).toContainText('Frederick Francis Blissett');
   await expect(card).toContainText('Sarah Collier Blissett');
