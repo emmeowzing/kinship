@@ -42,3 +42,20 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await expect(page).not.toHaveURL(/hide-events=/);
   });
 }
+
+test('evidence and origin marks keep accessible meaning without text badges', async ({ page }) => {
+  await page.goto('/#view=timeline');
+  const status = page.locator('.history-event .history-status');
+  const inferred = status.getByRole('img', { name: 'Evidence: inferred', exact: true }).first();
+  const register = status.getByRole('img', { name: 'Evidence: register', exact: true }).first();
+  const lifespan = status.getByRole('img', { name: 'Record type: Lifespan register', exact: true }).first();
+  const timeline = status.getByRole('img', { name: 'Record type: Timeline record', exact: true }).first();
+  await expect(inferred).toHaveAttribute('title', 'Evidence: inferred');
+  await expect(register).toHaveAttribute('title', 'Evidence: register');
+  await expect(lifespan.locator('svg')).toBeAttached();
+  await expect(timeline.locator('svg')).toBeAttached();
+  await expect(status.locator('.evidence-tag, small')).toHaveCount(0);
+  await expect(inferred).toHaveText('');
+  await expect(lifespan).toHaveText('');
+  await expect(page.locator('.history-event .source-chips a').first()).toHaveAttribute('href', /anchor=source-/);
+});

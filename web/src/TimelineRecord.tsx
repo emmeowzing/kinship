@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { TimelineEvidenceMarks } from './TimelineEvidenceMarks';
+import type { TimelineRecordKind } from './TimelineEvidenceMarks';
 import type { LifeEvent, WebArchive } from './archive.generated';
 import { Markdown, SourceText } from './Markdown';
 import { sourceDocument } from './model';
@@ -15,13 +17,13 @@ type Props = {
   archive: WebArchive;
   index: Index;
   route: Route;
-  kind?: string;
+  kind?: TimelineRecordKind;
   options?: TimelineRecordPreferences;
   compactCitations?: boolean;
 };
 
 /** Render the same reviewed evidence on the family timeline and the person's timeline tab. */
-export function TimelineRecord({ record, personId, archive, index, route, kind, options = defaultTimelineRecordPreferences, compactCitations = false }: Props) {
+export function TimelineRecord({ record, personId, archive, index, route, kind = 'Timeline record', options = defaultTimelineRecordPreferences, compactCitations = false }: Props) {
   const [citationDetailsOpen, setCitationDetailsOpen] = useState(false);
   const details = archive.timeline_details.filter(detail => detail.person_id === personId &&
     detail.date === record.date && detail.claim === record.event && record.sources?.includes(detail.source_id));
@@ -37,10 +39,7 @@ export function TimelineRecord({ record, personId, archive, index, route, kind, 
     </p>)}
     {options.related && !!related.length && <p className="history-related">Related: {related.map(({ id, name }, i) =>
       <span key={id}>{i ? '; ' : ''}<a href={routeHref(route, { view: 'tree', person: id, tab: 'overview', details: true, query: '', branch: '' })}>{name}</a></span>)}</p>}
-    <div className="history-status">
-      <span className={`evidence-tag ${record.status === 'recorded' ? '' : 'uncertain'}`}>{record.status.replaceAll('-', ' ')}</span>
-      {kind && <small>{kind}</small>}
-    </div>
+    <TimelineEvidenceMarks status={record.status} kind={kind} />
     {options.details && record.basis && <p className="event-basis"><SourceText text={record.basis} archive={archive} /></p>}
     {options.sources && !!citations.length && <div className="source-chips">{citations.map(id =>
       <a key={id} href={sourceHref(id)} aria-label={compactCitations ? undefined : `View source ${id}`}>{id}</a>)}</div>}
