@@ -176,7 +176,7 @@ test('complete history scrolls and exact observations have shareable URLs', asyn
   await page.goBack();
   await expect(record).toBeInViewport();
 
-  if (testInfo.project.name === 'mobile') await page.getByRole('button', { name: 'Years', exact: true }).click();
+  if (testInfo.project.name === 'mobile') await page.getByRole('button', { name: 'Open timeline index', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search timeline', exact: true }).fill('S03');
   await expect(page).toHaveURL(/q=S03/);
   await expect.poll(() => page.locator('.history-event').count()).toBeLessThan(archive.history.length);

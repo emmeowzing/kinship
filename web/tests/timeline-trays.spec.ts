@@ -1,0 +1,53 @@
+import { expect, test } from '@playwright/test';
+
+test('timeline trays dismiss, reopen and resize without altering the view link', async ({ page, context }, info) => {
+  const mobile = info.project.name === 'mobile';
+  await page.goto('/#view=timeline&person=tree-proband&scope=all');
+  const index = page.getByRole('complementary', { name: 'Timeline directory', exact: true });
+  const details = page.getByRole('complementary', { name: 'Timeline details', exact: true });
+  await expect(page.getByRole('button', { name: 'Years', exact: true })).toHaveCount(0);
+  if (mobile) await page.getByRole('button', { name: 'Open timeline index' }).click();
+  await expect(index).toBeVisible();
+  const separator = page.getByRole('separator', { name: 'Resize timeline index' });
+  const original = Number(await separator.getAttribute('aria-valuenow'));
+  await separator.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(separator).toHaveAttribute('aria-valuenow', String(original + 16));
+  if (!mobile) {
+    const box = await separator.boundingBox();
+    if (!box) throw new Error('Missing timeline divider');
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 + 48, box.y + box.height / 2, { steps: 5 });
+    await page.mouse.up();
+    await expect(separator).toHaveAttribute('aria-valuenow', String(original + 64));
+    await index.hover();
+  }
+  await index.getByRole('button', { name: 'Dismiss timeline index' }).click();
+  await expect(index).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Open timeline index' })).toBeFocused();
+  if (mobile) await page.getByRole('button', { name: 'Open timeline details' }).click();
+  await expect(details).toBeVisible();
+  const right = page.getByRole('separator', { name: 'Resize timeline details' });
+  const rightWidth = Number(await right.getAttribute('aria-valuenow'));
+  await right.focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect(right).toHaveAttribute('aria-valuenow', String(rightWidth + 16));
+  await page.keyboard.press('Escape');
+  await expect(details).toBeHidden();
+  await page.getByRole('button', { name: 'Open timeline details' }).click();
+  await expect(details.getByRole('combobox', { name: 'Timeline family branch' })).toBeVisible();
+  await expect(page).toHaveURL(/#view=timeline&person=tree-proband&scope=all$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(await page.evaluate(() => innerWidth));
+
+  const share = page.getByRole('button', { name: 'Share', exact: true });
+  await expect(share).toBeVisible();
+  await expect(share).toHaveText('');
+  await expect(share.locator('svg')).toHaveCount(1);
+  if (!mobile) {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await share.click();
+    await expect(page.getByRole('status').filter({ hasText: 'Link copied' })).toHaveCount(1);
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
+  }
+});
