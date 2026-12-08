@@ -1,4 +1,5 @@
 """Checkpoint a public index lookup only after committing its candidate rows."""
+
 import sqlite3
 from collections.abc import Callable
 from contextlib import closing
@@ -36,7 +37,9 @@ class Progress:
 
 
 def collect(
-    database: Path, query: Query, pages: int | None = None,
+    database: Path,
+    query: Query,
+    pages: int | None = None,
     loader: Callable[[Query, int], list[IndexEntry]] = fetch_page,
 ) -> Progress:
     """Collect scoped results, resuming from a checkpoint after any failure."""
@@ -49,7 +52,8 @@ def collect(
         scanned = 0
         while True:
             row = connection.execute(
-                "SELECT next_offset, complete FROM vital_queries WHERE source=? AND surname=? AND year=?", key,
+                "SELECT next_offset, complete FROM vital_queries WHERE source=? AND surname=? AND year=?",
+                key,
             ).fetchone()
             if row is None:
                 raise RuntimeError("Missing vital index checkpoint.")
@@ -70,8 +74,10 @@ def collect(
                 if changed.rowcount == 1:
                     connection.executemany(
                         "INSERT INTO vital_candidates VALUES (?,?,?,?,?,?,?,?,?,?)",
-                        ((*key, entry.upstream_row, entry.given, entry.middle, entry.surname,
-                          entry.death_date, fetched, page_url) for entry in entries),
+                        (
+                            (*key, entry.upstream_row, entry.given, entry.middle, entry.surname, entry.death_date, fetched, page_url)
+                            for entry in entries
+                        ),
                     )
                 connection.execute("COMMIT")
             except BaseException:

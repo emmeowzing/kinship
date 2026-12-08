@@ -1,4 +1,5 @@
 """Exercise historical source inventory, validation and transaction-safe collection."""
+
 import json
 import sqlite3
 import subprocess
@@ -76,7 +77,9 @@ def test_capture_resumes_failed_page_without_advancing(tmp_path: Path) -> None:
 
 def test_cli_lists_public_and_unreviewed_sources() -> None:
     """Test the same module entrypoint documented for users."""
-    done = subprocess.run([sys.executable, "-m", "kinship.cli.vitals", "catalog", "--state", "ny"], capture_output=True, text=True, check=True)
+    done = subprocess.run(
+        [sys.executable, "-m", "kinship.cli.vitals", "catalog", "--state", "ny"], capture_output=True, text=True, check=True
+    )
     data = json.loads(done.stdout)
     assert all(row["state"] == "NY" for row in data)
     assert {row["access"] for row in data} == {"downloadable", "searchable", "contact-or-fee"}

@@ -1,4 +1,5 @@
 """Report vital-record access and stage eligible public historical index lookups."""
+
 import argparse
 import json
 import sqlite3

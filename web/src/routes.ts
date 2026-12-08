@@ -2,6 +2,8 @@ import type { Scope } from './model';
 import type { LifeFilter, PeopleSort } from './directory';
 import { parseHiddenRelationshipKinds } from './treeRelationships.ts';
 import type { RelationshipDisplayKind } from './treeRelationships';
+import { parseHiddenTimelineCategories } from './timelineCategories.ts';
+import type { TimelineCategory } from './timelineCategories.ts';
 
 export const DEFAULT_TREE_HREF = '#view=tree&person=tree-proband&scope=all';
 
@@ -14,6 +16,7 @@ export type Route = {
   sort: PeopleSort; lifeFilter: LifeFilter; cousins: string; reported: boolean; highlighted: boolean;
   ancestryEvidence: 'recorded' | 'sourced';
   hiddenLinks: RelationshipDisplayKind[];
+  hiddenTimelineCategories?: TimelineCategory[];
 };
 
 /** Decode shareable view state, accepting the original person/doc links and bounded control values. */
@@ -47,6 +50,7 @@ export function readRoute(hash: string, defaultDetails = false): Route {
       ? 'sourced' : 'recorded',
     highlighted: params.get('highlight') === '1',
     hiddenLinks: parseHiddenRelationshipKinds(params.get('hide-links')),
+    hiddenTimelineCategories: params.has('hide-events') ? parseHiddenTimelineCategories(params.get('hide-events')) : undefined,
   };
 }
 
@@ -74,6 +78,7 @@ export function routeHref(route: Route, changes: Partial<Route> = {}): string {
     if (next.anchor) params.set('anchor', next.anchor);
   }
   if (next.view === 'timeline') {
+    if (next.hiddenTimelineCategories?.length) params.set('hide-events', parseHiddenTimelineCategories(next.hiddenTimelineCategories.join(',')).join(','));
     if (next.event) params.set('event', next.event);
     if (next.year) params.set('year', next.year);
   }

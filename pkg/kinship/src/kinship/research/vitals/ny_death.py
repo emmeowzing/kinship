@@ -1,4 +1,5 @@
 """Read a narrowly scoped historical death-index query using NY's public SODA API."""
+
 import json
 import re
 from datetime import date, datetime
@@ -80,5 +81,7 @@ def parse_page(raw: bytes, query: Query) -> list[IndexEntry]:
         if not source_id or source_id in seen or death_date.year != query.year or surname.upper() != query.surname.upper():
             raise ValueError("Index row did not match the requested surname/year or lacked unique provenance.")
         seen.add(source_id)
-        entries.append(IndexEntry(source_id, str(row.get("decedent_fn", "")), str(row.get("decedent_mn", "")), surname, death_date.isoformat()))
+        entries.append(
+            IndexEntry(source_id, str(row.get("decedent_fn", "")), str(row.get("decedent_mn", "")), surname, death_date.isoformat())
+        )
     return entries
