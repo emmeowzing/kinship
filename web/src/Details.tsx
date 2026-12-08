@@ -1,9 +1,11 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { BookOpen, Clock3, ExternalLink, FileText, Network, X } from 'lucide-react';
 import type { WebArchive, WebPerson } from './archive.generated';
 import { archiveDirectory, branchNames, lifeLabel, personEdges, sourceDocument } from './model';
 import type { Index } from './model';
 import { Markdown, SourceText } from './Markdown';
+import { TimelineRecord } from './TimelineRecord';
+import { defaultTimelineRecordPreferences, TimelineRecordOptions } from './TimelineRecordOptions';
 import { CousinPanel } from './CousinPanel';
 import { sourceHref } from './sourceReferences';
 import { routeHref } from './routes';
@@ -13,6 +15,7 @@ type Props = { row: WebPerson; archive: WebArchive; index: Index; route: Route; 
 
 /** Keep evidence classifications beside each fact and each navigable source statement. */
 export function Details({ row, archive, index, route, onClose }: Props) {
+  const [timelineOptions, setTimelineOptions] = useState(defaultTimelineRecordPreferences);
   const tab = route.tab;
   const edges = useMemo(() => personEdges(archive, index, row.person.id), [archive, index, row]);
   const citations = [...new Set([
@@ -63,9 +66,10 @@ export function Details({ row, archive, index, route, onClose }: Props) {
       </>}
       {tab === 'timeline' && <>
         <h3>Life in the records</h3><p className="quiet-note">Source observations retain their original dates and qualifications.</p>
+        <TimelineRecordOptions options={timelineOptions} onChange={setTimelineOptions} />
         <ol className="timeline">{row.events.map((event, i) => <li key={i}>
-          <time>{event.date}</time><p><SourceText text={event.event} archive={archive} /></p><span className="evidence-tag">{event.status.replaceAll('-', ' ')}</span>
-          {event.basis && <p className="event-basis"><SourceText text={event.basis} archive={archive} /></p>}{sourceChips(event.sources ?? [])}
+          <time>{event.date}</time>
+          <TimelineRecord record={event} personId={row.person.id} archive={archive} index={index} route={route} options={timelineOptions} />
         </li>)}</ol>
         {!row.events.length && <p>{row.profile.search_allowed ? 'No dated observations have been attached yet.' : 'Life details are outside this profile’s name-and-relationship scope.'}</p>}
       </>}

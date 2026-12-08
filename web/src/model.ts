@@ -1,3 +1,4 @@
+import { traceAncestry } from './kinship.ts';
 import type { WebArchive, WebEdge, WebPerson } from './archive.generated';
 
 export type Scope = 'nearby' | 'ancestors' | 'all';
@@ -13,6 +14,31 @@ export const branchNames: Record<string, string> = {
 export { branchColors } from './theme.ts';
 const parentKinds = new Set(['parent-child', 'biological-parent-child', 'adoptive-parent-child',
   'grandparent-grandchild', 'great-grandparent-great-grandchild', 'lineage']);
+const immediateParents = new Set(['parent-child', 'biological-parent-child', 'adoptive-parent-child']);
+const immediatePeers = new Set(['sibling', 'half-sibling', 'spouse', 'partner']);
+const immediateEvidence = new Set(['documented', 'transcription-supported', 'family-reported']);
+
+function closeFamily(archive: WebArchive, index: Index, selected: string): Set<string> {
+  if (!index.people.has(selected)) return new Set();
+  const family = new Set([selected]), parents = new Set<string>();
+  const edges = archive.edges.filter(edge => immediateEvidence.has(edge.status) && edge.a !== edge.b
+    && index.people.has(edge.a) && index.people.has(edge.b));
+  for (const { a, b, kind } of edges) {
+    if (immediateParents.has(kind)) {
+      if (a === selected) family.add(b);
+      if (b === selected) { parents.add(a); family.add(a); }
+    } else if (immediatePeers.has(kind)) {
+      if (a === selected) family.add(b);
+      if (b === selected) family.add(a);
+    }
+  }
+  // One shared parent is enough for a sibling; do not traverse sibling or spouse links.
+  for (const { a, b, kind } of edges) {
+    if (immediateParents.has(kind) && parents.has(a)) family.add(b);
+  }
+  return family;
+}
+
 
 /** Index independent identities; expanding a household supplies navigation only. */
 export function indexArchive(archive: WebArchive) {
@@ -53,14 +79,17 @@ export function traverse(adjacency: Map<string, Set<string>>, start: string, dep
 }
 
 /** Select a view while retaining the full source archive and parallel edge statements. */
-export function selectView(archive: WebArchive, index: Index, selected: string, scope: Scope, branch: string, depth: number) {
+export function selectView(archive: WebArchive, index: Index, selected: string, scope: Scope, branch: string, reported = false) {
   const ids = scope === 'all' ? new Set(index.people.keys())
-    : traverse(scope === 'ancestors' ? index.parents : index.adjacent, selected, scope === 'ancestors' ? Infinity : depth);
+    : scope === 'ancestors' ? traceAncestry(archive, selected, reported).people : closeFamily(archive, index, selected);
   const people = archive.people.filter(row => ids.has(row.person.id) && (!branch || row.person.branch === branch));
   const visible = new Set(people.map(row => row.person.id));
-  const households = archive.households.filter(group => group.members.some(id => visible.has(id)));
+  const households = archive.households.filter(group => scope === 'nearby'
+    ? group.members.length > 0 && group.members.every(id => visible.has(id)) : group.members.some(id => visible.has(id)));
   for (const group of households) visible.add(group.id);
-  const edges = archive.edges.filter(edge => visible.has(edge.a) && visible.has(edge.b));
+  const edges = archive.edges.filter(edge => visible.has(edge.a) && visible.has(edge.b)
+    && (scope !== 'nearby' || (immediateEvidence.has(edge.status)
+      && (immediateParents.has(edge.kind) || immediatePeers.has(edge.kind) || edge.kind === 'lineage')) || edge.kind === 'membership'));
   if (scope === 'all') return { people, households, edges };
 
   // Compact an induced neighborhood without changing its generation order or source claims.

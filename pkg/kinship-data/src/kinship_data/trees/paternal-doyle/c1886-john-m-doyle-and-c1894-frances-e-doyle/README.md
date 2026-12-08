@@ -1,6 +1,6 @@
 # John M. Doyle and Frances E. Doyle
 
-The **1940 original census** (S14) lists John and Frances with their son Earl and several of his siblings at 147 McKinstry in Albion village. This is the direct evidence for Earl’s parents. In the **1950 original census** (S06), John was 64 and Frances was 56; both were recorded as born in New York. The household included sons William, Stanley, Edward, Thomas and Jay.
+The **1940 original census** (S14) lists John and Frances with their son Earl and several of his siblings at 147 McKinstry in Albion village. This is the direct evidence for Earl’s parents. In the **1950 original census** (S06), John was 64 and Frances was 56; both were recorded as born in New York. The household was recorded at 147 McKinstry, Albion, Orleans County, New York (dwelling 84, sheet 10, lines 6–12). It included sons William, Stanley, Edward, Thomas and Jay.
 
 Frances was selected for the supplemental questions on line 7 in 1950. Her father’s birthplace is written as **England** and her mother’s as **United States**. The sheet does not name either parent; Frances’s maiden name or a reliable family record is the next link needed. The line is evidence of a reported birthplace, not a citizenship or ethnicity claim.
 

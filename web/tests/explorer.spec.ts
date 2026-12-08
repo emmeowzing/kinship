@@ -30,7 +30,8 @@ test('navigation comments stay hidden and citations open exact source entries', 
   expect(await github.locator('img').evaluate(image => image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0)).toBe(true);
   const bounds = await github.boundingBox();
   const viewport = page.viewportSize()!;
-  expect(bounds!.x).toBeGreaterThan(viewport.width - 70);
+  const footerContent = await page.locator('.lavenvale-footer__inner').boundingBox();
+  expect(bounds!.x + bounds!.width).toBeCloseTo(footerContent!.x + footerContent!.width, 0);
   expect(bounds!.y).toBeGreaterThan(viewport.height - 45);
   await page.screenshot({ path: testInfo.outputPath('source-links-and-footer.png'), fullPage: true });
 });
@@ -140,11 +141,10 @@ test('detail tabs and tree controls survive reload and browser history', async (
   await page.getByRole('link', { name: 'Close details', exact: true }).click();
   await expect(page).toHaveURL(/details=0/);
   await page.getByRole('link', { name: 'Close family', exact: true }).click();
-  await expect(page.getByRole('combobox', { name: 'Relationship steps', exact: true })).toHaveValue('3');
-  await page.getByRole('combobox', { name: 'Relationship steps', exact: true }).selectOption('2');
-  await expect(page).toHaveURL(/depth=2/);
+  await expect(page.getByRole('combobox', { name: 'Relationship steps', exact: true })).toHaveCount(0);
+  await expect(page).not.toHaveURL(/depth=/);
   await page.reload();
-  await expect(page.getByRole('combobox', { name: 'Relationship steps', exact: true })).toHaveValue('2');
+  await expect(page.getByRole('link', { name: 'Close family', exact: true })).toHaveAttribute('aria-current', 'true');
   await expect(page.getByRole('link', { name: 'Close details', exact: true })).not.toBeVisible();
 });
 
@@ -177,7 +177,7 @@ test('complete history scrolls and exact observations have shareable URLs', asyn
   await page.goBack();
   await expect(record).toBeInViewport();
 
-  if (testInfo.project.name === 'mobile') await page.getByRole('button', { name: 'Years', exact: true }).click();
+  if (testInfo.project.name === 'mobile') await page.getByRole('button', { name: 'Open timeline index', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search timeline', exact: true }).fill('S03');
   await expect(page).toHaveURL(/q=S03/);
   await expect.poll(() => page.locator('.history-event').count()).toBeLessThan(archive.history.length);
@@ -224,4 +224,20 @@ test('whole tree starts at the shareable default, directory orders and filters p
   await expect(page.locator('.cousin-panel')).toContainText('degree not established');
   await page.getByRole('link', { name: 'Close details', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Show details', exact: true })).toBeFocused();
+});
+
+test('Close family displays only the immediate family, even on old depth links', async ({ page }) => {
+  await page.goto('/#view=tree&person=tree-proband&scope=all');
+  await page.getByRole('link', { name: 'Close family', exact: true }).click();
+  const chart = page.locator('.tree-plot.js-plotly-plot');
+  const plottedPeople = () => chart.evaluate(el => {
+    const plot = el as Element & { data?: { customdata?: string[] }[] };
+    return plot.data?.find(trace => trace.customdata?.includes('tree-proband'))?.customdata?.slice().sort();
+  });
+  const expected = ['tree-proband', 'maternal-link', 'doyle-start', 'lindsey-doyle', 'serena-doyle', 'jillian-doyle'].sort();
+  await expect.poll(plottedPeople).toEqual(expected);
+  await page.goto('/#view=tree&person=tree-proband&scope=nearby&depth=3');
+  await expect.poll(plottedPeople).toEqual(expected);
+  await page.getByRole('link', { name: 'Whole tree', exact: true }).click();
+  await expect.poll(async () => (await plottedPeople())?.length ?? 0).toBeGreaterThan(expected.length);
 });
