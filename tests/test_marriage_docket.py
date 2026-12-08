@@ -32,6 +32,11 @@ def test_marriage_docket_has_unique_pairs_and_keeps_secondary_evidence_open() ->
     searches = cast("list[dict[str, object]]", row["searches"])
     assert searches[0]["disposition"] == "other-evidence"
     assert PAIR not in cast("list[tuple[str, str]]", docket["household_leads"])
+    indexed = next(item for item in couples if item["people"] == ("frances-e-doyle", "john-m-doyle"))
+    assert indexed["status"] == "index-match"
+    assert indexed["original_verified"] is False
+    indexed_searches = cast("list[dict[str, object]]", indexed["searches"])
+    assert sum(search["disposition"] == "index-match" for search in indexed_searches) == 2
     assert docket["complete"] is False
     assert isinstance(json.loads((data_root(ROOT) / LEDGER).read_text()), list)
 
