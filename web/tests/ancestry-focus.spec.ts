@@ -76,11 +76,13 @@ test('selecting a person highlights ancestors; empty space clears but drag does 
       x: bounds.left + xaxis._offset + xaxis.d2p(value),
       y: bounds.top + yaxis._offset + yaxis.d2p(trace.y[i]),
     }));
-    const point = points.find(candidate => candidate.id !== 'tree-proband'
+    const separation = (candidate: (typeof points)[number]) => Math.min(...points
+      .filter(other => other.id !== candidate.id).map(other => Math.hypot(other.x - candidate.x, other.y - candidate.y)));
+    const [point] = points.filter(candidate => candidate.id !== 'tree-proband'
       && candidate.x > box.left + 5 && candidate.x < box.right - 5
       && candidate.y > Math.max(5, box.top + 5) && candidate.y < Math.min(innerHeight - 5, box.bottom - 5)
-      && chart.contains(document.elementFromPoint(candidate.x, candidate.y))
-      && points.every(other => other.id === candidate.id || Math.hypot(other.x - candidate.x, other.y - candidate.y) > 4));
+      && chart.contains(document.elementFromPoint(candidate.x, candidate.y)))
+      .sort((a, b) => separation(b) - separation(a));
     if (!point) throw new Error('No isolated visible person marker');
     return point;
   });
