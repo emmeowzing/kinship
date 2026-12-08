@@ -57,7 +57,7 @@ The linked full-size study retains the linear calendar scale. Exact repeated cla
 original narratives and citations in **Additional source observations**. Old
 observation links still open the combined card. Dates alone never establish that
 two observations are the same event; conflicting dates and unrelated records
-remain separate. The source archive and linear calendar study are unchanged.
+remain separate. Source-only notes such as the date someone shared a family recollection remain evidence under the historical event; they do not get dates or counts of their own in the timeline.
 
 ## Local development
 

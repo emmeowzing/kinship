@@ -39,7 +39,9 @@ def public_history(root: Path, people: tuple[WebPerson, ...]) -> tuple[WebHistor
     """
     allowed = {row.person.id for row in people if row.profile.search_allowed}
     events = []
-    for group in compile_timeline([event for event in load_history(root) if event.person.id in allowed], REVIEWED_SUMMARIES):
+    for group in compile_timeline(
+        [event for event in load_history(root, include_context=True) if event.person.id in allowed], REVIEWED_SUMMARIES
+    ):
         first, *repeats = group
         primary = unique_life_events(tuple(event.record for event in group))[0]
         references = tuple(WebHistoryReference(event.id, event.input, event.record) for event in repeats)

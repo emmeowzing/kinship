@@ -1,7 +1,7 @@
 {
   "people": 283,
-  "observations": 867,
-  "dated": 559,
+  "observations": 866,
+  "dated": 558,
   "undated": 308,
   "first_year": 1737,
   "last_year": 2026,
@@ -16,21 +16,21 @@
     "pkg/kinship/src/kinship/domain/types.py": "f302316677715ecca9966bd10825f2203cb4632cc82cac2be65ea76f454bfd07",
     "pkg/kinship/src/kinship/domain/people.py": "702406d14590d07dc4dc886afd434a70a723c862be9f9e051e78e28accd04250",
     "pkg/kinship/src/kinship/domain/relationships.py": "84f8c72d45c4335679d9fc2ead685c4a9f91eba08ffcc53a54d5a1ee460a4317",
-    "pkg/kinship/src/kinship/domain/events.py": "900aa08b3bf019e74a5964e87c8ea92e77837d4e7f3e387e2310d5bc3cd9872f",
+    "pkg/kinship/src/kinship/domain/events.py": "fdd10e3d6777e82fa6dbb021eb2e3afc416d811e0bdca947317b0c126622689b",
     "pkg/kinship/src/kinship/domain/layout.py": "d35602ccf718ffc177e4d52db6d2ba9723bdf24a318cc273bf670091c687e52d",
     "pkg/kinship/src/kinship/graph/topology.py": "132fa966324517c4ebf6f643bab0e7fb12d9e1f34045562d38454dab0848bc11",
     "pkg/kinship/src/kinship/storage/schema.py": "9407d266f45688336ebeffe692f36d0914619d8ffa82ac34e17204dbd9eac4ff",
     "pkg/kinship/src/kinship/storage/serialization.py": "4969528e9030050001c8af1977fcc124f2dbee0bdd0e42ffdf8ee7ea082f3c66",
     "pkg/kinship/src/kinship/exceptions.py": "705c6f10ea8ce06d6a71e1e0fed41897f8ff7e9a612c5fa5d6178da3e33e5f3a",
     "pkg/kinship-data/src/kinship_data/family.json": "767f0490f5c9cc8bb18b6b9c80eb6f3a0f534f85db1afefcb08f1fa192cecd2a",
-    "pkg/kinship-data/src/kinship_data/timelines.json": "c6208f0f3b93c8297d4336416280f7a5ddf9915c79835224e8cbddb15fe80892",
+    "pkg/kinship-data/src/kinship_data/timelines.json": "0d91a02e5bd33fe011e20ce24cda65fe95c0cd2697ce28a2d8a513d82a3eb6af",
     "pkg/kinship-data/src/kinship_data/research/people.json": "e7739b87e01f5ed746775d25fad65a9b744e90e14fc8dab9b0889f209c2003ec",
     "pkg/kinship-data/src/kinship_data/research/travel.json": "9ae0d2398eaa2957cac167b14491c2d72f2d2df48ac267432a46fa4afbd389c3",
     "pkg/kinship-data/src/kinship_data/studies/lifetimes/lifespans.json": "ff659dd915670dc10fa3697ef62d92018cc950f46567e2428ab51a65d5f14552",
     "pkg/kinship-data/src/kinship_data/studies/network-overrides.json": "8e4939b670bc5cc02c7348c0dc9b2d1287ffc74d3d59ffb9bef35ced8393c06e",
     "pkg/kinship-data/src/kinship_data/studies/fackler-leads/relationships.json": "7c0e7230640a83516401146cc8580ac74269c8ab8cdb236a077f7729ba3d7a55",
     "pkg/kinship-data/src/kinship_data/sources/README.md": "e457ba040ad99d9cba98b69b437f39959c288c71277d9f531f41018f97908c3c",
-    "pkg/kinship/src/kinship/analysis/history.py": "c86f28f3c0567d5f0cb0f5f04203998f1afd6261957b8bd6a1474bf3f2193b94",
+    "pkg/kinship/src/kinship/analysis/history.py": "d2ac6c11e0cb732f7c47a2c3a2929201e55ff945ab61b81e69d23a018915abb1",
     "pkg/kinship/src/kinship/research/models.py": "b35ea762cdd116072646c93505620314958e92383e3154bfde5e552ccac0fee0",
     "pkg/kinship/src/kinship/storage/json.py": "c3332ae1fa6c13f90bf90e20241f39cd8b476c384742ce7f26ff3e059b89c0bd",
     "pkg/kinship/src/kinship/research/inventory.py": "6c73d67bf984f166ef6328f4771d0bd3a6d2a2afcc6eef303be1e0333e9414d1",
@@ -47,8 +47,8 @@
     "pkg/kinship/src/kinship/presentation/labels.py": "c70ee8f5dfc3e7ed5f52502b075d0efbf7f8008427ef00e610247d6335ba779c"
   },
   "artifacts": {
-    "family-event-history.svg": "282adf7cdfa3f84ec0bd3b4d96947817cb7d4ccc74962583d76a5c9b03978467",
-    "events.json": "23c8083164f8605c8ff2778bb124f8ae0cd761df51b702f836ccf90e73cb541a"
+    "family-event-history.svg": "38ac3a59b10e9aa3c86d0b80fea83ee4cfacb9b33de475ade9edd8f48e52481a",
+    "events.json": "f5b9984ba5a1b0a5457c4bd49d28f582adc4c3fdc2aec5b2cbae5684a5941d76"
   },
   "people_ids": [
     "abijah-lewis",
@@ -336,2800 +336,2795 @@
     "william-doyle"
   ],
   "layout": {
-    "timeline:pearl-allis:4": {
-      "column": 0,
-      "label_y_inches": 3.4250000000000003,
-      "anchor_y_inches": 2.696342325933003
-    },
-    "lifespan:bonnie:death_year": {
-      "column": 0,
-      "label_y_inches": 4.790000000000001,
-      "anchor_y_inches": 3.25120275862069
-    },
-    "lifespan:richard-miller:death_year": {
-      "column": 0,
-      "label_y_inches": 5.870000000000001,
-      "anchor_y_inches": 4.55360827586207
-    },
-    "timeline:doyle-start:1": {
-      "column": 0,
-      "label_y_inches": 9.763230344827587,
-      "anchor_y_inches": 9.763230344827587
-    },
-    "timeline:ivan-barry:1": {
-      "column": 0,
-      "label_y_inches": 10.938230344827586,
-      "anchor_y_inches": 10.414433103448278
-    },
-    "timeline:pauline-lewis:1": {
-      "column": 0,
-      "label_y_inches": 12.018230344827584,
-      "anchor_y_inches": 10.414433103448278
-    },
-    "timeline:anna:3": {
-      "column": 0,
-      "label_y_inches": 13.003230344827584,
-      "anchor_y_inches": 10.610149779536517
-    },
-    "lifespan:james-f:death_year": {
-      "column": 0,
-      "label_y_inches": 13.988230344827583,
-      "anchor_y_inches": 11.065635862068968
-    },
-    "timeline:john-fackler:1": {
-      "column": 0,
-      "label_y_inches": 15.258230344827583,
-      "anchor_y_inches": 11.716838620689657
-    },
-    "timeline:roger:5": {
-      "column": 0,
-      "label_y_inches": 16.433230344827585,
-      "anchor_y_inches": 13.311839350023508
-    },
-    "lifespan:grandmother-link:observed:2018": {
-      "column": 0,
-      "label_y_inches": 17.418230344827585,
-      "anchor_y_inches": 13.670446896551725
-    },
-    "lifespan:roger:death_year": {
-      "column": 0,
-      "label_y_inches": 18.498230344827583,
-      "anchor_y_inches": 13.670446896551725
-    },
-    "lifespan:nellie-panek:death_year": {
-      "column": 0,
-      "label_y_inches": 19.673230344827584,
-      "anchor_y_inches": 18.880068965517246
-    },
-    "timeline:mariea:2": {
-      "column": 0,
-      "label_y_inches": 21.133230344827584,
-      "anchor_y_inches": 20.09148450826656
-    },
-    "lifespan:mariea:death_year": {
-      "column": 0,
-      "label_y_inches": 22.688230344827584,
-      "anchor_y_inches": 20.18247448275863
-    },
-    "timeline:edna-allis:2": {
-      "column": 0,
-      "label_y_inches": 24.053230344827586,
-      "anchor_y_inches": 22.339472113367982
-    },
-    "lifespan:erma-allis:death_year": {
-      "column": 0,
-      "label_y_inches": 30.60171862068966,
-      "anchor_y_inches": 30.60171862068966
-    },
-    "timeline:jay-doyle:1": {
-      "column": 0,
-      "label_y_inches": 31.77671862068966,
-      "anchor_y_inches": 31.480664420576577
-    },
-    "timeline:irene-doyle:1": {
-      "column": 0,
-      "label_y_inches": 32.856718620689655,
-      "anchor_y_inches": 31.904124137931042
-    },
-    "timeline:stanley-doyle:2": {
-      "column": 0,
-      "label_y_inches": 33.93671862068965,
-      "anchor_y_inches": 31.904124137931042
-    },
-    "timeline:william-doyle:2": {
-      "column": 0,
-      "label_y_inches": 35.01671862068966,
-      "anchor_y_inches": 31.904124137931042
-    },
-    "lifespan:bonnie:observed:2001": {
-      "column": 0,
-      "label_y_inches": 36.00171862068966,
-      "anchor_y_inches": 35.81134068965518
-    },
-    "lifespan:erma-allis:observed:2001": {
-      "column": 0,
-      "label_y_inches": 37.08171862068966,
-      "anchor_y_inches": 35.81134068965518
-    },
-    "lifespan:marguerite:observed:2001": {
-      "column": 0,
-      "label_y_inches": 38.256718620689654,
-      "anchor_y_inches": 35.81134068965518
-    },
-    "lifespan:pearl-allis:death_year": {
-      "column": 0,
-      "label_y_inches": 39.33671862068965,
-      "anchor_y_inches": 35.81134068965518
-    },
-    "lifespan:earl-james-doyle:death_year": {
-      "column": 0,
-      "label_y_inches": 40.41671862068965,
-      "anchor_y_inches": 38.41615172413794
-    },
-    "lifespan:william-doyle:death_year": {
-      "column": 0,
-      "label_y_inches": 44.92817931034484,
-      "anchor_y_inches": 44.92817931034484
-    },
-    "lifespan:irvin-allis:death_year": {
-      "column": 0,
-      "label_y_inches": 57.95223448275863,
-      "anchor_y_inches": 57.95223448275863
-    },
-    "timeline:stanley-doyle:3": {
-      "column": 0,
-      "label_y_inches": 59.127234482758624,
-      "anchor_y_inches": 58.678370161549466
-    },
-    "lifespan:stanley-doyle:death_year": {
-      "column": 0,
-      "label_y_inches": 60.30223448275862,
-      "anchor_y_inches": 59.25464000000001
-    },
-    "timeline:john-fackler:4": {
-      "column": 0,
-      "label_y_inches": 67.28138304392996,
-      "anchor_y_inches": 67.28138304392996
-    },
-    "lifespan:edward-doyle:death_year": {
-      "column": 0,
-      "label_y_inches": 69.67388413793104,
-      "anchor_y_inches": 69.67388413793104
-    },
-    "lifespan:otto:death_year": {
-      "column": 0,
-      "label_y_inches": 70.97628965517242,
-      "anchor_y_inches": 70.97628965517242
-    },
-    "timeline:may-allis:2": {
-      "column": 0,
-      "label_y_inches": 74.88350620689656,
-      "anchor_y_inches": 74.88350620689656
-    },
-    "lifespan:floyd-barry:death_year": {
-      "column": 0,
-      "label_y_inches": 78.79072275862069,
-      "anchor_y_inches": 78.79072275862069
-    },
-    "timeline:john-m-doyle:3": {
-      "column": 0,
-      "label_y_inches": 79.9657227586207,
-      "anchor_y_inches": 79.07184307518366
-    },
-    "lifespan:john-misso:death_year": {
-      "column": 0,
-      "label_y_inches": 85.3027503448276,
-      "anchor_y_inches": 85.3027503448276
-    },
-    "timeline:john-misso:4": {
-      "column": 0,
-      "label_y_inches": 86.47775034482761,
-      "anchor_y_inches": 85.4686732394898
-    },
-    "timeline:roger:3": {
-      "column": 0,
-      "label_y_inches": 87.90756137931037,
-      "anchor_y_inches": 87.90756137931037
-    },
-    "timeline:clement-allis:5": {
-      "column": 0,
-      "label_y_inches": 92.1912266490315,
-      "anchor_y_inches": 92.1912266490315
-    },
-    "timeline:ida-mead:5": {
-      "column": 0,
-      "label_y_inches": 93.42260000000043,
-      "anchor_y_inches": 96.45169839584322
-    },
-    "lifespan:herbert-allis:death_year": {
-      "column": 0,
-      "label_y_inches": 94.69260000000044,
-      "anchor_y_inches": 97.02440000000001
-    },
-    "timeline:james-f:0": {
-      "column": 0,
-      "label_y_inches": 95.86760000000045,
-      "anchor_y_inches": 98.18229202834203
-    },
-    "lifespan:james-f:birth_year": {
-      "column": 0,
-      "label_y_inches": 96.94760000000046,
-      "anchor_y_inches": 98.3268055172414
-    },
-    "lifespan:richard-miller:birth_year": {
-      "column": 0,
-      "label_y_inches": 98.02760000000048,
-      "anchor_y_inches": 99.62921103448278
-    },
-    "lifespan:seth-allis:death_year": {
-      "column": 0,
-      "label_y_inches": 99.20260000000049,
-      "anchor_y_inches": 100.93161655172416
-    },
-    "lifespan:antina-paolini:observed:1950": {
-      "column": 0,
-      "label_y_inches": 100.4726000000005,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "lifespan:bonnie:birth_year": {
-      "column": 0,
-      "label_y_inches": 101.64760000000051,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "lifespan:celeste:observed:1950": {
-      "column": 0,
-      "label_y_inches": 102.63260000000051,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "timeline:earl-james-doyle:2": {
-      "column": 0,
-      "label_y_inches": 103.61760000000051,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "timeline:edward-doyle:1": {
-      "column": 0,
-      "label_y_inches": 104.6026000000005,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "timeline:frances-e-doyle:2": {
-      "column": 0,
-      "label_y_inches": 105.5876000000005,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "lifespan:ivan-barry:death_year": {
-      "column": 0,
-      "label_y_inches": 106.66760000000052,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "timeline:jay-doyle:0": {
-      "column": 0,
-      "label_y_inches": 107.74760000000053,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "timeline:john-fackler:0": {
-      "column": 0,
-      "label_y_inches": 108.82760000000054,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "timeline:john-m-doyle:2": {
-      "column": 0,
-      "label_y_inches": 109.90760000000056,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "timeline:john-misso:3": {
-      "column": 0,
-      "label_y_inches": 110.98760000000057,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "timeline:john-jr:1": {
-      "column": 0,
-      "label_y_inches": 112.06760000000058,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "timeline:marguerite:0": {
-      "column": 0,
-      "label_y_inches": 113.1476000000006,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "timeline:mariea:0": {
-      "column": 0,
-      "label_y_inches": 114.2276000000006,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "timeline:mildred:1": {
-      "column": 0,
-      "label_y_inches": 115.30760000000062,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "timeline:nelson:1": {
-      "column": 0,
-      "label_y_inches": 116.38760000000063,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "timeline:pearl-allis:2": {
-      "column": 0,
-      "label_y_inches": 117.46760000000064,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "timeline:grandmother-link:0": {
-      "column": 0,
-      "label_y_inches": 118.54760000000066,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "timeline:roger:2": {
-      "column": 0,
-      "label_y_inches": 119.53260000000066,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "timeline:stanley-doyle:1": {
-      "column": 0,
-      "label_y_inches": 120.42260000000064,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "timeline:thomas-doyle:1": {
-      "column": 0,
-      "label_y_inches": 121.31260000000063,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "lifespan:william-doyle:observed:1950": {
-      "column": 0,
-      "label_y_inches": 122.39260000000063,
-      "anchor_y_inches": 102.23402206896554
-    },
-    "lifespan:ej-allis:death_year": {
-      "column": 0,
-      "label_y_inches": 123.75760000000064,
-      "anchor_y_inches": 104.83883310344828
-    },
-    "lifespan:abijah-lewis:death_year": {
-      "column": 0,
-      "label_y_inches": 125.02760000000065,
-      "anchor_y_inches": 106.14123862068966
-    },
-    "timeline:anna:2": {
-      "column": 0,
-      "label_y_inches": 126.01260000000065,
-      "anchor_y_inches": 107.44364413793105
-    },
-    "timeline:earl-james-doyle:4": {
-      "column": 0,
-      "label_y_inches": 126.90260000000063,
-      "anchor_y_inches": 109.39725241379313
-    },
-    "lifespan:jonathan-jr:death_year": {
-      "column": 0,
-      "label_y_inches": 127.98260000000063,
-      "anchor_y_inches": 110.04845517241381
-    },
-    "lifespan:harriet-blissett:death_year": {
-      "column": 0,
-      "label_y_inches": 129.15760000000066,
-      "anchor_y_inches": 112.65326620689657
-    },
-    "lifespan:marjorie-lewis:observed:1942": {
-      "column": 0,
-      "label_y_inches": 130.33260000000067,
-      "anchor_y_inches": 112.65326620689657
-    },
-    "lifespan:leonard:death_year": {
-      "column": 0,
-      "label_y_inches": 131.60260000000065,
-      "anchor_y_inches": 113.95567172413794
-    },
-    "lifespan:anna:observed:1940": {
-      "column": 0,
-      "label_y_inches": 132.68260000000063,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "lifespan:antina-paolini:observed:1940": {
-      "column": 0,
-      "label_y_inches": 133.76260000000062,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "lifespan:celeste:observed:1940": {
-      "column": 0,
-      "label_y_inches": 134.8426000000006,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "lifespan:earl-james-doyle:observed:1940": {
-      "column": 0,
-      "label_y_inches": 135.7326000000006,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "lifespan:edward-doyle:observed:1940": {
-      "column": 0,
-      "label_y_inches": 136.81260000000057,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "lifespan:frances-e-doyle:observed:1940": {
-      "column": 0,
-      "label_y_inches": 138.08260000000055,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "lifespan:irene-doyle:observed:1940": {
-      "column": 0,
-      "label_y_inches": 139.25760000000054,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "lifespan:irene:observed:1940": {
-      "column": 0,
-      "label_y_inches": 140.24260000000052,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "lifespan:john-m-doyle:observed:1940": {
-      "column": 0,
-      "label_y_inches": 141.3226000000005,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "lifespan:john-misso:observed:1940": {
-      "column": 0,
-      "label_y_inches": 142.5926000000005,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "lifespan:john-jr:observed:1940": {
-      "column": 0,
-      "label_y_inches": 143.67260000000047,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "lifespan:leonard:observed:1940": {
-      "column": 0,
-      "label_y_inches": 144.75260000000046,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "timeline:mildred:0": {
-      "column": 0,
-      "label_y_inches": 145.92760000000044,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "timeline:nelson:0": {
-      "column": 0,
-      "label_y_inches": 147.00760000000042,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "timeline:norman:0": {
-      "column": 0,
-      "label_y_inches": 148.0876000000004,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "timeline:otto:1": {
-      "column": 0,
-      "label_y_inches": 149.1676000000004,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "timeline:roger:0": {
-      "column": 0,
-      "label_y_inches": 150.15260000000038,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "timeline:stanley-doyle:0": {
-      "column": 0,
-      "label_y_inches": 151.13760000000036,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "timeline:thomas-doyle:0": {
-      "column": 0,
-      "label_y_inches": 152.21760000000035,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "timeline:william-doyle:0": {
-      "column": 0,
-      "label_y_inches": 153.29760000000033,
-      "anchor_y_inches": 115.25807724137933
-    },
-    "lifespan:marguerite:birth_year": {
-      "column": 0,
-      "label_y_inches": 154.3776000000003,
-      "anchor_y_inches": 116.56048275862071
-    },
-    "timeline:barbara-shuler:1": {
-      "column": 0,
-      "label_y_inches": 155.5526000000003,
-      "anchor_y_inches": 121.19383498913568
-    },
-    "timeline:antina-paolini:2": {
-      "column": 0,
-      "label_y_inches": 156.72760000000028,
-      "anchor_y_inches": 121.77010482758624
-    },
-    "lifespan:clark-allis:death_year": {
-      "column": 0,
-      "label_y_inches": 157.99760000000026,
-      "anchor_y_inches": 121.77010482758624
-    },
-    "timeline:ivan-barry:0": {
-      "column": 0,
-      "label_y_inches": 159.17260000000024,
-      "anchor_y_inches": 121.77010482758624
-    },
-    "timeline:john-misso:1": {
-      "column": 0,
-      "label_y_inches": 160.25260000000023,
-      "anchor_y_inches": 121.77010482758624
-    },
-    "timeline:pauline-lewis:0": {
-      "column": 0,
-      "label_y_inches": 161.3326000000002,
-      "anchor_y_inches": 121.77010482758624
-    },
-    "timeline:frederick-francis-blissett:3": {
-      "column": 0,
-      "label_y_inches": 162.3176000000002,
-      "anchor_y_inches": 122.39989818044405
-    },
-    "lifespan:jay-doyle:birth_year": {
-      "column": 0,
-      "label_y_inches": 163.39760000000018,
-      "anchor_y_inches": 123.07251034482762
-    },
-    "lifespan:jean-catherine-doyle:birth_year": {
-      "column": 0,
-      "label_y_inches": 164.47760000000017,
-      "anchor_y_inches": 125.67732137931036
-    },
-    "lifespan:jerry-vernon-doyle:birth_year": {
-      "column": 0,
-      "label_y_inches": 165.55760000000015,
-      "anchor_y_inches": 125.67732137931036
-    },
-    "lifespan:john-jr:birth_year": {
-      "column": 0,
-      "label_y_inches": 166.63760000000013,
-      "anchor_y_inches": 125.67732137931036
-    },
-    "lifespan:albert-allis:observed:1930": {
-      "column": 0,
-      "label_y_inches": 167.71760000000012,
-      "anchor_y_inches": 128.28213241379314
-    },
-    "lifespan:arlene-allis:observed:1930": {
-      "column": 0,
-      "label_y_inches": 168.7976000000001,
-      "anchor_y_inches": 128.28213241379314
-    },
-    "lifespan:clement-allis:observed:1930": {
-      "column": 0,
-      "label_y_inches": 169.97260000000009,
-      "anchor_y_inches": 128.28213241379314
-    },
-    "lifespan:david-g-pratt:observed:1930": {
-      "column": 0,
-      "label_y_inches": 171.24260000000007,
-      "anchor_y_inches": 128.28213241379314
-    },
-    "timeline:edna-allis:0": {
-      "column": 0,
-      "label_y_inches": 172.51260000000005,
-      "anchor_y_inches": 128.28213241379314
-    },
-    "timeline:erma-allis:0": {
-      "column": 0,
-      "label_y_inches": 173.78260000000003,
-      "anchor_y_inches": 128.28213241379314
-    },
-    "timeline:gordon-allis:0": {
-      "column": 0,
-      "label_y_inches": 175.0526,
-      "anchor_y_inches": 128.28213241379314
-    },
-    "lifespan:ida-mead:observed:1930": {
-      "column": 0,
-      "label_y_inches": 176.1326,
-      "anchor_y_inches": 128.28213241379314
-    },
-    "timeline:ida-mead:4": {
-      "column": 0,
-      "label_y_inches": 177.11759999999998,
-      "anchor_y_inches": 128.28213241379314
-    },
-    "lifespan:jonathan-jr:observed:1930": {
-      "column": 0,
-      "label_y_inches": 178.29259999999996,
-      "anchor_y_inches": 128.28213241379314
-    },
-    "timeline:pearl-allis:1": {
-      "column": 0,
-      "label_y_inches": 179.56259999999995,
-      "anchor_y_inches": 128.28213241379314
-    },
-    "lifespan:elizabeth-dayworker:death_year": {
-      "column": 0,
-      "label_y_inches": 180.83259999999993,
-      "anchor_y_inches": 130.8869434482759
-    },
-    "lifespan:mildred:birth_year": {
-      "column": 0,
-      "label_y_inches": 182.0075999999999,
-      "anchor_y_inches": 130.8869434482759
-    },
-    "lifespan:anna:birth_year": {
-      "column": 0,
-      "label_y_inches": 183.0875999999999,
-      "anchor_y_inches": 132.18934896551727
-    },
-    "lifespan:dorothy:death_year": {
-      "column": 0,
-      "label_y_inches": 184.16759999999988,
-      "anchor_y_inches": 132.18934896551727
-    },
-    "timeline:anna:0": {
-      "column": 0,
-      "label_y_inches": 185.24759999999986,
-      "anchor_y_inches": 132.48016006046285
-    },
-    "lifespan:earl-james-doyle:birth_year": {
-      "column": 0,
-      "label_y_inches": 186.32759999999985,
-      "anchor_y_inches": 133.49175448275867
-    },
-    "timeline:edna-allis:1": {
-      "column": 0,
-      "label_y_inches": 187.50259999999983,
-      "anchor_y_inches": 134.62110063675
-    },
-    "timeline:sarah-collier:3": {
-      "column": 0,
-      "label_y_inches": 188.6775999999998,
-      "anchor_y_inches": 135.7371585302432
-    },
-    "lifespan:hettie-coy:death_year": {
-      "column": 0,
-      "label_y_inches": 189.7575999999998,
-      "anchor_y_inches": 136.0965655172414
-    },
-    "lifespan:sarah-collier:death_year": {
-      "column": 0,
-      "label_y_inches": 190.93259999999978,
-      "anchor_y_inches": 136.0965655172414
-    },
-    "timeline:otto:0": {
-      "column": 0,
-      "label_y_inches": 192.10759999999976,
-      "anchor_y_inches": 137.09031876806807
-    },
-    "lifespan:arlene-allis:birth_year": {
-      "column": 0,
-      "label_y_inches": 193.18759999999975,
-      "anchor_y_inches": 137.39897103448277
-    },
-    "lifespan:mary-cook:death_year": {
-      "column": 0,
-      "label_y_inches": 194.26759999999973,
-      "anchor_y_inches": 137.39897103448277
-    },
-    "timeline:clark-allis:13": {
-      "column": 0,
-      "label_y_inches": 195.7275999999997,
-      "anchor_y_inches": 138.70137655172417
-    },
-    "lifespan:edward-doyle:birth_year_range": {
-      "column": 0,
-      "label_y_inches": 197.2825999999997,
-      "anchor_y_inches": 139.35257931034485
-    },
-    "lifespan:erma-allis:birth_year": {
-      "column": 0,
-      "label_y_inches": 198.55259999999967,
-      "anchor_y_inches": 140.00378206896553
-    },
-    "timeline:clark-allis:11": {
-      "column": 0,
-      "label_y_inches": 200.10759999999965,
-      "anchor_y_inches": 141.95739034482762
-    },
-    "lifespan:pearl-allis:birth_year": {
-      "column": 0,
-      "label_y_inches": 201.56759999999963,
-      "anchor_y_inches": 142.6085931034483
-    },
-    "lifespan:hannah-talbot:death_year": {
-      "column": 0,
-      "label_y_inches": 202.7425999999996,
-      "anchor_y_inches": 146.51580965517243
-    },
-    "lifespan:byron-barry:observed:1915": {
-      "column": 0,
-      "label_y_inches": 204.0125999999996,
-      "anchor_y_inches": 147.8182151724138
-    },
-    "timeline:clement-allis:3": {
-      "column": 0,
-      "label_y_inches": 205.28259999999958,
-      "anchor_y_inches": 147.8182151724138
-    },
-    "lifespan:helen-m-fackler:observed:1915": {
-      "column": 0,
-      "label_y_inches": 206.36259999999956,
-      "anchor_y_inches": 147.8182151724138
-    },
-    "timeline:ida-mead:2": {
-      "column": 0,
-      "label_y_inches": 207.25259999999955,
-      "anchor_y_inches": 147.8182151724138
-    },
-    "timeline:irvin-allis:0": {
-      "column": 0,
-      "label_y_inches": 208.33259999999953,
-      "anchor_y_inches": 147.8182151724138
-    },
-    "timeline:john-fackler:2": {
-      "column": 0,
-      "label_y_inches": 209.6025999999995,
-      "anchor_y_inches": 147.8182151724138
-    },
-    "lifespan:lola-barry:observed:1915": {
-      "column": 0,
-      "label_y_inches": 210.8725999999995,
-      "anchor_y_inches": 147.8182151724138
-    },
-    "lifespan:marjorie-lewis:observed:1915": {
-      "column": 0,
-      "label_y_inches": 212.14259999999948,
-      "anchor_y_inches": 147.8182151724138
-    },
-    "lifespan:morris-allis:observed:1915": {
-      "column": 0,
-      "label_y_inches": 213.31759999999946,
-      "anchor_y_inches": 147.8182151724138
-    },
-    "lifespan:ruth-fackler:observed:1915": {
-      "column": 0,
-      "label_y_inches": 214.30259999999944,
-      "anchor_y_inches": 147.8182151724138
-    },
-    "timeline:viola-allis:0": {
-      "column": 0,
-      "label_y_inches": 215.38259999999943,
-      "anchor_y_inches": 147.8182151724138
-    },
-    "lifespan:elizabeth-older:death_year": {
-      "column": 0,
-      "label_y_inches": 216.6525999999994,
-      "anchor_y_inches": 149.1206206896552
-    },
-    "lifespan:john-fackler:birth_year": {
-      "column": 0,
-      "label_y_inches": 217.8275999999994,
-      "anchor_y_inches": 149.1206206896552
-    },
-    "lifespan:david-laverne-barry:birth_year": {
-      "column": 0,
-      "label_y_inches": 218.90759999999938,
-      "anchor_y_inches": 150.42302620689657
-    },
-    "lifespan:william-doyle:birth_year_range": {
-      "column": 0,
-      "label_y_inches": 220.08259999999936,
-      "anchor_y_inches": 151.07422896551728
-    },
-    "timeline:clark-allis:7": {
-      "column": 0,
-      "label_y_inches": 221.54259999999934,
-      "anchor_y_inches": 151.72543172413796
-    },
-    "timeline:clark-allis:1": {
-      "column": 0,
-      "label_y_inches": 223.09759999999932,
-      "anchor_y_inches": 152.1382159864329
-    },
-    "lifespan:gordon-allis:birth_year": {
-      "column": 0,
-      "label_y_inches": 224.3675999999993,
-      "anchor_y_inches": 153.02783724137933
-    },
-    "lifespan:albert-allis:birth_year": {
-      "column": 0,
-      "label_y_inches": 225.44759999999928,
-      "anchor_y_inches": 154.33024275862073
-    },
-    "lifespan:jonathan-sr:death_year": {
-      "column": 0,
-      "label_y_inches": 226.52759999999927,
-      "anchor_y_inches": 154.33024275862073
-    },
-    "lifespan:irvin-allis:birth_year_range": {
-      "column": 0,
-      "label_y_inches": 227.70259999999925,
-      "anchor_y_inches": 154.98144551724138
-    },
-    "timeline:irvin-allis:1": {
-      "column": 0,
-      "label_y_inches": 228.87759999999923,
-      "anchor_y_inches": 155.6326482758621
-    },
-    "lifespan:ann-hile:death_year": {
-      "column": 0,
-      "label_y_inches": 229.95759999999922,
-      "anchor_y_inches": 156.93505379310346
-    },
-    "lifespan:pauline-lewis:birth_year": {
-      "column": 0,
-      "label_y_inches": 231.0375999999992,
-      "anchor_y_inches": 158.23745931034486
-    },
-    "timeline:sarah-wheeler:2": {
-      "column": 0,
-      "label_y_inches": 232.1175999999992,
-      "anchor_y_inches": 158.25351636466706
-    },
-    "timeline:clement-allis:2": {
-      "column": 0,
-      "label_y_inches": 233.29259999999917,
-      "anchor_y_inches": 159.23121256117153
-    },
-    "lifespan:clement-allis:observed:1906": {
-      "column": 0,
-      "label_y_inches": 234.56259999999915,
-      "anchor_y_inches": 159.53986482758623
-    },
-    "lifespan:ruth-fackler:birth_year": {
-      "column": 0,
-      "label_y_inches": 235.73759999999913,
-      "anchor_y_inches": 159.53986482758623
-    },
-    "lifespan:dorothy:birth_year": {
-      "column": 0,
-      "label_y_inches": 236.81759999999912,
-      "anchor_y_inches": 162.144675862069
-    },
-    "lifespan:john-1903:observed:1903": {
-      "column": 0,
-      "label_y_inches": 237.8975999999991,
-      "anchor_y_inches": 163.4470813793104
-    },
-    "lifespan:john-p-1903:observed:1903": {
-      "column": 0,
-      "label_y_inches": 238.9775999999991,
-      "anchor_y_inches": 163.4470813793104
-    },
-    "lifespan:jonathan-jr:observed:1903": {
-      "column": 0,
-      "label_y_inches": 240.15259999999907,
-      "anchor_y_inches": 163.4470813793104
-    },
-    "lifespan:mary-cook:observed:1903": {
-      "column": 0,
-      "label_y_inches": 241.23259999999905,
-      "anchor_y_inches": 163.4470813793104
-    },
-    "timeline:antina-paolini:0": {
-      "column": 0,
-      "label_y_inches": 242.31259999999904,
-      "anchor_y_inches": 166.7030951724138
-    },
-    "timeline:celeste-damato:0": {
-      "column": 0,
-      "label_y_inches": 243.77259999999902,
-      "anchor_y_inches": 166.7137998752954
-    },
-    "timeline:antina-paolini:6": {
-      "column": 0,
-      "label_y_inches": 245.232599999999,
-      "anchor_y_inches": 166.77445985829021
-    },
-    "lifespan:antina-paolina-lettomanoppello:birth_year": {
-      "column": 0,
-      "label_y_inches": 246.59759999999898,
-      "anchor_y_inches": 167.3542979310345
-    },
-    "lifespan:antina-paolini:birth_year": {
-      "column": 0,
-      "label_y_inches": 247.96259999999896,
-      "anchor_y_inches": 167.3542979310345
-    },
-    "lifespan:clement-allis:observed:1900": {
-      "column": 0,
-      "label_y_inches": 249.23259999999894,
-      "anchor_y_inches": 167.3542979310345
-    },
-    "lifespan:delphia-lewis:observed:1900": {
-      "column": 0,
-      "label_y_inches": 250.50259999999892,
-      "anchor_y_inches": 167.3542979310345
-    },
-    "lifespan:elizabeth-older:observed:1900": {
-      "column": 0,
-      "label_y_inches": 251.7725999999989,
-      "anchor_y_inches": 167.3542979310345
-    },
-    "lifespan:herbert-allis:observed:1900": {
-      "column": 0,
-      "label_y_inches": 253.04259999999888,
-      "anchor_y_inches": 167.3542979310345
-    },
-    "lifespan:herbert-fackler:observed:1900": {
-      "column": 0,
-      "label_y_inches": 254.12259999999887,
-      "anchor_y_inches": 167.3542979310345
-    },
-    "timeline:hettie-coy:0": {
-      "column": 0,
-      "label_y_inches": 255.20259999999885,
-      "anchor_y_inches": 167.3542979310345
-    },
-    "timeline:j-arthur-elson:1": {
-      "column": 0,
-      "label_y_inches": 256.37759999999884,
-      "anchor_y_inches": 167.3542979310345
-    },
-    "lifespan:leonard:observed:1900": {
-      "column": 0,
-      "label_y_inches": 257.55259999999885,
-      "anchor_y_inches": 167.3542979310345
-    },
-    "timeline:may-allis:0": {
-      "column": 0,
-      "label_y_inches": 258.82259999999883,
-      "anchor_y_inches": 167.3542979310345
-    },
-    "timeline:oliver-allis:1": {
-      "column": 0,
-      "label_y_inches": 260.0925999999988,
-      "anchor_y_inches": 167.3542979310345
-    },
-    "lifespan:saverio-paolini:observed:1900": {
-      "column": 0,
-      "label_y_inches": 261.4575999999988,
-      "anchor_y_inches": 167.3542979310345
-    },
-    "lifespan:ivan-barry:birth_year": {
-      "column": 0,
-      "label_y_inches": 262.72759999999886,
-      "anchor_y_inches": 168.6567034482759
-    },
-    "lifespan:martha-bullock:death_year": {
-      "column": 0,
-      "label_y_inches": 263.8075999999989,
-      "anchor_y_inches": 172.56392000000002
-    },
-    "travel:elson-1900-reported-1895": {
-      "column": 0,
-      "label_y_inches": 265.07759999999894,
-      "anchor_y_inches": 173.86632551724142
-    },
-    "lifespan:robert-fackler:death_year": {
-      "column": 0,
-      "label_y_inches": 266.347599999999,
-      "anchor_y_inches": 173.86632551724142
-    },
-    "lifespan:carl-fackler:death_year": {
-      "column": 0,
-      "label_y_inches": 267.427599999999,
-      "anchor_y_inches": 175.1687310344828
-    },
-    "lifespan:helen-infant-fackler:birth_year": {
-      "column": 0,
-      "label_y_inches": 268.50759999999906,
-      "anchor_y_inches": 175.1687310344828
-    },
-    "lifespan:carl-fackler:birth_year": {
-      "column": 0,
-      "label_y_inches": 269.5875999999991,
-      "anchor_y_inches": 177.77354206896555
-    },
-    "lifespan:jonathan-sr:observed:1892": {
-      "column": 0,
-      "label_y_inches": 270.5725999999991,
-      "anchor_y_inches": 177.77354206896555
-    },
-    "lifespan:melvin-barry:observed:1892": {
-      "column": 0,
-      "label_y_inches": 271.6525999999991,
-      "anchor_y_inches": 177.77354206896555
-    },
-    "lifespan:ida-mead:birth_year": {
-      "column": 0,
-      "label_y_inches": 272.8275999999991,
-      "anchor_y_inches": 180.37835310344832
-    },
-    "lifespan:may-allis:birth_year_range": {
-      "column": 0,
-      "label_y_inches": 274.0025999999991,
-      "anchor_y_inches": 181.029555862069
-    },
-    "lifespan:james-barry-1799:death_year": {
-      "column": 0,
-      "label_y_inches": 275.17759999999913,
-      "anchor_y_inches": 181.6807586206897
-    },
-    "lifespan:james-allis:death_year": {
-      "column": 0,
-      "label_y_inches": 276.2575999999992,
-      "anchor_y_inches": 182.98316413793108
-    },
-    "timeline:elizabeth-allis:2": {
-      "column": 0,
-      "label_y_inches": 277.3375999999992,
-      "anchor_y_inches": 183.49558598078
-    },
-    "timeline:john-misso:6": {
-      "column": 0,
-      "label_y_inches": 278.5125999999992,
-      "anchor_y_inches": 184.75122423051496
-    },
-    "timeline:john-misso:0": {
-      "column": 0,
-      "label_y_inches": 279.7825999999992,
-      "anchor_y_inches": 184.93677241379314
-    },
-    "lifespan:delphia-lewis:birth_year": {
-      "column": 0,
-      "label_y_inches": 281.0525999999992,
-      "anchor_y_inches": 185.58797517241385
-    },
-    "timeline:john-m-doyle:0": {
-      "column": 0,
-      "label_y_inches": 282.2275999999992,
-      "anchor_y_inches": 185.58797517241385
-    },
-    "travel:dayworker-1900-reported-1885": {
-      "column": 0,
-      "label_y_inches": 283.49759999999924,
-      "anchor_y_inches": 186.8903806896552
-    },
-    "timeline:herbert-allis:1": {
-      "column": 0,
-      "label_y_inches": 284.7675999999993,
-      "anchor_y_inches": 187.3381940935286
-    },
-    "lifespan:j-arthur-elson:birth_year": {
-      "column": 0,
-      "label_y_inches": 285.9425999999993,
-      "anchor_y_inches": 190.79759724137935
-    },
-    "lifespan:sylvester-lewis:birth_year": {
-      "column": 0,
-      "label_y_inches": 287.1175999999993,
-      "anchor_y_inches": 193.4024082758621
-    },
-    "lifespan:harriet-blissett:birth_year": {
-      "column": 0,
-      "label_y_inches": 288.19759999999934,
-      "anchor_y_inches": 198.61203034482762
-    },
-    "timeline:clark-allis:0": {
-      "column": 0,
-      "label_y_inches": 289.37259999999935,
-      "anchor_y_inches": 199.91443586206898
-    },
-    "timeline:ej-allis:0": {
-      "column": 0,
-      "label_y_inches": 290.64259999999933,
-      "anchor_y_inches": 199.91443586206898
-    },
-    "timeline:james-allis:1": {
-      "column": 0,
-      "label_y_inches": 291.9125999999993,
-      "anchor_y_inches": 199.91443586206898
-    },
-    "lifespan:louis-lorenzo-barry:observed:1875": {
-      "column": 0,
-      "label_y_inches": 293.1825999999993,
-      "anchor_y_inches": 199.91443586206898
-    },
-    "lifespan:oliver-allis:observed:1875": {
-      "column": 0,
-      "label_y_inches": 294.4525999999993,
-      "anchor_y_inches": 199.91443586206898
-    },
-    "lifespan:ruth-allis:observed:1875": {
-      "column": 0,
-      "label_y_inches": 295.6275999999993,
-      "anchor_y_inches": 199.91443586206898
-    },
-    "lifespan:sarah-wheeler:observed:1875": {
-      "column": 0,
-      "label_y_inches": 296.8025999999993,
-      "anchor_y_inches": 199.91443586206898
-    },
-    "lifespan:seth-allis:observed:1875": {
-      "column": 0,
-      "label_y_inches": 298.0725999999993,
-      "anchor_y_inches": 199.91443586206898
-    },
-    "lifespan:thomas-allis:death_year": {
-      "column": 0,
-      "label_y_inches": 299.2475999999993,
-      "anchor_y_inches": 199.91443586206898
-    },
-    "lifespan:lillian-plummer:birth_year": {
-      "column": 0,
-      "label_y_inches": 300.32759999999934,
-      "anchor_y_inches": 201.21684137931038
-    },
-    "travel:frederick-blissett-1900-reported-1873": {
-      "column": 0,
-      "label_y_inches": 301.5975999999994,
-      "anchor_y_inches": 202.51924689655175
-    },
-    "lifespan:arthur-barry:birth_year_range": {
-      "column": 0,
-      "label_y_inches": 302.9625999999994,
-      "anchor_y_inches": 203.17044965517243
-    },
-    "lifespan:edward-barry-infant:death_year": {
-      "column": 0,
-      "label_y_inches": 304.1375999999994,
-      "anchor_y_inches": 205.1240579310345
-    },
-    "lifespan:edward-barry-infant:birth_year": {
-      "column": 0,
-      "label_y_inches": 305.21759999999944,
-      "anchor_y_inches": 206.4264634482759
-    },
-    "lifespan:robert-fackler:birth_year": {
-      "column": 0,
-      "label_y_inches": 306.2975999999995,
-      "anchor_y_inches": 210.33368000000004
-    },
-    "timeline:clark-allis:2": {
-      "column": 0,
-      "label_y_inches": 307.4725999999995,
-      "anchor_y_inches": 212.78327284270188
-    },
-    "lifespan:daniel-ganson-aber:observed:1865": {
-      "column": 0,
-      "label_y_inches": 308.74259999999947,
-      "anchor_y_inches": 212.93849103448278
-    },
-    "lifespan:wesley-alpheus-aber:observed:1865": {
-      "column": 0,
-      "label_y_inches": 310.01259999999945,
-      "anchor_y_inches": 212.93849103448278
-    },
-    "timeline:daniel-ganson-aber:3": {
-      "column": 0,
-      "label_y_inches": 311.18759999999946,
-      "anchor_y_inches": 212.9723892602741
-    },
-    "timeline:wesley-alpheus-aber:2": {
-      "column": 0,
-      "label_y_inches": 312.1725999999995,
-      "anchor_y_inches": 212.99736690033075
-    },
-    "timeline:walter-lewis:3": {
-      "column": 0,
-      "label_y_inches": 313.1575999999995,
-      "anchor_y_inches": 213.05802688332554
-    },
-    "timeline:walter-lewis:1": {
-      "column": 0,
-      "label_y_inches": 314.3325999999995,
-      "anchor_y_inches": 213.97045169022044
-    },
-    "timeline:wesley-alpheus-aber:1": {
-      "column": 0,
-      "label_y_inches": 315.6975999999995,
-      "anchor_y_inches": 214.02027048049743
-    },
-    "lifespan:george-n-aber:observed:1864": {
-      "column": 0,
-      "label_y_inches": 316.8725999999995,
-      "anchor_y_inches": 214.24089655172415
-    },
-    "timeline:george-n-aber:2": {
-      "column": 0,
-      "label_y_inches": 317.7625999999995,
-      "anchor_y_inches": 214.3440926172979
-    },
-    "lifespan:lorenzo-aber:death_year": {
-      "column": 0,
-      "label_y_inches": 318.7475999999995,
-      "anchor_y_inches": 215.54330206896555
-    },
-    "timeline:wesley-barry:1": {
-      "column": 0,
-      "label_y_inches": 319.92259999999953,
-      "anchor_y_inches": 215.9804107699574
-    },
-    "timeline:george-n-aber:1": {
-      "column": 0,
-      "label_y_inches": 321.1925999999995,
-      "anchor_y_inches": 216.7796952517715
-    },
-    "lifespan:elizabeth-dayworker:birth_year_range": {
-      "column": 0,
-      "label_y_inches": 322.4625999999995,
-      "anchor_y_inches": 217.49691034482763
-    },
-    "lifespan:seth-allis:birth_year": {
-      "column": 0,
-      "label_y_inches": 323.7325999999995,
-      "anchor_y_inches": 218.1481131034483
-    },
-    "lifespan:jonathan-jr:birth_year_range": {
-      "column": 0,
-      "label_y_inches": 325.00259999999946,
-      "anchor_y_inches": 219.45051862068968
-    },
-    "timeline:hezekiah-bullock:1": {
-      "column": 0,
-      "label_y_inches": 326.36759999999947,
-      "anchor_y_inches": 220.75292413793107
-    },
-    "timeline:ej-allis:1": {
-      "column": 0,
-      "label_y_inches": 327.7325999999995,
-      "anchor_y_inches": 222.16059256683988
-    },
-    "lifespan:hettie-coy:birth_year": {
-      "column": 0,
-      "label_y_inches": 328.9075999999995,
-      "anchor_y_inches": 224.6601406896552
-    },
-    "lifespan:oliver-allis:birth_year_range": {
-      "column": 0,
-      "label_y_inches": 330.0825999999995,
-      "anchor_y_inches": 225.3113434482759
-    },
-    "lifespan:lizzie-fackler:birth_year": {
-      "column": 0,
-      "label_y_inches": 331.2575999999995,
-      "anchor_y_inches": 225.9625462068966
-    },
-    "travel:fackler-1854-manifest": {
-      "column": 0,
-      "label_y_inches": 332.52759999999955,
-      "anchor_y_inches": 227.59858163060926
-    },
-    "travel:spies-1900-reported-1853": {
-      "column": 0,
-      "label_y_inches": 333.89259999999956,
-      "anchor_y_inches": 228.56735724137937
-    },
-    "timeline:frederick-francis-blissett:1": {
-      "column": 0,
-      "label_y_inches": 335.25759999999957,
-      "anchor_y_inches": 234.83029087620127
-    },
-    "lifespan:frederick-francis-blissett:birth_year_range": {
-      "column": 0,
-      "label_y_inches": 336.7175999999996,
-      "anchor_y_inches": 235.73058758620695
-    },
-    "lifespan:sarah-collier:birth_year_range": {
-      "column": 0,
-      "label_y_inches": 338.0825999999996,
-      "anchor_y_inches": 237.03299310344832
-    },
-    "lifespan:ann-hile:birth_year": {
-      "column": 0,
-      "label_y_inches": 339.2575999999996,
-      "anchor_y_inches": 237.684195862069
-    },
-    "lifespan:wesley-alpheus-aber:birth_year_range": {
-      "column": 0,
-      "label_y_inches": 340.43259999999964,
-      "anchor_y_inches": 238.33539862068972
-    },
-    "lifespan:jeanette-aber:birth_year_range": {
-      "column": 0,
-      "label_y_inches": 341.7025999999996,
-      "anchor_y_inches": 239.63780413793108
-    },
-    "lifespan:daniel-ganson-aber:birth_year_range": {
-      "column": 0,
-      "label_y_inches": 342.9725999999996,
-      "anchor_y_inches": 242.89381793103453
-    },
-    "timeline:daniel-ganson-aber:0": {
-      "column": 0,
-      "label_y_inches": 344.4325999999996,
-      "anchor_y_inches": 244.87589408705483
-    },
-    "lifespan:wesley-barry:birth_year": {
-      "column": 0,
-      "label_y_inches": 345.89259999999956,
-      "anchor_y_inches": 246.80103448275867
-    },
-    "lifespan:jonathan-sr:birth_year": {
-      "column": 0,
-      "label_y_inches": 347.0675999999996,
-      "anchor_y_inches": 258.5226841379311
-    },
-    "timeline:sarah-wheeler:1": {
-      "column": 0,
-      "label_y_inches": 348.1475999999996,
-      "anchor_y_inches": 260.19797013887575
-    },
-    "lifespan:elizabeth-older:birth_year_range": {
-      "column": 0,
-      "label_y_inches": 349.3225999999996,
-      "anchor_y_inches": 264.38350896551736
-    },
-    "lifespan:james-allis:birth_year": {
-      "column": 0,
-      "label_y_inches": 350.49759999999964,
-      "anchor_y_inches": 265.034711724138
-    },
-    "timeline:thomas-allis:3": {
-      "column": 0,
-      "label_y_inches": 351.67259999999965,
-      "anchor_y_inches": 265.84248782362914
-    },
-    "lifespan:thomas-allis:observed:1824": {
-      "column": 0,
-      "label_y_inches": 352.84759999999966,
-      "anchor_y_inches": 266.3371172413794
-    },
-    "lifespan:lucius-allis-1737:death_year": {
-      "column": 0,
-      "label_y_inches": 354.21259999999967,
-      "anchor_y_inches": 268.94192827586215
-    },
-    "timeline:elijah-a-childs:0": {
-      "column": 0,
-      "label_y_inches": 355.7675999999997,
-      "anchor_y_inches": 276.45744863764844
-    },
-    "timeline:dimmis-allis-childs:0": {
-      "column": 0,
-      "label_y_inches": 357.6075999999997,
-      "anchor_y_inches": 278.0587668965518
-    },
-    "lifespan:enos-childs:observed:1815": {
-      "column": 0,
-      "label_y_inches": 359.44759999999974,
-      "anchor_y_inches": 278.0587668965518
-    },
-    "timeline:lydia-warren:0": {
-      "column": 0,
-      "label_y_inches": 361.28759999999977,
-      "anchor_y_inches": 278.0587668965518
-    },
-    "timeline:lynde-ellis-1815:0": {
-      "column": 0,
-      "label_y_inches": 363.5075999999998,
-      "anchor_y_inches": 278.0587668965518
-    },
-    "timeline:thomas-allis:12": {
-      "column": 0,
-      "label_y_inches": 365.7275999999998,
-      "anchor_y_inches": 278.0587668965518
-    },
-    "lifespan:elijah-allis:death_year": {
-      "column": 0,
-      "label_y_inches": 367.47259999999983,
-      "anchor_y_inches": 291.0828220689656
-    },
-    "lifespan:elizabeth-allis:birth_year": {
-      "column": 0,
-      "label_y_inches": 368.64759999999984,
-      "anchor_y_inches": 291.0828220689656
-    },
-    "timeline:elizabeth-allis:0": {
-      "column": 0,
-      "label_y_inches": 369.7275999999999,
-      "anchor_y_inches": 291.6733648445915
-    },
-    "lifespan:elijah-allis-1802:birth_year": {
-      "column": 0,
-      "label_y_inches": 370.9975999999999,
-      "anchor_y_inches": 294.99003862068975
-    },
-    "lifespan:james-barry-1799:birth_year": {
-      "column": 0,
-      "label_y_inches": 372.26759999999996,
-      "anchor_y_inches": 298.89725517241385
-    },
-    "lifespan:thomas-allis:birth_year": {
-      "column": 0,
-      "label_y_inches": 373.3476,
-      "anchor_y_inches": 300.1996606896552
-    },
-    "lifespan:enos-childs:birth_year": {
-      "column": 0,
-      "label_y_inches": 374.61760000000004,
-      "anchor_y_inches": 311.9213103448277
-    },
-    "timeline:elijah-allis:0": {
-      "column": 0,
-      "label_y_inches": 376.0776000000001,
-      "anchor_y_inches": 332.2049381880021
-    },
-    "timeline:lucius-allis-1737:0": {
-      "column": 0,
-      "label_y_inches": 377.7276000000001,
-      "anchor_y_inches": 342.5278400000001
-    },
-    "lifespan:lucius-allis-1737:birth_year": {
-      "column": 0,
-      "label_y_inches": 379.4726000000001,
-      "anchor_y_inches": 379.6463972413794
-    },
     "timeline:bonnie:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 3.045,
       "anchor_y_inches": 2.8783222749174318
     },
     "timeline:marguerite:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 4.03,
       "anchor_y_inches": 3.9024055172413794
     },
     "timeline:janet-barry:2": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 9.657967433160184,
       "anchor_y_inches": 9.657967433160184
     },
     "lifespan:janet-barry:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 10.642967433160186,
       "anchor_y_inches": 9.763230344827587
     },
     "timeline:janet-barry:3": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 11.722967433160184,
       "anchor_y_inches": 10.414433103448278
     },
     "timeline:anna:4": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 13.087967433160182,
       "anchor_y_inches": 10.588798869417763
     },
     "lifespan:anna:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 14.45296743316018,
       "anchor_y_inches": 11.065635862068968
     },
     "timeline:james-f:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 15.43796743316018,
       "anchor_y_inches": 11.407250423968453
     },
     "timeline:mariea:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 16.42296743316018,
       "anchor_y_inches": 11.716838620689657
     },
     "lifespan:maternal-link:observed:2018": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 17.50296743316018,
       "anchor_y_inches": 13.670446896551725
     },
     "timeline:grandmother-link:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 18.582967433160178,
       "anchor_y_inches": 13.670446896551725
     },
     "lifespan:john-francis-panek:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 19.662967433160176,
       "anchor_y_inches": 17.577663448275867
     },
     "timeline:nellie-panek:4": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 20.742967433160175,
       "anchor_y_inches": 19.484884678318465
     },
     "lifespan:barbara-shuler:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 21.917967433160175,
       "anchor_y_inches": 20.18247448275863
     },
     "timeline:barbara-shuler:2": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 23.18796743316018,
       "anchor_y_inches": 20.291305628719787
     },
     "lifespan:edna-allis:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 24.45796743316018,
       "anchor_y_inches": 22.787285517241386
     },
     "timeline:erma-allis:2": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 30.892529715635256,
       "anchor_y_inches": 30.892529715635256
     },
     "timeline:edward-doyle:2": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 32.06752971563525,
       "anchor_y_inches": 31.904124137931042
     },
     "lifespan:jay-doyle:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 33.14752971563525,
       "anchor_y_inches": 31.904124137931042
     },
     "timeline:thomas-doyle:2": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 34.22752971563525,
       "anchor_y_inches": 31.904124137931042
     },
     "timeline:pearl-allis:3": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 35.43846020595192,
       "anchor_y_inches": 35.43846020595192
     },
     "lifespan:edna-allis:observed:2001": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 36.51846020595192,
       "anchor_y_inches": 35.81134068965518
     },
     "lifespan:james-f:observed:2001": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 37.598460205951916,
       "anchor_y_inches": 35.81134068965518
     },
     "lifespan:mariea:observed:2001": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 38.77346020595191,
       "anchor_y_inches": 35.81134068965518
     },
     "timeline:earl-james-doyle:3": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 40.04346020595191,
       "anchor_y_inches": 37.900541868682204
     },
     "timeline:william-doyle:3": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 44.88714461596601,
       "anchor_y_inches": 44.88714461596601
     },
     "timeline:irvin-allis:2": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 57.3223826342567,
       "anchor_y_inches": 57.3223826342567
     },
     "lifespan:laverne-lewis:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 58.402382634256696,
       "anchor_y_inches": 57.95223448275863
     },
     "lifespan:frances-e-doyle:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 59.57738263425669,
       "anchor_y_inches": 59.25464000000001
     },
     "lifespan:john-fackler:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 67.06907310344829,
       "anchor_y_inches": 67.06907310344829
     },
     "timeline:edward-doyle:3": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 69.55791652338206,
       "anchor_y_inches": 69.55791652338206
     },
     "timeline:otto:4": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 70.77468441757202,
       "anchor_y_inches": 70.77468441757202
     },
     "lifespan:may-allis:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 74.88350620689656,
       "anchor_y_inches": 74.88350620689656
     },
     "timeline:nellie-panek:5": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 77.48831724137932,
       "anchor_y_inches": 77.48831724137932
     },
     "lifespan:john-m-doyle:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 78.94831724137933,
       "anchor_y_inches": 78.79072275862069
     },
     "lifespan:arthur-barry:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 82.69793931034484,
       "anchor_y_inches": 82.69793931034484
     },
     "lifespan:pauline-lewis:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 84.76760000000077,
       "anchor_y_inches": 85.3027503448276
     },
     "timeline:roger:4": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 85.94260000000078,
       "anchor_y_inches": 86.60515586206898
     },
     "lifespan:clement-allis:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 87.21260000000079,
       "anchor_y_inches": 91.8147779310345
     },
     "lifespan:sylvester-lewis:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 88.3876000000008,
       "anchor_y_inches": 94.41958896551725
     },
     "timeline:herbert-allis:2": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 89.46760000000081,
       "anchor_y_inches": 96.93341002550795
     },
     "lifespan:ida-mead:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 90.54760000000083,
       "anchor_y_inches": 97.02440000000001
     },
     "lifespan:antina-paolini:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 91.72260000000084,
       "anchor_y_inches": 98.3268055172414
     },
     "timeline:antina-paolini:5": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 92.89760000000085,
       "anchor_y_inches": 98.52484252054803
     },
     "timeline:seth-allis:2": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 93.97760000000086,
       "anchor_y_inches": 100.49093961643827
     },
     "timeline:bonnie:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 95.05760000000087,
       "anchor_y_inches": 101.59709224752018
     },
     "timeline:antina-paolini:4": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 96.13760000000089,
       "anchor_y_inches": 102.23402206896554
     },
     "lifespan:byron-barry:observed:1950": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 97.3126000000009,
       "anchor_y_inches": 102.23402206896554
     },
     "timeline:celeste:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 98.48760000000091,
       "anchor_y_inches": 102.23402206896554
     },
     "lifespan:edward-doyle:observed:1950": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 99.66260000000092,
       "anchor_y_inches": 102.23402206896554
     },
     "lifespan:frances-e-doyle:observed:1950": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 100.93260000000093,
       "anchor_y_inches": 102.23402206896554
     },
     "timeline:frances-e-doyle:3": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 102.10760000000094,
       "anchor_y_inches": 102.23402206896554
     },
     "lifespan:jay-doyle:observed:1950": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 103.09260000000094,
       "anchor_y_inches": 102.23402206896554
     },
     "lifespan:john-fackler:observed:1950": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 104.07760000000094,
       "anchor_y_inches": 102.23402206896554
     },
     "lifespan:john-m-doyle:observed:1950": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 105.25260000000095,
       "anchor_y_inches": 102.23402206896554
     },
     "lifespan:john-misso:observed:1950": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 106.52260000000096,
       "anchor_y_inches": 102.23402206896554
     },
     "lifespan:john-jr:observed:1950": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 107.60260000000096,
       "anchor_y_inches": 102.23402206896554
     },
     "lifespan:marguerite:observed:1950": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 108.58760000000096,
       "anchor_y_inches": 102.23402206896554
     },
     "lifespan:mariea:observed:1950": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 109.85760000000097,
       "anchor_y_inches": 102.23402206896554
     },
     "lifespan:mildred:observed:1950": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 111.03260000000097,
       "anchor_y_inches": 102.23402206896554
     },
     "lifespan:nelson:observed:1950": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 111.92260000000095,
       "anchor_y_inches": 102.23402206896554
     },
     "lifespan:pearl-allis:observed:1950": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 112.81260000000094,
       "anchor_y_inches": 102.23402206896554
     },
     "lifespan:grandmother-link:observed:1950": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 113.79760000000094,
       "anchor_y_inches": 102.23402206896554
     },
     "lifespan:roger:observed:1950": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 114.78260000000094,
       "anchor_y_inches": 102.23402206896554
     },
     "lifespan:stanley-doyle:observed:1950": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 115.86260000000094,
       "anchor_y_inches": 102.23402206896554
     },
     "lifespan:thomas-doyle:observed:1950": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 117.03760000000095,
       "anchor_y_inches": 102.23402206896554
     },
     "timeline:frances-father:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 118.30760000000096,
       "anchor_y_inches": 102.23402206896554
     },
     "timeline:william-doyle:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 119.48260000000096,
       "anchor_y_inches": 102.23402206896554
     },
     "timeline:ej-allis:2": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 120.56260000000096,
       "anchor_y_inches": 105.40819070661401
     },
     "lifespan:louis-lorenzo-barry:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 121.83260000000097,
       "anchor_y_inches": 106.14123862068966
     },
     "lifespan:joseph-piazza-sr:observed:1946": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 123.10260000000098,
       "anchor_y_inches": 107.44364413793105
     },
     "timeline:oliver-allis:3": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 124.27760000000099,
       "anchor_y_inches": 109.79224425098934
     },
     "lifespan:oliver-allis:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 125.452600000001,
       "anchor_y_inches": 110.04845517241381
     },
     "lifespan:lillian-plummer:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 126.62760000000101,
       "anchor_y_inches": 112.65326620689657
     },
     "timeline:otto:3": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 127.70760000000102,
       "anchor_y_inches": 112.65326620689657
     },
     "lifespan:mariea:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 128.97760000000105,
       "anchor_y_inches": 113.95567172413794
     },
     "timeline:anna:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 130.24760000000106,
       "anchor_y_inches": 115.25807724137933
     },
     "timeline:antina-paolini:3": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 131.32760000000104,
       "anchor_y_inches": 115.25807724137933
     },
     "timeline:celeste:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 132.50260000000102,
       "anchor_y_inches": 115.25807724137933
     },
     "timeline:earl-james-doyle:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 133.677600000001,
       "anchor_y_inches": 115.25807724137933
     },
     "timeline:edward-doyle:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 134.757600000001,
       "anchor_y_inches": 115.25807724137933
     },
     "timeline:frances-e-doyle:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 135.83760000000098,
       "anchor_y_inches": 115.25807724137933
     },
     "timeline:irene-doyle:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 136.91760000000096,
       "anchor_y_inches": 115.25807724137933
     },
     "timeline:irene:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 137.99760000000094,
       "anchor_y_inches": 115.25807724137933
     },
     "timeline:john-m-doyle:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 139.07760000000093,
       "anchor_y_inches": 115.25807724137933
     },
     "timeline:john-misso:2": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 140.2526000000009,
       "anchor_y_inches": 115.25807724137933
     },
     "timeline:john-jr:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 141.4276000000009,
       "anchor_y_inches": 115.25807724137933
     },
     "lifespan:mildred:observed:1940": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 142.41260000000088,
       "anchor_y_inches": 115.25807724137933
     },
     "lifespan:nelson:observed:1940": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 143.30260000000087,
       "anchor_y_inches": 115.25807724137933
     },
     "lifespan:norman:observed:1940": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 144.19260000000085,
       "anchor_y_inches": 115.25807724137933
     },
     "lifespan:otto:observed:1940": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 145.08260000000084,
       "anchor_y_inches": 115.25807724137933
     },
     "lifespan:roger:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 146.06760000000082,
       "anchor_y_inches": 115.25807724137933
     },
     "lifespan:stanley-doyle:observed:1940": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 147.2426000000008,
       "anchor_y_inches": 115.25807724137933
     },
     "lifespan:thomas-doyle:observed:1940": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 148.4176000000008,
       "anchor_y_inches": 115.25807724137933
     },
     "lifespan:william-doyle:observed:1940": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 149.59260000000077,
       "anchor_y_inches": 115.25807724137933
     },
     "timeline:roger:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 150.76760000000075,
       "anchor_y_inches": 115.73491423403053
     },
     "lifespan:david-laverne-barry:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 151.84760000000074,
       "anchor_y_inches": 117.86288827586209
     },
     "timeline:clark-allis:3": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 153.02260000000072,
       "anchor_y_inches": 121.26876790930554
     },
     "lifespan:barbara-shuler:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 154.2926000000007,
       "anchor_y_inches": 121.77010482758624
     },
     "lifespan:frederick-francis-blissett:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 155.65760000000068,
       "anchor_y_inches": 121.77010482758624
     },
     "lifespan:janet-barry:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 156.92760000000067,
       "anchor_y_inches": 121.77010482758624
     },
     "lifespan:nelson:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 158.00760000000065,
       "anchor_y_inches": 121.77010482758624
     },
     "timeline:janet-barry:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 159.08760000000063,
       "anchor_y_inches": 122.36778407179963
     },
     "lifespan:helen-m-fackler:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 160.16760000000062,
       "anchor_y_inches": 123.07251034482762
     },
     "lifespan:john-francis-panek:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 161.2476000000006,
       "anchor_y_inches": 123.07251034482762
     },
     "lifespan:jean-catherine-doyle:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 162.3276000000006,
       "anchor_y_inches": 125.67732137931036
     },
     "lifespan:jerry-vernon-doyle:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 163.40760000000057,
       "anchor_y_inches": 125.67732137931036
     },
     "lifespan:norman:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 164.48760000000055,
       "anchor_y_inches": 126.97972689655174
     },
     "timeline:albert-allis:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 165.66260000000054,
       "anchor_y_inches": 128.28213241379314
     },
     "timeline:arlene-allis:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 166.93260000000052,
       "anchor_y_inches": 128.28213241379314
     },
     "timeline:clement-allis:4": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 168.1076000000005,
       "anchor_y_inches": 128.28213241379314
     },
     "lifespan:edna-allis:observed:1930": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 169.28260000000049,
       "anchor_y_inches": 128.28213241379314
     },
     "lifespan:erma-allis:observed:1930": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 170.55260000000047,
       "anchor_y_inches": 128.28213241379314
     },
     "lifespan:gordon-allis:observed:1930": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 171.72760000000045,
       "anchor_y_inches": 128.28213241379314
     },
     "lifespan:helen-m-fackler:observed:1930": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 172.71260000000044,
       "anchor_y_inches": 128.28213241379314
     },
     "timeline:ida-mead:3": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 173.69760000000042,
       "anchor_y_inches": 128.28213241379314
     },
     "timeline:john-fackler:3": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 174.8726000000004,
       "anchor_y_inches": 128.28213241379314
     },
     "lifespan:pearl-allis:observed:1930": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 175.9526000000004,
       "anchor_y_inches": 128.28213241379314
     },
     "lifespan:thomas-doyle:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 176.93760000000037,
       "anchor_y_inches": 129.5845379310345
     },
     "lifespan:john-f-doyle:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 178.01760000000036,
       "anchor_y_inches": 130.8869434482759
     },
     "timeline:john-misso:5": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 179.19260000000034,
       "anchor_y_inches": 131.53814620689658
     },
     "timeline:antina-paolini:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 180.36760000000032,
       "anchor_y_inches": 132.18934896551727
     },
     "lifespan:walter-lewis:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 181.5426000000003,
       "anchor_y_inches": 132.18934896551727
     },
     "timeline:earl-james-doyle:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 182.6226000000003,
       "anchor_y_inches": 132.98328109589042
     },
     "lifespan:edna-allis:birth_year_range": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 183.70260000000027,
       "anchor_y_inches": 134.14295724137932
     },
     "lifespan:irene:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 184.87760000000026,
       "anchor_y_inches": 134.79416
     },
     "timeline:nellie-panek:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 186.05260000000024,
       "anchor_y_inches": 136.09300703222164
     },
     "lifespan:nellie-panek:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 187.32260000000022,
       "anchor_y_inches": 136.0965655172414
     },
     "timeline:hettie-coy:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 188.4976000000002,
       "anchor_y_inches": 136.3278670435274
     },
     "timeline:otto:2": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 189.6726000000002,
       "anchor_y_inches": 137.09031876806807
     },
     "lifespan:celeste:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 190.84760000000017,
       "anchor_y_inches": 137.39897103448277
     },
     "lifespan:otto:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 191.92760000000015,
       "anchor_y_inches": 137.39897103448277
     },
     "lifespan:ruth-fackler:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 193.00760000000014,
       "anchor_y_inches": 138.70137655172417
     },
     "timeline:erma-allis:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 194.18260000000012,
       "anchor_y_inches": 139.54526396221056
     },
     "lifespan:wesley-barry:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 195.4526000000001,
       "anchor_y_inches": 141.30618758620693
     },
     "timeline:clark-allis:12": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 196.91260000000008,
       "anchor_y_inches": 141.95739034482762
     },
     "timeline:pearl-allis:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 198.18260000000006,
       "anchor_y_inches": 142.88513126121885
     },
     "lifespan:stanley-doyle:birth_year_range": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 199.26260000000005,
       "anchor_y_inches": 147.16701241379312
     },
     "lifespan:clement-allis:observed:1915": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 200.53260000000003,
       "anchor_y_inches": 147.8182151724138
     },
     "lifespan:dorothy:observed:1915": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 201.61260000000001,
       "anchor_y_inches": 147.8182151724138
     },
     "lifespan:ida-mead:observed:1915": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 202.5026,
       "anchor_y_inches": 147.8182151724138
     },
     "lifespan:irvin-allis:observed:1915": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 203.58259999999999,
       "anchor_y_inches": 147.8182151724138
     },
     "lifespan:jeanette-barry:observed:1915": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 204.85259999999997,
       "anchor_y_inches": 147.8182151724138
     },
     "lifespan:jonathan-jr:observed:1915": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 206.12259999999995,
       "anchor_y_inches": 147.8182151724138
     },
     "lifespan:margie-barry:observed:1915": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 207.39259999999993,
       "anchor_y_inches": 147.8182151724138
     },
     "lifespan:mary-cook:observed:1915": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 208.47259999999991,
       "anchor_y_inches": 147.8182151724138
     },
     "timeline:morris-allis:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 209.5525999999999,
       "anchor_y_inches": 147.8182151724138
     },
     "lifespan:viola-allis:observed:1915": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 210.72759999999988,
       "anchor_y_inches": 147.8182151724138
     },
     "timeline:clark-allis:9": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 212.3775999999999,
       "anchor_y_inches": 148.5247255625884
     },
     "lifespan:irene-doyle:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 214.0275999999999,
       "anchor_y_inches": 149.1206206896552
     },
     "lifespan:charles-blissett:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 215.20259999999988,
       "anchor_y_inches": 150.42302620689657
     },
     "lifespan:viola-allis:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 216.37759999999986,
       "anchor_y_inches": 150.42302620689657
     },
     "lifespan:clark-allis:observed:1912": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 217.64759999999984,
       "anchor_y_inches": 151.72543172413796
     },
     "lifespan:laverne-lewis:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 218.91759999999982,
       "anchor_y_inches": 151.72543172413796
     },
     "travel:misso-1911-manifest": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 220.2825999999998,
       "anchor_y_inches": 152.82266376948516
     },
     "lifespan:jeanette-barry:birth_year_range": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 221.74259999999978,
       "anchor_y_inches": 153.67904000000004
     },
     "lifespan:helen-m-fackler:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 222.91759999999977,
       "anchor_y_inches": 154.33024275862073
     },
     "timeline:clark-allis:6": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 224.28259999999975,
       "anchor_y_inches": 154.92613788568752
     },
     "lifespan:marjorie-lewis:birth_year_range": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 225.74259999999973,
       "anchor_y_inches": 154.98144551724138
     },
     "lifespan:margie-barry:birth_year_range": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 227.0125999999997,
       "anchor_y_inches": 156.28385103448278
     },
     "lifespan:morris-allis:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 228.1875999999997,
       "anchor_y_inches": 156.93505379310346
     },
     "lifespan:sarah-wheeler:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 229.36259999999967,
       "anchor_y_inches": 158.23745931034486
     },
     "lifespan:byron-barry:birth_year_range": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 230.63259999999966,
       "anchor_y_inches": 158.88866206896554
     },
     "timeline:ida-mead:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 231.80759999999964,
       "anchor_y_inches": 159.23121256117153
     },
     "lifespan:ida-mead:observed:1906": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 232.79259999999962,
       "anchor_y_inches": 159.53986482758623
     },
     "timeline:clark-allis:5": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 233.9675999999996,
       "anchor_y_inches": 162.144675862069
     },
     "timeline:clark-allis:4": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 235.52259999999958,
       "anchor_y_inches": 162.69268255511594
     },
     "timeline:john-1903:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 236.98259999999956,
       "anchor_y_inches": 163.4470813793104
     },
     "timeline:john-p-1903:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 238.25259999999955,
       "anchor_y_inches": 163.4470813793104
     },
     "lifespan:leonard:observed:1903": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 239.52259999999953,
       "anchor_y_inches": 163.4470813793104
     },
     "lifespan:floyd-barry:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 240.6975999999995,
       "anchor_y_inches": 166.05189241379313
     },
     "timeline:antina-paolina-lettomanoppello:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 242.0625999999995,
       "anchor_y_inches": 166.7137998752954
     },
     "timeline:saverio-paolini:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 243.71259999999947,
       "anchor_y_inches": 166.7137998752954
     },
     "timeline:leonard:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 245.17259999999945,
       "anchor_y_inches": 167.34894557959387
     },
     "lifespan:antina-paolina-lettomanoppello:observed:1900": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 246.53759999999943,
       "anchor_y_inches": 167.3542979310345
     },
     "lifespan:celeste-damato:observed:1900": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 247.9025999999994,
       "anchor_y_inches": 167.3542979310345
     },
     "timeline:clement-allis:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 249.1725999999994,
       "anchor_y_inches": 167.3542979310345
     },
     "lifespan:elizabeth-dayworker:observed:1900": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 250.44259999999937,
       "anchor_y_inches": 167.3542979310345
     },
     "timeline:frederick-francis-blissett:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 251.90259999999935,
       "anchor_y_inches": 167.3542979310345
     },
     "timeline:herbert-allis:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 253.36259999999933,
       "anchor_y_inches": 167.3542979310345
     },
     "lifespan:hettie-coy:observed:1900": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 254.44259999999932,
       "anchor_y_inches": 167.3542979310345
     },
     "lifespan:j-arthur-elson:observed:1900": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 255.5225999999993,
       "anchor_y_inches": 167.3542979310345
     },
     "lifespan:jonathan-sr:observed:1900": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 256.6025999999993,
       "anchor_y_inches": 167.3542979310345
     },
     "lifespan:may-allis:observed:1900": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 257.6825999999993,
       "anchor_y_inches": 167.3542979310345
     },
     "lifespan:oliver-allis:observed:1900": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 258.9525999999993,
       "anchor_y_inches": 167.3542979310345
     },
     "timeline:sarah-collier:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 260.41259999999926,
       "anchor_y_inches": 167.3542979310345
     },
     "lifespan:david-g-pratt:birth_year_range": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 261.87259999999924,
       "anchor_y_inches": 168.0055006896552
     },
     "lifespan:herbert-fackler:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 263.04759999999925,
       "anchor_y_inches": 172.56392000000002
     },
     "lifespan:helen-infant-fackler:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 264.1275999999993,
       "anchor_y_inches": 173.86632551724142
     },
     "lifespan:jeanette-aber:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 265.3025999999993,
       "anchor_y_inches": 173.86632551724142
     },
     "lifespan:lola-barry:birth_year_range": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 266.5725999999993,
       "anchor_y_inches": 174.5175282758621
     },
     "timeline:frances-e-doyle:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 267.7475999999993,
       "anchor_y_inches": 175.1687310344828
     },
     "lifespan:frances-e-doyle:birth_year_range": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 268.9225999999993,
       "anchor_y_inches": 175.81993379310347
     },
     "lifespan:elizabeth-older:observed:1892": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 270.1925999999993,
       "anchor_y_inches": 177.77354206896555
     },
     "lifespan:leonard:observed:1892": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 271.46259999999927,
       "anchor_y_inches": 177.77354206896555
     },
     "lifespan:elizabeth-dayworker:observed:1891": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 272.73259999999925,
       "anchor_y_inches": 179.07594758620692
     },
     "timeline:ida-mead:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 274.00259999999923,
       "anchor_y_inches": 180.37835310344832
     },
     "timeline:may-allis:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 275.17759999999925,
       "anchor_y_inches": 181.41135693150665
     },
     "lifespan:elizabeth-allis:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 276.2575999999993,
       "anchor_y_inches": 182.98316413793108
     },
     "timeline:james-allis:2": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 277.3375999999993,
       "anchor_y_inches": 183.1486336913512
     },
     "lifespan:john-misso:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 278.51259999999934,
       "anchor_y_inches": 184.28556965517245
     },
     "lifespan:clement-allis:birth_year_range": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 279.7825999999993,
       "anchor_y_inches": 184.93677241379314
     },
     "timeline:clement-allis:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 280.95759999999933,
       "anchor_y_inches": 185.20974233726994
     },
     "lifespan:john-m-doyle:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 282.13259999999934,
       "anchor_y_inches": 185.58797517241385
     },
     "lifespan:lizzie-fackler:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 283.30759999999935,
       "anchor_y_inches": 185.58797517241385
     },
     "lifespan:herbert-allis:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 284.48259999999937,
       "anchor_y_inches": 186.8903806896552
     },
     "timeline:j-arthur-elson:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 285.6575999999994,
       "anchor_y_inches": 190.20170211431252
     },
     "lifespan:mary-ann-beach:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 286.9275999999994,
       "anchor_y_inches": 193.4024082758621
     },
     "lifespan:mary-cook:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 288.19759999999945,
       "anchor_y_inches": 196.00721931034485
     },
     "lifespan:clark-allis:observed:1875": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 289.4675999999995,
       "anchor_y_inches": 199.91443586206898
     },
     "lifespan:ej-allis:observed:1875": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 290.92759999999953,
       "anchor_y_inches": 199.91443586206898
     },
     "lifespan:james-allis:observed:1875": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 292.10259999999954,
       "anchor_y_inches": 199.91443586206898
     },
     "lifespan:jeanette-aber:observed:1875": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 293.1825999999995,
       "anchor_y_inches": 199.91443586206898
     },
     "lifespan:melvin-barry:observed:1875": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 294.4525999999995,
       "anchor_y_inches": 199.91443586206898
     },
     "timeline:oliver-allis:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 295.7225999999995,
       "anchor_y_inches": 199.91443586206898
     },
     "timeline:ruth-allis:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 296.99259999999947,
       "anchor_y_inches": 199.91443586206898
     },
     "timeline:sarah-wheeler:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 298.26259999999945,
       "anchor_y_inches": 199.91443586206898
     },
     "timeline:seth-allis:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 299.53259999999943,
       "anchor_y_inches": 199.91443586206898
     },
     "timeline:thomas-allis:7": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 300.70759999999945,
       "anchor_y_inches": 199.91443586206898
     },
     "lifespan:louis-lorenzo-barry:birth_year_range": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 301.88259999999946,
       "anchor_y_inches": 201.8680441379311
     },
     "travel:sarah-collier-1900-reported-1873": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 303.15259999999944,
       "anchor_y_inches": 202.51924689655175
     },
     "timeline:thomas-allis:11": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 304.6125999999994,
       "anchor_y_inches": 204.4728551724138
     },
     "lifespan:abijah-lewis:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 305.9775999999994,
       "anchor_y_inches": 206.4264634482759
     },
     "lifespan:melvin-barry:birth_year_range": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 307.15259999999944,
       "anchor_y_inches": 209.68247724137933
     },
     "lifespan:clark-allis:birth_year_range": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 308.51759999999945,
       "anchor_y_inches": 212.2872882758621
     },
     "timeline:wesley-barry:4": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 309.7875999999995,
       "anchor_y_inches": 212.93670691733593
     },
     "lifespan:george-n-aber:observed:1865": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 310.7725999999995,
       "anchor_y_inches": 212.93849103448278
     },
     "timeline:wesley-barry:5": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 312.0425999999995,
       "anchor_y_inches": 212.94741162021717
     },
     "timeline:daniel-ganson-aber:2": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 313.4075999999995,
       "anchor_y_inches": 212.98309396315537
     },
     "timeline:george-n-aber:3": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 314.3925999999995,
       "anchor_y_inches": 213.03661747756266
     },
     "lifespan:leonard:birth_year_range": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 315.4725999999995,
       "anchor_y_inches": 213.5896937931035
     },
     "timeline:daniel-ganson-aber:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 316.74259999999947,
       "anchor_y_inches": 214.02027048049743
     },
     "lifespan:daniel-ganson-aber:observed:1864": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 318.01259999999945,
       "anchor_y_inches": 214.24089655172415
     },
     "lifespan:wesley-alpheus-aber:observed:1864": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 319.28259999999943,
       "anchor_y_inches": 214.24089655172415
     },
     "timeline:wesley-barry:2": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 320.45759999999945,
       "anchor_y_inches": 214.39746989259464
     },
     "lifespan:thomas-allis:observed:1863": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 321.5375999999995,
       "anchor_y_inches": 215.54330206896555
     },
     "timeline:thomas-allis:6": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 322.5225999999995,
       "anchor_y_inches": 216.1391971960324
     },
     "lifespan:george-n-aber:observed:1862": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 323.4125999999995,
       "anchor_y_inches": 216.8457075862069
     },
     "timeline:seth-allis:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 324.3975999999995,
       "anchor_y_inches": 217.87157494567774
     },
     "lifespan:dimmis-allis-childs:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 325.7625999999995,
       "anchor_y_inches": 219.45051862068968
     },
     "timeline:thomas-allis:5": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 327.0325999999995,
       "anchor_y_inches": 219.8330557603165
     },
     "lifespan:ej-allis:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 328.2075999999995,
       "anchor_y_inches": 222.05532965517244
     },
     "lifespan:walter-aber-infant:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 329.47759999999954,
       "anchor_y_inches": 223.35773517241384
     },
     "lifespan:walter-aber-infant:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 330.5575999999996,
       "anchor_y_inches": 224.6601406896552
     },
     "timeline:oliver-allis:2": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 331.6375999999996,
       "anchor_y_inches": 225.58431337175267
     },
     "travel:fackler-1900-reported-1854": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 332.90759999999966,
       "anchor_y_inches": 227.26495172413797
     },
     "lifespan:hannah-talbot:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 334.27259999999967,
       "anchor_y_inches": 228.56735724137937
     },
     "lifespan:ruth-allis:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 335.4475999999997,
       "anchor_y_inches": 228.56735724137937
     },
     "lifespan:oliver-graves-allis:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 336.8125999999997,
       "anchor_y_inches": 235.07938482758624
     },
     "timeline:sarah-collier:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 338.27259999999967,
       "anchor_y_inches": 236.70471554841768
     },
     "timeline:wesley-alpheus-aber:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 339.73259999999965,
       "anchor_y_inches": 237.06867544638652
     },
     "lifespan:walter-lewis:birth_year_range": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 341.19259999999963,
       "anchor_y_inches": 237.684195862069
     },
     "lifespan:charles-blissett:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 342.4625999999996,
       "anchor_y_inches": 238.98660137931037
     },
     "timeline:george-n-aber:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 343.8275999999996,
       "anchor_y_inches": 242.64582564761466
     },
     "lifespan:george-n-aber:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 345.09759999999966,
       "anchor_y_inches": 242.89381793103453
     },
     "timeline:thomas-allis:10": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 346.27259999999967,
       "anchor_y_inches": 245.4986289655173
     },
     "timeline:thomas-allis:9": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 347.4475999999997,
       "anchor_y_inches": 249.40584551724143
     },
     "lifespan:sarah-wheeler:birth_year_range": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 348.6225999999997,
       "anchor_y_inches": 259.17388689655183
     },
     "timeline:thomas-allis:4": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 349.7975999999997,
       "anchor_y_inches": 264.35496309116695
     },
     "timeline:james-allis:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 351.06759999999974,
       "anchor_y_inches": 264.8509476580067
     },
     "timeline:elizabeth-allis:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 352.43259999999975,
       "anchor_y_inches": 265.84248782362914
     },
     "lifespan:elizabeth-allis:observed:1824": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 353.60759999999976,
       "anchor_y_inches": 266.3371172413794
     },
     "lifespan:lorenzo-aber:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 354.6875999999998,
       "anchor_y_inches": 268.94192827586215
     },
     "timeline:thomas-allis:2": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 355.6725999999998,
       "anchor_y_inches": 271.9292764499717
     },
     "lifespan:elijah-a-childs:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 356.84759999999983,
       "anchor_y_inches": 276.7563613793104
     },
     "timeline:elijah-allis:2": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 358.68759999999986,
       "anchor_y_inches": 278.0587668965518
     },
     "timeline:enos-childs:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 360.9075999999999,
       "anchor_y_inches": 278.0587668965518
     },
     "lifespan:lynde-ellis-1815:observed:1815": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 362.7475999999999,
       "anchor_y_inches": 278.0587668965518
     },
     "timeline:oliver-graves-allis:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 364.58759999999995,
       "anchor_y_inches": 278.0587668965518
     },
     "lifespan:martha-bullock:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 366.2376,
       "anchor_y_inches": 289.7804165517242
     },
     "timeline:elijah-allis:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 367.5076,
       "anchor_y_inches": 291.0828220689656
     },
     "timeline:thomas-allis:1": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 368.96760000000006,
       "anchor_y_inches": 291.0828220689656
     },
     "lifespan:mary-ann-beach:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 370.4276000000001,
       "anchor_y_inches": 293.6876331034484
     },
     "lifespan:oliver-graves-allis:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 371.9826000000001,
       "anchor_y_inches": 297.5948496551725
     },
     "timeline:thomas-allis:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 373.4426000000001,
       "anchor_y_inches": 299.76612022295717
     },
     "lifespan:dimmis-allis-childs:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 374.90260000000006,
       "anchor_y_inches": 302.804471724138
     },
     "lifespan:mary-wells-allis:death_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 376.45760000000007,
       "anchor_y_inches": 328.8525820689656
     },
     "lifespan:elijah-allis:birth_year": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 377.8226000000001,
       "anchor_y_inches": 332.75979862068976
     },
     "timeline:mary-wells-allis:0": {
-      "column": 1,
+      "column": 0,
       "label_y_inches": 379.3776000000001,
       "anchor_y_inches": 342.5278400000001
+    },
+    "lifespan:bonnie:death_year": {
+      "column": 1,
+      "label_y_inches": 3.25120275862069,
+      "anchor_y_inches": 3.25120275862069
+    },
+    "lifespan:richard-miller:death_year": {
+      "column": 1,
+      "label_y_inches": 4.55360827586207,
+      "anchor_y_inches": 4.55360827586207
+    },
+    "timeline:doyle-start:1": {
+      "column": 1,
+      "label_y_inches": 9.763230344827587,
+      "anchor_y_inches": 9.763230344827587
+    },
+    "timeline:ivan-barry:1": {
+      "column": 1,
+      "label_y_inches": 10.938230344827586,
+      "anchor_y_inches": 10.414433103448278
+    },
+    "timeline:pauline-lewis:1": {
+      "column": 1,
+      "label_y_inches": 12.018230344827584,
+      "anchor_y_inches": 10.414433103448278
+    },
+    "timeline:anna:3": {
+      "column": 1,
+      "label_y_inches": 13.003230344827584,
+      "anchor_y_inches": 10.610149779536517
+    },
+    "lifespan:james-f:death_year": {
+      "column": 1,
+      "label_y_inches": 13.988230344827583,
+      "anchor_y_inches": 11.065635862068968
+    },
+    "timeline:john-fackler:1": {
+      "column": 1,
+      "label_y_inches": 15.258230344827583,
+      "anchor_y_inches": 11.716838620689657
+    },
+    "timeline:roger:5": {
+      "column": 1,
+      "label_y_inches": 16.433230344827585,
+      "anchor_y_inches": 13.311839350023508
+    },
+    "lifespan:grandmother-link:observed:2018": {
+      "column": 1,
+      "label_y_inches": 17.418230344827585,
+      "anchor_y_inches": 13.670446896551725
+    },
+    "lifespan:roger:death_year": {
+      "column": 1,
+      "label_y_inches": 18.498230344827583,
+      "anchor_y_inches": 13.670446896551725
+    },
+    "lifespan:nellie-panek:death_year": {
+      "column": 1,
+      "label_y_inches": 19.673230344827584,
+      "anchor_y_inches": 18.880068965517246
+    },
+    "timeline:mariea:2": {
+      "column": 1,
+      "label_y_inches": 21.133230344827584,
+      "anchor_y_inches": 20.09148450826656
+    },
+    "lifespan:mariea:death_year": {
+      "column": 1,
+      "label_y_inches": 22.688230344827584,
+      "anchor_y_inches": 20.18247448275863
+    },
+    "timeline:edna-allis:2": {
+      "column": 1,
+      "label_y_inches": 24.053230344827586,
+      "anchor_y_inches": 22.339472113367982
+    },
+    "lifespan:erma-allis:death_year": {
+      "column": 1,
+      "label_y_inches": 30.60171862068966,
+      "anchor_y_inches": 30.60171862068966
+    },
+    "timeline:jay-doyle:1": {
+      "column": 1,
+      "label_y_inches": 31.77671862068966,
+      "anchor_y_inches": 31.480664420576577
+    },
+    "timeline:irene-doyle:1": {
+      "column": 1,
+      "label_y_inches": 32.856718620689655,
+      "anchor_y_inches": 31.904124137931042
+    },
+    "timeline:stanley-doyle:2": {
+      "column": 1,
+      "label_y_inches": 33.93671862068965,
+      "anchor_y_inches": 31.904124137931042
+    },
+    "timeline:william-doyle:2": {
+      "column": 1,
+      "label_y_inches": 35.01671862068966,
+      "anchor_y_inches": 31.904124137931042
+    },
+    "lifespan:bonnie:observed:2001": {
+      "column": 1,
+      "label_y_inches": 36.00171862068966,
+      "anchor_y_inches": 35.81134068965518
+    },
+    "lifespan:erma-allis:observed:2001": {
+      "column": 1,
+      "label_y_inches": 37.08171862068966,
+      "anchor_y_inches": 35.81134068965518
+    },
+    "lifespan:marguerite:observed:2001": {
+      "column": 1,
+      "label_y_inches": 38.256718620689654,
+      "anchor_y_inches": 35.81134068965518
+    },
+    "lifespan:pearl-allis:death_year": {
+      "column": 1,
+      "label_y_inches": 39.33671862068965,
+      "anchor_y_inches": 35.81134068965518
+    },
+    "lifespan:earl-james-doyle:death_year": {
+      "column": 1,
+      "label_y_inches": 40.41671862068965,
+      "anchor_y_inches": 38.41615172413794
+    },
+    "lifespan:william-doyle:death_year": {
+      "column": 1,
+      "label_y_inches": 44.92817931034484,
+      "anchor_y_inches": 44.92817931034484
+    },
+    "lifespan:irvin-allis:death_year": {
+      "column": 1,
+      "label_y_inches": 57.95223448275863,
+      "anchor_y_inches": 57.95223448275863
+    },
+    "timeline:stanley-doyle:3": {
+      "column": 1,
+      "label_y_inches": 59.127234482758624,
+      "anchor_y_inches": 58.678370161549466
+    },
+    "lifespan:stanley-doyle:death_year": {
+      "column": 1,
+      "label_y_inches": 60.30223448275862,
+      "anchor_y_inches": 59.25464000000001
+    },
+    "timeline:john-fackler:4": {
+      "column": 1,
+      "label_y_inches": 67.28138304392996,
+      "anchor_y_inches": 67.28138304392996
+    },
+    "lifespan:edward-doyle:death_year": {
+      "column": 1,
+      "label_y_inches": 69.67388413793104,
+      "anchor_y_inches": 69.67388413793104
+    },
+    "lifespan:otto:death_year": {
+      "column": 1,
+      "label_y_inches": 70.97628965517242,
+      "anchor_y_inches": 70.97628965517242
+    },
+    "timeline:may-allis:2": {
+      "column": 1,
+      "label_y_inches": 74.88350620689656,
+      "anchor_y_inches": 74.88350620689656
+    },
+    "lifespan:floyd-barry:death_year": {
+      "column": 1,
+      "label_y_inches": 78.79072275862069,
+      "anchor_y_inches": 78.79072275862069
+    },
+    "timeline:john-m-doyle:3": {
+      "column": 1,
+      "label_y_inches": 79.9657227586207,
+      "anchor_y_inches": 79.07184307518366
+    },
+    "lifespan:john-misso:death_year": {
+      "column": 1,
+      "label_y_inches": 85.3027503448276,
+      "anchor_y_inches": 85.3027503448276
+    },
+    "timeline:john-misso:4": {
+      "column": 1,
+      "label_y_inches": 86.47775034482761,
+      "anchor_y_inches": 85.4686732394898
+    },
+    "timeline:roger:3": {
+      "column": 1,
+      "label_y_inches": 87.90756137931037,
+      "anchor_y_inches": 87.90756137931037
+    },
+    "timeline:clement-allis:5": {
+      "column": 1,
+      "label_y_inches": 91.96260000000044,
+      "anchor_y_inches": 92.1912266490315
+    },
+    "timeline:ida-mead:5": {
+      "column": 1,
+      "label_y_inches": 93.04260000000043,
+      "anchor_y_inches": 96.45169839584322
+    },
+    "lifespan:herbert-allis:death_year": {
+      "column": 1,
+      "label_y_inches": 94.31260000000044,
+      "anchor_y_inches": 97.02440000000001
+    },
+    "timeline:james-f:0": {
+      "column": 1,
+      "label_y_inches": 95.48760000000046,
+      "anchor_y_inches": 98.18229202834203
+    },
+    "lifespan:james-f:birth_year": {
+      "column": 1,
+      "label_y_inches": 96.56760000000047,
+      "anchor_y_inches": 98.3268055172414
+    },
+    "lifespan:richard-miller:birth_year": {
+      "column": 1,
+      "label_y_inches": 97.64760000000048,
+      "anchor_y_inches": 99.62921103448278
+    },
+    "lifespan:seth-allis:death_year": {
+      "column": 1,
+      "label_y_inches": 98.82260000000049,
+      "anchor_y_inches": 100.93161655172416
+    },
+    "lifespan:antina-paolini:observed:1950": {
+      "column": 1,
+      "label_y_inches": 100.0926000000005,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "lifespan:bonnie:birth_year": {
+      "column": 1,
+      "label_y_inches": 101.26760000000051,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "lifespan:celeste:observed:1950": {
+      "column": 1,
+      "label_y_inches": 102.25260000000051,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "timeline:earl-james-doyle:2": {
+      "column": 1,
+      "label_y_inches": 103.23760000000051,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "timeline:edward-doyle:1": {
+      "column": 1,
+      "label_y_inches": 104.22260000000051,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "timeline:frances-e-doyle:2": {
+      "column": 1,
+      "label_y_inches": 105.20760000000051,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "lifespan:ivan-barry:death_year": {
+      "column": 1,
+      "label_y_inches": 106.28760000000052,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "timeline:jay-doyle:0": {
+      "column": 1,
+      "label_y_inches": 107.36760000000054,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "timeline:john-fackler:0": {
+      "column": 1,
+      "label_y_inches": 108.44760000000055,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "timeline:john-m-doyle:2": {
+      "column": 1,
+      "label_y_inches": 109.52760000000056,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "timeline:john-misso:3": {
+      "column": 1,
+      "label_y_inches": 110.60760000000057,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "timeline:john-jr:1": {
+      "column": 1,
+      "label_y_inches": 111.68760000000059,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "timeline:marguerite:0": {
+      "column": 1,
+      "label_y_inches": 112.7676000000006,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "timeline:mariea:0": {
+      "column": 1,
+      "label_y_inches": 113.84760000000061,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "timeline:mildred:1": {
+      "column": 1,
+      "label_y_inches": 114.92760000000062,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "timeline:nelson:1": {
+      "column": 1,
+      "label_y_inches": 116.00760000000064,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "timeline:pearl-allis:2": {
+      "column": 1,
+      "label_y_inches": 117.27760000000065,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "timeline:grandmother-link:0": {
+      "column": 1,
+      "label_y_inches": 118.54760000000066,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "timeline:roger:2": {
+      "column": 1,
+      "label_y_inches": 119.53260000000066,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "timeline:stanley-doyle:1": {
+      "column": 1,
+      "label_y_inches": 120.42260000000064,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "timeline:thomas-doyle:1": {
+      "column": 1,
+      "label_y_inches": 121.31260000000063,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "lifespan:william-doyle:observed:1950": {
+      "column": 1,
+      "label_y_inches": 122.39260000000063,
+      "anchor_y_inches": 102.23402206896554
+    },
+    "lifespan:ej-allis:death_year": {
+      "column": 1,
+      "label_y_inches": 123.75760000000064,
+      "anchor_y_inches": 104.83883310344828
+    },
+    "lifespan:abijah-lewis:death_year": {
+      "column": 1,
+      "label_y_inches": 125.02760000000065,
+      "anchor_y_inches": 106.14123862068966
+    },
+    "timeline:anna:2": {
+      "column": 1,
+      "label_y_inches": 126.01260000000065,
+      "anchor_y_inches": 107.44364413793105
+    },
+    "timeline:earl-james-doyle:4": {
+      "column": 1,
+      "label_y_inches": 126.90260000000063,
+      "anchor_y_inches": 109.39725241379313
+    },
+    "lifespan:jonathan-jr:death_year": {
+      "column": 1,
+      "label_y_inches": 127.98260000000063,
+      "anchor_y_inches": 110.04845517241381
+    },
+    "lifespan:harriet-blissett:death_year": {
+      "column": 1,
+      "label_y_inches": 129.15760000000066,
+      "anchor_y_inches": 112.65326620689657
+    },
+    "lifespan:marjorie-lewis:observed:1942": {
+      "column": 1,
+      "label_y_inches": 130.33260000000067,
+      "anchor_y_inches": 112.65326620689657
+    },
+    "lifespan:leonard:death_year": {
+      "column": 1,
+      "label_y_inches": 131.60260000000065,
+      "anchor_y_inches": 113.95567172413794
+    },
+    "lifespan:anna:observed:1940": {
+      "column": 1,
+      "label_y_inches": 132.68260000000063,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "lifespan:antina-paolini:observed:1940": {
+      "column": 1,
+      "label_y_inches": 133.76260000000062,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "lifespan:celeste:observed:1940": {
+      "column": 1,
+      "label_y_inches": 134.8426000000006,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "lifespan:earl-james-doyle:observed:1940": {
+      "column": 1,
+      "label_y_inches": 135.7326000000006,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "lifespan:edward-doyle:observed:1940": {
+      "column": 1,
+      "label_y_inches": 136.81260000000057,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "lifespan:frances-e-doyle:observed:1940": {
+      "column": 1,
+      "label_y_inches": 138.08260000000055,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "lifespan:irene-doyle:observed:1940": {
+      "column": 1,
+      "label_y_inches": 139.25760000000054,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "lifespan:irene:observed:1940": {
+      "column": 1,
+      "label_y_inches": 140.24260000000052,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "lifespan:john-m-doyle:observed:1940": {
+      "column": 1,
+      "label_y_inches": 141.3226000000005,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "lifespan:john-misso:observed:1940": {
+      "column": 1,
+      "label_y_inches": 142.5926000000005,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "lifespan:john-jr:observed:1940": {
+      "column": 1,
+      "label_y_inches": 143.67260000000047,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "lifespan:leonard:observed:1940": {
+      "column": 1,
+      "label_y_inches": 144.75260000000046,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "timeline:mildred:0": {
+      "column": 1,
+      "label_y_inches": 145.92760000000044,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "timeline:nelson:0": {
+      "column": 1,
+      "label_y_inches": 147.00760000000042,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "timeline:norman:0": {
+      "column": 1,
+      "label_y_inches": 148.0876000000004,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "timeline:otto:1": {
+      "column": 1,
+      "label_y_inches": 149.1676000000004,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "timeline:roger:0": {
+      "column": 1,
+      "label_y_inches": 150.15260000000038,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "timeline:stanley-doyle:0": {
+      "column": 1,
+      "label_y_inches": 151.13760000000036,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "timeline:thomas-doyle:0": {
+      "column": 1,
+      "label_y_inches": 152.21760000000035,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "timeline:william-doyle:0": {
+      "column": 1,
+      "label_y_inches": 153.29760000000033,
+      "anchor_y_inches": 115.25807724137933
+    },
+    "lifespan:marguerite:birth_year": {
+      "column": 1,
+      "label_y_inches": 154.3776000000003,
+      "anchor_y_inches": 116.56048275862071
+    },
+    "timeline:barbara-shuler:1": {
+      "column": 1,
+      "label_y_inches": 155.5526000000003,
+      "anchor_y_inches": 121.19383498913568
+    },
+    "timeline:antina-paolini:2": {
+      "column": 1,
+      "label_y_inches": 156.72760000000028,
+      "anchor_y_inches": 121.77010482758624
+    },
+    "lifespan:clark-allis:death_year": {
+      "column": 1,
+      "label_y_inches": 157.99760000000026,
+      "anchor_y_inches": 121.77010482758624
+    },
+    "timeline:ivan-barry:0": {
+      "column": 1,
+      "label_y_inches": 159.17260000000024,
+      "anchor_y_inches": 121.77010482758624
+    },
+    "timeline:john-misso:1": {
+      "column": 1,
+      "label_y_inches": 160.25260000000023,
+      "anchor_y_inches": 121.77010482758624
+    },
+    "timeline:pauline-lewis:0": {
+      "column": 1,
+      "label_y_inches": 161.3326000000002,
+      "anchor_y_inches": 121.77010482758624
+    },
+    "timeline:frederick-francis-blissett:3": {
+      "column": 1,
+      "label_y_inches": 162.3176000000002,
+      "anchor_y_inches": 122.39989818044405
+    },
+    "lifespan:jay-doyle:birth_year": {
+      "column": 1,
+      "label_y_inches": 163.39760000000018,
+      "anchor_y_inches": 123.07251034482762
+    },
+    "lifespan:jean-catherine-doyle:birth_year": {
+      "column": 1,
+      "label_y_inches": 164.47760000000017,
+      "anchor_y_inches": 125.67732137931036
+    },
+    "lifespan:jerry-vernon-doyle:birth_year": {
+      "column": 1,
+      "label_y_inches": 165.55760000000015,
+      "anchor_y_inches": 125.67732137931036
+    },
+    "lifespan:john-jr:birth_year": {
+      "column": 1,
+      "label_y_inches": 166.63760000000013,
+      "anchor_y_inches": 125.67732137931036
+    },
+    "lifespan:albert-allis:observed:1930": {
+      "column": 1,
+      "label_y_inches": 167.71760000000012,
+      "anchor_y_inches": 128.28213241379314
+    },
+    "lifespan:arlene-allis:observed:1930": {
+      "column": 1,
+      "label_y_inches": 168.7976000000001,
+      "anchor_y_inches": 128.28213241379314
+    },
+    "lifespan:clement-allis:observed:1930": {
+      "column": 1,
+      "label_y_inches": 169.97260000000009,
+      "anchor_y_inches": 128.28213241379314
+    },
+    "lifespan:david-g-pratt:observed:1930": {
+      "column": 1,
+      "label_y_inches": 171.24260000000007,
+      "anchor_y_inches": 128.28213241379314
+    },
+    "timeline:edna-allis:0": {
+      "column": 1,
+      "label_y_inches": 172.51260000000005,
+      "anchor_y_inches": 128.28213241379314
+    },
+    "timeline:erma-allis:0": {
+      "column": 1,
+      "label_y_inches": 173.78260000000003,
+      "anchor_y_inches": 128.28213241379314
+    },
+    "timeline:gordon-allis:0": {
+      "column": 1,
+      "label_y_inches": 175.0526,
+      "anchor_y_inches": 128.28213241379314
+    },
+    "lifespan:ida-mead:observed:1930": {
+      "column": 1,
+      "label_y_inches": 176.1326,
+      "anchor_y_inches": 128.28213241379314
+    },
+    "timeline:ida-mead:4": {
+      "column": 1,
+      "label_y_inches": 177.11759999999998,
+      "anchor_y_inches": 128.28213241379314
+    },
+    "lifespan:jonathan-jr:observed:1930": {
+      "column": 1,
+      "label_y_inches": 178.29259999999996,
+      "anchor_y_inches": 128.28213241379314
+    },
+    "timeline:pearl-allis:1": {
+      "column": 1,
+      "label_y_inches": 179.56259999999995,
+      "anchor_y_inches": 128.28213241379314
+    },
+    "lifespan:elizabeth-dayworker:death_year": {
+      "column": 1,
+      "label_y_inches": 180.83259999999993,
+      "anchor_y_inches": 130.8869434482759
+    },
+    "lifespan:mildred:birth_year": {
+      "column": 1,
+      "label_y_inches": 182.0075999999999,
+      "anchor_y_inches": 130.8869434482759
+    },
+    "lifespan:anna:birth_year": {
+      "column": 1,
+      "label_y_inches": 183.0875999999999,
+      "anchor_y_inches": 132.18934896551727
+    },
+    "lifespan:dorothy:death_year": {
+      "column": 1,
+      "label_y_inches": 184.16759999999988,
+      "anchor_y_inches": 132.18934896551727
+    },
+    "timeline:anna:0": {
+      "column": 1,
+      "label_y_inches": 185.24759999999986,
+      "anchor_y_inches": 132.48016006046285
+    },
+    "lifespan:earl-james-doyle:birth_year": {
+      "column": 1,
+      "label_y_inches": 186.32759999999985,
+      "anchor_y_inches": 133.49175448275867
+    },
+    "timeline:edna-allis:1": {
+      "column": 1,
+      "label_y_inches": 187.50259999999983,
+      "anchor_y_inches": 134.62110063675
+    },
+    "timeline:sarah-collier:3": {
+      "column": 1,
+      "label_y_inches": 188.6775999999998,
+      "anchor_y_inches": 135.7371585302432
+    },
+    "lifespan:hettie-coy:death_year": {
+      "column": 1,
+      "label_y_inches": 189.7575999999998,
+      "anchor_y_inches": 136.0965655172414
+    },
+    "lifespan:sarah-collier:death_year": {
+      "column": 1,
+      "label_y_inches": 190.93259999999978,
+      "anchor_y_inches": 136.0965655172414
+    },
+    "timeline:otto:0": {
+      "column": 1,
+      "label_y_inches": 192.10759999999976,
+      "anchor_y_inches": 137.09031876806807
+    },
+    "lifespan:arlene-allis:birth_year": {
+      "column": 1,
+      "label_y_inches": 193.18759999999975,
+      "anchor_y_inches": 137.39897103448277
+    },
+    "lifespan:mary-cook:death_year": {
+      "column": 1,
+      "label_y_inches": 194.26759999999973,
+      "anchor_y_inches": 137.39897103448277
+    },
+    "timeline:clark-allis:13": {
+      "column": 1,
+      "label_y_inches": 195.7275999999997,
+      "anchor_y_inches": 138.70137655172417
+    },
+    "lifespan:edward-doyle:birth_year_range": {
+      "column": 1,
+      "label_y_inches": 197.2825999999997,
+      "anchor_y_inches": 139.35257931034485
+    },
+    "lifespan:erma-allis:birth_year": {
+      "column": 1,
+      "label_y_inches": 198.55259999999967,
+      "anchor_y_inches": 140.00378206896553
+    },
+    "timeline:clark-allis:11": {
+      "column": 1,
+      "label_y_inches": 200.10759999999965,
+      "anchor_y_inches": 141.95739034482762
+    },
+    "lifespan:pearl-allis:birth_year": {
+      "column": 1,
+      "label_y_inches": 201.56759999999963,
+      "anchor_y_inches": 142.6085931034483
+    },
+    "lifespan:hannah-talbot:death_year": {
+      "column": 1,
+      "label_y_inches": 202.7425999999996,
+      "anchor_y_inches": 146.51580965517243
+    },
+    "lifespan:byron-barry:observed:1915": {
+      "column": 1,
+      "label_y_inches": 204.0125999999996,
+      "anchor_y_inches": 147.8182151724138
+    },
+    "timeline:clement-allis:3": {
+      "column": 1,
+      "label_y_inches": 205.28259999999958,
+      "anchor_y_inches": 147.8182151724138
+    },
+    "lifespan:helen-m-fackler:observed:1915": {
+      "column": 1,
+      "label_y_inches": 206.36259999999956,
+      "anchor_y_inches": 147.8182151724138
+    },
+    "timeline:ida-mead:2": {
+      "column": 1,
+      "label_y_inches": 207.25259999999955,
+      "anchor_y_inches": 147.8182151724138
+    },
+    "timeline:irvin-allis:0": {
+      "column": 1,
+      "label_y_inches": 208.33259999999953,
+      "anchor_y_inches": 147.8182151724138
+    },
+    "timeline:john-fackler:2": {
+      "column": 1,
+      "label_y_inches": 209.6025999999995,
+      "anchor_y_inches": 147.8182151724138
+    },
+    "lifespan:lola-barry:observed:1915": {
+      "column": 1,
+      "label_y_inches": 210.8725999999995,
+      "anchor_y_inches": 147.8182151724138
+    },
+    "lifespan:marjorie-lewis:observed:1915": {
+      "column": 1,
+      "label_y_inches": 212.14259999999948,
+      "anchor_y_inches": 147.8182151724138
+    },
+    "lifespan:morris-allis:observed:1915": {
+      "column": 1,
+      "label_y_inches": 213.31759999999946,
+      "anchor_y_inches": 147.8182151724138
+    },
+    "lifespan:ruth-fackler:observed:1915": {
+      "column": 1,
+      "label_y_inches": 214.30259999999944,
+      "anchor_y_inches": 147.8182151724138
+    },
+    "timeline:viola-allis:0": {
+      "column": 1,
+      "label_y_inches": 215.38259999999943,
+      "anchor_y_inches": 147.8182151724138
+    },
+    "lifespan:elizabeth-older:death_year": {
+      "column": 1,
+      "label_y_inches": 216.6525999999994,
+      "anchor_y_inches": 149.1206206896552
+    },
+    "lifespan:john-fackler:birth_year": {
+      "column": 1,
+      "label_y_inches": 217.8275999999994,
+      "anchor_y_inches": 149.1206206896552
+    },
+    "lifespan:david-laverne-barry:birth_year": {
+      "column": 1,
+      "label_y_inches": 218.90759999999938,
+      "anchor_y_inches": 150.42302620689657
+    },
+    "lifespan:william-doyle:birth_year_range": {
+      "column": 1,
+      "label_y_inches": 220.08259999999936,
+      "anchor_y_inches": 151.07422896551728
+    },
+    "timeline:clark-allis:7": {
+      "column": 1,
+      "label_y_inches": 221.54259999999934,
+      "anchor_y_inches": 151.72543172413796
+    },
+    "timeline:clark-allis:1": {
+      "column": 1,
+      "label_y_inches": 223.09759999999932,
+      "anchor_y_inches": 152.1382159864329
+    },
+    "lifespan:gordon-allis:birth_year": {
+      "column": 1,
+      "label_y_inches": 224.3675999999993,
+      "anchor_y_inches": 153.02783724137933
+    },
+    "lifespan:albert-allis:birth_year": {
+      "column": 1,
+      "label_y_inches": 225.44759999999928,
+      "anchor_y_inches": 154.33024275862073
+    },
+    "lifespan:jonathan-sr:death_year": {
+      "column": 1,
+      "label_y_inches": 226.52759999999927,
+      "anchor_y_inches": 154.33024275862073
+    },
+    "lifespan:irvin-allis:birth_year_range": {
+      "column": 1,
+      "label_y_inches": 227.70259999999925,
+      "anchor_y_inches": 154.98144551724138
+    },
+    "timeline:irvin-allis:1": {
+      "column": 1,
+      "label_y_inches": 228.87759999999923,
+      "anchor_y_inches": 155.6326482758621
+    },
+    "lifespan:ann-hile:death_year": {
+      "column": 1,
+      "label_y_inches": 229.95759999999922,
+      "anchor_y_inches": 156.93505379310346
+    },
+    "lifespan:pauline-lewis:birth_year": {
+      "column": 1,
+      "label_y_inches": 231.0375999999992,
+      "anchor_y_inches": 158.23745931034486
+    },
+    "timeline:sarah-wheeler:2": {
+      "column": 1,
+      "label_y_inches": 232.1175999999992,
+      "anchor_y_inches": 158.25351636466706
+    },
+    "timeline:clement-allis:2": {
+      "column": 1,
+      "label_y_inches": 233.29259999999917,
+      "anchor_y_inches": 159.23121256117153
+    },
+    "lifespan:clement-allis:observed:1906": {
+      "column": 1,
+      "label_y_inches": 234.56259999999915,
+      "anchor_y_inches": 159.53986482758623
+    },
+    "lifespan:ruth-fackler:birth_year": {
+      "column": 1,
+      "label_y_inches": 235.73759999999913,
+      "anchor_y_inches": 159.53986482758623
+    },
+    "lifespan:dorothy:birth_year": {
+      "column": 1,
+      "label_y_inches": 236.81759999999912,
+      "anchor_y_inches": 162.144675862069
+    },
+    "lifespan:john-1903:observed:1903": {
+      "column": 1,
+      "label_y_inches": 237.8975999999991,
+      "anchor_y_inches": 163.4470813793104
+    },
+    "lifespan:john-p-1903:observed:1903": {
+      "column": 1,
+      "label_y_inches": 238.9775999999991,
+      "anchor_y_inches": 163.4470813793104
+    },
+    "lifespan:jonathan-jr:observed:1903": {
+      "column": 1,
+      "label_y_inches": 240.15259999999907,
+      "anchor_y_inches": 163.4470813793104
+    },
+    "lifespan:mary-cook:observed:1903": {
+      "column": 1,
+      "label_y_inches": 241.23259999999905,
+      "anchor_y_inches": 163.4470813793104
+    },
+    "timeline:antina-paolini:0": {
+      "column": 1,
+      "label_y_inches": 242.31259999999904,
+      "anchor_y_inches": 166.7030951724138
+    },
+    "timeline:celeste-damato:0": {
+      "column": 1,
+      "label_y_inches": 243.77259999999902,
+      "anchor_y_inches": 166.7137998752954
+    },
+    "timeline:antina-paolini:6": {
+      "column": 1,
+      "label_y_inches": 245.232599999999,
+      "anchor_y_inches": 166.77445985829021
+    },
+    "lifespan:antina-paolina-lettomanoppello:birth_year": {
+      "column": 1,
+      "label_y_inches": 246.59759999999898,
+      "anchor_y_inches": 167.3542979310345
+    },
+    "lifespan:antina-paolini:birth_year": {
+      "column": 1,
+      "label_y_inches": 247.96259999999896,
+      "anchor_y_inches": 167.3542979310345
+    },
+    "lifespan:clement-allis:observed:1900": {
+      "column": 1,
+      "label_y_inches": 249.23259999999894,
+      "anchor_y_inches": 167.3542979310345
+    },
+    "lifespan:delphia-lewis:observed:1900": {
+      "column": 1,
+      "label_y_inches": 250.50259999999892,
+      "anchor_y_inches": 167.3542979310345
+    },
+    "lifespan:elizabeth-older:observed:1900": {
+      "column": 1,
+      "label_y_inches": 251.7725999999989,
+      "anchor_y_inches": 167.3542979310345
+    },
+    "lifespan:herbert-allis:observed:1900": {
+      "column": 1,
+      "label_y_inches": 253.04259999999888,
+      "anchor_y_inches": 167.3542979310345
+    },
+    "lifespan:herbert-fackler:observed:1900": {
+      "column": 1,
+      "label_y_inches": 254.12259999999887,
+      "anchor_y_inches": 167.3542979310345
+    },
+    "timeline:hettie-coy:0": {
+      "column": 1,
+      "label_y_inches": 255.20259999999885,
+      "anchor_y_inches": 167.3542979310345
+    },
+    "timeline:j-arthur-elson:1": {
+      "column": 1,
+      "label_y_inches": 256.37759999999884,
+      "anchor_y_inches": 167.3542979310345
+    },
+    "lifespan:leonard:observed:1900": {
+      "column": 1,
+      "label_y_inches": 257.55259999999885,
+      "anchor_y_inches": 167.3542979310345
+    },
+    "timeline:may-allis:0": {
+      "column": 1,
+      "label_y_inches": 258.82259999999883,
+      "anchor_y_inches": 167.3542979310345
+    },
+    "timeline:oliver-allis:1": {
+      "column": 1,
+      "label_y_inches": 260.0925999999988,
+      "anchor_y_inches": 167.3542979310345
+    },
+    "lifespan:saverio-paolini:observed:1900": {
+      "column": 1,
+      "label_y_inches": 261.4575999999988,
+      "anchor_y_inches": 167.3542979310345
+    },
+    "lifespan:ivan-barry:birth_year": {
+      "column": 1,
+      "label_y_inches": 262.72759999999886,
+      "anchor_y_inches": 168.6567034482759
+    },
+    "lifespan:martha-bullock:death_year": {
+      "column": 1,
+      "label_y_inches": 263.8075999999989,
+      "anchor_y_inches": 172.56392000000002
+    },
+    "travel:elson-1900-reported-1895": {
+      "column": 1,
+      "label_y_inches": 265.07759999999894,
+      "anchor_y_inches": 173.86632551724142
+    },
+    "lifespan:robert-fackler:death_year": {
+      "column": 1,
+      "label_y_inches": 266.347599999999,
+      "anchor_y_inches": 173.86632551724142
+    },
+    "lifespan:carl-fackler:death_year": {
+      "column": 1,
+      "label_y_inches": 267.427599999999,
+      "anchor_y_inches": 175.1687310344828
+    },
+    "lifespan:helen-infant-fackler:birth_year": {
+      "column": 1,
+      "label_y_inches": 268.50759999999906,
+      "anchor_y_inches": 175.1687310344828
+    },
+    "lifespan:carl-fackler:birth_year": {
+      "column": 1,
+      "label_y_inches": 269.5875999999991,
+      "anchor_y_inches": 177.77354206896555
+    },
+    "lifespan:jonathan-sr:observed:1892": {
+      "column": 1,
+      "label_y_inches": 270.5725999999991,
+      "anchor_y_inches": 177.77354206896555
+    },
+    "lifespan:melvin-barry:observed:1892": {
+      "column": 1,
+      "label_y_inches": 271.6525999999991,
+      "anchor_y_inches": 177.77354206896555
+    },
+    "lifespan:ida-mead:birth_year": {
+      "column": 1,
+      "label_y_inches": 272.8275999999991,
+      "anchor_y_inches": 180.37835310344832
+    },
+    "lifespan:may-allis:birth_year_range": {
+      "column": 1,
+      "label_y_inches": 274.0025999999991,
+      "anchor_y_inches": 181.029555862069
+    },
+    "lifespan:james-barry-1799:death_year": {
+      "column": 1,
+      "label_y_inches": 275.17759999999913,
+      "anchor_y_inches": 181.6807586206897
+    },
+    "lifespan:james-allis:death_year": {
+      "column": 1,
+      "label_y_inches": 276.2575999999992,
+      "anchor_y_inches": 182.98316413793108
+    },
+    "timeline:elizabeth-allis:2": {
+      "column": 1,
+      "label_y_inches": 277.3375999999992,
+      "anchor_y_inches": 183.49558598078
+    },
+    "timeline:john-misso:6": {
+      "column": 1,
+      "label_y_inches": 278.5125999999992,
+      "anchor_y_inches": 184.75122423051496
+    },
+    "timeline:john-misso:0": {
+      "column": 1,
+      "label_y_inches": 279.7825999999992,
+      "anchor_y_inches": 184.93677241379314
+    },
+    "lifespan:delphia-lewis:birth_year": {
+      "column": 1,
+      "label_y_inches": 281.0525999999992,
+      "anchor_y_inches": 185.58797517241385
+    },
+    "timeline:john-m-doyle:0": {
+      "column": 1,
+      "label_y_inches": 282.2275999999992,
+      "anchor_y_inches": 185.58797517241385
+    },
+    "travel:dayworker-1900-reported-1885": {
+      "column": 1,
+      "label_y_inches": 283.49759999999924,
+      "anchor_y_inches": 186.8903806896552
+    },
+    "timeline:herbert-allis:1": {
+      "column": 1,
+      "label_y_inches": 284.7675999999993,
+      "anchor_y_inches": 187.3381940935286
+    },
+    "lifespan:j-arthur-elson:birth_year": {
+      "column": 1,
+      "label_y_inches": 285.9425999999993,
+      "anchor_y_inches": 190.79759724137935
+    },
+    "lifespan:sylvester-lewis:birth_year": {
+      "column": 1,
+      "label_y_inches": 287.1175999999993,
+      "anchor_y_inches": 193.4024082758621
+    },
+    "lifespan:harriet-blissett:birth_year": {
+      "column": 1,
+      "label_y_inches": 288.19759999999934,
+      "anchor_y_inches": 198.61203034482762
+    },
+    "timeline:clark-allis:0": {
+      "column": 1,
+      "label_y_inches": 289.37259999999935,
+      "anchor_y_inches": 199.91443586206898
+    },
+    "timeline:ej-allis:0": {
+      "column": 1,
+      "label_y_inches": 290.64259999999933,
+      "anchor_y_inches": 199.91443586206898
+    },
+    "timeline:james-allis:1": {
+      "column": 1,
+      "label_y_inches": 291.9125999999993,
+      "anchor_y_inches": 199.91443586206898
+    },
+    "lifespan:louis-lorenzo-barry:observed:1875": {
+      "column": 1,
+      "label_y_inches": 293.1825999999993,
+      "anchor_y_inches": 199.91443586206898
+    },
+    "lifespan:oliver-allis:observed:1875": {
+      "column": 1,
+      "label_y_inches": 294.4525999999993,
+      "anchor_y_inches": 199.91443586206898
+    },
+    "lifespan:ruth-allis:observed:1875": {
+      "column": 1,
+      "label_y_inches": 295.6275999999993,
+      "anchor_y_inches": 199.91443586206898
+    },
+    "lifespan:sarah-wheeler:observed:1875": {
+      "column": 1,
+      "label_y_inches": 296.8025999999993,
+      "anchor_y_inches": 199.91443586206898
+    },
+    "lifespan:seth-allis:observed:1875": {
+      "column": 1,
+      "label_y_inches": 298.0725999999993,
+      "anchor_y_inches": 199.91443586206898
+    },
+    "lifespan:thomas-allis:death_year": {
+      "column": 1,
+      "label_y_inches": 299.2475999999993,
+      "anchor_y_inches": 199.91443586206898
+    },
+    "lifespan:lillian-plummer:birth_year": {
+      "column": 1,
+      "label_y_inches": 300.32759999999934,
+      "anchor_y_inches": 201.21684137931038
+    },
+    "travel:frederick-blissett-1900-reported-1873": {
+      "column": 1,
+      "label_y_inches": 301.5975999999994,
+      "anchor_y_inches": 202.51924689655175
+    },
+    "lifespan:arthur-barry:birth_year_range": {
+      "column": 1,
+      "label_y_inches": 302.9625999999994,
+      "anchor_y_inches": 203.17044965517243
+    },
+    "lifespan:edward-barry-infant:death_year": {
+      "column": 1,
+      "label_y_inches": 304.1375999999994,
+      "anchor_y_inches": 205.1240579310345
+    },
+    "lifespan:edward-barry-infant:birth_year": {
+      "column": 1,
+      "label_y_inches": 305.21759999999944,
+      "anchor_y_inches": 206.4264634482759
+    },
+    "lifespan:robert-fackler:birth_year": {
+      "column": 1,
+      "label_y_inches": 306.2975999999995,
+      "anchor_y_inches": 210.33368000000004
+    },
+    "timeline:clark-allis:2": {
+      "column": 1,
+      "label_y_inches": 307.4725999999995,
+      "anchor_y_inches": 212.78327284270188
+    },
+    "lifespan:daniel-ganson-aber:observed:1865": {
+      "column": 1,
+      "label_y_inches": 308.74259999999947,
+      "anchor_y_inches": 212.93849103448278
+    },
+    "lifespan:wesley-alpheus-aber:observed:1865": {
+      "column": 1,
+      "label_y_inches": 310.01259999999945,
+      "anchor_y_inches": 212.93849103448278
+    },
+    "timeline:daniel-ganson-aber:3": {
+      "column": 1,
+      "label_y_inches": 311.18759999999946,
+      "anchor_y_inches": 212.9723892602741
+    },
+    "timeline:wesley-alpheus-aber:2": {
+      "column": 1,
+      "label_y_inches": 312.1725999999995,
+      "anchor_y_inches": 212.99736690033075
+    },
+    "timeline:walter-lewis:3": {
+      "column": 1,
+      "label_y_inches": 313.1575999999995,
+      "anchor_y_inches": 213.05802688332554
+    },
+    "timeline:walter-lewis:1": {
+      "column": 1,
+      "label_y_inches": 314.3325999999995,
+      "anchor_y_inches": 213.97045169022044
+    },
+    "timeline:wesley-alpheus-aber:1": {
+      "column": 1,
+      "label_y_inches": 315.6975999999995,
+      "anchor_y_inches": 214.02027048049743
+    },
+    "lifespan:george-n-aber:observed:1864": {
+      "column": 1,
+      "label_y_inches": 316.8725999999995,
+      "anchor_y_inches": 214.24089655172415
+    },
+    "timeline:george-n-aber:2": {
+      "column": 1,
+      "label_y_inches": 317.7625999999995,
+      "anchor_y_inches": 214.3440926172979
+    },
+    "lifespan:lorenzo-aber:death_year": {
+      "column": 1,
+      "label_y_inches": 318.7475999999995,
+      "anchor_y_inches": 215.54330206896555
+    },
+    "timeline:wesley-barry:1": {
+      "column": 1,
+      "label_y_inches": 319.92259999999953,
+      "anchor_y_inches": 215.9804107699574
+    },
+    "timeline:george-n-aber:1": {
+      "column": 1,
+      "label_y_inches": 321.1925999999995,
+      "anchor_y_inches": 216.7796952517715
+    },
+    "lifespan:elizabeth-dayworker:birth_year_range": {
+      "column": 1,
+      "label_y_inches": 322.4625999999995,
+      "anchor_y_inches": 217.49691034482763
+    },
+    "lifespan:seth-allis:birth_year": {
+      "column": 1,
+      "label_y_inches": 323.7325999999995,
+      "anchor_y_inches": 218.1481131034483
+    },
+    "lifespan:jonathan-jr:birth_year_range": {
+      "column": 1,
+      "label_y_inches": 325.00259999999946,
+      "anchor_y_inches": 219.45051862068968
+    },
+    "timeline:hezekiah-bullock:1": {
+      "column": 1,
+      "label_y_inches": 326.36759999999947,
+      "anchor_y_inches": 220.75292413793107
+    },
+    "timeline:ej-allis:1": {
+      "column": 1,
+      "label_y_inches": 327.7325999999995,
+      "anchor_y_inches": 222.16059256683988
+    },
+    "lifespan:hettie-coy:birth_year": {
+      "column": 1,
+      "label_y_inches": 328.9075999999995,
+      "anchor_y_inches": 224.6601406896552
+    },
+    "lifespan:oliver-allis:birth_year_range": {
+      "column": 1,
+      "label_y_inches": 330.0825999999995,
+      "anchor_y_inches": 225.3113434482759
+    },
+    "lifespan:lizzie-fackler:birth_year": {
+      "column": 1,
+      "label_y_inches": 331.2575999999995,
+      "anchor_y_inches": 225.9625462068966
+    },
+    "travel:fackler-1854-manifest": {
+      "column": 1,
+      "label_y_inches": 332.52759999999955,
+      "anchor_y_inches": 227.59858163060926
+    },
+    "travel:spies-1900-reported-1853": {
+      "column": 1,
+      "label_y_inches": 333.89259999999956,
+      "anchor_y_inches": 228.56735724137937
+    },
+    "timeline:frederick-francis-blissett:1": {
+      "column": 1,
+      "label_y_inches": 335.25759999999957,
+      "anchor_y_inches": 234.83029087620127
+    },
+    "lifespan:frederick-francis-blissett:birth_year_range": {
+      "column": 1,
+      "label_y_inches": 336.7175999999996,
+      "anchor_y_inches": 235.73058758620695
+    },
+    "lifespan:sarah-collier:birth_year_range": {
+      "column": 1,
+      "label_y_inches": 338.0825999999996,
+      "anchor_y_inches": 237.03299310344832
+    },
+    "lifespan:ann-hile:birth_year": {
+      "column": 1,
+      "label_y_inches": 339.2575999999996,
+      "anchor_y_inches": 237.684195862069
+    },
+    "lifespan:wesley-alpheus-aber:birth_year_range": {
+      "column": 1,
+      "label_y_inches": 340.43259999999964,
+      "anchor_y_inches": 238.33539862068972
+    },
+    "lifespan:jeanette-aber:birth_year_range": {
+      "column": 1,
+      "label_y_inches": 341.7025999999996,
+      "anchor_y_inches": 239.63780413793108
+    },
+    "lifespan:daniel-ganson-aber:birth_year_range": {
+      "column": 1,
+      "label_y_inches": 342.9725999999996,
+      "anchor_y_inches": 242.89381793103453
+    },
+    "timeline:daniel-ganson-aber:0": {
+      "column": 1,
+      "label_y_inches": 344.4325999999996,
+      "anchor_y_inches": 244.87589408705483
+    },
+    "lifespan:wesley-barry:birth_year": {
+      "column": 1,
+      "label_y_inches": 345.89259999999956,
+      "anchor_y_inches": 246.80103448275867
+    },
+    "lifespan:jonathan-sr:birth_year": {
+      "column": 1,
+      "label_y_inches": 347.0675999999996,
+      "anchor_y_inches": 258.5226841379311
+    },
+    "timeline:sarah-wheeler:1": {
+      "column": 1,
+      "label_y_inches": 348.1475999999996,
+      "anchor_y_inches": 260.19797013887575
+    },
+    "lifespan:elizabeth-older:birth_year_range": {
+      "column": 1,
+      "label_y_inches": 349.3225999999996,
+      "anchor_y_inches": 264.38350896551736
+    },
+    "lifespan:james-allis:birth_year": {
+      "column": 1,
+      "label_y_inches": 350.49759999999964,
+      "anchor_y_inches": 265.034711724138
+    },
+    "timeline:thomas-allis:3": {
+      "column": 1,
+      "label_y_inches": 351.67259999999965,
+      "anchor_y_inches": 265.84248782362914
+    },
+    "lifespan:thomas-allis:observed:1824": {
+      "column": 1,
+      "label_y_inches": 352.84759999999966,
+      "anchor_y_inches": 266.3371172413794
+    },
+    "lifespan:lucius-allis-1737:death_year": {
+      "column": 1,
+      "label_y_inches": 354.21259999999967,
+      "anchor_y_inches": 268.94192827586215
+    },
+    "timeline:elijah-a-childs:0": {
+      "column": 1,
+      "label_y_inches": 355.7675999999997,
+      "anchor_y_inches": 276.45744863764844
+    },
+    "timeline:dimmis-allis-childs:0": {
+      "column": 1,
+      "label_y_inches": 357.6075999999997,
+      "anchor_y_inches": 278.0587668965518
+    },
+    "lifespan:enos-childs:observed:1815": {
+      "column": 1,
+      "label_y_inches": 359.44759999999974,
+      "anchor_y_inches": 278.0587668965518
+    },
+    "timeline:lydia-warren:0": {
+      "column": 1,
+      "label_y_inches": 361.28759999999977,
+      "anchor_y_inches": 278.0587668965518
+    },
+    "timeline:lynde-ellis-1815:0": {
+      "column": 1,
+      "label_y_inches": 363.5075999999998,
+      "anchor_y_inches": 278.0587668965518
+    },
+    "timeline:thomas-allis:12": {
+      "column": 1,
+      "label_y_inches": 365.7275999999998,
+      "anchor_y_inches": 278.0587668965518
+    },
+    "lifespan:elijah-allis:death_year": {
+      "column": 1,
+      "label_y_inches": 367.47259999999983,
+      "anchor_y_inches": 291.0828220689656
+    },
+    "lifespan:elizabeth-allis:birth_year": {
+      "column": 1,
+      "label_y_inches": 368.64759999999984,
+      "anchor_y_inches": 291.0828220689656
+    },
+    "timeline:elizabeth-allis:0": {
+      "column": 1,
+      "label_y_inches": 369.7275999999999,
+      "anchor_y_inches": 291.6733648445915
+    },
+    "lifespan:elijah-allis-1802:birth_year": {
+      "column": 1,
+      "label_y_inches": 370.9975999999999,
+      "anchor_y_inches": 294.99003862068975
+    },
+    "lifespan:james-barry-1799:birth_year": {
+      "column": 1,
+      "label_y_inches": 372.26759999999996,
+      "anchor_y_inches": 298.89725517241385
+    },
+    "lifespan:thomas-allis:birth_year": {
+      "column": 1,
+      "label_y_inches": 373.3476,
+      "anchor_y_inches": 300.1996606896552
+    },
+    "lifespan:enos-childs:birth_year": {
+      "column": 1,
+      "label_y_inches": 374.61760000000004,
+      "anchor_y_inches": 311.9213103448277
+    },
+    "timeline:elijah-allis:0": {
+      "column": 1,
+      "label_y_inches": 376.0776000000001,
+      "anchor_y_inches": 332.2049381880021
+    },
+    "timeline:lucius-allis-1737:0": {
+      "column": 1,
+      "label_y_inches": 377.7276000000001,
+      "anchor_y_inches": 342.5278400000001
+    },
+    "lifespan:lucius-allis-1737:birth_year": {
+      "column": 1,
+      "label_y_inches": 379.4726000000001,
+      "anchor_y_inches": 379.6463972413794
     },
     "timeline:abijah-lewis:0": {
       "column": 0,
