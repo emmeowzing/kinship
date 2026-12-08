@@ -76,6 +76,19 @@ def test_relationship_only_obituary_note_is_not_a_life_event() -> None:
     assert unique_life_events((omitted, exact, further_fact)) == (exact, further_fact)
     assert omitted.sources == ["S38"]
 
+    variants = (
+        "Named as a sister who predeceased Bonnie.",
+        "Listed as a son who predeceased James.",
+        "Described as a wife who predeceased Ivan.",
+    )
+    obit_mentions = tuple(LifeEvent("Before 2026", text, "recorded", ["S09"]) for text in variants)
+    dated = LifeEvent("1975-04-03", variants[0], "recorded", ["S09"])
+    with_prose = LifeEvent("Before 2026", "Named as a sister who predeceased Bonnie. She lived in Yates.", "recorded", ["S09"])
+    with_basis = LifeEvent("Before 2026", variants[0], "recorded", ["S09"], "Burial recorded in Yates.")
+    assert unique_life_events((*obit_mentions, dated, with_prose, with_basis)) == (dated, with_prose, with_basis)
+    assert obit_mentions[0].event == variants[0]
+    assert obit_mentions[0].sources == ["S09"]
+
 
 def test_individual_order_uses_calendar_bounds_preserving_labels_and_ties() -> None:
     """
