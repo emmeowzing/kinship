@@ -1,5 +1,7 @@
 import type { Scope } from './model';
 import type { LifeFilter, PeopleSort } from './directory';
+import { parseHiddenRelationshipKinds } from './treeRelationships.ts';
+import type { RelationshipDisplayKind } from './treeRelationships';
 
 export const DEFAULT_TREE_HREF = '#view=tree&person=tree-proband&scope=all';
 
@@ -11,6 +13,7 @@ export type Route = {
   query: string; event: string; year: string;
   sort: PeopleSort; lifeFilter: LifeFilter; cousins: string; reported: boolean; highlighted: boolean;
   ancestryEvidence: 'recorded' | 'sourced';
+  hiddenLinks: RelationshipDisplayKind[];
 };
 
 /** Decode shareable view state, accepting the original person/doc links and bounded control values. */
@@ -43,6 +46,7 @@ export function readRoute(hash: string, defaultDetails = false): Route {
     ancestryEvidence: params.get('ancestry') === 'sourced' || (scope === 'ancestors' && params.get('reported') === '0')
       ? 'sourced' : 'recorded',
     highlighted: params.get('highlight') === '1',
+    hiddenLinks: parseHiddenRelationshipKinds(params.get('hide-links')),
   };
 }
 
@@ -55,6 +59,7 @@ export function routeHref(route: Route, changes: Partial<Route> = {}): string {
   if (next.branch) params.set('branch', next.branch);
   if (next.depth !== 1) params.set('depth', String(next.depth));
   if (!next.labels) params.set('labels', '0');
+  if (next.hiddenLinks.length) params.set('hide-links', parseHiddenRelationshipKinds(next.hiddenLinks.join(',')).join(','));
   if (!next.details) params.set('details', '0');
   else if (changes.details === true || (route.person === 'tree-proband' && next.person === 'tree-proband' && next.view === 'tree')) params.set('details', '1');
   if (next.query) params.set('q', next.query);
