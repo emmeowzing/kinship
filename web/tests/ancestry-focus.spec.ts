@@ -1,0 +1,94 @@
+import { expect, test } from '@playwright/test';
+
+test('choose the root person of Ancestors and share the result', async ({ page }) => {
+  await page.goto('/#view=tree&person=tree-proband&scope=all');
+  await page.getByRole('link', { name: 'Ancestors', exact: true }).click();
+  const picker = page.getByRole('combobox', { name: 'Ancestor root' });
+  await expect(picker).toHaveValue('tree-proband');
+  await picker.selectOption('leonard');
+  await expect(page).toHaveURL(/person=leonard.*scope=ancestors/);
+  await expect(page.getByTestId('tree-map')).toHaveAttribute('aria-label', /showing 3 people/);
+  await page.reload();
+  await expect(picker).toHaveValue('leonard');
+});
+
+test('selecting a person highlights ancestors; empty space clears but drag does not', async ({ page, isMobile }) => {
+  await page.goto('/#view=tree&person=leonard&scope=all&details=0');
+  const plot = page.getByTestId('tree-map');
+  await expect(plot).toHaveAttribute('aria-label', /Selected ancestral line highlighted/);
+  const capture = () => plot.evaluate(el => {
+    const chart = el as HTMLElement & {
+      data: { customdata?: string[]; marker?: { color: string[] } }[];
+    };
+    const trace = chart.data.find(item => item.customdata?.includes('leonard'));
+    const color = (id: string) => trace!.marker?.color[trace!.customdata!.indexOf(id)];
+    return [color('leonard'), color('elizabeth-older'), color('tree-proband')];
+  });
+  await expect.poll(capture).toEqual(['#76508f', '#76508f', '#b2aab7']);
+  await plot.scrollIntoViewIfNeeded();
+  const { x, y } = await plot.evaluate(el => {
+    type Axis = { _offset: number; d2p: (value: number) => number };
+    const chart = el as HTMLElement & {
+      _fullLayout: { xaxis: Axis; yaxis: Axis };
+      data: { customdata?: string[]; x: number[]; y: number[] }[];
+    };
+    const trace = chart.data.find(item => item.customdata?.includes('leonard'))!;
+    const { xaxis, yaxis } = chart._fullLayout;
+    const bounds = chart.getBoundingClientRect();
+    const box = chart.querySelector('.nsewdrag')!.getBoundingClientRect();
+    const points = trace.x.map((value, i) => ({
+      x: bounds.left + xaxis._offset + xaxis.d2p(value),
+      y: bounds.top + yaxis._offset + yaxis.d2p(trace.y[i]),
+    }));
+    for (let y = Math.max(20, box.top + 18); y < Math.min(innerHeight - 48, box.bottom - 48); y += 9) {
+      for (let x = box.left + 18; x < box.right - 52; x += 9) {
+        if (!chart.contains(document.elementFromPoint(x, y))) continue;
+        if (points.every(point => Math.hypot(point.x - x, point.y - y) > 26)) return { x, y };
+      }
+    }
+    throw new Error('No blank point in the visible plot');
+  });
+  if (!isMobile) {
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 45, y + 35, { steps: 5 });
+    await page.mouse.move(x, y, { steps: 5 });
+    await page.mouse.up();
+    await expect(plot).toHaveAttribute('aria-label', /Selected ancestral line highlighted/);
+    await page.mouse.click(x, y);
+  } else {
+    await page.touchscreen.tap(x, y);
+  }
+  await expect(page).toHaveURL(/person=tree-proband/);
+  await expect(plot).not.toHaveAttribute('aria-label', /Selected ancestral line highlighted/);
+  await expect.poll(async () => (await capture())[2]).not.toBe('#b2aab7');
+  const point = await plot.evaluate(el => {
+    type Axis = { _offset: number; d2p: (value: number) => number };
+    const chart = el as HTMLElement & {
+      _fullLayout: { xaxis: Axis; yaxis: Axis };
+      data: { customdata?: string[]; x: number[]; y: number[] }[];
+    };
+    const trace = chart.data.find(item => item.customdata?.includes('leonard'))!;
+    const { xaxis, yaxis } = chart._fullLayout;
+    const bounds = chart.getBoundingClientRect();
+    const box = chart.querySelector('.nsewdrag')!.getBoundingClientRect();
+    const points = trace.x.map((value, i) => ({ id: trace.customdata![i],
+      x: bounds.left + xaxis._offset + xaxis.d2p(value),
+      y: bounds.top + yaxis._offset + yaxis.d2p(trace.y[i]),
+    }));
+    const point = points.find(candidate => candidate.id !== 'tree-proband'
+      && candidate.x > box.left + 5 && candidate.x < box.right - 5
+      && candidate.y > Math.max(5, box.top + 5) && candidate.y < Math.min(innerHeight - 5, box.bottom - 5)
+      && chart.contains(document.elementFromPoint(candidate.x, candidate.y))
+      && points.every(other => other.id === candidate.id || Math.hypot(other.x - candidate.x, other.y - candidate.y) > 4));
+    if (!point) throw new Error('No isolated visible person marker');
+    return point;
+  });
+  if (isMobile) await page.touchscreen.tap(point.x, point.y);
+  else await page.mouse.click(point.x, point.y);
+  await expect.poll(() => new URLSearchParams(new URL(page.url()).hash.slice(1)).get('person')).toBe(point.id);
+  await expect(page).toHaveURL(/highlight=1/);
+  await expect(plot).toHaveAttribute('aria-label', /Selected ancestral line highlighted/);
+  await plot.press('Escape');
+  await expect(page).toHaveURL(/person=tree-proband/);
+});

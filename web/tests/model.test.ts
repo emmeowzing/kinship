@@ -4,11 +4,12 @@ import test from 'node:test';
 import { indexArchive, lifeLabel, personEdges, plotText, resolveLink, searchPeople, selectView, traverse } from '../src/model.ts';
 import type { WebArchive } from '../src/archive.generated';
 import { readableLabels } from '../src/labels.ts';
+import { treeGeometry, unplacedResearchLeads } from '../src/treeGeometry.ts';
 import { sourceHref, sourceParts } from '../src/sourceReferences.ts';
 import { DEFAULT_TREE_HREF, readRoute, routeHref } from '../src/routes.ts';
 import { filterLifeDates, lifespanWindow, sortDirectory } from '../src/directory.ts';
 import type { WebEdge, WebPerson } from '../src/archive.generated';
-import { cousinLabel, cousinsOf, matchesCousin } from '../src/kinship.ts';
+import { cousinLabel, cousinsOf, matchesCousin, traceAncestry } from '../src/kinship.ts';
 import { historyGroups, selectHistory } from '../src/history.ts';
 
 const archive: WebArchive = JSON.parse(readFileSync(new URL('../public/data/archive.json', import.meta.url), 'utf8'));
@@ -232,4 +233,48 @@ test('Close family contains the two recorded parents and three siblings, not aun
   assert.ok(close.edges.every(edge => edge.kind !== 'cousin' && edge.kind !== 'niece-nephew-aunt-uncle'));
   const whole = selectView(archive, index, 'tree-proband', 'all', '');
   assert.ok(whole.edges.some(edge => edge.kind === 'cousin' && edge.a === 'tree-proband'));
+});
+
+test('ancestral highlighting follows cited parents only, with explicit reported opt-in', () => {
+  const people = ['root', 'mother', 'grandfather', 'reported', 'spouse', 'adoption', 'uncited'].map(id => ({ person: { id } } as WebPerson));
+  const edge = (id: string, a: string, b: string, kind: string, status = 'documented', sources = ['S01']) =>
+    ({ id, a, b, kind, status, sources } as WebEdge);
+  const edges = [
+    edge('mother-root', 'mother', 'root', 'parent-child'),
+    edge('grandparent-mother', 'grandfather', 'mother', 'biological-parent-child'),
+    edge('reported-root', 'reported', 'root', 'parent-child', 'family-reported', []),
+    edge('spouse-root', 'spouse', 'root', 'spouse'),
+    edge('adoptive-root', 'adoption', 'root', 'adoptive-parent-child'),
+    edge('uncited-root', 'uncited', 'root', 'parent-child', 'documented', []),
+  ];
+  const testArchive = { ...archive, people, edges };
+  const strict = traceAncestry(testArchive, 'root');
+  assert.deepEqual([...strict.people], ['root', 'mother', 'grandfather']);
+  assert.deepEqual([...strict.edges], ['mother-root', 'grandparent-mother']);
+  assert.deepEqual([...traceAncestry(testArchive, 'root', true).people], ['root', 'mother', 'reported', 'grandfather']);
+  const route = { ...readRoute(DEFAULT_TREE_HREF), highlighted: true };
+  assert.equal(readRoute(routeHref(route)).highlighted, true);
+  assert.equal(readRoute(routeHref(route, { scope: 'ancestors' })).highlighted, false);
+});
+
+test('tree routes same-generation links around intervening people and keeps adjacent spouses horizontal', () => {
+  const view = selectView(archive, index, 'lynde-ellis-1815', 'all', '');
+  const unplaced = unplacedResearchLeads(archive.people, archive.edges);
+  assert.ok(unplaced.some(row => row.person.id === 'lynde-ellis-1815'));
+  assert.ok(view.people.some(row => row.person.id === 'lynde-ellis-1815'));
+  const people = view.people.filter(row => !unplaced.includes(row));
+  const { points, paths } = treeGeometry(people, view.households, view.edges);
+  assert.equal(points.has('lynde-ellis-1815'), false);
+  for (const { id, a, b } of view.edges) {
+    if (points.has(a) && points.has(b)) {
+      assert.equal(paths.get(id)?.[0], points.get(a));
+      assert.equal(paths.get(id)?.at(-1), points.get(b));
+    }
+  }
+  const spouse = view.edges.find(edge => edge.kind === 'spouse' && edge.a === 'roger' && edge.b === 'grandmother-link')!;
+  const arc = paths.get(spouse.id)!;
+  assert.ok(arc.length > 2);
+  assert.ok(arc.slice(1, -1).every(point => point.y > points.get(spouse.a)!.y));
+  const adjacent = view.edges.find(edge => edge.kind === 'spouse' && edge.a === 'leonard' && edge.b === 'elizabeth-dayworker')!;
+  assert.equal(paths.get(adjacent.id)?.length, 2);
 });

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { LifeEvent, WebArchive } from './archive.generated';
 import { Markdown, SourceText } from './Markdown';
 import { sourceDocument } from './model';
@@ -16,10 +17,12 @@ type Props = {
   route: Route;
   kind?: string;
   options?: TimelineRecordPreferences;
+  compactCitations?: boolean;
 };
 
 /** Render the same reviewed evidence on the family timeline and the person's timeline tab. */
-export function TimelineRecord({ record, personId, archive, index, route, kind, options = defaultTimelineRecordPreferences }: Props) {
+export function TimelineRecord({ record, personId, archive, index, route, kind, options = defaultTimelineRecordPreferences, compactCitations = false }: Props) {
+  const [citationDetailsOpen, setCitationDetailsOpen] = useState(false);
   const details = archive.timeline_details.filter(detail => detail.person_id === personId &&
     detail.date === record.date && detail.claim === record.event && record.sources?.includes(detail.source_id));
   const primary = details[0];
@@ -40,10 +43,10 @@ export function TimelineRecord({ record, personId, archive, index, route, kind, 
     </div>
     {options.details && record.basis && <p className="event-basis"><SourceText text={record.basis} archive={archive} /></p>}
     {options.sources && !!citations.length && <div className="source-chips">{citations.map(id =>
-      <a key={id} href={sourceHref(id)} aria-label={`View source ${id}`}>{id}</a>)}</div>}
-    {options.sources && !!citations.length && <details className="event-evidence">
+      <a key={id} href={sourceHref(id)} aria-label={compactCitations ? undefined : `View source ${id}`}>{id}</a>)}</div>}
+    {options.sources && !!citations.length && <details className="event-evidence" onToggle={event => setCitationDetailsOpen(event.currentTarget.open)}>
       <summary>{citations.length === 1 ? 'Source details' : `Source details (${citations.length})`}</summary>
-      {citations.map(id => {
+      {citationDetailsOpen && citations.map(id => {
         const source = index.sources.get(id);
         return source && <div key={id}><Markdown text={source.record} from={sourceDocument} archive={archive} />
           <Markdown text={source.note} from={sourceDocument} archive={archive} /></div>;
