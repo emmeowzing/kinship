@@ -10,6 +10,7 @@ type Props = {
 /** The divider itself opens a collapsed tray and resizes or closes the open tray. */
 export function TimelineTrayHandle({ side, controls, width, min, max, onWidth, label, open, handleRef, onOpen, onToggle }: Props) {
   const drag = useRef<{ id: number; x: number; width: number; moved: boolean } | null>(null);
+  const suppressClick = useRef(false);
   const revealTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const direction = side === 'left' ? 1 : -1;
   const resize = (value: number) => onWidth(Math.round(Math.max(min, Math.min(max, value))));
@@ -41,6 +42,8 @@ export function TimelineTrayHandle({ side, controls, width, min, max, onWidth, l
     onPointerDown={event => {
       if (!event.isPrimary || event.button !== 0) return;
       cancelReveal();
+      suppressClick.current = false;
+      if (!open) return;
       drag.current = { id: event.pointerId, x: event.clientX, width, moved: false };
       event.currentTarget.setPointerCapture(event.pointerId);
     }}
@@ -52,9 +55,12 @@ export function TimelineTrayHandle({ side, controls, width, min, max, onWidth, l
       if (start.moved) resize(start.width + direction * delta);
     }}
     onPointerUp={event => {
-      if (drag.current?.id === event.pointerId && !drag.current.moved) onToggle();
+      if (drag.current?.id === event.pointerId) suppressClick.current = drag.current.moved;
     }}
-    onClick={event => { if (event.detail === 0) onToggle(); }}
+    onClick={() => {
+      if (!suppressClick.current) onToggle();
+      suppressClick.current = false;
+    }}
     onLostPointerCapture={() => { drag.current = null; }}
   />;
 }
