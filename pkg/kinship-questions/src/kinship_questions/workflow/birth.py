@@ -23,6 +23,9 @@ def validate_birth_coverage(coverage: str) -> None:
     Args:
         coverage (str): Source class, disposition and specific coverage one line at a time.
 
+    Returns:
+        None: Coverage contains one completed disposition for every required source class.
+
     Raises:
         QuestionError: A required class is missing, duplicated or still unaddressed.
     """

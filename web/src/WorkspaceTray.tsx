@@ -36,7 +36,11 @@ export function WorkspaceTrayHandle({ side, controls, width, min, max, onWidth, 
       resize(event.key === 'Home' ? min : event.key === 'End' ? max : width + direction * offset);
     }}
     onPointerEnter={event => {
-      if (!open && event.pointerType === 'mouse') revealTimer.current = setTimeout(onOpen, 250);
+      // Touch browsers can emit a compatibility mouse event while a divider moves.
+      const touchLayout = navigator.maxTouchPoints > 0 && window.matchMedia('(max-width: 700px)').matches;
+      if (!open && !touchLayout && event.pointerType === 'mouse' && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        revealTimer.current = setTimeout(onOpen, 250);
+      }
     }}
     onPointerLeave={cancelReveal}
     onPointerDown={event => {
