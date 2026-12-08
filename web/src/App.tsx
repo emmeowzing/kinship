@@ -203,13 +203,13 @@ export function App({ archive }: { archive: WebArchive }) {
 
   return <div className={isTree ? 'app-shell tree-shell' : 'app-shell'}>
     <a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus(); }}>Skip to main content</a>
-    <header className="app-header">
+    <header className="app-header"><div className="app-header__inner">
       <a className="brand" href={DEFAULT_TREE_HREF} aria-label="Kinship home"><span className="brand-mark"><TreePine size={24} strokeWidth={1.5} /></span><span>Kinship<small>THE FAMILY ARCHIVE</small></span></a>
       <nav aria-label="Main navigation"><a className={isTree ? 'active' : ''} aria-current={isTree ? 'page' : undefined} href={link({ view: 'tree', query: '' })}><GitBranch size={17} />Family tree</a>
         <a className={isLibrary ? 'active' : ''} aria-current={isLibrary ? 'page' : undefined} href={link({ view: 'library', doc: `${archiveDirectory}/research/README.md`, anchor: '', query: '' })}><Library size={17} />Records library</a>
         <a className={isTimeline ? 'active' : ''} aria-current={isTimeline ? 'page' : undefined} href={link({ view: 'timeline', query: '', branch: '', event: '', year: '' })}><CalendarDays size={17} />Timeline</a></nav>
       <div className="archive-label"><span className="archive-status" />A growing, sourced history</div>
-    </header>
+    </div></header>
     <div ref={workspace} className="workspace shared-trays"
       style={{ '--tray-left': directoryVisible ? `${leftWidth}px` : '0px',
         '--tray-right': rightVisible ? `${rightWidth}px` : '0px' } as CSSProperties}>
