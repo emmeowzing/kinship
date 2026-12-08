@@ -226,7 +226,7 @@ test('whole tree starts at the shareable default, directory orders and filters p
   await expect(page.getByRole('button', { name: 'Open person details', exact: true })).toBeFocused();
 });
 
-test('Close family displays only the immediate family, even on old depth links', async ({ page }) => {
+test('Close family displays only the immediate family, even on old depth links', async ({ page, isMobile }) => {
   await page.goto('/#view=tree&person=tree-proband&scope=all');
   await page.getByRole('link', { name: 'Close family', exact: true }).click();
   const chart = page.locator('.tree-plot.js-plotly-plot');
@@ -238,6 +238,8 @@ test('Close family displays only the immediate family, even on old depth links',
   await expect.poll(plottedPeople).toEqual(expected);
   await page.goto('/#view=tree&person=tree-proband&scope=nearby&depth=3');
   await expect.poll(plottedPeople).toEqual(expected);
+  // Old person links open details; dismiss the overlay before tapping the toolbar on mobile.
+  if (isMobile) await page.getByRole('separator', { name: 'Resize person details' }).tap();
   await page.getByRole('link', { name: 'Whole tree', exact: true }).click();
   await expect.poll(async () => (await plottedPeople())?.length ?? 0).toBeGreaterThan(expected.length);
 });
