@@ -140,11 +140,10 @@ test('detail tabs and tree controls survive reload and browser history', async (
   await page.getByRole('link', { name: 'Close details', exact: true }).click();
   await expect(page).toHaveURL(/details=0/);
   await page.getByRole('link', { name: 'Close family', exact: true }).click();
-  await expect(page.getByRole('combobox', { name: 'Relationship steps', exact: true })).toHaveValue('3');
-  await page.getByRole('combobox', { name: 'Relationship steps', exact: true }).selectOption('2');
-  await expect(page).toHaveURL(/depth=2/);
+  await expect(page.getByRole('combobox', { name: 'Relationship steps', exact: true })).toHaveCount(0);
+  await expect(page).not.toHaveURL(/depth=/);
   await page.reload();
-  await expect(page.getByRole('combobox', { name: 'Relationship steps', exact: true })).toHaveValue('2');
+  await expect(page.getByRole('link', { name: 'Close family', exact: true })).toHaveAttribute('aria-current', 'true');
   await expect(page.getByRole('link', { name: 'Close details', exact: true })).not.toBeVisible();
 });
 
@@ -224,4 +223,20 @@ test('whole tree starts at the shareable default, directory orders and filters p
   await expect(page.locator('.cousin-panel')).toContainText('degree not established');
   await page.getByRole('link', { name: 'Close details', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Show details', exact: true })).toBeFocused();
+});
+
+test('Close family displays only the immediate family, even on old depth links', async ({ page }) => {
+  await page.goto('/#view=tree&person=tree-proband&scope=all');
+  await page.getByRole('link', { name: 'Close family', exact: true }).click();
+  const chart = page.locator('.tree-plot.js-plotly-plot');
+  const plottedPeople = () => chart.evaluate(el => {
+    const plot = el as Element & { data?: { customdata?: string[] }[] };
+    return plot.data?.find(trace => trace.customdata?.includes('tree-proband'))?.customdata?.slice().sort();
+  });
+  const expected = ['tree-proband', 'maternal-link', 'doyle-start', 'lindsey-doyle', 'serena-doyle', 'jillian-doyle'].sort();
+  await expect.poll(plottedPeople).toEqual(expected);
+  await page.goto('/#view=tree&person=tree-proband&scope=nearby&depth=3');
+  await expect.poll(plottedPeople).toEqual(expected);
+  await page.getByRole('link', { name: 'Whole tree', exact: true }).click();
+  await expect.poll(async () => (await plottedPeople())?.length ?? 0).toBeGreaterThan(expected.length);
 });
