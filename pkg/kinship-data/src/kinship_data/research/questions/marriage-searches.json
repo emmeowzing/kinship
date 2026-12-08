@@ -70,5 +70,41 @@
     "locator": "Anna Bernice Piazza funeral-home obituary (S04)",
     "coverage": "Pair-specific published obituary; Brooklyn association is not the certificate venue.",
     "finding": "Obituary reports a 1946 marriage. The certificate and its jurisdiction are unverified."
+  },
+  {
+    "people": [
+      "frances-e-doyle",
+      "john-m-doyle"
+    ],
+    "searched_on": "2026-12-08",
+    "disposition": "index-match",
+    "source": "https://archive.org/details/New_York_State_Marriage_Index_1911_Grooms/page/n173/mode/1up",
+    "locator": "1911 grooms index, image n173",
+    "coverage": "Inspected the public statewide index image and matched the reciprocal bride/groom entry by date, venue and certificate number.",
+    "finding": "John M. Doyle and Frances E. Pratt, April 17, 1911, Palmyra, Wayne County, New York, certificate no. 13917. Full certificate not inspected."
+  },
+  {
+    "people": [
+      "frances-e-doyle",
+      "john-m-doyle"
+    ],
+    "searched_on": "2026-12-08",
+    "disposition": "index-match",
+    "source": "https://archive.org/details/New_York_State_Marriage_Index_1911_Brides/page/n587/mode/1up",
+    "locator": "1911 brides index, image n587 (stamped 5488)",
+    "coverage": "Inspected the public statewide index image and matched the reciprocal bride/groom entry by date, venue and certificate number.",
+    "finding": "John M. Doyle and Frances E. Pratt, April 17, 1911, Palmyra, Wayne County, New York, certificate no. 13917. Full certificate not inspected."
+  },
+  {
+    "people": [
+      "frances-e-doyle",
+      "john-m-doyle"
+    ],
+    "searched_on": "2026-12-08",
+    "disposition": "coverage-or-access-gap",
+    "source": "https://www.familysearch.org/en/search/catalog/291756",
+    "locator": "Wayne County marriages, county-original catalog",
+    "coverage": "Catalog identified; the image collection requests sign-in.",
+    "finding": "County original unavailable in the reviewed public path. A local Palmyra record is possible only if issued there."
   }
 ]
