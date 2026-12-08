@@ -6,6 +6,7 @@ test('timeline trays dismiss, reopen and resize without altering the view link',
   const index = page.getByRole('complementary', { name: 'Timeline directory', exact: true });
   const details = page.getByRole('complementary', { name: 'Timeline details', exact: true });
   await expect(page.getByRole('button', { name: 'Years', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Open the full-size linear calendar study', exact: true })).toHaveCount(0);
   if (mobile) await page.getByRole('button', { name: 'Open timeline index' }).click();
   await expect(index).toBeVisible();
   const separator = page.getByRole('separator', { name: 'Resize timeline index' });
