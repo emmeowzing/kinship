@@ -78,3 +78,23 @@ test('there is no active minimap viewport when search filters out all timeline c
   await expect(minimap.getByRole('slider')).toBeDisabled();
   await expect(minimap.locator('.timeline-minimap-window')).toHaveCount(0);
 });
+
+test('the minimap fills the remaining right tray and grows with the viewport', async ({ page, hasTouch }) => {
+  await page.goto('/#view=timeline');
+  if (hasTouch) await page.getByRole('button', { name: 'Open timeline details' }).click();
+
+  const map = page.getByRole('region', { name: 'Timeline minimap' });
+  await expect(map.getByRole('slider')).toBeEnabled();
+  const bottomGap = () => map.evaluate(element => {
+    const tray = element.parentElement!;
+    return tray.getBoundingClientRect().bottom - Number.parseFloat(getComputedStyle(tray).paddingBottom)
+      - element.getBoundingClientRect().bottom;
+  });
+  await expect.poll(async () => Math.abs(await bottomGap())).toBeLessThan(2);
+  const railHeight = async () => (await map.getByRole('slider').boundingBox())!.height;
+  const original = await railHeight();
+  const viewport = page.viewportSize()!;
+  await page.setViewportSize({ width: viewport.width, height: viewport.height + 160 });
+  await expect.poll(railHeight).toBeGreaterThan(original + 80);
+  await expect.poll(async () => Math.abs(await bottomGap())).toBeLessThan(2);
+});

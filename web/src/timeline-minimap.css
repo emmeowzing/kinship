@@ -1,4 +1,7 @@
 .timeline-minimap {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   border-top: 1px solid var(--line);
   margin-top: .9rem;
   padding-top: .75rem;
@@ -10,7 +13,8 @@
 }
 .timeline-minimap-track {
   position: relative;
-  height: clamp(150px, 35vh, 320px);
+  flex: 1;
+  min-height: 96px;
   border: 1px solid var(--line);
   border-radius: 5px;
   overflow: hidden;
@@ -44,8 +48,4 @@
   font-size: .75rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 720px) {
-  .timeline-minimap-track { height: clamp(116px, 18svh, 155px); }
 }
