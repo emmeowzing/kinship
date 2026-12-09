@@ -25,6 +25,7 @@ test('the timeline minimap follows scrolling, pointer navigation, filters and re
   await expect(minimap).toHaveAttribute('aria-valuenow', '35');
   await expect.poll(positions).not.toEqual(initialYears);
 
+  await minimap.scrollIntoViewIfNeeded();
   const rail = (await minimap.boundingBox())!;
   const frame = (await thumb.boundingBox())!;
   if (hasTouch) {

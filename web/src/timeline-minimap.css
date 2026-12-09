@@ -45,3 +45,7 @@
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+
+@media (max-width: 720px) {
+  .timeline-minimap-track { height: clamp(116px, 18svh, 155px); }
+}
