@@ -1,4 +1,4 @@
-# Recorder discovery: Massachusetts and Orleans County, New York
+# Recorder discovery by jurisdiction
 
 Checked December 8, 2026. This is publisher and route metadata, not a count of searched records or property holdings.
 
@@ -34,3 +34,14 @@ Keep source jurisdiction, county geography, index availability and accessible im
 The [New York State Archives real-property guide](https://www.archives.nysed.gov/research/res_tools_real_property_pathfinder) identifies county clerks as deed custodians and describes digitized older county deeds and mortgages. [FamilySearch’s statewide land-record collection](https://www.familysearch.org/en/search/collection/2078654) and its [Orleans County browse waypoint](https://www.familysearch.org/en/search/image/index?cc=2078654&owc=M7HG-R6J%3A358135301%3Fcc%3D2078654) provide a historical discovery route separate from the county’s current portals. The [Orleans deed catalog locator](https://www.familysearch.org/search/catalog/235186) is a lead; individual volume holdings, access and returned images were not verified. Record verified index and corresponding deed identifiers together before marking a volume usable.
 
 The Library of Congress [1859 map of Niagara and Orleans counties](https://www.loc.gov/item/2013593264/) can help locate historical places. A map label is not proof of a transfer or of current title.
+
+## Hawaii: one statewide recorder
+
+Checked December 9, 2026. The [Hawaii Bureau of Conveyances](https://dlnr.hawaii.gov/boc/) maintains one statewide recording system with separate Regular System and Land Court indexes. Map all five [Census BAS26 county codes](https://tigerweb.geo.census.gov/tigerwebmain/Files/acs26/tigerweb_acs26_county_2026_bas26_hi.html) to that same state custodian, not to five county recorder portals: Hawaii (15001), Honolulu (15003), Kalawao (15005), Kauai (15007), and Maui (15009). Verify the recording system separately for each document.
+
+| Recording period | Official route | Access and verification |
+| --- | --- | --- |
+| 1976 to present (publisher-described) | [Bureau of Conveyances Online Services](https://dlnr.hawaii.gov/boc/online-services/) | Account required even for free searching; document previews are watermarked and copies are paid. The agency describes searching by grantor, grantee, or document number. Actual search results, completeness at either date boundary, and reuse terms were not verified. |
+| Before 1976 | [Public Reference Room and copy guidance](https://dlnr.hawaii.gov/boc/general-public/) | In-person research or written copy request with fees; bring the book/page locator when known. Earliest searchable volume and per-index coverage were not verified. |
+
+This is one verified custodian route across five geographic rows, not five tested portals or five complete indexes. No anonymous API or bulk download was verified. Manual only; no account, payment, person search, or adapter test was performed. Do not substitute county assessment or GIS records for recorded conveyances.
