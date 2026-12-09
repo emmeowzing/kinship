@@ -2,9 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent, RefObject } from 'react';
 import './timeline-minimap.css';
 
-type Band = { key: string; top: number; height: number; count: number };
-type Geometry = { contentHeight: number; visibleHeight: number; trackHeight: number; bands: Band[] };
-const initial: Geometry = { contentHeight: 0, visibleHeight: 0, trackHeight: 0, bands: [] };
+type Box = { x: number; y: number; width: number; height: number };
+type Card = Box & { fill: string; accent: string; selected: boolean };
+type Band = { key: string; top: number; height: number; spineX: number; label: Box; cards: Card[] };
+type Geometry = { contentHeight: number; contentWidth: number; visibleHeight: number;
+  trackHeight: number; trackWidth: number; background: string; bands: Band[] };
+const initial: Geometry = { contentHeight: 0, contentWidth: 0, visibleHeight: 0,
+  trackHeight: 0, trackWidth: 0, background: '', bands: [] };
 const clamp = (value: number, high: number) => Math.max(0, Math.min(value, high));
 
 /** Mirror the actual, filtered reader layout without copying document text or event data. */
@@ -32,18 +36,36 @@ export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivEle
     function measure() {
       measureFrame = 0;
       if (!main || !rail) return;
-      const readerTop = main.getBoundingClientRect().top + main.clientTop;
+      if (!rail.clientHeight || !main.clientWidth) return;
+      const bounds = main.getBoundingClientRect();
+      const readerTop = bounds.top + main.clientTop - main.scrollTop;
+      const readerLeft = bounds.left + main.clientLeft - main.scrollLeft;
+      const box = (rect: DOMRect): Box => ({ x: rect.left - readerLeft, y: rect.top - readerTop,
+        width: rect.width, height: rect.height });
       const bands = sections.map(section => {
-        const bounds = section.getBoundingClientRect();
+        const sectionBox = box(section.getBoundingClientRect());
+        const spineLeft = getComputedStyle(section, '::before').left;
+        const spineOffset = parseFloat(spineLeft) * (spineLeft.endsWith('%') ? sectionBox.width / 100 : 1);
+        const label = section.querySelector('.history-year-label a');
+        const labelBox = label ? box(label.getBoundingClientRect()) : sectionBox;
+        const labelHost = section.querySelector('.history-year-label');
+        const cards = [...section.querySelectorAll('.history-event')].map(node => {
+          const style = getComputedStyle(node);
+          return { ...box(node.getBoundingClientRect()), fill: style.backgroundColor,
+            accent: style.borderTopColor, selected: node.classList.contains('selected-event') };
+        });
         return {
           key: section.getAttribute('aria-labelledby')?.replace(/^year-/, '') ?? '',
-          top: bounds.top - readerTop + main.scrollTop,
-          height: bounds.height,
-          count: section.querySelector('.history-events')?.childElementCount ?? 0,
+          top: sectionBox.y, height: sectionBox.height,
+          spineX: sectionBox.x + (Number.isFinite(spineOffset) ? spineOffset : sectionBox.width / 2),
+          // Measure the badge, but use its natural position rather than its sticky offset.
+          label: { ...labelBox, y: sectionBox.y + (labelHost ? labelBox.y - box(labelHost.getBoundingClientRect()).y : 0) },
+          cards,
         };
       });
-      setGeometry({ contentHeight: main.scrollHeight, visibleHeight: main.clientHeight,
-        trackHeight: rail.clientHeight, bands });
+      setGeometry({ contentHeight: main.scrollHeight, contentWidth: main.clientWidth, visibleHeight: main.clientHeight,
+        trackHeight: rail.clientHeight, trackWidth: rail.clientWidth,
+        background: getComputedStyle(main).getPropertyValue('--lv-canvas').trim(), bands });
       setScrollTop(main.scrollTop);
     }
     function schedule() {
@@ -58,8 +80,12 @@ export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivEle
       for (const section of sections) resizing.observe(section);
       schedule();
     }
-    const changes = new MutationObserver(watchSections);
-    changes.observe(main, { childList: true, subtree: true });
+    const changes = new MutationObserver(entries => {
+      if (entries.some(entry => entry.type === 'childList')) watchSections();
+      else schedule();
+    });
+    changes.observe(main, { childList: true, subtree: true, attributes: true,
+      attributeFilter: ['class', 'data-event-category', 'open'] });
     main.addEventListener('scroll', readScroll, { passive: true });
     watchSections();
     return () => {
@@ -72,11 +98,19 @@ export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivEle
     };
   }, [workspace]);
 
-  const { contentHeight, visibleHeight, trackHeight, bands } = geometry;
+  const { contentHeight, contentWidth, visibleHeight, trackHeight, trackWidth, background, bands } = geometry;
   const maxScroll = Math.max(0, contentHeight - visibleHeight);
-  const thumbHeight = Math.min(trackHeight, Math.max(18, trackHeight * visibleHeight / Math.max(contentHeight, 1)));
+  // On long timelines, preview a moving slice so cards don't collapse into hairlines.
+  // The viewport still travels the full rail and represents the visible reader exactly.
+  const thumbHeight = Math.min(trackHeight, Math.max(trackHeight * .32, trackHeight * visibleHeight / Math.max(contentHeight, 1)));
   const travel = Math.max(0, trackHeight - thumbHeight);
   const thumbTop = maxScroll > 0 ? travel * clamp(scrollTop, maxScroll) / maxScroll : 0;
+  const scaleY = thumbHeight / Math.max(1, visibleHeight);
+  const scaleX = trackWidth / Math.max(1, contentWidth);
+  const previewStart = clamp(scrollTop, maxScroll) - thumbTop / Math.max(scaleY, .001);
+  const previewEnd = previewStart + trackHeight / Math.max(scaleY, .001);
+  const previewBands = bands.filter(band => band.top < previewEnd && band.top + band.height > previewStart);
+  const y = (position: number) => (position - previewStart) * scaleY;
   const enabled = maxScroll > 0 && travel > 0 && bands.length > 0;
   const percentage = maxScroll > 0 ? Math.round(100 * clamp(scrollTop, maxScroll) / maxScroll) : 0;
   const nearby = bands.find(band => band.top + band.height > scrollTop)?.key;
@@ -129,9 +163,24 @@ export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivEle
       aria-valuemin={0} aria-valuemax={100} aria-valuenow={percentage} aria-valuetext={positionText}
       aria-disabled={!enabled} onPointerDown={start} onPointerMove={move} onPointerUp={end}
       onPointerCancel={end} onLostPointerCapture={end} onKeyDown={keyboard}>
-      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-        {bands.map(({ key, top, height, count }) => <rect key={key} x="6" y={100 * top / Math.max(contentHeight, 1)}
-          width={Math.min(83, 16 + Math.sqrt(count) * 12)} height={Math.max(.32, 94 * height / Math.max(contentHeight, 1))} />)}
+      <svg aria-hidden="true" viewBox={`0 0 ${Math.max(1, trackWidth)} ${Math.max(1, trackHeight)}`}
+        style={{ background: background || undefined }}>
+        {previewBands.map(({ key, top, height, spineX, label, cards }) => <g key={key} data-minimap-year={key}>
+          <line x1={spineX * scaleX} x2={spineX * scaleX} y1={y(top)} y2={y(top + height)}
+            className="timeline-minimap-spine" />
+          <rect x={label.x * scaleX} y={y(label.y)} width={label.width * scaleX}
+            height={label.height * scaleY} rx="3" className="timeline-minimap-year" />
+          {cards.filter(card => card.y < previewEnd && card.y + card.height > previewStart).map(card =>
+            <g key={`${card.x}:${card.y}`} data-minimap-card="">
+              <line x1={spineX * scaleX} x2={(card.x > spineX ? card.x : card.x + card.width) * scaleX}
+                y1={y(card.y + 29)} y2={y(card.y + 29)} stroke={card.accent} strokeOpacity=".48" />
+              <rect x={card.x * scaleX} y={y(card.y)} width={card.width * scaleX}
+                height={card.height * scaleY} rx="2.5" fill={card.fill} stroke={card.accent}
+                strokeOpacity={card.selected ? .9 : .35} strokeWidth={card.selected ? 1.3 : .65} />
+              <line x1={card.x * scaleX + 2} x2={(card.x + card.width) * scaleX - 2}
+                y1={y(card.y) + 1} y2={y(card.y) + 1} stroke={card.accent} strokeWidth="1.4" />
+            </g>)}
+        </g>)}
       </svg>
       {bands.length > 0 && <span className="timeline-minimap-window" aria-hidden="true"
         style={{ top: thumbTop, height: thumbHeight }} />}

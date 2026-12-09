@@ -10,7 +10,7 @@
 }
 .timeline-minimap-track {
   position: relative;
-  height: clamp(116px, 28vh, 230px);
+  height: clamp(150px, 35vh, 320px);
   border: 1px solid var(--line);
   border-radius: 5px;
   overflow: hidden;
@@ -29,13 +29,15 @@
   pointer-events: none;
 }
 .timeline-minimap-track svg { height: 100%; }
-.timeline-minimap-track rect { fill: var(--lv-primary, #694d82); opacity: .29; }
+.timeline-minimap-spine { stroke: var(--line); stroke-width: 1; }
+.timeline-minimap-year { fill: var(--soft); stroke: var(--line); stroke-width: .6; }
 .timeline-minimap-window {
   box-sizing: border-box;
   min-width: 0;
   border: 1px solid var(--lv-primary, #694d82);
   border-radius: 3px;
-  background: #7355872b;
+  background: #7355870b;
+  box-shadow: 0 0 0 1px #fff9 inset;
 }
 .timeline-minimap-note {
   margin: .3rem 0 0;

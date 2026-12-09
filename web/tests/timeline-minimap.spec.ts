@@ -5,17 +5,25 @@ test('the timeline minimap follows scrolling, pointer navigation, filters and re
   const reader = page.locator('.history-reader');
   const minimap = page.getByRole('slider', { name: 'Timeline scroll position' });
   if (hasTouch) await page.getByRole('button', { name: 'Open timeline details' }).click();
-  const marks = minimap.locator('rect');
+  const marks = minimap.locator('[data-minimap-card] rect');
   const thumb = minimap.locator('.timeline-minimap-window');
   await expect(minimap).toBeVisible();
   await expect(minimap).toHaveAttribute('aria-disabled', 'false');
-  const initialGroups = await marks.count();
-  expect(initialGroups).toBeGreaterThan(20);
-  await expect.poll(() => reader.locator('.history-year').count()).toBe(initialGroups);
+  await expect.poll(() => marks.count()).toBeGreaterThan(0);
+  const positions = () => minimap.locator('[data-minimap-year]').evaluateAll(nodes =>
+    nodes.map(node => node.getAttribute('data-minimap-year')));
+  const initialYears = await positions();
+  const initialColors = await marks.evaluateAll(nodes => [...new Set(nodes.map(node => node.getAttribute('fill')))]);
+  const readerColors = await reader.locator('.history-event').evaluateAll(nodes =>
+    [...new Set(nodes.map(node => getComputedStyle(node).backgroundColor))]);
+  expect(initialColors.every(color => color !== null && readerColors.includes(color))).toBe(true);
+  const columns = await marks.evaluateAll(nodes => [...new Set(nodes.map(node => node.getAttribute('x')))]);
+  expect(columns).toHaveLength(hasTouch ? 1 : 2);
 
   const progress = () => reader.evaluate(node => node.scrollTop / Math.max(1, node.scrollHeight - node.clientHeight));
   await reader.evaluate(node => { node.scrollTop = (node.scrollHeight - node.clientHeight) * .35; });
   await expect(minimap).toHaveAttribute('aria-valuenow', '35');
+  await expect.poll(positions).not.toEqual(initialYears);
 
   const rail = (await minimap.boundingBox())!;
   const frame = (await thumb.boundingBox())!;
@@ -46,8 +54,12 @@ test('the timeline minimap follows scrolling, pointer navigation, filters and re
   const branch = page.getByRole('combobox', { name: 'Timeline family branch' });
   const selected = await branch.locator('option').nth(1).getAttribute('value');
   await branch.selectOption(selected!);
-  await expect.poll(() => marks.count()).toBeLessThan(initialGroups);
-  await expect.poll(async () => (await marks.count()) === (await reader.locator('.history-year').count())).toBe(true);
+  const filteredYears = await reader.locator('.history-year').evaluateAll(nodes =>
+    nodes.map(node => node.id.replace('year-group-', '')));
+  await expect.poll(async () => {
+    const years = await positions();
+    return years.length > 0 && years.every(year => year !== null && filteredYears.includes(year));
+  }).toBe(true);
 
   const width = page.viewportSize()!.width;
   const height = page.viewportSize()!.height;
