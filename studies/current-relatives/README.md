@@ -4,7 +4,7 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 
 [Family-confirmed names and open links](../../pkg/kinship-data/src/kinship_data/research/current-relatives.md) | [All research profiles](../../pkg/kinship-data/src/kinship_data/research/README.md) | [Source register](../../pkg/kinship-data/src/kinship_data/sources/README.md)
 
-283 registered identities and 335 relationship rows are retained here. Source-era survivors are not assumed to be living today. Some first-name-only records may eventually resolve to the same person.
+283 registered identities and 343 relationship rows are retained here. Source-era survivors are not assumed to be living today. Some first-name-only records may eventually resolve to the same person.
 
 <!-- toc:start -->
 - [Complete relationship plot](#complete-relationship-plot)
@@ -42,6 +42,7 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 | Anna Polak | parent-child | John Francis Panek | documented; S88 |
 | Anna Polak | parent-child | Nellie A. Panek | documented; S129 |
 | Antina Paolina Paolini (Lettomanoppello) | possible identity; conflicting date and place | Antina Paolini | unresolved; S53, S100 |
+| Antina Paolini | parent-child | Roger L. Misso | documented; S01, S13 |
 | Arlene Allis | No recorded relationship | No recorded relationship | unresolved |
 | Augusta Lindke | parent-child | Mary A. Cook | transcription-supported; S51, S52 |
 | Barbara Ann Shuler | parent-child | James Panek | documented; S88 |
@@ -72,7 +73,7 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 | Charles Dayworker | parent-child | Elizabeth Dayworker | transcription-supported; S33, S52 |
 | Christopher Panek | listed companion | Kim (Panek family) | documented; S88 |
 | Clark Allis | No recorded relationship | No recorded relationship | unresolved |
-| Clement Coy Allis | No recorded relationship | No recorded relationship | unresolved |
+| Clement Coy Allis | parent-child | Pearl Allis | documented; S25, S16 |
 | Colleen Lathrop | listed companion | Jason (Lathrop family) | documented; S03 |
 | Courtney Kleinbach | listed companion | Derek (Kleinbach family) | documented; S38 |
 | Daniel Bale (reported husband of Lydia) | reported father | Daniel Bale (reported son of Lydia) | unresolved; S22 |
@@ -84,6 +85,7 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 | Dimmis Allis Childs | spouses in compiled histories | Enos Childs | transcription-supported; S22, S28 |
 | Dorothy Allen | listed companion | Bernard (Allen family) | documented; S88 |
 | E. J. Allis | No recorded relationship | No recorded relationship | unresolved |
+| Earl James Doyle | parent-child | James Earl Doyle | family-reported;  |
 | Earl James Doyle | spouse | Janet Barry Doyle Wooldridge | documented; S38 |
 | Edna Allis | No recorded relationship | No recorded relationship | unresolved |
 | Edward A. Doyle | No recorded relationship | No recorded relationship | unresolved |
@@ -95,7 +97,7 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 | Elijah Allis | compiled father | Oliver Graves Allis | unresolved; S22 |
 | Elijah Allis | possible parent of Thomas | Thomas W. Allis | unresolved; S22, S27, S28, S134 |
 | Elisabeth Hannah Talbot * | parent-child | Harriet Emma Blissett | unresolved; S67, S73, S74 |
-| Elizabeth Allis | No recorded relationship | No recorded relationship | unresolved |
+| Elizabeth Allis | parent-child | James C. Allis | transcription-supported; S19 |
 | Elizabeth Spies | reported mother | John Philip Fackler Jr. | transcription-supported; S32 |
 | Elizabeth Spies | reported mother | Leonard Fackler | transcription-supported; S32 |
 | Emma Doyle | cousin | Erica Gardner | family-reported; S86 |
@@ -112,6 +114,7 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 | Erma Allis | No recorded relationship | No recorded relationship | unresolved |
 | Florence Rodon | listed companion | Richard (Rodon family) | documented; S88 |
 | Floyd W. Barry | No recorded relationship | No recorded relationship | unresolved |
+| Frances Ellen Pratt | parent-child | Earl James Doyle | documented; S14, S69 |
 | Francis Blissett * | parent-child | Charles C. Blissett * | unresolved; S75, S76 |
 | Francis Blissett * | parent-child | Frederick Francis Blissett | transcription-supported; S75 |
 | Frederick Francis Blissett | spouse | Sarah Collier Blissett | transcription-supported; S75 |
@@ -126,17 +129,18 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 | Helen M. Fackler | No recorded relationship | No recorded relationship | unresolved |
 | Herbert Coy Allis | No recorded relationship | No recorded relationship | unresolved |
 | Herbert L. Fackler | No recorded relationship | No recorded relationship | unresolved |
-| Hettie E. Coy | No recorded relationship | No recorded relationship | unresolved |
+| Hettie E. Coy | parent-child | Clement Coy Allis | transcription-supported; S17 |
 | Hezekiah Bullock | parent-child | Martha Bullock | transcription-supported; S65 |
 | Hezekiah Bullock | spouse | Patience Irons * | unresolved; S83, S85 |
-| Ida Pearl Mead | No recorded relationship | No recorded relationship | unresolved |
+| Ida Pearl Mead | parent-child | Pearl Allis | documented; S25, S16 |
 | Irene Doyle Brown | No recorded relationship | No recorded relationship | unresolved |
 | Irene Misso | No recorded relationship | No recorded relationship | unresolved |
 | Irvin Allis | No recorded relationship | No recorded relationship | unresolved |
 | Ishiah Lewis | parent-child | Walter M. Lewis | transcription-supported; S66 |
+| Ivan Hugh Barry | parent-child | Janet Barry Doyle Wooldridge | documented; S38 |
 | James Arthur Barry | parent-child | Ivan Hugh Barry | transcription-supported; S63, S64 |
 | James Barry | parent-child | Wesley F. Barry | transcription-supported; S65 |
-| James C. Allis | No recorded relationship | No recorded relationship | unresolved |
+| James C. Allis | parent-child | Oliver J. Allis | transcription-supported; S18 |
 | James Earl Doyle | parent-child | Emma Doyle | family-reported;  |
 | James Earl Doyle | sibling | John Doyle | documented; S38 |
 | James Earl Doyle | spouse | Patricia Ann Doyle | family-reported; S147, S03 |
@@ -176,6 +180,7 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 | Jesse Miller | parent-child | Richard S. Miller | documented; S87 |
 | John Collier (Sarah's father) | parent-child | Sarah Collier Blissett | transcription-supported; S75 |
 | John Doyle | listed companion | Stephanie (Doyle family) | documented; S38 |
+| John Edward Fackler | parent-child | Phyllis Fackler Misso | documented; S12 |
 | John F. Doyle | No recorded relationship | No recorded relationship | unresolved |
 | John Fackler (1903 directory) | shared address 1903 | John P. Fackler (1903 directory) | documented; S30 |
 | John Francis Panek | grandparent-grandchild | Alan Panek | documented; S88 |
@@ -208,7 +213,8 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 | John Francis Panek | grandparent-grandchild | Shaun Panek | documented; S88 |
 | John Francis Panek | sibling | Susan Coffey | documented; S88 |
 | John Francis Panek | parent-child | Todd Panek | documented; S88 |
-| John Misso | No recorded relationship | No recorded relationship | unresolved |
+| John Martin Doyle | parent-child | Earl James Doyle | documented; S14, S69 |
+| John Misso | parent-child | Roger L. Misso | documented; S01, S13 |
 | John Misso Jr. | No recorded relationship | No recorded relationship | unresolved |
 | John P. Fackler (1903 directory) | possible same person | John Philip Fackler Jr. | unresolved; S30, S32 |
 | John Philip Fackler Jr. | reported father | Dorothy Elizabeth Fackler | transcription-supported; S50, S52 |
@@ -271,14 +277,15 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 | Nelson C. Misso | No recorded relationship | No recorded relationship | unresolved |
 | Norman Misso | No recorded relationship | No recorded relationship | unresolved |
 | Oliver Graves Allis | spouses in compiled genealogy | Mary Ann Beach Allis | transcription-supported; S22 |
-| Oliver J. Allis | No recorded relationship | No recorded relationship | unresolved |
+| Oliver J. Allis | parent-child | Clement Coy Allis | transcription-supported; S17 |
 | Otto Misso | No recorded relationship | No recorded relationship | unresolved |
 | Patience Irons * | parent-child | Martha Bullock | unresolved; S83 |
 | Patricia Ann Doyle | sibling | Colleen Lathrop | documented; S03 |
 | Patricia Ann Doyle | parent-child | Emma Doyle | family-reported;  |
 | Patricia Ann Doyle | sibling | Roger Misso II | documented; S03, S86 |
 | Patricia Ann Doyle | sibling | Sharon Miller | documented; S03, S86 |
-| Pearl Allis | No recorded relationship | No recorded relationship | unresolved |
+| Pauline Lillian Lewis | parent-child | Janet Barry Doyle Wooldridge | documented; S38 |
+| Pearl Allis | parent-child | Phyllis Fackler Misso | documented; S12 |
 | Peter Panek | listed companion | Lorijean (Panek family) | documented; S88 |
 | Phyllis Fackler Misso | sibling | Edward Fackler | documented; S09, S10 |
 | Phyllis Fackler Misso | sibling | Judy Maines | documented; S09, S10 |
@@ -331,7 +338,7 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 | Sandra (Misso family) | parent-child | Erica Gardner | family-reported; S147, S148 |
 | Sandra (Misso family) | parent-child | Josh Misso | family-reported; S147, S148 |
 | Sandra (Misso family) | parent-child | Roger Misso III | family-reported; S147, S148 |
-| Sarah E. Wheeler | No recorded relationship | No recorded relationship | unresolved |
+| Sarah E. Wheeler | parent-child | Oliver J. Allis | transcription-supported; S18 |
 | Saverio Paolini | father in the Italian birth act | Antina Paolina Paolini (Lettomanoppello) | documented; S53 |
 | Saverio Paolini | spouses in the Italian birth act | Celeste D'Amato | documented; S53 |
 | Scott Miller | listed companion | Megan (Miller family) | documented; S87 |
@@ -346,6 +353,7 @@ Every row preserves a source statement. Grandchildren, stepchildren and listed c
 | Susan Coffey | listed companion | Jack (Coffey family) | documented; S88 |
 | Sylvester S. Lewis | No recorded relationship | No recorded relationship | unresolved |
 | Thomas Doyle | No recorded relationship | No recorded relationship | unresolved |
+| Thomas W. Allis | parent-child | James C. Allis | transcription-supported; S19 |
 | Tim Fackler | listed companion | Bethany Bentivegna | documented; S10 |
 | Todd Panek | listed companion | Gary Will | documented; S88 |
 | Unnamed English-born father | reported father | Frances Ellen Pratt | unresolved;  |
