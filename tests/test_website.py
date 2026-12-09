@@ -95,7 +95,22 @@ def test_export_retains_every_identity_and_excludes_restricted_life_details(tmp_
     """
     root = Path(__file__).resolve().parents[1]
     topology = load_topology(root)
+    stale_markdown = (root / "README.md").read_bytes()
+    stale_path = tmp_path / "documents" / f"{hashlib.sha256(stale_markdown).hexdigest()}.md"
+    stale_path.parent.mkdir()
+    stale_path.write_bytes(stale_markdown)
     payload = export_archive(root, tmp_path, "example/kinship", "a" * 40, False)
+    exposed_paths = {document.path for document in payload.documents}
+    for path in ("README.md", "SKILL.md", "docs/development.md", "studies/land-records/adapter-contracts.md"):
+        assert path not in payload.files
+        assert path not in payload.input_sha256
+        assert path not in exposed_paths
+    assert not stale_path.exists()
+    archive_prefix = "pkg/kinship-data/src/kinship_data"
+    assert f"{archive_prefix}/sources/README.md" in exposed_paths
+    assert f"{archive_prefix}/research/README.md" in exposed_paths
+    assert any(path.startswith(f"{archive_prefix}/trees/") for path in exposed_paths)
+    assert "studies/press-and-land/README.md" in exposed_paths
     assert {row.person.id for row in payload.people} == {person.id for person in topology.people}
     assert len(payload.edges) == len(topology.relationships) + len(topology.lineage) + sum(
         len(group.members) for group in topology.households
@@ -138,10 +153,48 @@ def test_export_retains_every_identity_and_excludes_restricted_life_details(tmp_
     assert not any(event.id in {"lifespan:bonnie:death_year", "lifespan:bonnie:birth_year"} for event in bonnie)
     assert all(event.record.event != "Predeceased daughter Janet." for event in payload.history)
     assert all(event.record.event != "Predeceased his son James." for event in payload.history)
+    marguerite = next(row for row in payload.people if row.person.id == "marguerite")
+    relation_note = "Named as a sister who predeceased Bonnie."
+    assert all(event.event != relation_note for event in marguerite.events)
+    assert all(event.record.event != relation_note for event in payload.history)
+    assert any(event.date == "1950" and event.sources == ["S12"] for event in marguerite.events)
+    assert any(source.id == "S09" for source in payload.sources)
+    janet = next(row for row in payload.people if row.person.id == "janet-barry")
+    obituary_context = "Her first husband Earl predeceased her; the obituary names their son Jim Doyle."
+    assert all(event.event != obituary_context for event in janet.events)
+    assert all(event.record.event != obituary_context for event in payload.history)
+    janet_death = next(event for event in payload.history if event.person_id == "janet-barry" and event.record.date == "2021-08-01")
+    context = next(reference for reference in janet_death.references if reference.record.event == obituary_context)
+    assert context.record.context_for == janet_death.record.date
+    assert context.record.date == "Before 2021"
+    assert context.record.sources == janet_death.record.sources == ["S38"]
+    earl_death = next(event for event in payload.history if event.person_id == "earl-james-doyle" and event.record.date == "1999-11-24")
+    assert earl_death.record.sources == ["S07"]
     for person_id in ("ivan-barry", "pauline-lewis"):
         row = next(row for row in payload.people if row.person.id == person_id)
         assert all(event.event != "Predeceased daughter Janet." for event in row.events)
         assert any("burial" in event.record.event.casefold() for event in payload.history if event.person_id == person_id)
+    notice_only_fragments = ("as a sibling who predeceased him.", "siblings she joins in death.")
+    assert not any(fragment in event.record.event for event in payload.history for fragment in notice_only_fragments)
+    affected = {
+        "william-doyle",
+        "irene-doyle",
+        "stanley-doyle",
+        "edward-doyle",
+        "thomas-doyle",
+        "celeste",
+        "irene",
+        "mildred",
+        "norman",
+        "john-jr",
+        "nelson",
+        "joseph-piazza-sr",
+    }
+    for row in payload.people:
+        if row.person.id in affected:
+            assert row.events
+            assert not any(fragment in event.event for event in row.events for fragment in notice_only_fragments)
+    assert any(event.person_id == "william-doyle" and event.record.date == "1994-07-14" for event in payload.history)
     pearl = [event for event in payload.history if event.person_id == "pearl-allis"]
     assert all(event.record.date != "2026-12-05" for event in pearl)
     historical = next(event for event in pearl if event.id == "timeline:pearl-allis:2")

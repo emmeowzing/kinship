@@ -115,10 +115,15 @@ button:hover {
   min-height: 88px;
   background: var(--paper);
   border-bottom: 1px solid var(--line);
+  padding-inline: var(--lv-shell-gutter);
+}
+.app-header__inner {
+  max-width: var(--lv-shell-max);
+  margin-inline: auto;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 30px;
   gap: 24px;
 }
 .brand {
@@ -859,13 +864,15 @@ button:hover {
 }
 .history-reader {
   overflow: auto;
+  isolation: isolate;
   flex: 1;
   min-height: 0;
-  padding: 28px clamp(18px, 3vw, 50px) 60px;
+  padding: 0 clamp(18px, 3vw, 50px) 60px;
   scrollbar-width: thin;
 }
 .history-intro {
   max-width: 720px;
+  padding-top: 28px;
   margin: 0 auto 36px;
   text-align: center;
 }
@@ -879,7 +886,6 @@ button:hover {
 }
 .history-year {
   position: relative;
-  padding-bottom: 32px;
 }
 .history-year::before {
   content: "";
@@ -889,10 +895,13 @@ button:hover {
   background: var(--soft);
 }
 .history-year-label {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 1;
   text-align: center;
-  margin: 0 0 26px;
-  scroll-margin-top: 18px;
+  margin: 0;
+  padding: 4px 0;
+  background: var(--lv-canvas);
 }
 .history-year-label a {
   display: inline-block;
@@ -909,7 +918,7 @@ button:hover {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px 54px;
   list-style: none;
-  padding: 0;
+  padding: 22px 0 32px;
   margin: 0;
   align-items: start;
 }
@@ -921,7 +930,8 @@ button:hover {
   border-top: 3px solid var(--event-color);
   border-radius: 7px;
   padding: 18px;
-  scroll-margin-top: 20px;
+  /* Keep directly linked events below the pinned year header. */
+  scroll-margin-top: 3.75rem;
   overflow-wrap: anywhere;
 }
 .history-event::before {
@@ -1252,9 +1262,6 @@ button:hover {
   .selection-strip {
     font-size: 0.73rem;
   }
-  .app-header {
-    padding: 0 22px;
-  }
   .map-tip {
     font-size: 0.64rem;
   }
@@ -1266,9 +1273,8 @@ button:hover {
   .app-header {
     height: 72px;
     min-height: 72px;
-    padding: 0 15px;
-    gap: 10px;
   }
+  .app-header__inner { gap: 10px; }
   .brand {
     font-size: calc(23px * var(--display-text-scale));
     gap: 9px;
@@ -1564,4 +1570,31 @@ button:hover {
   .map-footnote {
     font-size: 0.625rem;
   }
+}
+
+
+@media (max-width: 700px) {
+  /* The tree can outgrow a short phone viewport. Keep controls and the footer in document flow. */
+  .app-shell.tree-shell {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+  .tree-shell .workspace.shared-trays {
+    flex: 1 0 auto;
+  }
+  .tree-shell .map-frame {
+    flex: 1 0 auto;
+    min-height: 300px;
+    min-height: clamp(300px, 44svh, 480px);
+  }
+  .tree-shell .map-count { max-width: calc(100% - 86px); }
+  .tree-shell .map-tip {
+    width: max-content;
+    max-width: calc(100% - 36px);
+    white-space: normal;
+    text-align: center;
+  }
+  .tree-shell .detail-body { overflow-wrap: anywhere; }
 }

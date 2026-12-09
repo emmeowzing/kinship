@@ -1,3 +1,4 @@
+import { AncestorPicker } from './AncestorPicker';
 import { RelationshipLegend } from './TreeRelationshipCard';
 import "./lavenvale-footer.css";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -7,6 +8,7 @@ import { archiveDirectory, branchNames, indexArchive, lifeLabel, searchPeople, s
 import { Details } from './Details';
 import { Markdown } from './Markdown';
 import { Timeline } from './Timeline';
+import { TimelineMinimap } from './TimelineMinimap';
 import { historyGroups, selectHistory } from './history';
 import { DEFAULT_TREE_HREF, readRoute, routeHref } from './routes';
 import { filterLifeDates, lifespanSortLabel, sortDirectory, sortNames } from './directory';
@@ -17,6 +19,7 @@ import { relationshipDisplayKinds, relationshipStyle, relationshipStyles } from 
 import { unplacedResearchLeads } from './treeGeometry';
 import './directory-features.css';
 import './workspace-trays.css';
+import './plot-actions.css';
 import { WorkspaceTrayHandle } from './WorkspaceTray';
 import type { CSSProperties } from 'react';
 import type { Route } from './routes';
@@ -200,15 +203,15 @@ export function App({ archive }: { archive: WebArchive }) {
     catch { window.location.hash = url.hash; }
   };
 
-  return <div className="app-shell">
+  return <div className={isTree ? 'app-shell tree-shell' : 'app-shell'}>
     <a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus(); }}>Skip to main content</a>
-    <header className="app-header">
+    <header className="app-header"><div className="app-header__inner">
       <a className="brand" href={DEFAULT_TREE_HREF} aria-label="Kinship home"><span className="brand-mark"><TreePine size={24} strokeWidth={1.5} /></span><span>Kinship<small>THE FAMILY ARCHIVE</small></span></a>
       <nav aria-label="Main navigation"><a className={isTree ? 'active' : ''} aria-current={isTree ? 'page' : undefined} href={link({ view: 'tree', query: '' })}><GitBranch size={17} />Family tree</a>
         <a className={isLibrary ? 'active' : ''} aria-current={isLibrary ? 'page' : undefined} href={link({ view: 'library', doc: `${archiveDirectory}/research/README.md`, anchor: '', query: '' })}><Library size={17} />Records library</a>
         <a className={isTimeline ? 'active' : ''} aria-current={isTimeline ? 'page' : undefined} href={link({ view: 'timeline', query: '', branch: '', event: '', year: '' })}><CalendarDays size={17} />Timeline</a></nav>
       <div className="archive-label"><span className="archive-status" />A growing, sourced history</div>
-    </header>
+    </div></header>
     <div ref={workspace} className="workspace shared-trays"
       style={{ '--tray-left': directoryVisible ? `${leftWidth}px` : '0px',
         '--tray-right': rightVisible ? `${rightWidth}px` : '0px' } as CSSProperties}>
@@ -260,18 +263,16 @@ export function App({ archive }: { archive: WebArchive }) {
       </aside>
       <main id="main-content" tabIndex={-1} className={isLibrary ? 'library-main' : isTimeline ? 'history-main' : 'explorer-main'}>
         <div className="view-heading"><div><span className="eyebrow">{isLibrary ? 'FOLLOW THE EVIDENCE' : isTimeline ? 'CONNECTED THROUGH TIME' : 'CONNECTED ACROSS GENERATIONS'}</span><h1>{isLibrary ? 'The records library' : isTimeline ? 'The family timeline' : 'The family tree'}</h1></div>
-          <button className="quiet-button share-button" aria-label="Share" title={copied ? 'Link copied' : 'Share'}
-            onClick={() => void share()}>{copied ? <Check size={17} /> : <Share2 size={17} />}</button>
+          {!isTree && <button type="button" className="quiet-button share-button" aria-label="Share" title={copied ? 'Link copied' : 'Share'}
+            onClick={() => void share()}>{copied ? <Check size={17} aria-hidden="true" /> : <Share2 size={17} aria-hidden="true" />}</button>}
           <span className="share-status-sr" role="status" aria-atomic="true">{copied ? 'Link copied' : ''}</span></div>
         {isLibrary ? <DocumentReader key={route.doc} path={route.doc} archive={archive} anchor={route.anchor} />
           : isTimeline ? <Timeline archive={archive} index={index} groups={groups} route={route} /> : <>
           <div className="map-toolbar">
             <div className="scope-control" role="group" aria-label="Tree view">{([['nearby', 'Close family'], ['ancestors', 'Ancestors'], ['all', 'Whole tree']] as const).map(([id, label]) =>
               <a key={id} aria-current={scope === id ? 'true' : undefined} href={link({ scope: id, depth: 1 })} onClick={() => setFocus(0)}>{label}</a>)}</div>
-            {scope === 'ancestors' && <label className="branch-select"><Users size={15} aria-hidden="true" /><select aria-label="Ancestor root" value={selectedId}
-              onChange={event => { setFocus(0); navigate({ person: event.target.value, branch: '', query: '', tab: 'overview' }); }}>
-              {ancestryRoots.map(row => <option key={row.person.id} value={row.person.id}>{row.person.name}</option>)}
-            </select><ChevronDown size={14} aria-hidden="true" /></label>}
+            {scope !== 'all' && <AncestorPicker label={scope === 'ancestors' ? 'Ancestor root' : 'Close family root'} people={ancestryRoots} selected={selectedId}
+              onSelect={person => { setFocus(0); navigate({ person, branch: '', query: '', tab: 'overview' }); }} />}
             {scope === 'ancestors' && <label className="branch-select"><SlidersHorizontal size={15} aria-hidden="true" />
               <select aria-label="Ancestor evidence" value={ancestryEvidence}
                 onChange={event => { setFocus(0); navigate({ ancestryEvidence: event.target.value === 'sourced' ? 'sourced' : 'recorded' }); }}>
@@ -302,10 +303,14 @@ export function App({ archive }: { archive: WebArchive }) {
                 <button type="button" disabled={!hiddenLinks.length} onClick={() => navigate({ hiddenLinks: [] })}>Show all relationships</button>
               </fieldset>
             </details>}
-            <button type="button" className="branch-select plot-export" aria-label="Download PNG" title="Download PNG"
-              disabled={exporting} onClick={() => void downloadPng()} data-viewport-export-ignore>
-              <Download size={15} aria-hidden="true" />
-            </button>
+            <div className="plot-actions" role="group" aria-label="Plot actions" data-viewport-export-ignore>
+              <button type="button" className="branch-select plot-action plot-export" aria-label="Download PNG" title="Download PNG"
+                disabled={exporting} onClick={() => void downloadPng()}>
+                <Download size={15} aria-hidden="true" />
+              </button>
+              <button type="button" className="branch-select plot-action" aria-label="Share" title={copied ? 'Link copied' : 'Share'}
+                onClick={() => void share()}>{copied ? <Check size={15} aria-hidden="true" /> : <Share2 size={15} aria-hidden="true" />}</button>
+            </div>
             {exporting && <span role="status" className="share-status-sr" data-viewport-export-ignore>Preparing PNG…</span>}
             {exportFailed && <span role="alert" className="plot-export-error" data-viewport-export-ignore>
               Couldn’t prepare the PNG. Try again.
@@ -333,6 +338,7 @@ export function App({ archive }: { archive: WebArchive }) {
           {timelineSelection ? <p><strong>{index.people.get(timelineSelection.person_id)?.person.name}</strong><br />{timelineSelection.record.date}</p>
             : timelineYear ? <p><strong>{timelineYear.key === 'undated' ? 'Undated records' : timelineYear.key}</strong><br />{timelineYear.events.length} observations</p>
               : <p>{history.length} observations across {groups.length} date groups. Choose a date or observation to follow its sources.</p>}
+          <TimelineMinimap workspace={workspace} />
         </div>
       </aside>}
       {isTree && <Details hidden={!detailsOpen} key={selectedId} row={selected} archive={archive} index={index} route={route} onClose={closeRight} />}
@@ -340,7 +346,7 @@ export function App({ archive }: { archive: WebArchive }) {
     <footer className="lavenvale-footer"><div className="lavenvale-footer__inner">
       <div><a className="lavenvale-footer__brand" href="https://lavenvale.com/" aria-label="Lavenvale home"><img src={import.meta.env.BASE_URL+"lavenvale-organization-mark.png"} alt="" width="44" height="44" loading="lazy" decoding="async" />Lavenvale</a><p className="lavenvale-footer__tagline">Independent research and analysis</p></div>
       <div className="lavenvale-footer__properties" role="navigation" aria-label="Lavenvale sites"><strong>Explore Lavenvale</strong><div role="list"><span role="listitem"><a href="https://government.lavenvale.com/">Government</a></span><span role="listitem"><a href="https://enterprise.lavenvale.com/">Enterprise</a></span><span role="listitem"><a href="https://kinship.lavenvale.com/" aria-current="page">Kinship</a></span></div></div>
-      <div className="lavenvale-footer__meta"><span>Kinship · Names, connections, evidence</span><a href="data/archive.json" download>Download tree data</a><a href="THIRD_PARTY_NOTICES.txt" target="_blank" rel="noreferrer">Licenses</a><a href={`https://github.com/${archive.repository}/tree/${archive.revision}`} target="_blank" rel="noreferrer">Source {archive.revision.slice(0, 7)}{archive.dirty ? ' · local preview' : ''}</a>
+      <div className="lavenvale-footer__meta"><span>Kinship · Names, connections, evidence</span><a href="data/archive.json" download>Download tree data</a><a href="openapi.json">OpenAPI</a><a href="THIRD_PARTY_NOTICES.txt" target="_blank" rel="noreferrer">Licenses</a><a href={`https://github.com/${archive.repository}/tree/${archive.revision}`} target="_blank" rel="noreferrer">Source {archive.revision.slice(0, 7)}{archive.dirty ? ' · local preview' : ''}</a>
       <a className="github-link" href={`https://github.com/${archive.repository}`} target="_blank" rel="noopener noreferrer" aria-label="View project on GitHub" title="View project on GitHub"><img src="github-mark.svg" width="22" height="22" alt="" /></a>
     </div>
     </div></footer>
