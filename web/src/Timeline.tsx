@@ -33,7 +33,7 @@ export function Timeline({ archive, index, groups, route }: Props) {
       preserveScroll.current = false;
       return;
     }
-    const id = selected ? `event-${selected.id}` : route.year ? `year-${route.year}` : '';
+    const id = selected ? `event-${selected.id}` : route.year ? `year-group-${route.year}` : '';
     if (id) document.getElementById(id)?.scrollIntoView({ block: 'start' });
     else reader.current?.scrollTo({ top: 0 });
   }, [selected, route.event, route.year, groups, visibleGroups]);
@@ -44,7 +44,7 @@ export function Timeline({ archive, index, groups, route }: Props) {
     <div className="history-reader" ref={reader} tabIndex={0} aria-label="Complete family timeline"
       onClick={event => {
         if (!route.event || !(event.target instanceof Element) ||
-            event.target.closest('.history-event, a, button, input, select, textarea, label, summary')) return;
+            event.target.closest('.history-year-label, .history-event, a, button, input, select, textarea, label, summary')) return;
         preserveScroll.current = true;
         const href = routeHref(route, { event: '' });
         window.history.replaceState(null, '', href);
@@ -61,7 +61,7 @@ export function Timeline({ archive, index, groups, route }: Props) {
     {!count && <p className="empty-search" role="status">{hidden?.length
       ? 'No observations match the selected event types. Show more types or adjust the other filters.'
       : 'No matching observations. Try another name, date or source ID.'}</p>}
-    {visibleGroups.map(group => <section className="history-year" key={group.key} aria-labelledby={`year-${group.key}`}>
+    {visibleGroups.map(group => <section className="history-year" key={group.key} id={`year-group-${group.key}`} aria-labelledby={`year-${group.key}`}>
       <h3 id={`year-${group.key}`} className="history-year-label"><a href={routeHref(route, { year: group.key, event: '' })}>{group.key === 'undated' ? 'Undated records' : group.key}</a></h3>
       <ol className="history-events">{group.events.map(event => {
         const row = index.people.get(event.person_id)!;
