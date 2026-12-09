@@ -864,6 +864,7 @@ button:hover {
 }
 .history-reader {
   overflow: auto;
+  isolation: isolate;
   flex: 1;
   min-height: 0;
   padding: 28px clamp(18px, 3vw, 50px) 60px;
@@ -884,7 +885,6 @@ button:hover {
 }
 .history-year {
   position: relative;
-  padding-bottom: 32px;
 }
 .history-year::before {
   content: "";
@@ -894,10 +894,13 @@ button:hover {
   background: var(--soft);
 }
 .history-year-label {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 1;
   text-align: center;
-  margin: 0 0 26px;
-  scroll-margin-top: 18px;
+  margin: 0;
+  padding: 4px 0;
+  background: var(--lv-canvas);
 }
 .history-year-label a {
   display: inline-block;
@@ -914,7 +917,7 @@ button:hover {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px 54px;
   list-style: none;
-  padding: 0;
+  padding: 22px 0 32px;
   margin: 0;
   align-items: start;
 }
@@ -926,7 +929,8 @@ button:hover {
   border-top: 3px solid var(--event-color);
   border-radius: 7px;
   padding: 18px;
-  scroll-margin-top: 20px;
+  /* Keep directly linked events below the pinned year header. */
+  scroll-margin-top: 3.75rem;
   overflow-wrap: anywhere;
 }
 .history-event::before {
