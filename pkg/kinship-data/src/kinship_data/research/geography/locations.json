@@ -49,7 +49,7 @@
       "name": "Bavaria, Germany",
       "country": "Germany",
       "precision": "region",
-      "latitude": 49,
+      "latitude": 49.0,
       "longitude": 11.5,
       "coordinate_source": "https://www.geonames.org/2951839/bavaria.html",
       "coordinate_locator": "GeoNames 2951839",

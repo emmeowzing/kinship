@@ -290,8 +290,8 @@ A coordinate represents the place at the precision stated below, from a locality
 | Pearl Allis | 2001-10-15 | Medina, New York | presence; death | matched; transcription; S11: Personal death notice names Medina. |
 | James L. Fackler | 2020-03-28 | Medina, New York | presence; death | matched; original; S10: Personal obituary names Medina. |
 | James L. Fackler | During life | Albion, New York | presence; residence | matched; original; S10: Obituary states lifelong Albion-area residence; farm parcel not inferred. |
-| Clement Coy Allis | 1906-09-27 | Clarence, New York | presence; visit | matched; transcription; S20: Indexed contemporary marriage notice names Clarence; exact venue unknown. |
-| Ida Pearl Mead | 1906-09-27 | Clarence, New York | presence; visit | matched; transcription; S20: Indexed contemporary marriage notice names Clarence; exact venue unknown. |
+| Clement Coy Allis | 1906-09-27 | Clarendon, New York | presence; visit | matched; original; S20, S151: Contemporary notice places the wedding at Ida’s parents’ home in Clarendon; exact site unknown. |
+| Ida Pearl Mead | 1906-09-27 | Clarendon, New York | presence; visit | matched; original; S20, S151: Contemporary notice places the wedding at Ida’s parents’ home in Clarendon; exact site unknown. |
 | Byron A. Barry | 1950 | Phoenix, Arizona | presence; residence | matched; transcription; S63: Ivan's personal obituary places his brother Byron in Phoenix, Arizona. |
 | Clark Allis | 1912-03-08 | Medina, New York | presence; work | matched; original; S43: Newspaper describes local peach-crop damage work; the proposed parentage rests on secondary evidence. |
 | John Fackler (1903 directory) | 1903 | Albion, New York | presence; work | matched; original; S30: Directory identity remains separate from John Philip Sr.; no identity merge from shared address. |

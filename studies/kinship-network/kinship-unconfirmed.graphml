@@ -582,7 +582,7 @@ documented</data>
       <data key="d5">Clement Coy Allis</data>
       <data key="d6">False</data>
       <data key="d7" />
-      <data key="d8">S16,S17,S20,S21,S23,S25,S99</data>
+      <data key="d8">S151,S16,S17,S20,S21,S23,S25,S99</data>
     </node>
     <node id="colleen-lathrop">
       <data key="d0">Colleen Lathrop
@@ -1410,7 +1410,7 @@ documented</data>
       <data key="d5">Ida Pearl Mead</data>
       <data key="d6">False</data>
       <data key="d7" />
-      <data key="d8">S16,S20,S21,S25,S26</data>
+      <data key="d8">S151,S16,S20,S21,S25,S26</data>
     </node>
     <node id="irene">
       <data key="d0">Irene Misso
