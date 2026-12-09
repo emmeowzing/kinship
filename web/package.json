@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "contract": "node tools/contracts.mjs",
-    "check": "npm run contract && tsc --noEmit && eslint src tools tests *.ts *.mjs && node --test tests/model.test.ts",
+    "openapi": "node tools/openapi.mjs",
+    "check": "npm run openapi -- --check && npm run contract && tsc --noEmit && eslint src tools tests *.ts *.mjs && node --test tests/model.test.ts",
     "build": "npm run check && node tools/licenses.mjs && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test:browser": "playwright test"

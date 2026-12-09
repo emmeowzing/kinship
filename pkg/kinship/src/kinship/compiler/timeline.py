@@ -16,10 +16,21 @@ from kinship.domain.events import LifeEvent
 type EventKey = tuple[str, str, str, str, tuple[str, ...]]
 
 _NEARBY_DAYS = 3
-_RELATIONSHIP = r"(?:daughter|son|sister|brother|spouse|husband|wife)"
+_RELATIONSHIP = r"(?:daughter|son|sister|brother|sibling|spouse|husband|wife)"
 _RELATIONSHIP_ONLY = re.compile(
     rf"(?i:(?:Predeceased (?:(?:his|her|their) )?{_RELATIONSHIP}|(?:Named|Described|Listed) as a {_RELATIONSHIP} who predeceased) )"
     r"[A-Z][A-Za-z’'-]*(?: [A-Z][A-Za-z’'-]*)*\.",
+)
+
+_NAME = r"[A-Z][A-Za-z’'-]*(?: [A-Z][A-Za-z’'-]*)*"
+_PREDECEASED_IN_NOTICE = re.compile(
+    rf"Named in {_NAME}[’']s (?:death notice|obituary) as a {_RELATIONSHIP} who predeceased (?:him|her|them)\.",
+)
+_JOINS_IN_DEATH = re.compile(
+    rf"{_NAME}[’']s obituary names this relative among the (?:wife|husband) and siblings (?:she|he|they) joins? in death\.",
+)
+_ONLY_OBITUARY_BOUND = re.compile(
+    r"The matched family obituary establishes a reported death before [^.;]+, without an exact date or an individual obituary\.",
 )
 
 
@@ -33,10 +44,19 @@ def relationship_only(record: LifeEvent) -> bool:
     Returns:
         bool: Whether to omit this bare relationship note from the timeline view.
     """
+    claim = record.event.strip()
+    basis = record.basis.strip()
+    if _PREDECEASED_IN_NOTICE.fullmatch(claim):
+        # A plain year in this wording is the publication year, not the subject's death.
+        return not basis and bool(re.fullmatch(r"(?:Before )?\d{4}", record.date))
+    if _JOINS_IN_DEATH.fullmatch(claim):
+        return bool(re.fullmatch(r"Before \d{4}(?:-\d{2}-\d{2})?", record.date)) and (
+            not basis or bool(_ONLY_OBITUARY_BOUND.fullmatch(basis))
+        )
     return (
         bool(re.fullmatch(r"Before \d{4}", record.date))
-        and record.basis.strip() in {"", "Exact death date not yet established."}
-        and bool(_RELATIONSHIP_ONLY.fullmatch(record.event.strip()))
+        and basis in {"", "Exact death date not yet established."}
+        and bool(_RELATIONSHIP_ONLY.fullmatch(claim))
     )
 
 

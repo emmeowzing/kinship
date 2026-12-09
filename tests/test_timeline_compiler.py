@@ -102,3 +102,29 @@ def test_individual_order_uses_calendar_bounds_preserving_labels_and_ties() -> N
         for index, label in enumerate(("Undated", "2021-03", "1950", "Before 1950", "2021-03-03", "Date not stated", "2021-03"))
     )
     assert chronological_life_events(records) == tuple(records[i] for i in (2, 3, 1, 6, 4, 0, 5))
+
+
+def test_relative_death_notice_mentions_do_not_create_dated_cards() -> None:
+    """
+    Exclude pure mentions both when dated to the notice and when open-ended.
+
+    Returns:
+        None: Independently dated observations and additional facts remain.
+    """
+    notice = "Named in Jay’s death notice as a sibling who predeceased him."
+    joined = "Anna Bernice Piazza's obituary names this relative among the husband and siblings she joins in death."
+    context_basis = (
+        "The matched family obituary establishes a reported death before Anna's November 7, 2020 death, "
+        "without an exact date or an individual obituary."
+    )
+    omitted_sibling = LifeEvent("2004", notice, "recorded", ["S08"])
+    omitted_relative = LifeEvent("Before 2020-11-07", joined, "inferred", ["S04"], context_basis)
+    same_notice_with_fact = LifeEvent("2004", f"{notice} Was buried at Yates.", "recorded", ["S08"])
+    same_text_independent_date = LifeEvent("1994-07-14", notice, "recorded", ["S08"])
+    other_basis = LifeEvent("Before 2020-11-07", joined, "inferred", ["S04"], "Burial independently reported at Yates.")
+    assert unique_life_events((omitted_sibling, omitted_relative, same_notice_with_fact, same_text_independent_date, other_basis)) == (
+        same_notice_with_fact,
+        same_text_independent_date,
+        other_basis,
+    )
+    assert omitted_relative.sources == ["S04"] and omitted_relative.basis == context_basis

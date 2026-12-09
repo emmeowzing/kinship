@@ -1,0 +1,156 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Kinship public site",
+    "version": "1.0.0",
+    "description": "Static public documentation and browser entry points. This contract does not serve family data, records or search results."
+  },
+  "servers": [
+    {
+      "url": "https://kinship.lavenvale.com"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "kinshipGetArchiveShell",
+        "summary": "Read the Kinship archive shell",
+        "description": "The static HTML shell. Interactive redirections and view choices are handled by the browser.",
+        "x-browser-navigation": {
+          "location": "url-fragment",
+          "description": "Browser only. Fragments are not sent to the server and cannot query archive records over HTTP.",
+          "parameters": [
+            {
+              "name": "view",
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "tree",
+                  "timeline",
+                  "library"
+                ]
+              }
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Static response.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/about/": {
+      "get": {
+        "operationId": "kinshipGetPublicOverview",
+        "summary": "Read the public Kinship overview",
+        "description": "A standalone project description and source-method overview, readable without JavaScript.",
+        "responses": {
+          "200": {
+            "description": "Static response.",
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/robots.txt": {
+      "get": {
+        "operationId": "kinshipGetRobots",
+        "summary": "Read the crawler directives",
+        "description": "Crawler guidance, including the public sitemap URL.",
+        "responses": {
+          "200": {
+            "description": "Static response.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sitemap.xml": {
+      "get": {
+        "operationId": "kinshipGetSitemap",
+        "summary": "Read the public sitemap",
+        "description": "Static sitemap for the generic project overview.",
+        "responses": {
+          "200": {
+            "description": "Static response.",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/xml": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "kinshipGetOpenApi",
+        "summary": "Read the public OpenAPI description",
+        "description": "Stable read-only contract for the generic static public surfaces.",
+        "responses": {
+          "200": {
+            "description": "Static response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KinshipOpenApiDescription"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "KinshipOpenApiDescription": {
+        "type": "object",
+        "required": [
+          "openapi",
+          "info",
+          "paths"
+        ],
+        "properties": {
+          "openapi": {
+            "type": "string",
+            "const": "3.1.0"
+          },
+          "info": {
+            "type": "object"
+          },
+          "paths": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}
