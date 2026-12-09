@@ -15,10 +15,14 @@ const categoryIcons = {
   other: FileQuestion,
 };
 
-export function TimelineCategoryLabel({ category }: { category: TimelineCategory }) {
+export function TimelineCategoryIcon({ category, size = 15 }: { category: TimelineCategory; size?: number }) {
   const Icon = categoryIcons[category];
+  return <Icon size={size} aria-hidden="true" />;
+}
+
+export function TimelineCategoryLabel({ category }: { category: TimelineCategory }) {
   return <span className="timeline-category-label" data-event-category={category}>
-    <Icon size={15} aria-hidden="true" />{timelineCategories.find(({ id }) => id === category)?.label}
+    <TimelineCategoryIcon category={category} />{timelineCategories.find(({ id }) => id === category)?.label}
   </span>;
 }
 

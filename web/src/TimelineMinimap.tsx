@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent, RefObject } from 'react';
+import { TimelineCategoryIcon } from './TimelineCategoryFilter';
+import { timelineCategories } from './timelineCategories';
+import type { TimelineCategory } from './timelineCategories';
 import './timeline-minimap.css';
 
 type Box = { x: number; y: number; width: number; height: number };
-type Card = Box & { fill: string; accent: string; selected: boolean };
+type Card = Box & { id: string; name: string; category: TimelineCategory; fill: string; accent: string; selected: boolean };
 type Band = { key: string; top: number; height: number; spineX: number; label: Box; cards: Card[] };
 type Geometry = { contentHeight: number; contentWidth: number; visibleHeight: number;
   trackHeight: number; trackWidth: number; background: string; bands: Band[] };
@@ -11,7 +14,7 @@ const initial: Geometry = { contentHeight: 0, contentWidth: 0, visibleHeight: 0,
   trackHeight: 0, trackWidth: 0, background: '', bands: [] };
 const clamp = (value: number, high: number) => Math.max(0, Math.min(value, high));
 
-/** Mirror the actual, filtered reader layout without copying document text or event data. */
+/** Mirror the filtered reader's layout and public card headings, not its evidence or body text. */
 export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivElement | null> }) {
   const reader = useRef<HTMLDivElement | null>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -51,8 +54,10 @@ export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivEle
         const labelHost = section.querySelector('.history-year-label');
         const cards = [...section.querySelectorAll('.history-event')].map(node => {
           const style = getComputedStyle(node);
-          return { ...box(node.getBoundingClientRect()), fill: style.backgroundColor,
-            accent: style.borderTopColor, selected: node.classList.contains('selected-event') };
+          const category = timelineCategories.find(({ id }) => id === node.getAttribute('data-event-category'))?.id ?? 'other';
+          return { ...box(node.getBoundingClientRect()), id: node.id,
+            name: node.querySelector('article > h4 a')?.textContent?.trim() ?? '', category,
+            fill: style.backgroundColor, accent: style.borderTopColor, selected: node.classList.contains('selected-event') };
         });
         return {
           key: section.getAttribute('aria-labelledby')?.replace(/^year-/, '') ?? '',
@@ -84,7 +89,7 @@ export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivEle
       if (entries.some(entry => entry.type === 'childList')) watchSections();
       else schedule();
     });
-    changes.observe(main, { childList: true, subtree: true, attributes: true,
+    changes.observe(main, { childList: true, characterData: true, subtree: true, attributes: true,
       attributeFilter: ['class', 'data-event-category', 'open'] });
     main.addEventListener('scroll', readScroll, { passive: true });
     watchSections();
@@ -171,7 +176,7 @@ export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivEle
           <rect x={label.x * scaleX} y={y(label.y)} width={label.width * scaleX}
             height={label.height * scaleY} rx="3" className="timeline-minimap-year" />
           {cards.filter(card => card.y < previewEnd && card.y + card.height > previewStart).map(card =>
-            <g key={`${card.x}:${card.y}`} data-minimap-card="">
+            <g key={card.id} data-minimap-card="" data-minimap-event={card.id} data-minimap-category={card.category}>
               <line x1={spineX * scaleX} x2={(card.x > spineX ? card.x : card.x + card.width) * scaleX}
                 y1={y(card.y + 29)} y2={y(card.y + 29)} stroke={card.accent} strokeOpacity=".48" />
               <rect x={card.x * scaleX} y={y(card.y)} width={card.width * scaleX}
@@ -179,6 +184,15 @@ export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivEle
                 strokeOpacity={card.selected ? .9 : .35} strokeWidth={card.selected ? 1.3 : .65} />
               <line x1={card.x * scaleX + 2} x2={(card.x + card.width) * scaleX - 2}
                 y1={y(card.y) + 1} y2={y(card.y) + 1} stroke={card.accent} strokeWidth="1.4" />
+              {card.name && card.width * scaleX >= 22 && card.height * scaleY >= 12 &&
+                <foreignObject x={card.x * scaleX + 3} y={y(card.y) + 2}
+                  width={card.width * scaleX - 6} height={card.height * scaleY - 3}>
+                  <div className="timeline-minimap-card-label"
+                    title={`${card.name} · ${timelineCategories.find(({ id }) => id === card.category)?.label}`}>
+                    <TimelineCategoryIcon category={card.category} size={9} />
+                    <span>{card.name}</span>
+                  </div>
+                </foreignObject>}
             </g>)}
         </g>)}
       </svg>

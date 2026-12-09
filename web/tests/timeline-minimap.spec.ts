@@ -5,7 +5,7 @@ test('the timeline minimap follows scrolling, pointer navigation, filters and re
   const reader = page.locator('.history-reader');
   const minimap = page.getByRole('slider', { name: 'Timeline scroll position' });
   if (hasTouch) await page.getByRole('button', { name: 'Open timeline details' }).click();
-  const marks = minimap.locator('[data-minimap-card] rect');
+  const marks = minimap.locator('[data-minimap-card] > rect');
   const thumb = minimap.locator('.timeline-minimap-window');
   await expect(minimap).toBeVisible();
   await expect(minimap).toHaveAttribute('aria-disabled', 'false');
@@ -97,4 +97,35 @@ test('the minimap fills the remaining right tray and grows with the viewport', a
   await page.setViewportSize({ width: viewport.width, height: viewport.height + 160 });
   await expect.poll(railHeight).toBeGreaterThan(original + 80);
   await expect.poll(async () => Math.abs(await bottomGap())).toBeLessThan(2);
+});
+
+test('minimap cards show the same names and category icons as the filtered timeline', async ({ page, hasTouch }) => {
+  await page.goto('/#view=timeline');
+  if (hasTouch) await page.getByRole('button', { name: 'Open timeline details' }).click();
+  const slider = page.getByRole('slider', { name: 'Timeline scroll position' });
+  const labels = slider.locator('.timeline-minimap-card-label');
+  await expect.poll(() => labels.count()).toBeGreaterThan(0);
+  await expect.poll(() => labels.evaluateAll(nodes => nodes.every(node => {
+    const card = node.closest('[data-minimap-card]');
+    const event = document.getElementById(card?.getAttribute('data-minimap-event') ?? '');
+    const header = event?.querySelector('article > h4 a');
+    const originalIcon = event?.querySelector('.timeline-category-label svg');
+    const icon = node.querySelector('svg');
+    return !!header?.textContent && node.textContent === header.textContent.trim()
+      && card?.getAttribute('data-minimap-category') === event?.getAttribute('data-event-category')
+      && !!icon && !!originalIcon && icon.getAttribute('class') === originalIcon.getAttribute('class')
+      && !!node.closest('foreignObject') && getComputedStyle(node.querySelector('span')!).textOverflow === 'ellipsis';
+  }))).toBe(true);
+
+  const type = await labels.first().evaluate(node => node.closest('[data-minimap-card]')!.getAttribute('data-minimap-category'));
+  expect(type).toBeTruthy();
+  if (hasTouch) await slider.press('Escape');
+  // Exercise the actual filter controls rather than leaving labels from the previous render.
+  const filters = page.locator('.timeline-category-filter');
+  await filters.locator('summary').click();
+  const checkbox = filters.locator('label').filter({ has: page.locator(`[data-event-category="${type}"]`) }).locator('input');
+  await checkbox.uncheck();
+  if (hasTouch) await page.getByRole('button', { name: 'Open timeline details' }).click();
+  await expect(page.locator(`.history-event[data-event-category="${type}"]`)).toHaveCount(0);
+  await expect(slider.locator(`[data-minimap-category="${type}"]`)).toHaveCount(0);
 });

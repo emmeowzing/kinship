@@ -25,14 +25,31 @@
 }
 .timeline-minimap-track[aria-disabled="true"] { cursor: default; touch-action: auto; }
 .timeline-minimap-track:focus-visible { outline: 2px solid var(--lv-primary, #694d82); outline-offset: 2px; }
-.timeline-minimap-track svg, .timeline-minimap-window {
+.timeline-minimap-track > svg, .timeline-minimap-window {
   display: block;
   position: absolute;
   inset-inline: 0;
   width: 100%;
   pointer-events: none;
 }
-.timeline-minimap-track svg { height: 100%; }
+.timeline-minimap-track > svg { height: 100%; }
+.timeline-minimap-card-label {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow: hidden;
+  color: var(--ink, #342e40);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 10px;
+}
+.timeline-minimap-card-label > svg { flex: none; }
+.timeline-minimap-card-label > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .timeline-minimap-spine { stroke: var(--line); stroke-width: 1; }
 .timeline-minimap-year { fill: var(--soft); stroke: var(--line); stroke-width: .6; }
 .timeline-minimap-window {
