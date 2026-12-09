@@ -117,5 +117,29 @@
       "edward-doyle",
       "thomas-doyle"
     ]
+  },
+  {
+    "person_id": "clement-allis",
+    "date": "1906-09-27",
+    "claim": "Married Ida Pearl Mead in Clarendon, Orleans County, New York.",
+    "source_id": "S151",
+    "summary": "The Oct. 4 notice says “last Thursday,” corroborating September 27. It locates the wedding at Ida’s parents’ home in Clarendon and names Rev. R. L. Robinson, Methodist Episcopal pastor. It does not name Ida’s parents or establish where the license was issued.",
+    "place": "Clarendon, Orleans County, New York",
+    "locator": "Brockport Republic, October 4, 1906, page 4, column 3, Allis–Mead",
+    "related": [
+      "ida-mead"
+    ]
+  },
+  {
+    "person_id": "ida-mead",
+    "date": "1906-09-27",
+    "claim": "Married Clement Allis in Clarendon, Orleans County, New York.",
+    "source_id": "S151",
+    "summary": "The Oct. 4 notice says “last Thursday,” corroborating September 27. It locates the wedding at Ida’s parents’ home in Clarendon and names Rev. R. L. Robinson, Methodist Episcopal pastor. It does not name Ida’s parents or establish where the license was issued.",
+    "place": "Clarendon, Orleans County, New York",
+    "locator": "Brockport Republic, October 4, 1906, page 4, column 3, Allis–Mead",
+    "related": [
+      "clement-allis"
+    ]
   }
 ]

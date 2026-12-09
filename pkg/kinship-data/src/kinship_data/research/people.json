@@ -874,7 +874,7 @@
     ],
     "search_allowed": true,
     "reason": "",
-    "summary": "Married Ida Pearl Mead in Clarence in 1906; worked as a farm laborer in Clarendon and Barre. State death index gives March 19, 1958. Lifetime review: Census estimates include 1886; cemetery gives 1887. State death index gives March 19, 1958, age 70; full birth date remains unresolved.",
+    "summary": "Married Ida Pearl Mead in Clarendon in 1906; worked as a farm laborer in Clarendon and Barre. State death index gives March 19, 1958. Lifetime review: Census estimates include 1886; cemetery gives 1887. State death index gives March 19, 1958, age 70; full birth date remains unresolved.",
     "sources": [
       "S16",
       "S17",
@@ -882,14 +882,15 @@
       "S21",
       "S23",
       "S25",
-      "S99"
+      "S99",
+      "S151"
     ],
     "obituary_status": "not-located",
     "obituaries": [],
     "next_steps": [
       "Search Medina Daily Journal March 20, 1958 and nearby issues; verify the original rather than the OCR snippet."
     ],
-    "breadcrumb": "Married Ida Pearl Mead in Clarence in 1906; worked as a farm laborer in Clarendon and Barre. State death index gives March 19, 1958. Lifetime review: Census estimates include 1886; cemetery gives 1887. State death index gives March 19, 1958, age 70; full birth date remains unresolved. Next: Search Medina Daily Journal March 20, 1958 and nearby issues; verify the original rather than the OCR snippet."
+    "breadcrumb": "Married Ida Pearl Mead in Clarendon in 1906; worked as a farm laborer in Clarendon and Barre. State death index gives March 19, 1958. Lifetime review: Census estimates include 1886; cemetery gives 1887. State death index gives March 19, 1958, age 70; full birth date remains unresolved. Next: Search Medina Daily Journal March 20, 1958 and nearby issues; verify the original rather than the OCR snippet."
   },
   {
     "person_id": "colleen-lathrop",
@@ -2092,18 +2093,20 @@
     ],
     "search_allowed": true,
     "reason": "",
-    "summary": "Married Clement in 1906 and raised the Allis household in Clarendon and Barre. Her 1930 return gives Ohio birth; her parents remain unnamed.",
+    "summary": "Married Clement in Clarendon on September 27, 1906 and raised the Allis household in Clarendon and Barre. Her 1930 return gives Ohio birth; her parents remain unnamed.",
     "sources": [
       "S16",
       "S20",
       "S21",
       "S25",
-      "S26"
+      "S26",
+      "S151"
     ],
     "obituary_status": "not-located",
     "obituaries": [],
     "next_steps": [
-      "Search Albion/Medina papers December 10-24, 1954; obtain the 1906 marriage or death record to identify parents."
+      "Search Albion/Medina papers December 10-24, 1954; obtain the 1906 marriage or death record to identify parents.",
+      "Check the September 27, 1906 civil marriage entry and certificate, and the [Clarendon Methodist church record catalog](https://www.familysearch.org/en/search/catalog/187635); keep Ida’s parents unresolved until named in a record."
     ]
   },
   {
