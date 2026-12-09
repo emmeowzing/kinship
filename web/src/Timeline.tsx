@@ -44,7 +44,7 @@ export function Timeline({ archive, index, groups, route }: Props) {
     <div className="history-reader" ref={reader} tabIndex={0} aria-label="Complete family timeline"
       onClick={event => {
         if (!route.event || !(event.target instanceof Element) ||
-            event.target.closest('.history-event, a, button, input, select, textarea, label, summary')) return;
+            event.target.closest('.history-year-label, .history-event, a, button, input, select, textarea, label, summary')) return;
         preserveScroll.current = true;
         const href = routeHref(route, { event: '' });
         window.history.replaceState(null, '', href);
