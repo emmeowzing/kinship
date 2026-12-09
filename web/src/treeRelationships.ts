@@ -45,7 +45,7 @@ export function relationshipLabel(edge: WebEdge) {
   }
 }
 
-export const isProvisional = (edge: WebEdge) => ['unresolved', 'family-reported'].includes(edge.status);
+export const isProvisional = (edge: WebEdge) => ['unresolved', 'family-reported', 'inferred'].includes(edge.status);
 
 function segmentDistance(p: PlotPoint, a: PlotPoint, b: PlotPoint) {
   const dx = b.x - a.x, dy = b.y - a.y;

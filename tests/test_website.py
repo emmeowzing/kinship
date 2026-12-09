@@ -112,9 +112,11 @@ def test_export_retains_every_identity_and_excludes_restricted_life_details(tmp_
     assert any(path.startswith(f"{archive_prefix}/trees/") for path in exposed_paths)
     assert "studies/press-and-land/README.md" in exposed_paths
     assert {row.person.id for row in payload.people} == {person.id for person in topology.people}
-    assert len(payload.edges) == len(topology.relationships) + len(topology.lineage) + sum(
-        len(group.members) for group in topology.households
-    )
+    recorded = source_edges(topology)
+    assert payload.edges[: len(recorded)] == recorded
+    inferred = payload.edges[len(recorded) :]
+    allowed = {row.person.id for row in payload.people if row.profile.search_allowed}
+    assert all(edge.status == "inferred" and edge.sources and {edge.a, edge.b} <= allowed for edge in inferred)
     assert len({edge.id for edge in payload.edges}) == len(payload.edges)
     assert len({(row.position.x, row.position.y) for row in payload.people}) == len(payload.people)
     levels = hierarchy_levels(topology, "tree-proband").levels
