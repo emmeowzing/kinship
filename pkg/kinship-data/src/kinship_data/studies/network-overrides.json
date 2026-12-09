@@ -2773,6 +2773,179 @@
         "S03",
         "S147"
       ]
+    },
+    {
+      "a": "earl-james-doyle",
+      "b": "doyle-start",
+      "kind": "parent-child",
+      "status": "family-reported",
+      "basis": "The existing paternal profile records direct family confirmation; this is not a civil or census finding."
+    },
+    {
+      "a": "john-m-doyle",
+      "b": "earl-james-doyle",
+      "kind": "parent-child",
+      "status": "documented",
+      "sources": [
+        "S14",
+        "S69"
+      ],
+      "basis": "The 1940 census names Earl as a son in this household; cemetery evidence corroborates his parents."
+    },
+    {
+      "a": "frances-e-doyle",
+      "b": "earl-james-doyle",
+      "kind": "parent-child",
+      "status": "documented",
+      "sources": [
+        "S14",
+        "S69"
+      ],
+      "basis": "The 1940 census names Earl as a son in this household; cemetery evidence corroborates his parents."
+    },
+    {
+      "a": "ivan-barry",
+      "b": "janet-barry",
+      "kind": "parent-child",
+      "status": "documented",
+      "sources": [
+        "S38"
+      ],
+      "basis": "Janet’s obituary names both parents."
+    },
+    {
+      "a": "pauline-lewis",
+      "b": "janet-barry",
+      "kind": "parent-child",
+      "status": "documented",
+      "sources": [
+        "S38"
+      ],
+      "basis": "Janet’s obituary names both parents."
+    },
+    {
+      "a": "john-misso",
+      "b": "roger",
+      "kind": "parent-child",
+      "status": "documented",
+      "sources": [
+        "S01",
+        "S13"
+      ],
+      "basis": "The 1940 and 1950 censuses place Roger with his parents in the Misso household."
+    },
+    {
+      "a": "antina-paolini",
+      "b": "roger",
+      "kind": "parent-child",
+      "status": "documented",
+      "sources": [
+        "S01",
+        "S13"
+      ],
+      "basis": "The 1940 and 1950 censuses place Roger with his parents in the Misso household."
+    },
+    {
+      "a": "john-fackler",
+      "b": "grandmother-link",
+      "kind": "parent-child",
+      "status": "documented",
+      "sources": [
+        "S12"
+      ],
+      "basis": "The 1950 census records Phyllis as the Fackler household’s daughter."
+    },
+    {
+      "a": "pearl-allis",
+      "b": "grandmother-link",
+      "kind": "parent-child",
+      "status": "documented",
+      "sources": [
+        "S12"
+      ],
+      "basis": "The 1950 census records Phyllis as the Fackler household’s daughter."
+    },
+    {
+      "a": "clement-allis",
+      "b": "pearl-allis",
+      "kind": "parent-child",
+      "status": "documented",
+      "sources": [
+        "S25",
+        "S16"
+      ],
+      "basis": "The original 1930 census names Pearle as a daughter in the Allis household; the transcription also records the household."
+    },
+    {
+      "a": "ida-mead",
+      "b": "pearl-allis",
+      "kind": "parent-child",
+      "status": "documented",
+      "sources": [
+        "S25",
+        "S16"
+      ],
+      "basis": "The original 1930 census names Pearle as a daughter in the Allis household; the transcription also records the household."
+    },
+    {
+      "a": "oliver-allis",
+      "b": "clement-allis",
+      "kind": "parent-child",
+      "status": "transcription-supported",
+      "sources": [
+        "S17"
+      ],
+      "basis": "The 1900 census transcription names Clement as a son in household 198."
+    },
+    {
+      "a": "hettie-coy",
+      "b": "clement-allis",
+      "kind": "parent-child",
+      "status": "transcription-supported",
+      "sources": [
+        "S17"
+      ],
+      "basis": "The 1900 census transcription names Clement as a son in household 198."
+    },
+    {
+      "a": "james-allis",
+      "b": "oliver-allis",
+      "kind": "parent-child",
+      "status": "transcription-supported",
+      "sources": [
+        "S18"
+      ],
+      "basis": "The 1875 state census transcription identifies Oliver as a son of James and Sarah."
+    },
+    {
+      "a": "sarah-wheeler",
+      "b": "oliver-allis",
+      "kind": "parent-child",
+      "status": "transcription-supported",
+      "sources": [
+        "S18"
+      ],
+      "basis": "The 1875 state census transcription identifies Oliver as a son of James and Sarah."
+    },
+    {
+      "a": "thomas-allis",
+      "b": "james-allis",
+      "kind": "parent-child",
+      "status": "transcription-supported",
+      "sources": [
+        "S19"
+      ],
+      "basis": "The Hillside Cemetery transcription identifies James as the son of Thomas and Elizabeth."
+    },
+    {
+      "a": "elizabeth-allis",
+      "b": "james-allis",
+      "kind": "parent-child",
+      "status": "transcription-supported",
+      "sources": [
+        "S19"
+      ],
+      "basis": "The Hillside Cemetery transcription identifies James as the son of Thomas and Elizabeth."
     }
   ],
   "relationship_nodes": [
