@@ -8,6 +8,7 @@ import { archiveDirectory, branchNames, indexArchive, lifeLabel, searchPeople, s
 import { Details } from './Details';
 import { Markdown } from './Markdown';
 import { Timeline } from './Timeline';
+import { TimelineMinimap } from './TimelineMinimap';
 import { historyGroups, selectHistory } from './history';
 import { DEFAULT_TREE_HREF, readRoute, routeHref } from './routes';
 import { filterLifeDates, lifespanSortLabel, sortDirectory, sortNames } from './directory';
@@ -337,6 +338,7 @@ export function App({ archive }: { archive: WebArchive }) {
           {timelineSelection ? <p><strong>{index.people.get(timelineSelection.person_id)?.person.name}</strong><br />{timelineSelection.record.date}</p>
             : timelineYear ? <p><strong>{timelineYear.key === 'undated' ? 'Undated records' : timelineYear.key}</strong><br />{timelineYear.events.length} observations</p>
               : <p>{history.length} observations across {groups.length} date groups. Choose a date or observation to follow its sources.</p>}
+          <TimelineMinimap workspace={workspace} />
         </div>
       </aside>}
       {isTree && <Details hidden={!detailsOpen} key={selectedId} row={selected} archive={archive} index={index} route={route} onClose={closeRight} />}
