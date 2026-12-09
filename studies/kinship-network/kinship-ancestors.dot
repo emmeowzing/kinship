@@ -1,338 +1,338 @@
 digraph "kinship-ancestors" {
 	notranslate=true outputorder=edgesfirst splines=ortho
 	edge [arrowsize=0.55 fontname="DejaVu Sans" fontsize=10]
-	"aber-household" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="847.9999999999999,3862.0!" shape=box style=invis width=2.3333]
+	"aber-household" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="849.0,3956.5!" shape=box style=invis width=2.3611]
 	"abijah-lewis" [label="Abijah M. Lewis
 Born 1870
-P001 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,3099.5!" shape=box style="rounded,filled" width=2.5278]
+P001 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,3176.5!" shape=box style="rounded,filled" width=2.5278]
 	"ann-hile" [label="Ann Elizabeth Hile
 Born 1846
-P012 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,3564.5!" shape=box style="rounded,filled" width=2.5278]
+P012 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,3655.5!" shape=box style="rounded,filled" width=2.5278]
 	"antina-paolini" [label="Antina Paolini
 Born 1900
-P018 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,2032.0!" shape=box style="rounded,filled" width=2.5278]
+P018 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,2084.5!" shape=box style="rounded,filled" width=2.5278]
 	"arthur-barry" [label="James Arthur Barry
 Born 1871-1874
-P020 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,2954.5!" shape=box style="rounded,filled" width=2.5278]
+P020 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,3031.5!" shape=box style="rounded,filled" width=2.5278]
 	"augusta-lindke" [label="Augusta Lindke
 Birth date unknown
-P021 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/william-cook-and-augusta-lindke/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,2642.0!" shape=box style="rounded,filled" width=2.5278]
-	"barry-aber" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="847.9999999999999,3412.0!" shape=box style=invis width=2.3333]
-	"barry-bullock" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="848.0,4342.0!" shape=box style=invis width=1.7778]
-	"barry-lewis" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="848.249,957.0!" shape=box style=invis width=1.7778]
-	"barry-plummer" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="848.0004,2802.0!" shape=box style=invis width=1.7778]
-	"blissett-talbot" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="1756.001,2642.0!" shape=box style=invis width=1.7778]
-	"blissett-tilling" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="847.9996000000001,4022.0!" shape=box style=invis width=1.7778]
+P021 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/william-cook-and-augusta-lindke/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,2708.5!" shape=box style="rounded,filled" width=2.5278]
+	"barry-aber" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="849.0,3499.5!" shape=box style=invis width=2.3611]
+	"barry-bullock" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="849.0000000000001,4457.5!" shape=box style=invis width=1.7916999999999998]
+	"barry-lewis" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="848.749,981.5!" shape=box style=invis width=1.7916999999999998]
+	"barry-plummer" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="849.0004,2875.5!" shape=box style=invis width=1.7916999999999998]
+	"blissett-talbot" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="1766.001,2708.5!" shape=box style=invis width=1.7916999999999998]
+	"blissett-tilling" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="848.9996,4123.5!" shape=box style=invis width=1.7916999999999998]
 	"catherine-lewis" [label="Catherine Lewis
 Birth date unknown
-P036 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-earlier/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="91.0,4342.0!" shape=box style="rounded,filled" width=2.5278]
+P036 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-earlier/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="91.0,4457.5!" shape=box style="rounded,filled" width=2.5278]
 	"charles-blissett" [label="Charles C. Blissett *
 Born 1845
-P040 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-talbot/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,3709.5!" shape=box style="rounded,filled,dashed" width=2.5278]
+P040 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-talbot/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,3800.5!" shape=box style="rounded,filled,dashed" width=2.5278]
 	"clement-allis" [label="Clement Coy Allis
 Born 1886-1887
-P047 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,2329.5!" shape=box style="rounded,filled" width=2.5278]
-	"clement-allis-household" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="848.0,1872.0!" shape=box style=invis width=1.7778]
-	"doyle-parents" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="848.0,1117.0!" shape=box style=invis width=1.7778]
+P047 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,2385.5!" shape=box style="rounded,filled" width=2.5278]
+	"clement-allis-household" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="849.0000000000001,1917.5!" shape=box style=invis width=1.7916999999999998]
+	"doyle-parents" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="849.0000000000001,1148.5!" shape=box style=invis width=1.7916999999999998]
 	"doyle-start" [label="James Earl Doyle
 Birth date unknown
-P065 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/1926-earl-james-doyle/james-earl-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,492.0!" shape=box style="rounded,filled,dashed" width=2.5278]
+P065 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/1926-earl-james-doyle/james-earl-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,509.5!" shape=box style="rounded,filled,dashed" width=2.5278]
 	"earl-james-doyle" [label="Earl James Doyle
 Born 1926
-P067 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/1926-earl-james-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,644.5!" shape=box style="rounded,filled" width=2.5278]
+P067 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/1926-earl-james-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,665.5!" shape=box style="rounded,filled" width=2.5278]
 	"elijah-allis" [label="Elijah Allis
 Born 1773
-P074 | repeated below" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,5684.5!" shape=box style="rounded,filled,dashed" width=2.5278]
+P074 | repeated below" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,5817.5!" shape=box style="rounded,filled,dashed" width=2.5278]
 	"elizabeth-allis" [label="Elizabeth Allis
 Born c. 1805
-P076 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,4799.5!" shape=box style="rounded,filled" width=2.5278]
+P076 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,4925.5!" shape=box style="rounded,filled" width=2.5278]
 	"elizabeth-older" [label="Elizabeth Spies
 Born 1825-1826
-P079 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,4182.0!" shape=box style="rounded,filled" width=2.5278]
-	"fackler-allis" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="847.75,1422.0!" shape=box style=invis width=1.6389]
-	"fackler-jr-household" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="1268.7508,2032.0!" shape=box style=invis width=2.0]
-	"fackler-sr-household" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="848.2484000000001,3252.0!" shape=box style=invis width=2.3333]
+P079 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,4290.5!" shape=box style="rounded,filled" width=2.5278]
+	"fackler-allis" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="848.75,1460.5!" shape=box style=invis width=1.6389]
+	"fackler-jr-household" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="1256.2507999999998,2084.5!" shape=box style=invis width=2.0139]
+	"fackler-sr-household" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="849.2484000000001,3332.5!" shape=box style=invis width=2.3611]
 	"frances-e-doyle" [label="Frances Ellen Pratt
 Born 1893-1894
-P090 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="574.0,2329.5!" shape=box style="rounded,filled" width=2.5278]
+P090 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="554.0,2385.5!" shape=box style="rounded,filled" width=2.5278]
 	"frances-father" [label="Unnamed English-born
 father
-Birth date unknown" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="442.0,2642.0!" shape=box style="rounded,filled,dashed" width=2.5833]
+Birth date unknown" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="443.0,2708.5!" shape=box style="rounded,filled,dashed" width=2.5833]
 	"francis-blissett" [label="Francis Blissett *
 Birth date unknown
-P092 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-tilling/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="533.0,4182.0!" shape=box style="rounded,filled,dashed" width=2.5278]
+P092 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-tilling/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="463.0,4290.5!" shape=box style="rounded,filled,dashed" width=2.5278]
 	"grandmother-link" [label="Phyllis Fackler Misso
 Birth date unknown
-P101 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/phyllis-fackler-misso/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,1269.5!" shape=box style="rounded,filled" width=2.5278]
+P101 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/phyllis-fackler-misso/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,1304.5!" shape=box style="rounded,filled" width=2.5278]
 	"hannah-talbot" [label="Elisabeth Hannah Talbot *
 Born 1853
-P106 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-talbot/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="2152.0,3099.5!" shape=box style="rounded,filled,dashed" width=2.8472]
+P106 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-talbot/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="2144.0,3176.5!" shape=box style="rounded,filled,dashed" width=2.8472]
 	"hannah-tilling" [label="Hannah Anne Tilling *
 Birth date unknown
-P107 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-tilling/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="495.0,4342.0!" shape=box style="rounded,filled,dashed" width=2.5278]
+P107 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-tilling/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="495.0,4457.5!" shape=box style="rounded,filled,dashed" width=2.5278]
 	"harriet-blissett" [label="Harriet Emma Blissett
 Born 1876
-P108 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,2482.0!" shape=box style="rounded,filled" width=2.5278]
+P108 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,2541.5!" shape=box style="rounded,filled" width=2.5278]
 	"hettie-coy" [label="Hettie E. Coy
 Born 1856
-P114 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1891.0,3252.0!" shape=box style="rounded,filled" width=2.5278]
+P114 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1715.0,3332.5!" shape=box style="rounded,filled" width=2.5278]
 	"hezekiah-bullock" [label="Hezekiah Bullock
 Birth date unknown
-P115 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/hezekiah-bullock/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="534.0,4799.5!" shape=box style="rounded,filled" width=2.5278]
-	"hile-tucker" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="1860.0,4022.0!" shape=box style=invis width=1.7778]
+P115 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/hezekiah-bullock/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="535.0,4925.5!" shape=box style="rounded,filled" width=2.5278]
+	"hile-tucker" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="1863.0,4123.5!" shape=box style=invis width=1.7916999999999998]
 	"ida-mead" [label="Ida Pearl Mead
 Born c. 1890
-P116 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="2022.0,2802.0!" shape=box style="rounded,filled" width=2.5278]
+P116 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="2194.0,2875.5!" shape=box style="rounded,filled" width=2.5278]
 	"ishiah-lewis" [label="Ishiah Lewis
 Birth date unknown
-P120 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-earlier/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="293.0,4342.0!" shape=box style="rounded,filled" width=2.5278]
+P120 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-earlier/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="293.0,4457.5!" shape=box style="rounded,filled" width=2.5278]
 	"ivan-barry" [label="Ivan Hugh Barry
 Born 1899
-P121 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1605.0,2329.5!" shape=box style="rounded,filled" width=2.5278]
+P121 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1611.0,2385.5!" shape=box style="rounded,filled" width=2.5278]
 	"james-allis" [label="James C. Allis
 Born c. 1825
-P128 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1347.0,4022.0!" shape=box style="rounded,filled" width=2.5278]
-	"james-allis-household" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="1823.0,3412.0!" shape=box style=invis width=2.3333]
+P128 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1349.0,4123.5!" shape=box style="rounded,filled" width=2.5278]
+	"james-allis-household" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="1825.0,3499.5!" shape=box style=invis width=2.3611]
 	"james-barry-1799" [label="James Barry
 Born 1799
-P129 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-bullock/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,5394.5!" shape=box style="rounded,filled" width=2.5278]
+P129 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-bullock/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,5527.5!" shape=box style="rounded,filled" width=2.5278]
 	"james-talbot" [label="James Talbot *
-Birth date unknown" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/james-talbot/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="2229.0,3412.0!" shape=box style="rounded,filled,dashed" width=2.2778]
+Birth date unknown" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/james-talbot/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="2232.0,3499.5!" shape=box style="rounded,filled,dashed" width=2.2778]
 	"janet-barry" [label="Janet Barry Doyle
 Wooldridge
 Born 1935
-P135 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/1935-janet-barry/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="848.0,797.0!" shape=box style="rounded,filled" width=2.5278]
+P135 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/1935-janet-barry/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="849.0,818.0!" shape=box style="rounded,filled" width=2.5278]
 	"jeanette-aber" [label="Jeanette Aber
 Born 1844-1845
-P140 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1329.0,3564.5!" shape=box style="rounded,filled" width=2.5278]
+P140 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1212.0,3655.5!" shape=box style="rounded,filled" width=2.5278]
 	"john-fackler" [label="John Edward Fackler
 Born c. 1914
-P153 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,1574.5!" shape=box style="rounded,filled" width=2.5278]
+P153 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,1616.5!" shape=box style="rounded,filled" width=2.5278]
 	"john-m-doyle" [label="John Martin Doyle
 Born 1886
-P156 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="646.0,2642.0!" shape=box style="rounded,filled" width=2.5278]
+P156 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="647.0,2708.5!" shape=box style="rounded,filled" width=2.5278]
 	"john-misso" [label="John Misso
 Born 1887
-P157 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="406.0,2802.0!" shape=box style="rounded,filled" width=2.5278]
+P157 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="406.0,2875.5!" shape=box style="rounded,filled" width=2.5278]
 	"jonathan-jr" [label="John Philip Fackler Jr.
 Born 1858-1862
-P159 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1366.0,3099.5!" shape=box style="rounded,filled" width=2.5278]
+P159 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1453.0,3176.5!" shape=box style="rounded,filled" width=2.5278]
 	"jonathan-sr" [label="John Philip Fackler Sr.
 Born 1830
-P160 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1743.0,4182.0!" shape=box style="rounded,filled" width=2.5278]
+P160 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1746.0,4290.5!" shape=box style="rounded,filled" width=2.5278]
 	"joseph-hile" [label="Joseph Raver Hile
 Birth date unknown
-P162 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/hile-tucker/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1945.0,4182.0!" shape=box style="rounded,filled" width=2.5278]
-	"lewis-blissett" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="1722.9996,1872.0!" shape=box style=invis width=1.7778]
-	"lewis-earlier" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="302.99999999999994,3862.0!" shape=box style=invis width=2.3333]
-	"lewis-hile" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="282.0,3252.0!" shape=box style=invis width=1.7778]
+P162 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/hile-tucker/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1948.0,4290.5!" shape=box style="rounded,filled" width=2.5278]
+	"lewis-blissett" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="1666.9995999999999,1917.5!" shape=box style=invis width=1.7916999999999998]
+	"lewis-earlier" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="298.99999999999994,3956.5!" shape=box style=invis width=2.3611]
+	"lewis-hile" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="276.0,3332.5!" shape=box style=invis width=1.7916999999999998]
 	"lillian-plummer" [label="Lillian F. Plummer
 Born 1874
-P182 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="2338.0,3252.0!" shape=box style="rounded,filled" width=2.5278]
+P182 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="2346.0,3332.5!" shape=box style="rounded,filled" width=2.5278]
 	"lorenzo-aber" [label="Lorenzo C. Aber
 Born 1822
-P186 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,4944.5!" shape=box style="rounded,filled" width=2.5278]
+P186 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,5070.5!" shape=box style="rounded,filled" width=2.5278]
 	"lucius-allis-1737" [label="Lucius Allis
 Born 1737
-P189 | repeated below" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,6149.5!" shape=box style="rounded,filled,dashed" width=2.5278]
+P189 | repeated below" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,6289.5!" shape=box style="rounded,filled,dashed" width=2.5278]
 	"lydia-ann-aber" [label="Lydia Ann Aber
 Birth date unknown
-P190 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="2128.0,4342.0!" shape=box style="rounded,filled" width=2.5278]
+P190 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1966.0,4457.5!" shape=box style="rounded,filled" width=2.5278]
 	"lydia-warren" [label="Lydia Warren
 Birth date unknown
-P192 | repeated below" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,5539.5!" shape=box style="rounded,filled,dashed" width=2.5278]
+P192 | repeated below" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,5672.5!" shape=box style="rounded,filled,dashed" width=2.5278]
 	"marriet-tucker" [label="Marriet Tucker
 Birth date unknown
-P201 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/hile-tucker/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="2147.0,4182.0!" shape=box style="rounded,filled" width=2.5278]
+P201 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/hile-tucker/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="2150.0,4290.5!" shape=box style="rounded,filled" width=2.5278]
 	"martha-bullock" [label="Martha Bullock
 Born 1806
-P202 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-bullock/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,4494.5!" shape=box style="rounded,filled" width=2.5278]
+P202 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-bullock/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,4613.5!" shape=box style="rounded,filled" width=2.5278]
 	"mary-cook" [label="Mary A. Cook
 Born 1878
-P205 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,2184.5!" shape=box style="rounded,filled" width=2.5278]
+P205 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,2240.5!" shape=box style="rounded,filled" width=2.5278]
 	"mary-wells-allis" [label="Mary Wells (wife of
 Lucius Allis)
 Birth date unknown
-P207 | repeated below" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="848.0,5997.0!" shape=box style="rounded,filled,dashed" width=2.5278]
+P207 | repeated below" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="849.0,6137.0!" shape=box style="rounded,filled,dashed" width=2.5278]
 	"maternal-link" [label="Patricia Ann Doyle
 Birth date unknown
-P208 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/roger-l-misso/patricia-ann-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="490.0,332.0!" shape=box style="rounded,filled,dashed" width=2.5278]
-	"misso-paolini" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="313.0,957.0!" shape=box style=invis width=1.7778]
+P208 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/roger-l-misso/patricia-ann-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="491.0,342.5!" shape=box style="rounded,filled,dashed" width=2.5278]
+	"misso-paolini" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="310.0,981.5!" shape=box style=invis width=1.7916999999999998]
 	"oliver-allis" [label="Oliver J. Allis
 Born 1855-1856
-P221 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1295.0,2954.5!" shape=box style="rounded,filled" width=2.5278]
-	"oliver-allis-household" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="1644.0,2802.0!" shape=box style=invis width=2.3333]
+P221 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1296.0,3031.5!" shape=box style="rounded,filled" width=2.5278]
+	"oliver-allis-household" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="1820.0,2875.5!" shape=box style=invis width=2.3611]
 	"patience-irons" [label="Patience Irons *
 Birth date unknown
-P224 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/hezekiah-bullock/patience-irons/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="646.0,4944.5!" shape=box style="rounded,filled,dashed" width=2.5278]
+P224 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/hezekiah-bullock/patience-irons/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="647.0,5070.5!" shape=box style="rounded,filled,dashed" width=2.5278]
 	"pauline-lewis" [label="Pauline Lillian Lewis
 Born 1907
-P226 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,1719.5!" shape=box style="rounded,filled" width=2.5278]
+P226 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,1761.5!" shape=box style="rounded,filled" width=2.5278]
 	"pearl-allis" [label="Pearl Allis
 Born 1919
-P227 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1092.0,1574.5!" shape=box style="rounded,filled" width=2.5278]
+P227 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1093.0,1616.5!" shape=box style="rounded,filled" width=2.5278]
 	roger [label="Roger L. Misso
 Born 1940
-P237 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/roger-l-misso/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="571.0,644.5!" shape=box style="rounded,filled" width=2.5278]
+P237 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/roger-l-misso/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="549.0,665.5!" shape=box style="rounded,filled" width=2.5278]
 	"sarah-wheeler" [label="Sarah E. Wheeler
 Born 1829-1830
-P250 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1281.0,4342.0!" shape=box style="rounded,filled" width=2.5278]
+P250 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1232.0,4457.5!" shape=box style="rounded,filled" width=2.5278]
 	"thomas-allis" [label="Thomas W. Allis
 Born 1798
-P271 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="848.0,5089.5!" shape=box style="rounded,filled" width=2.5278]
-	"thomas-allis-household" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="1340.0,4182.0!" shape=box style=invis width=2.0]
+P271 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="849.0,5215.5!" shape=box style="rounded,filled" width=2.5278]
+	"thomas-allis-household" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="1342.0,4290.5!" shape=box style=invis width=2.0139]
 	"tree-proband" [label="Emma Doyle
-Birth date unknown" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="848.0,27.0!" shape=box style="rounded,filled,dashed" width=2.2778]
+Birth date unknown" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="849.0,27.0!" shape=box style="rounded,filled,dashed" width=2.2778]
 	"walter-lewis" [label="Walter M. Lewis
 Born 1845-1847
-P279 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="475.0,3709.5!" shape=box style="rounded,filled" width=2.5278]
+P279 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="471.0,3800.5!" shape=box style="rounded,filled" width=2.5278]
 	"wesley-barry" [label="Wesley F. Barry
 Born 1839
-P281 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1573.0,3862.0!" shape=box style="rounded,filled" width=2.5278]
+P281 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1576.0,3956.5!" shape=box style="rounded,filled" width=2.5278]
 	"william-cook" [label="William Cook
 Birth date unknown
-P282 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/william-cook-and-augusta-lindke/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="2286.0,2642.0!" shape=box style="rounded,filled" width=2.5278]
-	"william-cook-household" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="1458.0,2482.0!" shape=box style=invis width=1.7778]
-	"layout-partners-ccd5fa06a9e0e800" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="848.0,172.0!" shape=box style=invis width=1.6389]
-	"layout-partners-4c3949ca1130ab7b" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="1530.0,492.0!" shape=box style=invis width=1.6389]
-	"layout-partners-a6cf1a77e0018350" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="848.0,5242.0!" shape=box style=invis width=1.7778]
-	"layout-partners-567f4f99c7dd19f0" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="848.0002000000001,332.0!" shape=box style=invis width=1.6389]
-	"layout-partners-855cd5b799606ba6" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="848.0,4647.0!" shape=box style=invis width=1.6389]
-	"layout-partners-5697f17819c07c6c" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.1667 pos="848.0,5837.0!" shape=box style=invis width=1.7778]
+P282 | repeated below" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/william-cook-and-augusta-lindke/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="2293.0,2708.5!" shape=box style="rounded,filled" width=2.5278]
+	"william-cook-household" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="1463.0,2541.5!" shape=box style=invis width=1.7916999999999998]
+	"layout-partners-ccd5fa06a9e0e800" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="849.0,175.5!" shape=box style=invis width=1.6389]
+	"layout-partners-4c3949ca1130ab7b" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="1533.0,509.5!" shape=box style=invis width=1.6389]
+	"layout-partners-a6cf1a77e0018350" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="849.0000000000001,5371.5!" shape=box style=invis width=1.7916999999999998]
+	"layout-partners-567f4f99c7dd19f0" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="849.0002000000001,342.5!" shape=box style=invis width=1.6389]
+	"layout-partners-855cd5b799606ba6" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="849.0,4769.5!" shape=box style=invis width=1.6389]
+	"layout-partners-5697f17819c07c6c" [label="" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=1.2639 pos="849.0000000000001,5973.5!" shape=box style=invis width=1.7916999999999998]
 	"occurrence-d9dee1b2b03c7709" [label="Abijah M. Lewis
-Same person P001" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1560.0,1872.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P001" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1503.0,1917.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-7646c4f615ba178e" [label="Harriet Emma Blissett
-Same person P108" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1896.0,1872.0!" shape=box style="rounded,filled" width=2.4722]
+Same person P108" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-blissett/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1840.9999999999998,1917.5!" shape=box style="rounded,filled" width=2.4722]
 	"occurrence-de2d93c5289378ab" [label="Ann Elizabeth Hile
-Same person P012" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="119.0,3252.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P012" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="112.0,3332.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-10c78b889c5a0f47" [label="Walter M. Lewis
-Same person P279" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="444.99999999999994,3252.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P279" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-hile/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="439.99999999999994,3332.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-e2d82ee3e28f6a60" [label="Antina Paolini
-Same person P018" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="150.0,957.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P018" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="146.0,981.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-e23bd9d075dc8bfb" [label="John Misso
-Same person P157" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="475.99999999999994,957.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P157" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="473.99999999999994,981.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-d2b99cacb325246e" [label="James Arthur Barry
-Same person P020" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="684.0,2802.0!" shape=box style="rounded,filled" width=2.2222]
+Same person P020" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="684.0,2875.5!" shape=box style="rounded,filled" width=2.2222]
 	"occurrence-8ca87793e52cf474" [label="Lillian F. Plummer
-Same person P182" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1011.0,2802.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P182" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-plummer/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1013.0,2875.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-4fbd965a4e72fd9d" [label="Augusta Lindke
-Same person P021" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/william-cook-and-augusta-lindke/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1295.0,2482.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P021" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/william-cook-and-augusta-lindke/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1299.0,2541.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-91dcc77fc460d037" [label="William Cook
-Same person P282" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/william-cook-and-augusta-lindke/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1620.9999999999998,2482.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P282" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/william-cook-and-augusta-lindke/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1627.0,2541.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-407af98c9fa20b4c" [label="Catherine Lewis
-Same person P036" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-earlier/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="120.0,3862.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P036" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-earlier/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="115.0,3956.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-7b59649c5cd10275" [label="Ishiah Lewis
-Same person P120" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-earlier/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="485.99999999999983,3862.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P120" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/lewis-earlier/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="482.99999999999994,3956.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-1d2202a3f83ece8e" [label="Charles C. Blissett *
-Same person P040" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-talbot/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1589.0,2642.0!" shape=box style="rounded,filled,dashed" width=2.2917]
+Same person P040" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-talbot/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1599.0,2708.5!" shape=box style="rounded,filled,dashed" width=2.2917]
 	"occurrence-fae505e8772e0464" [label="Elisabeth Hannah Talbot *
-Same person P106" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-talbot/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1942.9999999999998,2642.0!" shape=box style="rounded,filled,dashed" width=2.8472]
+Same person P106" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-talbot/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1953.0,2708.5!" shape=box style="rounded,filled,dashed" width=2.8472]
 	"occurrence-f72a66b4de3adafb" [label="Clement Coy Allis
-Same person P047" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="685.0,1872.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P047" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="685.0,1917.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-4816856ba457abb0" [label="Ida Pearl Mead
-Same person P116" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1011.0,1872.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P116" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1013.0,1917.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-3d5d0b4fb2516134" [label="James Earl Doyle
-Same person P065" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/1926-earl-james-doyle/james-earl-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="690.0,172.0!" shape=box style="rounded,filled,dashed" width=2.1944]
+Same person P065" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/1926-earl-james-doyle/james-earl-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="691.0,175.5!" shape=box style="rounded,filled,dashed" width=2.1944]
 	"occurrence-d84507be6f810048" [label="Patricia Ann Doyle
-Same person P208" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/roger-l-misso/patricia-ann-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1006.0,172.0!" shape=box style="rounded,filled,dashed" width=2.1944]
+Same person P208" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/roger-l-misso/patricia-ann-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1007.0,175.5!" shape=box style="rounded,filled,dashed" width=2.1944]
 	"occurrence-c80dacbe2f079f19" [label="Earl James Doyle
-Same person P067" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/1926-earl-james-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1372.0,492.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P067" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/1926-earl-james-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1375.0,509.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-8195810565e0c33a" [label="Janet Barry Doyle
 Wooldridge
-Same person P135" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/1935-janet-barry/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1688.0,492.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P135" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/1935-janet-barry/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1691.0,509.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-29c6bf6c257d6f46" [label="Elijah Allis
-Same person P074" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="685.0,5242.0!" shape=box style="rounded,filled,dashed" width=2.1944]
+Same person P074" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="685.0,5371.5!" shape=box style="rounded,filled,dashed" width=2.1944]
 	"occurrence-9e48be7ff2e830ae" [label="Lydia Warren
-Same person P192" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1011.0,5242.0!" shape=box style="rounded,filled,dashed" width=2.1944]
+Same person P192" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1013.0,5371.5!" shape=box style="rounded,filled,dashed" width=2.1944]
 	"occurrence-0a48c2a1b577a307" [label="Elizabeth Allis
-Same person P076" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1169.0,4182.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P076" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1170.0,4290.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-2880f17db6de9f24" [label="Thomas W. Allis
-Same person P271" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1511.0,4182.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P271" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1514.0,4290.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-00f6dbadb3ce23ff" [label="Elizabeth Spies
-Same person P079" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="665.0,3252.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P079" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="665.0,3332.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-83a54777e0563aca" [label="John Philip Fackler Sr.
-Same person P160" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1040.0,3252.0!" shape=box style="rounded,filled" width=2.4306]
+Same person P160" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1042.0,3332.5!" shape=box style="rounded,filled" width=2.4306]
 	"occurrence-3fce879dcb84ed28" [label="Frances Ellen Pratt
-Same person P090" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="685.0,1117.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P090" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="685.0,1148.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-b40f20fdffcc3c0e" [label="John Martin Doyle
-Same person P156" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1011.0,1117.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P156" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1013.0,1148.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-84fed5bdc07c5269" [label="Francis Blissett *
-Same person P092" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-tilling/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="685.0,4022.0!" shape=box style="rounded,filled,dashed" width=2.1944]
+Same person P092" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-tilling/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="685.0,4123.5!" shape=box style="rounded,filled,dashed" width=2.1944]
 	"occurrence-44fc1d848551f6e5" [label="Hannah Anne Tilling *
-Same person P107" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-tilling/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1021.0,4022.0!" shape=box style="rounded,filled,dashed" width=2.4722]
+Same person P107" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/blissett-tilling/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1022.9999999999999,4123.5!" shape=box style="rounded,filled,dashed" width=2.4722]
 	"occurrence-9654d5e0f84d45d3" [label="Phyllis Fackler Misso
-Same person P101" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/phyllis-fackler-misso/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="685.0,332.0!" shape=box style="rounded,filled" width=2.3333]
+Same person P101" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/phyllis-fackler-misso/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="686.0,342.5!" shape=box style="rounded,filled" width=2.3333]
 	"occurrence-3b75a8374a09a5cc" [label="Roger L. Misso
-Same person P237" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/roger-l-misso/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1006.0,332.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P237" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/roger-l-misso/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1007.0,342.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-81363a6dcaba430c" [label="Hettie E. Coy
-Same person P114" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1461.0,2802.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P114" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1636.0,2875.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-a7df2fc19d82433a" [label="Oliver J. Allis
-Same person P221" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1826.9999999999998,2802.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P221" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="2003.9999999999998,2875.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-65a95a28c6ac5058" [label="Hezekiah Bullock
-Same person P115" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/hezekiah-bullock/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="690.0,4647.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P115" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/hezekiah-bullock/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="691.0,4769.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-9f0ff55ba63d2cf4" [label="Patience Irons *
-Same person P224" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/hezekiah-bullock/patience-irons/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1006.0,4647.0!" shape=box style="rounded,filled,dashed" width=2.1944]
+Same person P224" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/hezekiah-bullock/patience-irons/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1007.0,4769.5!" shape=box style="rounded,filled,dashed" width=2.1944]
 	"occurrence-57decfc7efc429ad" [label="Ivan Hugh Barry
-Same person P121" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="685.0,957.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P121" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="685.0,981.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-146fbced6fdf1a32" [label="Pauline Lillian Lewis
-Same person P226" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1013.9999999999999,957.0!" shape=box style="rounded,filled" width=2.2639]
+Same person P226" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/ivan-barry-and-pauline-lewis/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1014.9999999999999,981.5!" shape=box style="rounded,filled" width=2.2639]
 	"occurrence-a49eb9de7ec3d1b8" [label="James C. Allis
-Same person P128" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1640.0,3412.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P128" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1641.0,3499.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-334d2a7a525867bc" [label="Sarah E. Wheeler
-Same person P250" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="2005.9999999999998,3412.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P250" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="2008.9999999999998,3499.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-184d6f40ddded710" [label="James Barry
-Same person P129" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-bullock/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="685.0,4342.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P129" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-bullock/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="685.0,4457.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-fb644d5a165922b1" [label="Martha Bullock
-Same person P202" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-bullock/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1011.0,4342.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P202" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-bullock/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1013.0,4457.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-fd84b2bb6157db41" [label="Jeanette Aber
-Same person P140" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="665.0,3412.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P140" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="665.0,3499.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-eca36a4507684e00" [label="Wesley F. Barry
-Same person P281" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1030.9999999999998,3412.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P281" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/barry-aber/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1033.0,3499.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-36a961ea81e96fdc" [label="John Edward Fackler
-Same person P153" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="685.0,1422.0!" shape=box style="rounded,filled" width=2.3194]
+Same person P153" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="686.0,1460.5!" shape=box style="rounded,filled" width=2.3194]
 	"occurrence-e0cae7f3332228b9" [label="Pearl Allis
-Same person P227" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1006.0,1422.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P227" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1007.0,1460.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-12a07a16c2a92e3c" [label="John Philip Fackler Jr.
-Same person P159" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1091.0,2032.0!" shape=box style="rounded,filled" width=2.375]
+Same person P159" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1078.0,2084.5!" shape=box style="rounded,filled" width=2.375]
 	"occurrence-b7993769ed2efc95" [label="Mary A. Cook
-Same person P205" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1440.0,2032.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P205" URL="../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/john-philip-fackler-and-elizabeth-spies/john-philip-fackler-and-mary-cook/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1427.9999999999998,2084.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-d9e55d2bf4909f12" [label="Joseph Raver Hile
-Same person P162" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/hile-tucker/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1697.0,4022.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P162" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/hile-tucker/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1699.0,4123.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-1b288e76cadf623f" [label="Marriet Tucker
-Same person P201" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/hile-tucker/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="2022.9999999999998,4022.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P201" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/hile-tucker/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="2027.0,4123.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-6ddfce9c18694d08" [label="Lorenzo C. Aber
-Same person P186" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="665.0,3862.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P186" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="665.0,3956.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-6a30c03b13d2d602" [label="Lydia Ann Aber
-Same person P190" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1030.9999999999998,3862.0!" shape=box style="rounded,filled" width=2.1944]
+Same person P190" URL="../../pkg/kinship-data/src/kinship_data/trees/paternal-doyle/aber-household/README.md" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="1033.0,3956.5!" shape=box style="rounded,filled" width=2.1944]
 	"occurrence-65cad0ed3fa96135" [label="Lucius Allis
-Same person P189" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="685.0,5837.0!" shape=box style="rounded,filled,dashed" width=2.1944]
+Same person P189" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.75 pos="685.0,5973.5!" shape=box style="rounded,filled,dashed" width=2.1944]
 	"occurrence-2eee7018cc113582" [label="Mary Wells (wife of
 Lucius Allis)
-Same person P207" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1011.0,5837.0!" shape=box style="rounded,filled,dashed" width=2.1944]
-	"drawing-stem-aber-household" [label="" fixedsize=true height=0.0277778 pos="847.9999999999999,3795.9988!" shape=point width=0.0277778]
-	"drawing-stem-barry-aber" [label="" fixedsize=true height=0.0277778 pos="847.9999999999999,3345.9988!" shape=point width=0.0277778]
-	"drawing-stem-barry-bullock" [label="" fixedsize=true height=0.0277778 pos="848.0,4275.9988!" shape=point width=0.0277778]
-	"drawing-stem-barry-lewis" [label="" fixedsize=true height=0.0277778 pos="848.249,890.9988!" shape=point width=0.0277778]
-	"drawing-stem-barry-plummer" [label="" fixedsize=true height=0.0277778 pos="848.0004,2735.9988!" shape=point width=0.0277778]
-	"drawing-stem-blissett-talbot" [label="" fixedsize=true height=0.0277778 pos="1756.001,2575.9988!" shape=point width=0.0277778]
-	"drawing-stem-blissett-tilling" [label="" fixedsize=true height=0.0277778 pos="847.9996000000001,3955.9988!" shape=point width=0.0277778]
-	"drawing-stem-clement-allis-household" [label="" fixedsize=true height=0.0277778 pos="848.0,1805.9988!" shape=point width=0.0277778]
-	"drawing-stem-doyle-parents" [label="" fixedsize=true height=0.0277778 pos="848.0,1050.9988!" shape=point width=0.0277778]
-	"drawing-stem-fackler-allis" [label="" fixedsize=true height=0.0277778 pos="847.75,1355.9988!" shape=point width=0.0277778]
-	"drawing-stem-fackler-jr-household" [label="" fixedsize=true height=0.0277778 pos="1268.7508,1965.9988!" shape=point width=0.0277778]
-	"drawing-stem-fackler-sr-household" [label="" fixedsize=true height=0.0277778 pos="848.2484000000001,3185.9988!" shape=point width=0.0277778]
-	"drawing-stem-hile-tucker" [label="" fixedsize=true height=0.0277778 pos="1860.0,3955.9988!" shape=point width=0.0277778]
-	"drawing-stem-james-allis-household" [label="" fixedsize=true height=0.0277778 pos="1823.0,3345.9988!" shape=point width=0.0277778]
-	"drawing-stem-layout-partners-5697f17819c07c6c" [label="" fixedsize=true height=0.0277778 pos="848.0,5770.9988!" shape=point width=0.0277778]
-	"drawing-stem-layout-partners-a6cf1a77e0018350" [label="" fixedsize=true height=0.0277778 pos="848.0,5175.9988!" shape=point width=0.0277778]
-	"drawing-stem-layout-partners-ccd5fa06a9e0e800" [label="" fixedsize=true height=0.0277778 pos="848.0,105.99879999999999!" shape=point width=0.0277778]
-	"drawing-stem-lewis-blissett" [label="" fixedsize=true height=0.0277778 pos="1722.9996,1805.9988!" shape=point width=0.0277778]
-	"drawing-stem-lewis-earlier" [label="" fixedsize=true height=0.0277778 pos="302.99999999999994,3795.9988!" shape=point width=0.0277778]
-	"drawing-stem-lewis-hile" [label="" fixedsize=true height=0.0277778 pos="282.0,3185.9988!" shape=point width=0.0277778]
-	"drawing-stem-misso-paolini" [label="" fixedsize=true height=0.0277778 pos="313.0,890.9988!" shape=point width=0.0277778]
-	"drawing-stem-oliver-allis-household" [label="" fixedsize=true height=0.0277778 pos="1644.0,2735.9988!" shape=point width=0.0277778]
-	"drawing-stem-thomas-allis-household" [label="" fixedsize=true height=0.0277778 pos="1340.0,4115.9988!" shape=point width=0.0277778]
-	"drawing-stem-william-cook-household" [label="" fixedsize=true height=0.0277778 pos="1458.0,2415.9988!" shape=point width=0.0277778]
+Same person P207" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 height=0.95833 pos="1013.0,5973.5!" shape=box style="rounded,filled,dashed" width=2.1944]
+	"drawing-stem-aber-household" [label="" fixedsize=true height=0.0277778 pos="849.0,3886.9996!" shape=point width=0.0277778]
+	"drawing-stem-barry-aber" [label="" fixedsize=true height=0.0277778 pos="849.0,3429.9996!" shape=point width=0.0277778]
+	"drawing-stem-barry-bullock" [label="" fixedsize=true height=0.0277778 pos="849.0000000000001,4387.9996!" shape=point width=0.0277778]
+	"drawing-stem-barry-lewis" [label="" fixedsize=true height=0.0277778 pos="848.749,911.9996!" shape=point width=0.0277778]
+	"drawing-stem-barry-plummer" [label="" fixedsize=true height=0.0277778 pos="849.0004,2805.9996!" shape=point width=0.0277778]
+	"drawing-stem-blissett-talbot" [label="" fixedsize=true height=0.0277778 pos="1766.001,2638.9996!" shape=point width=0.0277778]
+	"drawing-stem-blissett-tilling" [label="" fixedsize=true height=0.0277778 pos="848.9996,4053.9996!" shape=point width=0.0277778]
+	"drawing-stem-clement-allis-household" [label="" fixedsize=true height=0.0277778 pos="849.0000000000001,1847.9996!" shape=point width=0.0277778]
+	"drawing-stem-doyle-parents" [label="" fixedsize=true height=0.0277778 pos="849.0000000000001,1078.9996!" shape=point width=0.0277778]
+	"drawing-stem-fackler-allis" [label="" fixedsize=true height=0.0277778 pos="848.75,1390.9996!" shape=point width=0.0277778]
+	"drawing-stem-fackler-jr-household" [label="" fixedsize=true height=0.0277778 pos="1256.2507999999998,2014.9996!" shape=point width=0.0277778]
+	"drawing-stem-fackler-sr-household" [label="" fixedsize=true height=0.0277778 pos="849.2484000000001,3262.9996!" shape=point width=0.0277778]
+	"drawing-stem-hile-tucker" [label="" fixedsize=true height=0.0277778 pos="1863.0,4053.9996!" shape=point width=0.0277778]
+	"drawing-stem-james-allis-household" [label="" fixedsize=true height=0.0277778 pos="1825.0,3429.9996!" shape=point width=0.0277778]
+	"drawing-stem-layout-partners-5697f17819c07c6c" [label="" fixedsize=true height=0.0277778 pos="849.0000000000001,5903.9996!" shape=point width=0.0277778]
+	"drawing-stem-layout-partners-a6cf1a77e0018350" [label="" fixedsize=true height=0.0277778 pos="849.0000000000001,5301.9996!" shape=point width=0.0277778]
+	"drawing-stem-layout-partners-ccd5fa06a9e0e800" [label="" fixedsize=true height=0.0277778 pos="849.0,105.99959999999999!" shape=point width=0.0277778]
+	"drawing-stem-lewis-blissett" [label="" fixedsize=true height=0.0277778 pos="1666.9995999999999,1847.9996!" shape=point width=0.0277778]
+	"drawing-stem-lewis-earlier" [label="" fixedsize=true height=0.0277778 pos="298.99999999999994,3886.9996!" shape=point width=0.0277778]
+	"drawing-stem-lewis-hile" [label="" fixedsize=true height=0.0277778 pos="276.0,3262.9996!" shape=point width=0.0277778]
+	"drawing-stem-misso-paolini" [label="" fixedsize=true height=0.0277778 pos="310.0,911.9996!" shape=point width=0.0277778]
+	"drawing-stem-oliver-allis-household" [label="" fixedsize=true height=0.0277778 pos="1820.0,2805.9996!" shape=point width=0.0277778]
+	"drawing-stem-thomas-allis-household" [label="" fixedsize=true height=0.0277778 pos="1342.0,4220.9996!" shape=point width=0.0277778]
+	"drawing-stem-william-cook-household" [label="" fixedsize=true height=0.0277778 pos="1463.0,2471.9996!" shape=point width=0.0277778]
 	"abijah-lewis" -> "occurrence-d9dee1b2b03c7709" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-d9dee1b2b03c7709" minlen=0 style=dotted tooltip="Repeated card for the same independent person P001" xlabel=""]
 	"ann-hile" -> "occurrence-de2d93c5289378ab" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-de2d93c5289378ab" minlen=0 style=dotted tooltip="Repeated card for the same independent person P012" xlabel=""]
 	"antina-paolini" -> "occurrence-e2d82ee3e28f6a60" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-e2d82ee3e28f6a60" minlen=0 style=dotted tooltip="Repeated card for the same independent person P018" xlabel=""]
@@ -343,28 +343,29 @@ Same person P207" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 heigh
 	"clement-allis" -> "occurrence-f72a66b4de3adafb" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-f72a66b4de3adafb" minlen=0 style=dotted tooltip="Repeated card for the same independent person P047" xlabel=""]
 	"doyle-start" -> "occurrence-3d5d0b4fb2516134" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-3d5d0b4fb2516134" minlen=0 style=dotted tooltip="Repeated card for the same independent person P065" xlabel=""]
 	"earl-james-doyle" -> "doyle-start" [color="#A87634" constraint=false dir=none id="line-19" minlen=0 style=dashed tooltip="family.json#branches/paternal-doyle/people/doyle-start: Ancestry layout; family-reported; " xlabel=""]
+	"earl-james-doyle" -> "doyle-start" [color="#A87634" constraint=false dir=none id="line-20" minlen=0 style=dashed tooltip="studies/network-overrides.json#extra_edges/257: parent-child; family-reported; " xlabel=""]
 	"earl-james-doyle" -> "occurrence-c80dacbe2f079f19" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-c80dacbe2f079f19" minlen=0 style=dotted tooltip="Repeated card for the same independent person P067" xlabel=""]
 	"elijah-allis" -> "occurrence-29c6bf6c257d6f46" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-29c6bf6c257d6f46" minlen=0 style=dotted tooltip="Repeated card for the same independent person P074" xlabel=""]
 	"elizabeth-allis" -> "occurrence-0a48c2a1b577a307" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-0a48c2a1b577a307" minlen=0 style=dotted tooltip="Repeated card for the same independent person P076" xlabel=""]
 	"elizabeth-older" -> "occurrence-00f6dbadb3ce23ff" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-00f6dbadb3ce23ff" minlen=0 style=dotted tooltip="Repeated card for the same independent person P079" xlabel=""]
 	"frances-e-doyle" -> "occurrence-3fce879dcb84ed28" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-3fce879dcb84ed28" minlen=0 style=dotted tooltip="Repeated card for the same independent person P090" xlabel=""]
-	"frances-father" -> "frances-e-doyle" [color="#A87634" constraint=false dir=none id="line-28" minlen=0 style=dashed tooltip="studies/network-overrides.json#extra_edges/10: reported father; unresolved; " xlabel=""]
+	"frances-father" -> "frances-e-doyle" [color="#A87634" constraint=false dir=none id="line-29" minlen=0 style=dashed tooltip="studies/network-overrides.json#extra_edges/10: reported father; unresolved; " xlabel=""]
 	"francis-blissett" -> "occurrence-84fed5bdc07c5269" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-84fed5bdc07c5269" minlen=0 style=dotted tooltip="Repeated card for the same independent person P092" xlabel=""]
-	"grandmother-link" -> "maternal-link" [color="#A87634" constraint=false dir=none id="line-31" minlen=0 style=dashed tooltip="studies/network-overrides.json#extra_edges/9: parent-child; family-reported; " xlabel=""]
+	"grandmother-link" -> "maternal-link" [color="#A87634" constraint=false dir=none id="line-32" minlen=0 style=dashed tooltip="studies/network-overrides.json#extra_edges/9: parent-child; family-reported; " xlabel=""]
 	"grandmother-link" -> "occurrence-9654d5e0f84d45d3" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-9654d5e0f84d45d3" minlen=0 style=dotted tooltip="Repeated card for the same independent person P101" xlabel=""]
 	"hannah-talbot" -> "occurrence-fae505e8772e0464" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-fae505e8772e0464" minlen=0 style=dotted tooltip="Repeated card for the same independent person P106" xlabel=""]
 	"hannah-tilling" -> "occurrence-44fc1d848551f6e5" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-44fc1d848551f6e5" minlen=0 style=dotted tooltip="Repeated card for the same independent person P107" xlabel=""]
 	"harriet-blissett" -> "occurrence-7646c4f615ba178e" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-7646c4f615ba178e" minlen=0 style=dotted tooltip="Repeated card for the same independent person P108" xlabel=""]
 	"hettie-coy" -> "occurrence-81363a6dcaba430c" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-81363a6dcaba430c" minlen=0 style=dotted tooltip="Repeated card for the same independent person P114" xlabel=""]
-	"hezekiah-bullock" -> "martha-bullock" [color="#227D6A" constraint=false dir=none id="line-40" minlen=0 style=solid tooltip="studies/network-overrides.json#extra_edges/43: parent-child; transcription-supported; S65" xlabel=""]
+	"hezekiah-bullock" -> "martha-bullock" [color="#227D6A" constraint=false dir=none id="line-41" minlen=0 style=solid tooltip="studies/network-overrides.json#extra_edges/43: parent-child; transcription-supported; S65" xlabel=""]
 	"hezekiah-bullock" -> "occurrence-65a95a28c6ac5058" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-65a95a28c6ac5058" minlen=0 style=dotted tooltip="Repeated card for the same independent person P115" xlabel=""]
 	"ida-mead" -> "occurrence-4816856ba457abb0" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-4816856ba457abb0" minlen=0 style=dotted tooltip="Repeated card for the same independent person P116" xlabel=""]
 	"ishiah-lewis" -> "occurrence-7b59649c5cd10275" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-7b59649c5cd10275" minlen=0 style=dotted tooltip="Repeated card for the same independent person P120" xlabel=""]
 	"ivan-barry" -> "occurrence-57decfc7efc429ad" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-57decfc7efc429ad" minlen=0 style=dotted tooltip="Repeated card for the same independent person P121" xlabel=""]
 	"james-allis" -> "occurrence-a49eb9de7ec3d1b8" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-a49eb9de7ec3d1b8" minlen=0 style=dotted tooltip="Repeated card for the same independent person P128" xlabel=""]
 	"james-barry-1799" -> "occurrence-184d6f40ddded710" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-184d6f40ddded710" minlen=0 style=dotted tooltip="Repeated card for the same independent person P129" xlabel=""]
-	"james-talbot" -> "hannah-talbot" [color="#A87634" constraint=false dir=none id="line-49" minlen=0 style=dashed tooltip="studies/network-overrides.json#extra_edges/44: parent-child; unresolved; S75,S76" xlabel=""]
-	"janet-barry" -> "doyle-start" [color="#227D6A" constraint=false dir=none id="line-50" minlen=0 style=solid tooltip="studies/network-overrides.json#extra_edges/16: parent-child; documented; S38" xlabel=""]
+	"james-talbot" -> "hannah-talbot" [color="#A87634" constraint=false dir=none id="line-50" minlen=0 style=dashed tooltip="studies/network-overrides.json#extra_edges/44: parent-child; unresolved; S75,S76" xlabel=""]
+	"janet-barry" -> "doyle-start" [color="#227D6A" constraint=false dir=none id="line-51" minlen=0 style=solid tooltip="studies/network-overrides.json#extra_edges/16: parent-child; documented; S38" xlabel=""]
 	"janet-barry" -> "occurrence-8195810565e0c33a" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-8195810565e0c33a" minlen=0 style=dotted tooltip="Repeated card for the same independent person P135" xlabel=""]
 	"jeanette-aber" -> "occurrence-fd84b2bb6157db41" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-fd84b2bb6157db41" minlen=0 style=dotted tooltip="Repeated card for the same independent person P140" xlabel=""]
 	"john-fackler" -> "occurrence-36a961ea81e96fdc" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-36a961ea81e96fdc" minlen=0 style=dotted tooltip="Repeated card for the same independent person P153" xlabel=""]
@@ -384,12 +385,12 @@ Same person P207" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 heigh
 	"mary-wells-allis" -> "occurrence-2eee7018cc113582" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-2eee7018cc113582" minlen=0 style=dotted tooltip="Repeated card for the same independent person P207" xlabel=""]
 	"maternal-link" -> "occurrence-d84507be6f810048" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-d84507be6f810048" minlen=0 style=dotted tooltip="Repeated card for the same independent person P208" xlabel=""]
 	"oliver-allis" -> "occurrence-a7df2fc19d82433a" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-a7df2fc19d82433a" minlen=0 style=dotted tooltip="Repeated card for the same independent person P221" xlabel=""]
-	"patience-irons" -> "martha-bullock" [color="#A87634" constraint=false dir=none id="line-82" minlen=0 style=dashed tooltip="studies/network-overrides.json#extra_edges/6: parent-child; unresolved; S83" xlabel=""]
+	"patience-irons" -> "martha-bullock" [color="#A87634" constraint=false dir=none id="line-83" minlen=0 style=dashed tooltip="studies/network-overrides.json#extra_edges/6: parent-child; unresolved; S83" xlabel=""]
 	"patience-irons" -> "occurrence-9f0ff55ba63d2cf4" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-9f0ff55ba63d2cf4" minlen=0 style=dotted tooltip="Repeated card for the same independent person P224" xlabel=""]
 	"pauline-lewis" -> "occurrence-146fbced6fdf1a32" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-146fbced6fdf1a32" minlen=0 style=dotted tooltip="Repeated card for the same independent person P226" xlabel=""]
 	"pearl-allis" -> "occurrence-e0cae7f3332228b9" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-e0cae7f3332228b9" minlen=0 style=dotted tooltip="Repeated card for the same independent person P227" xlabel=""]
-	roger -> "maternal-link" [color="#A87634" constraint=false dir=none id="line-85" minlen=0 style=dashed tooltip="family.json#branches/maternal-misso-paolini/people/maternal-link: Ancestry layout; family-reported; " xlabel=""]
-	roger -> "maternal-link" [color="#227D6A" constraint=false dir=none id="line-86" minlen=0 style=solid tooltip="studies/network-overrides.json#extra_edges/256: parent-child; documented; S03,S147" xlabel=""]
+	roger -> "maternal-link" [color="#A87634" constraint=false dir=none id="line-86" minlen=0 style=dashed tooltip="family.json#branches/maternal-misso-paolini/people/maternal-link: Ancestry layout; family-reported; " xlabel=""]
+	roger -> "maternal-link" [color="#227D6A" constraint=false dir=none id="line-87" minlen=0 style=solid tooltip="studies/network-overrides.json#extra_edges/256: parent-child; documented; S03,S147" xlabel=""]
 	roger -> "occurrence-3b75a8374a09a5cc" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-3b75a8374a09a5cc" minlen=0 style=dotted tooltip="Repeated card for the same independent person P237" xlabel=""]
 	"sarah-wheeler" -> "occurrence-334d2a7a525867bc" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-334d2a7a525867bc" minlen=0 style=dotted tooltip="Repeated card for the same independent person P250" xlabel=""]
 	"thomas-allis" -> "occurrence-2880f17db6de9f24" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-2880f17db6de9f24" minlen=0 style=dotted tooltip="Repeated card for the same independent person P271" xlabel=""]
@@ -397,21 +398,21 @@ Same person P207" URL="" fixedsize=true fontname="DejaVu Sans" fontsize=14 heigh
 	"wesley-barry" -> "occurrence-eca36a4507684e00" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-eca36a4507684e00" minlen=0 style=dotted tooltip="Repeated card for the same independent person P281" xlabel=""]
 	"william-cook" -> "occurrence-91dcc77fc460d037" [color="#227D6A" constraint=false dir=none id="same-person-occurrence-91dcc77fc460d037" minlen=0 style=dotted tooltip="Repeated card for the same independent person P282" xlabel=""]
 	"occurrence-d9dee1b2b03c7709" -> "lewis-blissett" [color="#778697" constraint=false dir=none headclip=false id="line-0" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/lewis-blissett/abijah-lewis: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-7646c4f615ba178e" -> "lewis-blissett" [color="#778697" constraint=false dir=none headclip=false id="line-36" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/lewis-blissett/harriet-blissett: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-7646c4f615ba178e" -> "lewis-blissett" [color="#778697" constraint=false dir=none headclip=false id="line-37" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/lewis-blissett/harriet-blissett: Membership only; documented; " weight=1000 xlabel=""]
 	"occurrence-de2d93c5289378ab" -> "lewis-hile" [color="#778697" constraint=false dir=none headclip=false id="line-2" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/lewis-hile/ann-hile: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-10c78b889c5a0f47" -> "lewis-hile" [color="#778697" constraint=false dir=none headclip=false id="line-91" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/lewis-hile/walter-lewis: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-10c78b889c5a0f47" -> "lewis-hile" [color="#778697" constraint=false dir=none headclip=false id="line-92" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/lewis-hile/walter-lewis: Membership only; documented; " weight=1000 xlabel=""]
 	"occurrence-e2d82ee3e28f6a60" -> "misso-paolini" [color="#778697" constraint=false dir=none headclip=false id="line-4" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/misso-paolini/antina-paolini: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-e23bd9d075dc8bfb" -> "misso-paolini" [color="#778697" constraint=false dir=none headclip=false id="line-55" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/misso-paolini/john-misso: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-e23bd9d075dc8bfb" -> "misso-paolini" [color="#778697" constraint=false dir=none headclip=false id="line-56" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/misso-paolini/john-misso: Membership only; documented; " weight=1000 xlabel=""]
 	"occurrence-d2b99cacb325246e" -> "barry-plummer" [color="#778697" constraint=false dir=none headclip=false id="line-5" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/barry-plummer/arthur-barry: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-8ca87793e52cf474" -> "barry-plummer" [color="#778697" constraint=false dir=none headclip=false id="line-62" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/barry-plummer/lillian-plummer: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-8ca87793e52cf474" -> "barry-plummer" [color="#778697" constraint=false dir=none headclip=false id="line-63" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/barry-plummer/lillian-plummer: Membership only; documented; " weight=1000 xlabel=""]
 	"occurrence-4fbd965a4e72fd9d" -> "william-cook-household" [color="#778697" constraint=false dir=none headclip=false id="line-7" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/william-cook-household/augusta-lindke: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-91dcc77fc460d037" -> "william-cook-household" [color="#778697" constraint=false dir=none headclip=false id="line-95" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/william-cook-household/william-cook: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-91dcc77fc460d037" -> "william-cook-household" [color="#778697" constraint=false dir=none headclip=false id="line-96" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/william-cook-household/william-cook: Membership only; documented; " weight=1000 xlabel=""]
 	"occurrence-407af98c9fa20b4c" -> "lewis-earlier" [color="#778697" constraint=false dir=none headclip=false id="line-10" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/lewis-earlier/catherine-lewis: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-7b59649c5cd10275" -> "lewis-earlier" [color="#778697" constraint=false dir=none headclip=false id="line-42" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/lewis-earlier/ishiah-lewis: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-7b59649c5cd10275" -> "lewis-earlier" [color="#778697" constraint=false dir=none headclip=false id="line-43" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/lewis-earlier/ishiah-lewis: Membership only; documented; " weight=1000 xlabel=""]
 	"occurrence-1d2202a3f83ece8e" -> "blissett-talbot" [color="#778697" constraint=false dir=none headclip=false id="line-12" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/blissett-talbot/charles-blissett: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-fae505e8772e0464" -> "blissett-talbot" [color="#778697" constraint=false dir=none headclip=false id="line-32" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/blissett-talbot/hannah-talbot: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-fae505e8772e0464" -> "blissett-talbot" [color="#778697" constraint=false dir=none headclip=false id="line-33" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/blissett-talbot/hannah-talbot: Membership only; documented; " weight=1000 xlabel=""]
 	"occurrence-f72a66b4de3adafb" -> "clement-allis-household" [color="#778697" constraint=false dir=none headclip=false id="line-14" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/clement-allis-household/clement-allis: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-4816856ba457abb0" -> "clement-allis-household" [color="#778697" constraint=false dir=none headclip=false id="line-41" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/clement-allis-household/ida-mead: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-4816856ba457abb0" -> "clement-allis-household" [color="#778697" constraint=false dir=none headclip=false id="line-42" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/clement-allis-household/ida-mead: Membership only; documented; " weight=1000 xlabel=""]
 	"occurrence-3d5d0b4fb2516134" -> "layout-partners-ccd5fa06a9e0e800" [color="#A87634" constraint=false dir=none headclip=false id="partners-layout-partners-ccd5fa06a9e0e800-doyle-start" minlen=0 style=dashed tooltip="
 studies/network-overrides.json#extra_edges/253: spouse; family-reported; S147,S03" weight=1000 xlabel=""]
 	"occurrence-d84507be6f810048" -> "layout-partners-ccd5fa06a9e0e800" [color="#A87634" constraint=false dir=none headclip=false id="partners-layout-partners-ccd5fa06a9e0e800-maternal-link" minlen=0 style=dashed tooltip="
@@ -424,42 +425,42 @@ studies/network-overrides.json#extra_edges/15: spouse; documented; S38" weight=1
 studies/network-overrides.json#extra_edges/233: compiled spouses; unresolved; S22" weight=1000 xlabel=""]
 	"occurrence-9e48be7ff2e830ae" -> "layout-partners-a6cf1a77e0018350" [color="#A87634" constraint=false dir=none headclip=false id="partners-layout-partners-a6cf1a77e0018350-lydia-warren" minlen=0 style=dashed tooltip="
 studies/network-overrides.json#extra_edges/233: compiled spouses; unresolved; S22" weight=1000 xlabel=""]
-	"occurrence-0a48c2a1b577a307" -> "thomas-allis-household" [color="#778697" constraint=false dir=none headclip=false id="line-23" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/thomas-allis-household/elizabeth-allis: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-2880f17db6de9f24" -> "thomas-allis-household" [color="#778697" constraint=false dir=none headclip=false id="line-89" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/thomas-allis-household/thomas-allis: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-00f6dbadb3ce23ff" -> "fackler-sr-household" [color="#778697" constraint=false dir=none headclip=false id="line-24" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/fackler-sr-household/elizabeth-older: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-83a54777e0563aca" -> "fackler-sr-household" [color="#778697" constraint=false dir=none headclip=false id="line-59" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/fackler-sr-household/jonathan-sr: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-3fce879dcb84ed28" -> "doyle-parents" [color="#778697" constraint=false dir=none headclip=false id="line-27" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/doyle-parents/frances-e-doyle: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-b40f20fdffcc3c0e" -> "doyle-parents" [color="#778697" constraint=false dir=none headclip=false id="line-54" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/doyle-parents/john-m-doyle: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-84fed5bdc07c5269" -> "blissett-tilling" [color="#778697" constraint=false dir=none headclip=false id="line-29" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/blissett-tilling/francis-blissett: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-44fc1d848551f6e5" -> "blissett-tilling" [color="#778697" constraint=false dir=none headclip=false id="line-34" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/blissett-tilling/hannah-tilling: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-0a48c2a1b577a307" -> "thomas-allis-household" [color="#778697" constraint=false dir=none headclip=false id="line-24" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/thomas-allis-household/elizabeth-allis: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-2880f17db6de9f24" -> "thomas-allis-household" [color="#778697" constraint=false dir=none headclip=false id="line-90" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/thomas-allis-household/thomas-allis: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-00f6dbadb3ce23ff" -> "fackler-sr-household" [color="#778697" constraint=false dir=none headclip=false id="line-25" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/fackler-sr-household/elizabeth-older: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-83a54777e0563aca" -> "fackler-sr-household" [color="#778697" constraint=false dir=none headclip=false id="line-60" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/fackler-sr-household/jonathan-sr: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-3fce879dcb84ed28" -> "doyle-parents" [color="#778697" constraint=false dir=none headclip=false id="line-28" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/doyle-parents/frances-e-doyle: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-b40f20fdffcc3c0e" -> "doyle-parents" [color="#778697" constraint=false dir=none headclip=false id="line-55" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/doyle-parents/john-m-doyle: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-84fed5bdc07c5269" -> "blissett-tilling" [color="#778697" constraint=false dir=none headclip=false id="line-30" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/blissett-tilling/francis-blissett: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-44fc1d848551f6e5" -> "blissett-tilling" [color="#778697" constraint=false dir=none headclip=false id="line-35" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/blissett-tilling/hannah-tilling: Membership only; documented; " weight=1000 xlabel=""]
 	"occurrence-9654d5e0f84d45d3" -> "layout-partners-567f4f99c7dd19f0" [color="#665987" constraint=false dir=none headclip=false id="partners-layout-partners-567f4f99c7dd19f0-grandmother-link" minlen=0 style=solid tooltip="
 studies/network-overrides.json#extra_edges/8: spouse; documented;" weight=1000 xlabel=""]
 	"occurrence-3b75a8374a09a5cc" -> "layout-partners-567f4f99c7dd19f0" [color="#665987" constraint=false dir=none headclip=false id="partners-layout-partners-567f4f99c7dd19f0-roger" minlen=0 style=solid tooltip="
 studies/network-overrides.json#extra_edges/8: spouse; documented;" weight=1000 xlabel=""]
-	"occurrence-81363a6dcaba430c" -> "oliver-allis-household" [color="#778697" constraint=false dir=none headclip=false id="line-38" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/oliver-allis-household/hettie-coy: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-a7df2fc19d82433a" -> "oliver-allis-household" [color="#778697" constraint=false dir=none headclip=false id="line-80" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/oliver-allis-household/oliver-allis: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-81363a6dcaba430c" -> "oliver-allis-household" [color="#778697" constraint=false dir=none headclip=false id="line-39" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/oliver-allis-household/hettie-coy: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-a7df2fc19d82433a" -> "oliver-allis-household" [color="#778697" constraint=false dir=none headclip=false id="line-81" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/oliver-allis-household/oliver-allis: Membership only; documented; " weight=1000 xlabel=""]
 	"occurrence-65a95a28c6ac5058" -> "layout-partners-855cd5b799606ba6" [color="#A87634" constraint=false dir=none headclip=false id="partners-layout-partners-855cd5b799606ba6-hezekiah-bullock" minlen=0 style=dashed tooltip="
 studies/network-overrides.json#extra_edges/7: spouse; unresolved; S83,S85" weight=1000 xlabel=""]
 	"occurrence-9f0ff55ba63d2cf4" -> "layout-partners-855cd5b799606ba6" [color="#A87634" constraint=false dir=none headclip=false id="partners-layout-partners-855cd5b799606ba6-patience-irons" minlen=0 style=dashed tooltip="
 studies/network-overrides.json#extra_edges/7: spouse; unresolved; S83,S85" weight=1000 xlabel=""]
-	"occurrence-57decfc7efc429ad" -> "barry-lewis" [color="#778697" constraint=false dir=none headclip=false id="line-44" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/barry-lewis/ivan-barry: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-146fbced6fdf1a32" -> "barry-lewis" [color="#778697" constraint=false dir=none headclip=false id="line-83" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/barry-lewis/pauline-lewis: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-a49eb9de7ec3d1b8" -> "james-allis-household" [color="#778697" constraint=false dir=none headclip=false id="line-45" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/james-allis-household/james-allis: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-334d2a7a525867bc" -> "james-allis-household" [color="#778697" constraint=false dir=none headclip=false id="line-88" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/james-allis-household/sarah-wheeler: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-184d6f40ddded710" -> "barry-bullock" [color="#778697" constraint=false dir=none headclip=false id="line-47" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/barry-bullock/james-barry-1799: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-fb644d5a165922b1" -> "barry-bullock" [color="#778697" constraint=false dir=none headclip=false id="line-73" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/barry-bullock/martha-bullock: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-fd84b2bb6157db41" -> "barry-aber" [color="#778697" constraint=false dir=none headclip=false id="line-51" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/barry-aber/jeanette-aber: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-eca36a4507684e00" -> "barry-aber" [color="#778697" constraint=false dir=none headclip=false id="line-93" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/barry-aber/wesley-barry: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-36a961ea81e96fdc" -> "fackler-allis" [color="#778697" constraint=false dir=none headclip=false id="line-53" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/fackler-allis/john-fackler: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-e0cae7f3332228b9" -> "fackler-allis" [color="#778697" constraint=false dir=none headclip=false id="line-84" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/fackler-allis/pearl-allis: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-12a07a16c2a92e3c" -> "fackler-jr-household" [color="#665987" constraint=false dir=none headclip=false id="line-56" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/fackler-jr-household/jonathan-jr: Membership only; documented;
+	"occurrence-57decfc7efc429ad" -> "barry-lewis" [color="#778697" constraint=false dir=none headclip=false id="line-45" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/barry-lewis/ivan-barry: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-146fbced6fdf1a32" -> "barry-lewis" [color="#778697" constraint=false dir=none headclip=false id="line-84" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/barry-lewis/pauline-lewis: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-a49eb9de7ec3d1b8" -> "james-allis-household" [color="#778697" constraint=false dir=none headclip=false id="line-46" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/james-allis-household/james-allis: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-334d2a7a525867bc" -> "james-allis-household" [color="#778697" constraint=false dir=none headclip=false id="line-89" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/james-allis-household/sarah-wheeler: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-184d6f40ddded710" -> "barry-bullock" [color="#778697" constraint=false dir=none headclip=false id="line-48" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/barry-bullock/james-barry-1799: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-fb644d5a165922b1" -> "barry-bullock" [color="#778697" constraint=false dir=none headclip=false id="line-74" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/barry-bullock/martha-bullock: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-fd84b2bb6157db41" -> "barry-aber" [color="#778697" constraint=false dir=none headclip=false id="line-52" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/barry-aber/jeanette-aber: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-eca36a4507684e00" -> "barry-aber" [color="#778697" constraint=false dir=none headclip=false id="line-94" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/barry-aber/wesley-barry: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-36a961ea81e96fdc" -> "fackler-allis" [color="#778697" constraint=false dir=none headclip=false id="line-54" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/fackler-allis/john-fackler: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-e0cae7f3332228b9" -> "fackler-allis" [color="#778697" constraint=false dir=none headclip=false id="line-85" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/fackler-allis/pearl-allis: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-12a07a16c2a92e3c" -> "fackler-jr-household" [color="#665987" constraint=false dir=none headclip=false id="line-57" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/fackler-jr-household/jonathan-jr: Membership only; documented;
 studies/fackler-leads/relationships.json#edges/4: marriage 1903; transcription-supported; S32" weight=1000 xlabel=""]
-	"occurrence-b7993769ed2efc95" -> "fackler-jr-household" [color="#665987" constraint=false dir=none headclip=false id="line-75" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/fackler-jr-household/mary-cook: Membership only; documented;
+	"occurrence-b7993769ed2efc95" -> "fackler-jr-household" [color="#665987" constraint=false dir=none headclip=false id="line-76" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/fackler-jr-household/mary-cook: Membership only; documented;
 studies/fackler-leads/relationships.json#edges/4: marriage 1903; transcription-supported; S32" weight=1000 xlabel=""]
-	"occurrence-d9e55d2bf4909f12" -> "hile-tucker" [color="#778697" constraint=false dir=none headclip=false id="line-60" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/hile-tucker/joseph-hile: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-1b288e76cadf623f" -> "hile-tucker" [color="#778697" constraint=false dir=none headclip=false id="line-71" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/hile-tucker/marriet-tucker: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-6ddfce9c18694d08" -> "aber-household" [color="#778697" constraint=false dir=none headclip=false id="line-64" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/aber-household/lorenzo-aber: Membership only; documented; " weight=1000 xlabel=""]
-	"occurrence-6a30c03b13d2d602" -> "aber-household" [color="#778697" constraint=false dir=none headclip=false id="line-68" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/aber-household/lydia-ann-aber: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-d9e55d2bf4909f12" -> "hile-tucker" [color="#778697" constraint=false dir=none headclip=false id="line-61" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/hile-tucker/joseph-hile: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-1b288e76cadf623f" -> "hile-tucker" [color="#778697" constraint=false dir=none headclip=false id="line-72" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/hile-tucker/marriet-tucker: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-6ddfce9c18694d08" -> "aber-household" [color="#778697" constraint=false dir=none headclip=false id="line-65" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/aber-household/lorenzo-aber: Membership only; documented; " weight=1000 xlabel=""]
+	"occurrence-6a30c03b13d2d602" -> "aber-household" [color="#778697" constraint=false dir=none headclip=false id="line-69" minlen=0 style=solid tooltip="studies/network-overrides.json#couples/aber-household/lydia-ann-aber: Membership only; documented; " weight=1000 xlabel=""]
 	"occurrence-65cad0ed3fa96135" -> "layout-partners-5697f17819c07c6c" [color="#665987" constraint=false dir=none headclip=false id="partners-layout-partners-5697f17819c07c6c-lucius-allis-1737" minlen=0 style=solid tooltip="
 studies/network-overrides.json#extra_edges/230: marriage documented in printed transcription; date conflict; transcription-supported; S135,S22" weight=1000 xlabel=""]
 	"occurrence-2eee7018cc113582" -> "layout-partners-5697f17819c07c6c" [color="#665987" constraint=false dir=none headclip=false id="partners-layout-partners-5697f17819c07c6c-mary-wells-allis" minlen=0 style=solid tooltip="
@@ -489,19 +490,19 @@ studies/network-overrides.json#extra_edges/42: parent-child; unresolved; S75,S76
 	"drawing-stem-doyle-parents" -> "doyle-parents" [dir=none headclip=false id="drawing-stem-doyle-parents" tailclip=false xlabel=""]
 	"drawing-stem-doyle-parents" -> "earl-james-doyle" [color="#227D6A" constraint=false dir=none id="line-16" minlen=0 style=solid tailclip=false tooltip="family.json#branches/paternal-doyle/people/earl-james-doyle: Ancestry layout; documented; " xlabel=""]
 	"drawing-stem-fackler-allis" -> "fackler-allis" [dir=none headclip=false id="drawing-stem-fackler-allis" tailclip=false xlabel=""]
-	"drawing-stem-fackler-allis" -> "grandmother-link" [color="#227D6A" constraint=false dir=none id="line-25" minlen=0 style=solid tailclip=false tooltip="family.json#branches/maternal-misso-paolini/people/grandmother-link: Ancestry layout; documented; " xlabel=""]
+	"drawing-stem-fackler-allis" -> "grandmother-link" [color="#227D6A" constraint=false dir=none id="line-26" minlen=0 style=solid tailclip=false tooltip="family.json#branches/maternal-misso-paolini/people/grandmother-link: Ancestry layout; documented; " xlabel=""]
 	"drawing-stem-fackler-jr-household" -> "fackler-jr-household" [dir=none headclip=false id="drawing-stem-fackler-jr-household" tailclip=false xlabel=""]
 	"drawing-stem-fackler-jr-household" -> "john-fackler" [color="#227D6A" constraint=false dir=none id="parents-fackler-jr-household-john-fackler-parent-child-transcription-supported" minlen=0 style=solid tailclip=false tooltip="studies/network-overrides.json#extra_edges/17: parent-child; transcription-supported; S48,S50,S52
 studies/fackler-leads/relationships.json#edges/10: reported parent; transcription-supported; S48,S50,S52
 studies/network-overrides.json#extra_edges/18: parent-child; transcription-supported; S50,S52
 studies/fackler-leads/relationships.json#edges/11: reported parent; transcription-supported; S50,S52" xlabel=""]
 	"drawing-stem-fackler-sr-household" -> "fackler-sr-household" [dir=none headclip=false id="drawing-stem-fackler-sr-household" tailclip=false xlabel=""]
-	"drawing-stem-fackler-sr-household" -> "jonathan-jr" [color="#227D6A" constraint=false dir=none id="line-26" minlen=0 style=solid tailclip=false tooltip="family.json#branches/maternal-misso-paolini/people/fackler-jr-household: Ancestry layout; transcription-supported; S32,S49,S50,S51,S52" xlabel=""]
+	"drawing-stem-fackler-sr-household" -> "jonathan-jr" [color="#227D6A" constraint=false dir=none id="line-27" minlen=0 style=solid tailclip=false tooltip="family.json#branches/maternal-misso-paolini/people/fackler-jr-household: Ancestry layout; transcription-supported; S32,S49,S50,S51,S52" xlabel=""]
 	"drawing-stem-hile-tucker" -> "hile-tucker" [dir=none headclip=false id="drawing-stem-hile-tucker" tailclip=false xlabel=""]
 	"drawing-stem-hile-tucker" -> "ann-hile" [color="#227D6A" constraint=false dir=none id="parents-hile-tucker-ann-hile-parent-child-transcription-supported" minlen=0 style=solid tailclip=false tooltip="studies/network-overrides.json#extra_edges/37: parent-child; transcription-supported; S66
 studies/network-overrides.json#extra_edges/38: parent-child; transcription-supported; S66" xlabel=""]
 	"drawing-stem-james-allis-household" -> "james-allis-household" [dir=none headclip=false id="drawing-stem-james-allis-household" tailclip=false xlabel=""]
-	"drawing-stem-james-allis-household" -> "oliver-allis" [color="#227D6A" constraint=false dir=none id="line-46" minlen=0 style=solid tailclip=false tooltip="family.json#branches/maternal-misso-paolini/people/oliver-allis-household: Ancestry layout; documented; " xlabel=""]
+	"drawing-stem-james-allis-household" -> "oliver-allis" [color="#227D6A" constraint=false dir=none id="line-47" minlen=0 style=solid tailclip=false tooltip="family.json#branches/maternal-misso-paolini/people/oliver-allis-household: Ancestry layout; documented; " xlabel=""]
 	"drawing-stem-layout-partners-5697f17819c07c6c" -> "layout-partners-5697f17819c07c6c" [dir=none headclip=false id="drawing-stem-layout-partners-5697f17819c07c6c" tailclip=false xlabel=""]
 	"drawing-stem-layout-partners-5697f17819c07c6c" -> "elijah-allis" [color="#A87634" constraint=false dir=none id="parents-layout-partners-5697f17819c07c6c-elijah-allis-parent-child-unresolved" minlen=0 style=dashed tailclip=false tooltip="studies/network-overrides.json#extra_edges/231: compiled father; unresolved; S22
 studies/network-overrides.json#extra_edges/232: compiled mother; unresolved; S22" xlabel=""]
@@ -521,13 +522,12 @@ studies/network-overrides.json#extra_edges/35: parent-child; transcription-suppo
 	"drawing-stem-lewis-hile" -> "abijah-lewis" [color="#227D6A" constraint=false dir=none id="parents-lewis-hile-abijah-lewis-parent-child-transcription-supported" minlen=0 style=solid tailclip=false tooltip="studies/network-overrides.json#extra_edges/34: parent-child; transcription-supported; S66
 studies/network-overrides.json#extra_edges/33: parent-child; transcription-supported; S66,S71" xlabel=""]
 	"drawing-stem-misso-paolini" -> "misso-paolini" [dir=none headclip=false id="drawing-stem-misso-paolini" tailclip=false xlabel=""]
-	"drawing-stem-misso-paolini" -> roger [color="#227D6A" constraint=false dir=none id="line-79" minlen=0 style=solid tailclip=false tooltip="family.json#branches/maternal-misso-paolini/people/roger: Ancestry layout; documented; " xlabel=""]
+	"drawing-stem-misso-paolini" -> roger [color="#227D6A" constraint=false dir=none id="line-80" minlen=0 style=solid tailclip=false tooltip="family.json#branches/maternal-misso-paolini/people/roger: Ancestry layout; documented; " xlabel=""]
 	"drawing-stem-oliver-allis-household" -> "oliver-allis-household" [dir=none headclip=false id="drawing-stem-oliver-allis-household" tailclip=false xlabel=""]
-	"drawing-stem-oliver-allis-household" -> "clement-allis" [color="#227D6A" constraint=false dir=none id="line-81" minlen=0 style=solid tailclip=false tooltip="family.json#branches/maternal-misso-paolini/people/clement-allis-household: Ancestry layout; documented; " xlabel=""]
+	"drawing-stem-oliver-allis-household" -> "clement-allis" [color="#227D6A" constraint=false dir=none id="line-82" minlen=0 style=solid tailclip=false tooltip="family.json#branches/maternal-misso-paolini/people/clement-allis-household: Ancestry layout; documented; " xlabel=""]
 	"drawing-stem-thomas-allis-household" -> "thomas-allis-household" [dir=none headclip=false id="drawing-stem-thomas-allis-household" tailclip=false xlabel=""]
-	"drawing-stem-thomas-allis-household" -> "james-allis" [color="#227D6A" constraint=false dir=none id="line-90" minlen=0 style=solid tailclip=false tooltip="family.json#branches/maternal-misso-paolini/people/james-allis-household: Ancestry layout; documented; " xlabel=""]
+	"drawing-stem-thomas-allis-household" -> "james-allis" [color="#227D6A" constraint=false dir=none id="line-91" minlen=0 style=solid tailclip=false tooltip="family.json#branches/maternal-misso-paolini/people/james-allis-household: Ancestry layout; documented; " xlabel=""]
 	"drawing-stem-william-cook-household" -> "william-cook-household" [dir=none headclip=false id="drawing-stem-william-cook-household" tailclip=false xlabel=""]
 	"drawing-stem-william-cook-household" -> "mary-cook" [color="#227D6A" constraint=false dir=none id="parents-william-cook-household-mary-cook-parent-child-transcription-supported" minlen=0 style=solid tailclip=false tooltip="studies/network-overrides.json#extra_edges/20: parent-child; transcription-supported; S51,S52
 studies/network-overrides.json#extra_edges/19: parent-child; transcription-supported; S51,S52" xlabel=""]
-	splines=polyline
 }

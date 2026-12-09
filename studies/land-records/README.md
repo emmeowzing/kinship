@@ -69,7 +69,7 @@ The script returns assessor candidates, not ownership. It does not fetch owner
 names, mailing addresses, parcel geometry or the deed images. Verify the matching
 book/page in the recorder’s official index.
 
-The next Massachusetts coverage wave can use the [official MassGIS district layer](https://www.mass.gov/info-details/massgis-data-registries-of-deeds-districts) to distinguish recording districts from county borders. An office appearing in the directory does not mark its portal as tested.
+The next Massachusetts coverage wave can use the [official MassGIS district layer](https://www.mass.gov/info-details/massgis-data-registries-of-deeds-districts) to distinguish recording districts from county borders. An office appearing in the directory does not mark its portal as tested. See the [recorder-source checks](recorder-source-checks.md) for routing evidence and the Orleans County, New York portal leads.
 
 `match.py` can triage local structured lists of names and source observations;
 it prints only identifiers and classifications. An exact alias alone does not

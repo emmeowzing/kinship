@@ -10,6 +10,7 @@ from kinship.storage.serialization import CONVERTER
 
 from kinship_questions.domain.models import RESOLVED, Question, Response
 from kinship_questions.exceptions import QuestionError
+from kinship_questions.workflow.birth import BIRTH_QUESTION, validate_birth_coverage
 from kinship_questions.workflow.context import Context, digest, evidence_digest
 
 if TYPE_CHECKING:
@@ -55,6 +56,8 @@ def validate_response(response: Response, context: Context, question: Question, 
         raise QuestionError("This disposition requires an explicit rationale")
     if response.status in {"pending", "partial", "blocked", "dead-end"} and not response.next_step.strip():
         raise QuestionError("Unfinished work and documented dead ends require a concrete next step")
+    if question.id == BIRTH_QUESTION and response.status in RESOLVED and response.status != "scope-limited":
+        validate_birth_coverage(response.coverage)
     references = [item.reference for item in response.evidence]
     if len(references) != len(set(references)):
         raise QuestionError("Duplicate evidence references in one response")
