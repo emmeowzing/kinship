@@ -228,7 +228,7 @@ def registered_sources(text: str) -> tuple[Source, ...]:
 
 def public_files(root: Path) -> tuple[str, ...]:
     """
-    Allowlist tracked archive and explanatory documents, excluding runtime or history journals.
+    Allowlist tracked family records and study assets, never repository or developer guides.
 
     Args:
         root (Path): Existing Git workspace.
@@ -242,9 +242,11 @@ def public_files(root: Path) -> tuple[str, ...]:
             path
             for path in tracked
             if path
-            and (path == "README.md" or path.startswith((f"{ARCHIVE}/", "studies/", "docs/")))
+            and path.startswith((f"{ARCHIVE}/", "studies/"))
+            and not path.startswith(("studies/land-records/", f"{ARCHIVE}/research/follow-up-reviews/"))
+            and path != f"{ARCHIVE}/research/scope.md"
+            and Path(path).suffix not in {".py", ".jsonl"}
             and "/questions/" not in path
-            and not path.endswith(".jsonl")
             and (root / path).is_file()
             and not (root / path).is_symlink()
         )
@@ -348,7 +350,8 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
 
     files = public_files(root)
     output.mkdir(parents=True, exist_ok=True)
-    (output / "documents").mkdir(exist_ok=True)
+    document_root = output / "documents"
+    document_root.mkdir(exist_ok=True)
     documents: list[Document] = []
     hashes = {path: digest(root / path) for path in files if path.endswith((".json", ".md", ".csv", ".sha256"))}
     for path in files:
@@ -360,6 +363,11 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
         (output / filename).write_bytes(content)
         heading = re.search(r"^# (.+)$", content.decode(), re.M)
         documents.append(Document(path, heading[1] if heading else Path(path).stem, f"data/{filename}", identity))
+    # Rebuilds must not serve a previously generated document that has left the allowlist.
+    retained_documents = {Path(document.url).name for document in documents}
+    for artifact in document_root.iterdir():
+        if artifact.is_file() and re.fullmatch(r"[0-9a-f]{64}\.md", artifact.name) and artifact.name not in retained_documents:
+            artifact.unlink()
     payload = WebArchive(
         1,
         repository,

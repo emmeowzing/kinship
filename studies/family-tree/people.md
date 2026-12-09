@@ -162,7 +162,7 @@ Identity evidence: documented. Branch: maternal-misso-paolini.
 
 [Profile and timeline](../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/anna-bernice-misso-piazza/README.md)
 
-Sources: [S04](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419), [S13](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ny/orleans-county/ed/37-27/m-t0627-02713-00597.jpg).
+Sources: [S04](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419), [S13](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ny/orleans-county/ed/37-27/m-t0627-02713-00597.jpg), [S150](https://archive.org/details/New_York_State_Birth_Index_1927/page/n1057/mode/1up).
 
 - [Anna Bernice Piazza obituary](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419): matched; Maiden name, parents John and Antina, Medina birth and siblings agree.
 
@@ -223,6 +223,7 @@ Identity evidence: documented. Branch: maternal-misso-paolini.
 Sources: [S01](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156649%2F43290879-New_York-156649-0013.jpg/full/3000,/0/default.jpg), [S02](https://archive.org/details/New_York_State_Death_Index_-_collected_data_files_-_1880-2017), [S04](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419), [S100](https://orleans.nygenweb.net/cemeteries/stmarysm.htm), [S103](https://antenati.cultura.gov.it/ark:/12657/an_ua19206484/5dRRvYG), [S13](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ny/orleans-county/ed/37-27/m-t0627-02713-00597.jpg), [S53](https://antenati.cultura.gov.it/ark:/12657/an_ud19021727/?lang=it).
 
 - [Antina Paolina Paolini (Lettomanoppello)](people.md#person-antina-paolina-lettomanoppello) -> [Antina Paolini](people.md#person-antina-paolini): possible identity; conflicting date and place; unresolved. [S100](https://orleans.nygenweb.net/cemeteries/stmarysm.htm), [S53](https://antenati.cultura.gov.it/ark:/12657/an_ud19021727/?lang=it).
+- [Antina Paolini](people.md#person-antina-paolini) -> [Roger L. Misso](people.md#person-roger): parent-child; documented. [S01](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156649%2F43290879-New_York-156649-0013.jpg/full/3000,/0/default.jpg), [S13](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ny/orleans-county/ed/37-27/m-t0627-02713-00597.jpg). The 1940 and 1950 censuses place Roger with his parents in the Misso household.
 - [John Misso](people.md#person-john-misso) / [Antina Paolini](people.md#person-antina-paolini) -> [Celeste M. Misso Rossi](people.md#person-celeste): ancestry layout; documented. No registered source ID on this statement.
 - [John Misso](people.md#person-john-misso) / [Antina Paolini](people.md#person-antina-paolini) -> [Otto Misso](people.md#person-otto): ancestry layout; documented. No registered source ID on this statement.
 - [John Misso](people.md#person-john-misso) / [Antina Paolini](people.md#person-antina-paolini) -> [Anna Bernice Misso Piazza](people.md#person-anna): ancestry layout; documented. No registered source ID on this statement.
@@ -562,6 +563,9 @@ Identity evidence: documented. Branch: maternal-misso-paolini.
 
 Sources: [S16](https://orleans.nygenweb.net/census/ba1930a.htm), [S17](https://orleans.nygenweb.net/census/cl1900a.htm), [S20](https://roccitylibrary.org/wp-content/uploads/Brockport_Marraiges.pdf#page=155), [S21](https://orleans.nygenweb.net/census/cl1915a.htm), [S23](https://health.data.ny.gov/resource/vafa-pf2s.json?decedent_ln=ALLIS&decedent_fn=CLEMENT), [S25](https://archive.org/details/newyorkcensus00reel1634/page/n702/mode/1up), [S99](https://orleans.nygenweb.net/cemeteries/mtalba.htm).
 
+- [Clement Coy Allis](people.md#person-clement-allis) -> [Pearl Allis](people.md#person-pearl-allis): parent-child; documented. [S16](https://orleans.nygenweb.net/census/ba1930a.htm), [S25](https://archive.org/details/newyorkcensus00reel1634/page/n702/mode/1up). The original 1930 census names Pearle as a daughter in the Allis household; the transcription also records the household.
+- [Oliver J. Allis](people.md#person-oliver-allis) -> [Clement Coy Allis](people.md#person-clement-allis): parent-child; transcription-supported. [S17](https://orleans.nygenweb.net/census/cl1900a.htm). The 1900 census transcription names Clement as a son in household 198.
+- [Hettie E. Coy](people.md#person-hettie-coy) -> [Clement Coy Allis](people.md#person-clement-allis): parent-child; transcription-supported. [S17](https://orleans.nygenweb.net/census/cl1900a.htm). The 1900 census transcription names Clement as a son in household 198.
 - [Clement Coy Allis](people.md#person-clement-allis) / [Ida Pearl Mead](people.md#person-ida-mead) -> [Pearl Allis](people.md#person-pearl-allis): ancestry layout; documented. No registered source ID on this statement.
 - [Oliver J. Allis](people.md#person-oliver-allis) / [Hettie E. Coy](people.md#person-hettie-coy) -> [Clement Coy Allis](people.md#person-clement-allis): ancestry layout; documented. No registered source ID on this statement.
 - [Clement Coy Allis](people.md#person-clement-allis) / [Ida Pearl Mead](people.md#person-ida-mead) -> [Morris Allis](people.md#person-morris-allis): ancestry layout; documented. No registered source ID on this statement.
@@ -800,6 +804,9 @@ Identity evidence: documented. Branch: paternal-doyle.
 Sources: [S05](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156621%2F43290879-New_York-156621-0007.jpg/full/2500,/0/default.jpg), [S07](https://interment.net/data/us/ny/orleans/mount-albion/index.htm), [S101](https://aad.archives.gov/aad/fielded-search.jsp?dt=893&tf=F&cat=all), [S109](https://www.archives.gov/st-louis/military-personnel-archival), [S110](https://www.archives.gov/research/guide-fed-records/groups/389.html), [S14](https://catalog.archives.gov/id/133758767), [S93](https://github.com/emmeowzing/kinship/blob/research/kinship-records-and-readability/pkg/kinship-data/src/kinship_data/research/work-and-service.md#earl-doyles-record-and-family-recollection).
 
 - [Earl James Doyle](people.md#person-earl-james-doyle) -> [Janet Barry Doyle Wooldridge](people.md#person-janet-barry): spouse; documented. [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge).
+- [Earl James Doyle](people.md#person-earl-james-doyle) -> [James Earl Doyle](people.md#person-doyle-start): parent-child; family-reported. No registered source ID on this statement. The existing paternal profile records direct family confirmation; this is not a civil or census finding.
+- [John Martin Doyle](people.md#person-john-m-doyle) -> [Earl James Doyle](people.md#person-earl-james-doyle): parent-child; documented. [S14](https://catalog.archives.gov/id/133758767), [S69](https://orleans.nygenweb.net/cemeteries/mtalbd2.htm). The 1940 census names Earl as a son in this household; cemetery evidence corroborates his parents.
+- [Frances Ellen Pratt](people.md#person-frances-e-doyle) -> [Earl James Doyle](people.md#person-earl-james-doyle): parent-child; documented. [S14](https://catalog.archives.gov/id/133758767), [S69](https://orleans.nygenweb.net/cemeteries/mtalbd2.htm). The 1940 census names Earl as a son in this household; cemetery evidence corroborates his parents.
 - [John Martin Doyle](people.md#person-john-m-doyle) / [Frances Ellen Pratt](people.md#person-frances-e-doyle) -> [Earl James Doyle](people.md#person-earl-james-doyle): ancestry layout; documented. No registered source ID on this statement.
 - [Earl James Doyle](people.md#person-earl-james-doyle) -> [James Earl Doyle](people.md#person-doyle-start): ancestry layout; family-reported. No registered source ID on this statement.
 
@@ -915,6 +922,7 @@ Identity evidence: documented. Branch: maternal-misso-paolini.
 
 Sources: [S22](https://archive.org/details/genealogyofwilli00alli), [S27](https://archive.org/details/pioneerhistory00thom/page/n165/mode/1up).
 
+- [Elizabeth Allis](people.md#person-elizabeth-allis) -> [James C. Allis](people.md#person-james-allis): parent-child; transcription-supported. [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm). The Hillside Cemetery transcription identifies James as the son of Thomas and Elizabeth.
 - [Thomas W. Allis](people.md#person-thomas-allis) / [Elizabeth Allis](people.md#person-elizabeth-allis) -> [James C. Allis](people.md#person-james-allis): ancestry layout; documented. No registered source ID on this statement.
 
 <a id="person-elizabeth-dayworker"></a>
@@ -1104,6 +1112,7 @@ Sources: [S06](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_
 
 - [Unnamed English-born father](people.md#person-frances-father) -> [Frances Ellen Pratt](people.md#person-frances-e-doyle): reported father; unresolved. No registered source ID on this statement.
 - [David G. Pratt](people.md#person-david-g-pratt) -> [Frances Ellen Pratt](people.md#person-frances-e-doyle): possible sibling; unresolved. [S68](https://orleans.nygenweb.net/census/al1930d.htm).
+- [Frances Ellen Pratt](people.md#person-frances-e-doyle) -> [Earl James Doyle](people.md#person-earl-james-doyle): parent-child; documented. [S14](https://catalog.archives.gov/id/133758767), [S69](https://orleans.nygenweb.net/cemeteries/mtalbd2.htm). The 1940 census names Earl as a son in this household; cemetery evidence corroborates his parents.
 - [John Martin Doyle](people.md#person-john-m-doyle) / [Frances Ellen Pratt](people.md#person-frances-e-doyle) -> [Earl James Doyle](people.md#person-earl-james-doyle): ancestry layout; documented. No registered source ID on this statement.
 - [John Martin Doyle](people.md#person-john-m-doyle) / [Frances Ellen Pratt](people.md#person-frances-e-doyle) -> [William M. Doyle](people.md#person-william-doyle): ancestry layout; documented. No registered source ID on this statement.
 - [John Martin Doyle](people.md#person-john-m-doyle) / [Frances Ellen Pratt](people.md#person-frances-e-doyle) -> [Irene Doyle Brown](people.md#person-irene-doyle): ancestry layout; documented. No registered source ID on this statement.
@@ -1359,6 +1368,7 @@ Sources: [S17](https://orleans.nygenweb.net/census/cl1900a.htm), [S19](https://o
 
 - [Indexed Brockport death notice](https://roccitylibrary.org/wp-content/uploads/brockportdeaths.pdf#page=8): candidate; Name, place and date fit; original article and its identity evidence have not been examined.
 
+- [Hettie E. Coy](people.md#person-hettie-coy) -> [Clement Coy Allis](people.md#person-clement-allis): parent-child; transcription-supported. [S17](https://orleans.nygenweb.net/census/cl1900a.htm). The 1900 census transcription names Clement as a son in household 198.
 - [Oliver J. Allis](people.md#person-oliver-allis) / [Hettie E. Coy](people.md#person-hettie-coy) -> [Clement Coy Allis](people.md#person-clement-allis): ancestry layout; documented. No registered source ID on this statement.
 - [Oliver J. Allis](people.md#person-oliver-allis) / [Hettie E. Coy](people.md#person-hettie-coy) -> [Herbert Coy Allis](people.md#person-herbert-allis): ancestry layout; documented. No registered source ID on this statement.
 - [Oliver J. Allis](people.md#person-oliver-allis) / [Hettie E. Coy](people.md#person-hettie-coy) -> [May Coy Allis](people.md#person-may-allis): ancestry layout; documented. No registered source ID on this statement.
@@ -1386,6 +1396,7 @@ Identity evidence: documented. Branch: maternal-misso-paolini.
 
 Sources: [S16](https://orleans.nygenweb.net/census/ba1930a.htm), [S20](https://roccitylibrary.org/wp-content/uploads/Brockport_Marraiges.pdf#page=155), [S21](https://orleans.nygenweb.net/census/cl1915a.htm), [S25](https://archive.org/details/newyorkcensus00reel1634/page/n702/mode/1up), [S26](https://archive.org/details/New_York_State_Death_Index_1954/page/n20/mode/1up).
 
+- [Ida Pearl Mead](people.md#person-ida-mead) -> [Pearl Allis](people.md#person-pearl-allis): parent-child; documented. [S16](https://orleans.nygenweb.net/census/ba1930a.htm), [S25](https://archive.org/details/newyorkcensus00reel1634/page/n702/mode/1up). The original 1930 census names Pearle as a daughter in the Allis household; the transcription also records the household.
 - [Clement Coy Allis](people.md#person-clement-allis) / [Ida Pearl Mead](people.md#person-ida-mead) -> [Pearl Allis](people.md#person-pearl-allis): ancestry layout; documented. No registered source ID on this statement.
 - [Clement Coy Allis](people.md#person-clement-allis) / [Ida Pearl Mead](people.md#person-ida-mead) -> [Morris Allis](people.md#person-morris-allis): ancestry layout; documented. No registered source ID on this statement.
 - [Clement Coy Allis](people.md#person-clement-allis) / [Ida Pearl Mead](people.md#person-ida-mead) -> [Albert Allis](people.md#person-albert-allis): ancestry layout; documented. No registered source ID on this statement.
@@ -1458,6 +1469,7 @@ Sources: [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-woold
 
 - [James Arthur Barry](people.md#person-arthur-barry) -> [Ivan Hugh Barry](people.md#person-ivan-barry): parent-child; transcription-supported. [S63](https://orleans.nygenweb.net/obits/obitb.htm#BARRY), [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm).
 - [Lillian F. Plummer](people.md#person-lillian-plummer) -> [Ivan Hugh Barry](people.md#person-ivan-barry): parent-child; transcription-supported. [S63](https://orleans.nygenweb.net/obits/obitb.htm#BARRY), [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm).
+- [Ivan Hugh Barry](people.md#person-ivan-barry) -> [Janet Barry Doyle Wooldridge](people.md#person-janet-barry): parent-child; documented. [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge). Janet’s obituary names both parents.
 - [Ivan Hugh Barry](people.md#person-ivan-barry) / [Pauline Lillian Lewis](people.md#person-pauline-lewis) -> [Janet Barry Doyle Wooldridge](people.md#person-janet-barry): ancestry layout; documented. [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge).
 
 <a id="person-j-arthur-elson"></a>
@@ -1564,6 +1576,9 @@ Sources: [S18](https://orleans.nygenweb.net/census/cl1875a.htm), [S19](https://o
 
 - [Indexed Brockport death notice](https://roccitylibrary.org/wp-content/uploads/brockportdeaths.pdf#page=8): candidate; Name, place and date fit; original article and its identity evidence have not been examined.
 
+- [James C. Allis](people.md#person-james-allis) -> [Oliver J. Allis](people.md#person-oliver-allis): parent-child; transcription-supported. [S18](https://orleans.nygenweb.net/census/cl1875a.htm). The 1875 state census transcription identifies Oliver as a son of James and Sarah.
+- [Thomas W. Allis](people.md#person-thomas-allis) -> [James C. Allis](people.md#person-james-allis): parent-child; transcription-supported. [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm). The Hillside Cemetery transcription identifies James as the son of Thomas and Elizabeth.
+- [Elizabeth Allis](people.md#person-elizabeth-allis) -> [James C. Allis](people.md#person-james-allis): parent-child; transcription-supported. [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm). The Hillside Cemetery transcription identifies James as the son of Thomas and Elizabeth.
 - [Thomas W. Allis](people.md#person-thomas-allis) / [Elizabeth Allis](people.md#person-elizabeth-allis) -> [James C. Allis](people.md#person-james-allis): ancestry layout; documented. No registered source ID on this statement.
 - [James C. Allis](people.md#person-james-allis) / [Sarah E. Wheeler](people.md#person-sarah-wheeler) -> [Oliver J. Allis](people.md#person-oliver-allis): ancestry layout; documented. No registered source ID on this statement.
 - [James C. Allis](people.md#person-james-allis) / [Sarah E. Wheeler](people.md#person-sarah-wheeler) -> [Ruth Allis](people.md#person-ruth-allis): ancestry layout; documented. No registered source ID on this statement.
@@ -1585,6 +1600,7 @@ Sources: [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-woold
 - [Janet Barry Doyle Wooldridge](people.md#person-janet-barry) -> [James Earl Doyle](people.md#person-doyle-start): parent-child; documented. [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge).
 - [James Earl Doyle](people.md#person-doyle-start) -> [John Doyle](people.md#person-john-doyle-uncle): sibling; documented. [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge).
 - [James Earl Doyle](people.md#person-doyle-start) -> [Patricia Ann Doyle](people.md#person-maternal-link): spouse; family-reported. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony).
+- [Earl James Doyle](people.md#person-earl-james-doyle) -> [James Earl Doyle](people.md#person-doyle-start): parent-child; family-reported. No registered source ID on this statement. The existing paternal profile records direct family confirmation; this is not a civil or census finding.
 - [Earl James Doyle](people.md#person-earl-james-doyle) -> [James Earl Doyle](people.md#person-doyle-start): ancestry layout; family-reported. No registered source ID on this statement.
 
 <a id="person-james-f"></a>
@@ -1682,6 +1698,8 @@ Sources: [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-woold
 - [Janet Barry Doyle Wooldridge](people.md#person-janet-barry) -> [James Wooldridge (Janet's grandchild)](people.md#person-james-wooldridge-grandchild): listed grandchild; documented. [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge).
 - [Janet Barry Doyle Wooldridge](people.md#person-janet-barry) -> [Kathy Gabby](people.md#person-kathy-gabby): sibling; documented. [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge).
 - [Janet Barry Doyle Wooldridge](people.md#person-janet-barry) -> [Ronnie Barry](people.md#person-ronnie-barry): sibling; documented. [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge).
+- [Ivan Hugh Barry](people.md#person-ivan-barry) -> [Janet Barry Doyle Wooldridge](people.md#person-janet-barry): parent-child; documented. [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge). Janet’s obituary names both parents.
+- [Pauline Lillian Lewis](people.md#person-pauline-lewis) -> [Janet Barry Doyle Wooldridge](people.md#person-janet-barry): parent-child; documented. [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge). Janet’s obituary names both parents.
 - [Ivan Hugh Barry](people.md#person-ivan-barry) / [Pauline Lillian Lewis](people.md#person-pauline-lewis) -> [Janet Barry Doyle Wooldridge](people.md#person-janet-barry): ancestry layout; documented. [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge).
 
 <a id="person-jason-lathrop"></a>
@@ -1869,6 +1887,7 @@ Sources: [S12](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_
 
 - [John Philip Fackler Jr.](people.md#person-jonathan-jr) -> [John Edward Fackler](people.md#person-john-fackler): parent-child; transcription-supported. [S48](https://orleans.nygenweb.net/census/sh1930f.htm), [S50](https://orleans.nygenweb.net/census/sh1915f.htm), [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm).
 - [Mary A. Cook](people.md#person-mary-cook) -> [John Edward Fackler](people.md#person-john-fackler): parent-child; transcription-supported. [S50](https://orleans.nygenweb.net/census/sh1915f.htm), [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm).
+- [John Edward Fackler](people.md#person-john-fackler) -> [Phyllis Fackler Misso](people.md#person-grandmother-link): parent-child; documented. [S12](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156625%2F43290879-New_York-156625-0013.jpg/full/2200,/0/default.jpg). The 1950 census records Phyllis as the Fackler household’s daughter.
 - [John Philip Fackler Jr.](people.md#person-jonathan-jr) -> [John Edward Fackler](people.md#person-john-fackler): reported parent; transcription-supported. [S48](https://orleans.nygenweb.net/census/sh1930f.htm), [S50](https://orleans.nygenweb.net/census/sh1915f.htm), [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm).
 - [Mary A. Cook](people.md#person-mary-cook) -> [John Edward Fackler](people.md#person-john-fackler): reported parent; transcription-supported. [S50](https://orleans.nygenweb.net/census/sh1915f.htm), [S52](https://orleans.nygenweb.net/cemeteries/mtalbf.htm).
 - [John Edward Fackler](people.md#person-john-fackler) / [Pearl Allis](people.md#person-pearl-allis) -> [Phyllis Fackler Misso](people.md#person-grandmother-link): ancestry layout; documented. No registered source ID on this statement.
@@ -1953,6 +1972,7 @@ Identity evidence: documented. Branch: paternal-doyle.
 Sources: [S06](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156621%2F43290879-New_York-156621-0011.jpg/full/2500,/0/default.jpg), [S14](https://catalog.archives.gov/id/133758767), [S68](https://orleans.nygenweb.net/census/al1930d.htm), [S69](https://orleans.nygenweb.net/cemeteries/mtalbd2.htm).
 
 - [David G. Pratt](people.md#person-david-g-pratt) -> [John Martin Doyle](people.md#person-john-m-doyle): recorded brother-in-law; transcription-supported. [S68](https://orleans.nygenweb.net/census/al1930d.htm).
+- [John Martin Doyle](people.md#person-john-m-doyle) -> [Earl James Doyle](people.md#person-earl-james-doyle): parent-child; documented. [S14](https://catalog.archives.gov/id/133758767), [S69](https://orleans.nygenweb.net/cemeteries/mtalbd2.htm). The 1940 census names Earl as a son in this household; cemetery evidence corroborates his parents.
 - [John Martin Doyle](people.md#person-john-m-doyle) / [Frances Ellen Pratt](people.md#person-frances-e-doyle) -> [Earl James Doyle](people.md#person-earl-james-doyle): ancestry layout; documented. No registered source ID on this statement.
 - [John Martin Doyle](people.md#person-john-m-doyle) / [Frances Ellen Pratt](people.md#person-frances-e-doyle) -> [William M. Doyle](people.md#person-william-doyle): ancestry layout; documented. No registered source ID on this statement.
 - [John Martin Doyle](people.md#person-john-m-doyle) / [Frances Ellen Pratt](people.md#person-frances-e-doyle) -> [Irene Doyle Brown](people.md#person-irene-doyle): ancestry layout; documented. No registered source ID on this statement.
@@ -1974,6 +1994,7 @@ Identity evidence: documented. Branch: maternal-misso-paolini.
 
 Sources: [S01](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156649%2F43290879-New_York-156649-0013.jpg/full/3000,/0/default.jpg), [S02](https://archive.org/details/New_York_State_Death_Index_-_collected_data_files_-_1880-2017), [S04](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419), [S100](https://orleans.nygenweb.net/cemeteries/stmarysm.htm), [S13](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ny/orleans-county/ed/37-27/m-t0627-02713-00597.jpg), [S15](https://www.archives.gov/files/research/census/1940/instructions-to-enumerators.pdf#page=13).
 
+- [John Misso](people.md#person-john-misso) -> [Roger L. Misso](people.md#person-roger): parent-child; documented. [S01](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156649%2F43290879-New_York-156649-0013.jpg/full/3000,/0/default.jpg), [S13](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ny/orleans-county/ed/37-27/m-t0627-02713-00597.jpg). The 1940 and 1950 censuses place Roger with his parents in the Misso household.
 - [John Misso](people.md#person-john-misso) / [Antina Paolini](people.md#person-antina-paolini) -> [Celeste M. Misso Rossi](people.md#person-celeste): ancestry layout; documented. No registered source ID on this statement.
 - [John Misso](people.md#person-john-misso) / [Antina Paolini](people.md#person-antina-paolini) -> [Otto Misso](people.md#person-otto): ancestry layout; documented. No registered source ID on this statement.
 - [John Misso](people.md#person-john-misso) / [Antina Paolini](people.md#person-antina-paolini) -> [Anna Bernice Misso Piazza](people.md#person-anna): ancestry layout; documented. No registered source ID on this statement.
@@ -2770,6 +2791,9 @@ Identity evidence: documented. Branch: maternal-misso-paolini.
 
 Sources: [S17](https://orleans.nygenweb.net/census/cl1900a.htm), [S18](https://orleans.nygenweb.net/census/cl1875a.htm), [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm), [S42](https://upload.wikimedia.org/wikipedia/commons/a/a8/History_of_Clarendon_from_1810_to_1888%3B_%28IA_historyofclarend00copel%29.pdf#page=141).
 
+- [Oliver J. Allis](people.md#person-oliver-allis) -> [Clement Coy Allis](people.md#person-clement-allis): parent-child; transcription-supported. [S17](https://orleans.nygenweb.net/census/cl1900a.htm). The 1900 census transcription names Clement as a son in household 198.
+- [James C. Allis](people.md#person-james-allis) -> [Oliver J. Allis](people.md#person-oliver-allis): parent-child; transcription-supported. [S18](https://orleans.nygenweb.net/census/cl1875a.htm). The 1875 state census transcription identifies Oliver as a son of James and Sarah.
+- [Sarah E. Wheeler](people.md#person-sarah-wheeler) -> [Oliver J. Allis](people.md#person-oliver-allis): parent-child; transcription-supported. [S18](https://orleans.nygenweb.net/census/cl1875a.htm). The 1875 state census transcription identifies Oliver as a son of James and Sarah.
 - [James C. Allis](people.md#person-james-allis) / [Sarah E. Wheeler](people.md#person-sarah-wheeler) -> [Oliver J. Allis](people.md#person-oliver-allis): ancestry layout; documented. No registered source ID on this statement.
 - [Oliver J. Allis](people.md#person-oliver-allis) / [Hettie E. Coy](people.md#person-hettie-coy) -> [Clement Coy Allis](people.md#person-clement-allis): ancestry layout; documented. No registered source ID on this statement.
 - [Oliver J. Allis](people.md#person-oliver-allis) / [Hettie E. Coy](people.md#person-hettie-coy) -> [Herbert Coy Allis](people.md#person-herbert-allis): ancestry layout; documented. No registered source ID on this statement.
@@ -2843,6 +2867,7 @@ Sources: [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-woold
 
 - [Abijah M. Lewis](people.md#person-abijah-lewis) -> [Pauline Lillian Lewis](people.md#person-pauline-lewis): parent-child; transcription-supported. [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm), [S67](https://orleans.nygenweb.net/obits/obitl.htm#LEWIS), [S71](https://orleans.nygenweb.net/census/ya1915l.htm).
 - [Harriet Emma Blissett](people.md#person-harriet-blissett) -> [Pauline Lillian Lewis](people.md#person-pauline-lewis): parent-child; transcription-supported. [S64](https://orleans.nygenweb.net/cemeteries/cemyates.htm), [S67](https://orleans.nygenweb.net/obits/obitl.htm#LEWIS), [S71](https://orleans.nygenweb.net/census/ya1915l.htm).
+- [Pauline Lillian Lewis](people.md#person-pauline-lewis) -> [Janet Barry Doyle Wooldridge](people.md#person-janet-barry): parent-child; documented. [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge). Janet’s obituary names both parents.
 - [Ivan Hugh Barry](people.md#person-ivan-barry) / [Pauline Lillian Lewis](people.md#person-pauline-lewis) -> [Janet Barry Doyle Wooldridge](people.md#person-janet-barry): ancestry layout; documented. [S38](https://www.mitchellfamilyfuneralhomes.com/obituaries/janet-wooldridge).
 
 <a id="person-pearl-allis"></a>
@@ -2853,10 +2878,13 @@ Identity evidence: documented. Branch: maternal-misso-paolini.
 
 [Profile and timeline](../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/README.md)
 
-Sources: [S09](https://www.newcomerrochester.com/obituaries/bonnie-stremich), [S11](https://westsidenewsny.com/pastarchives/OldSite/westside/news/2001/1029/deaths.html), [S12](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156625%2F43290879-New_York-156625-0013.jpg/full/2200,/0/default.jpg), [S16](https://orleans.nygenweb.net/census/ba1930a.htm), [S25](https://archive.org/details/newyorkcensus00reel1634/page/n702/mode/1up).
+Sources: [S09](https://www.newcomerrochester.com/obituaries/bonnie-stremich), [S11](https://westsidenewsny.com/pastarchives/OldSite/westside/news/2001/1029/deaths.html), [S12](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156625%2F43290879-New_York-156625-0013.jpg/full/2200,/0/default.jpg), [S149](https://archive.org/details/New_York_State_Birth_Index_1919/page/n19/mode/1up), [S16](https://orleans.nygenweb.net/census/ba1930a.htm), [S25](https://archive.org/details/newyorkcensus00reel1634/page/n702/mode/1up).
 
 - [Pearl I. Fackler death notice](https://westsidenewsny.com/pastarchives/OldSite/westside/news/2001/1029/deaths.html): matched; Holley birth, spouse and family cluster agree.
 
+- [Pearl Allis](people.md#person-pearl-allis) -> [Phyllis Fackler Misso](people.md#person-grandmother-link): parent-child; documented. [S12](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156625%2F43290879-New_York-156625-0013.jpg/full/2200,/0/default.jpg). The 1950 census records Phyllis as the Fackler household’s daughter.
+- [Clement Coy Allis](people.md#person-clement-allis) -> [Pearl Allis](people.md#person-pearl-allis): parent-child; documented. [S16](https://orleans.nygenweb.net/census/ba1930a.htm), [S25](https://archive.org/details/newyorkcensus00reel1634/page/n702/mode/1up). The original 1930 census names Pearle as a daughter in the Allis household; the transcription also records the household.
+- [Ida Pearl Mead](people.md#person-ida-mead) -> [Pearl Allis](people.md#person-pearl-allis): parent-child; documented. [S16](https://orleans.nygenweb.net/census/ba1930a.htm), [S25](https://archive.org/details/newyorkcensus00reel1634/page/n702/mode/1up). The original 1930 census names Pearle as a daughter in the Allis household; the transcription also records the household.
 - [Clement Coy Allis](people.md#person-clement-allis) / [Ida Pearl Mead](people.md#person-ida-mead) -> [Pearl Allis](people.md#person-pearl-allis): ancestry layout; documented. No registered source ID on this statement.
 - [John Edward Fackler](people.md#person-john-fackler) / [Pearl Allis](people.md#person-pearl-allis) -> [Phyllis Fackler Misso](people.md#person-grandmother-link): ancestry layout; documented. No registered source ID on this statement.
 - [John Edward Fackler](people.md#person-john-fackler) / [Pearl Allis](people.md#person-pearl-allis) -> [Marguerite Fackler Churchill](people.md#person-marguerite): ancestry layout; documented. No registered source ID on this statement.
@@ -2902,6 +2930,8 @@ Sources: [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso
 - [Phyllis Fackler Misso](people.md#person-grandmother-link) -> [Judy Maines](people.md#person-judy-maines): sibling; documented. [S09](https://www.newcomerrochester.com/obituaries/bonnie-stremich), [S10](https://www.mitchellfamilyfuneralhomes.com/obituaries/james-fackler).
 - [Phyllis Fackler Misso](people.md#person-grandmother-link) -> [Edward Fackler](people.md#person-edward-fackler-later): sibling; documented. [S09](https://www.newcomerrochester.com/obituaries/bonnie-stremich), [S10](https://www.mitchellfamilyfuneralhomes.com/obituaries/james-fackler).
 - [Phyllis Fackler Misso](people.md#person-grandmother-link) -> [Roger Fackler](people.md#person-roger-fackler): sibling; documented. [S09](https://www.newcomerrochester.com/obituaries/bonnie-stremich), [S10](https://www.mitchellfamilyfuneralhomes.com/obituaries/james-fackler).
+- [John Edward Fackler](people.md#person-john-fackler) -> [Phyllis Fackler Misso](people.md#person-grandmother-link): parent-child; documented. [S12](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156625%2F43290879-New_York-156625-0013.jpg/full/2200,/0/default.jpg). The 1950 census records Phyllis as the Fackler household’s daughter.
+- [Pearl Allis](people.md#person-pearl-allis) -> [Phyllis Fackler Misso](people.md#person-grandmother-link): parent-child; documented. [S12](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156625%2F43290879-New_York-156625-0013.jpg/full/2200,/0/default.jpg). The 1950 census records Phyllis as the Fackler household’s daughter.
 - [John Edward Fackler](people.md#person-john-fackler) / [Pearl Allis](people.md#person-pearl-allis) -> [Phyllis Fackler Misso](people.md#person-grandmother-link): ancestry layout; documented. No registered source ID on this statement.
 
 <a id="person-preston-richard-grandchild"></a>
@@ -3040,6 +3070,8 @@ Sources: [S01](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_
 - [Roger L. Misso](people.md#person-roger) -> [Carson James Gardner](people.md#person-carson-gardner): great-grandparent-great-grandchild; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso).
 - [Roger L. Misso](people.md#person-roger) -> [Preston Alan Panek](people.md#person-preston-panek): great-grandparent-great-grandchild; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso).
 - [Roger L. Misso](people.md#person-roger) -> [Patricia Ann Doyle](people.md#person-maternal-link): parent-child; documented. [S03](https://www.mitchellfamilyfuneralhomes.com/obituaries/roger-misso), [S147](https://github.com/lavenvale/kinship/blob/master/pkg/kinship-data/src/kinship_data/research/current-relatives.md#later-family-testimony).
+- [John Misso](people.md#person-john-misso) -> [Roger L. Misso](people.md#person-roger): parent-child; documented. [S01](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156649%2F43290879-New_York-156649-0013.jpg/full/3000,/0/default.jpg), [S13](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ny/orleans-county/ed/37-27/m-t0627-02713-00597.jpg). The 1940 and 1950 censuses place Roger with his parents in the Misso household.
+- [Antina Paolini](people.md#person-antina-paolini) -> [Roger L. Misso](people.md#person-roger): parent-child; documented. [S01](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156649%2F43290879-New_York-156649-0013.jpg/full/3000,/0/default.jpg), [S13](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ny/orleans-county/ed/37-27/m-t0627-02713-00597.jpg). The 1940 and 1950 censuses place Roger with his parents in the Misso household.
 - [John Misso](people.md#person-john-misso) / [Antina Paolini](people.md#person-antina-paolini) -> [Roger L. Misso](people.md#person-roger): ancestry layout; documented. No registered source ID on this statement.
 - [Roger L. Misso](people.md#person-roger) -> [Patricia Ann Doyle](people.md#person-maternal-link): ancestry layout; family-reported. No registered source ID on this statement.
 
@@ -3183,6 +3215,7 @@ Identity evidence: documented. Branch: maternal-misso-paolini.
 
 Sources: [S18](https://orleans.nygenweb.net/census/cl1875a.htm), [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm).
 
+- [Sarah E. Wheeler](people.md#person-sarah-wheeler) -> [Oliver J. Allis](people.md#person-oliver-allis): parent-child; transcription-supported. [S18](https://orleans.nygenweb.net/census/cl1875a.htm). The 1875 state census transcription identifies Oliver as a son of James and Sarah.
 - [James C. Allis](people.md#person-james-allis) / [Sarah E. Wheeler](people.md#person-sarah-wheeler) -> [Oliver J. Allis](people.md#person-oliver-allis): ancestry layout; documented. No registered source ID on this statement.
 - [James C. Allis](people.md#person-james-allis) / [Sarah E. Wheeler](people.md#person-sarah-wheeler) -> [Ruth Allis](people.md#person-ruth-allis): ancestry layout; documented. No registered source ID on this statement.
 - [James C. Allis](people.md#person-james-allis) / [Sarah E. Wheeler](people.md#person-sarah-wheeler) -> [E. J. Allis](people.md#person-ej-allis): ancestry layout; documented. No registered source ID on this statement.
@@ -3436,6 +3469,7 @@ Sources: [S134](https://www.ontariocountyny.gov/DocumentCenter/View/26943/INDEX_
 
 - [Elijah Allis](people.md#person-elijah-allis) -> [Thomas W. Allis](people.md#person-thomas-allis): possible parent of Thomas; unresolved. [S134](https://www.ontariocountyny.gov/DocumentCenter/View/26943/INDEX_Partitions_CommonPleas), [S22](https://archive.org/details/genealogyofwilli00alli), [S27](https://archive.org/details/pioneerhistory00thom/page/n165/mode/1up), [S28](https://www.libraryweb.org/~digitized/books/History_of_Ontario_County_New_York.pdf#page=828). Compiled genealogy proposes the relationship. The memoir, collateral Childs account and 1815 partition index are consistent leads; the index groups parties but states no kinship. The original case remains uninspected.
 - [Lydia Warren](people.md#person-lydia-warren) -> [Thomas W. Allis](people.md#person-thomas-allis): possible parent of Thomas; unresolved. [S134](https://www.ontariocountyny.gov/DocumentCenter/View/26943/INDEX_Partitions_CommonPleas), [S22](https://archive.org/details/genealogyofwilli00alli), [S27](https://archive.org/details/pioneerhistory00thom/page/n165/mode/1up), [S28](https://www.libraryweb.org/~digitized/books/History_of_Ontario_County_New_York.pdf#page=828). Compiled genealogy proposes the relationship. The memoir, collateral Childs account and 1815 partition index are consistent leads; the index groups parties but states no kinship. The original case remains uninspected.
+- [Thomas W. Allis](people.md#person-thomas-allis) -> [James C. Allis](people.md#person-james-allis): parent-child; transcription-supported. [S19](https://orleans.nygenweb.net/cemeteries/hllsda.htm). The Hillside Cemetery transcription identifies James as the son of Thomas and Elizabeth.
 - [Thomas W. Allis](people.md#person-thomas-allis) / [Elizabeth Allis](people.md#person-elizabeth-allis) -> [James C. Allis](people.md#person-james-allis): ancestry layout; documented. No registered source ID on this statement.
 
 <a id="person-tim-fackler"></a>

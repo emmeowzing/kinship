@@ -68,17 +68,22 @@ test('a blank timeline click clears only the selected observation and keeps scro
   await expect(selected).toHaveCount(1);
   const reader = page.locator('.history-reader');
   const previous = await reader.evaluate(node => node.scrollTop);
-  const blank = await reader.evaluate(node => {
+  const blank = await reader.evaluate((node, touch) => {
     const box = node.getBoundingClientRect();
+    const controls = touch ? [...node.querySelectorAll('a, button, input, select, textarea, label, summary')]
+      .map(control => control.getBoundingClientRect()) : [];
     for (let y = Math.max(0, box.top) + 12; y < Math.min(innerHeight, box.bottom); y += 12) {
       for (let x = box.left + 12; x < box.right; x += 12) {
+        // Chromium can retarget a phone tap to a nearby year or evidence link.
+        if (controls.some(control => control.width > 0 && control.height > 0 &&
+          x > control.left - 32 && x < control.right + 32 && y > control.top - 32 && y < control.bottom + 32)) continue;
         const hit = document.elementFromPoint(x, y);
         if (hit && node.contains(hit) &&
-          !hit.closest('.history-event, a, button, input, select, textarea, label, summary')) return { x, y };
+          !hit.closest('.history-year-label, .history-event, a, button, input, select, textarea, label, summary')) return { x, y };
       }
     }
     return null;
-  });
+  }, hasTouch);
   expect(blank).not.toBeNull();
   if (hasTouch) await page.touchscreen.tap(blank!.x, blank!.y);
   else await page.mouse.click(blank!.x, blank!.y);
