@@ -14,7 +14,7 @@ test('navigation comments stay hidden and citations open exact source entries', 
   await expect(reader.getByRole('heading', { name: 'People', exact: true })).toBeInViewport();
 
   await page.goto(`/#${new URLSearchParams({ doc: register })}`);
-  await page.locator('#source-S08').getByRole('link', { name: 'S06', exact: true }).click();
+  await page.locator('#source-S08').getByRole('link', { name: 'View source S06', exact: true }).click();
   await expect(page).toHaveURL(/anchor=source-S06$/);
   const source = page.locator('#source-S06');
   await expect(source).toContainText('John and Frances household');

@@ -1,9 +1,76 @@
 ---
 name: kinship
-description: Research and maintain this sourced family-history archive, its individual timelines, obituary evidence and diagrams.
+description: Use for Kinship genealogy research, evidence review, person timelines, family-tree studies, or the public React/Plotly explorer.
 ---
 
 # Kinship research and maintenance
+
+## Agent quick start
+
+Use this guide for the Kinship archive, research CLI, studies and
+[public explorer](https://kinship.lavenvale.com/). Work from the current
+repository and its reviewed evidence, not from another project or assistant's
+state. Do not add credentials, private notes, local paths or unpublished
+personal details to prompts, generated artifacts or commits.
+
+- Run `poetry sync` at the root. Keep typed domain models, validation, compiler
+  passes and presentation under `pkg/kinship`; the versioned records under
+  `pkg/kinship-data`; and question catalog, journal and CLI under
+  `pkg/kinship-questions`. Extend the existing attrs models and serializers
+  rather than creating a parallel schema. Install frontend dependencies from
+  their lockfile with `npm ci --prefix web --ignore-scripts`.
+- Reuse [the blocking questionnaire](docs/questions.md). Treat each person's
+  **Still to discover** lead as a question with a verified external repository
+  link and exact locator when available. If access is restricted or a URL
+  cannot be verified, record that limitation and the route to the custodian.
+  Use `poetry run kinship-questions --root . list --follow-ups --status pending --limit 100`
+  for a bounded view, then `poetry run kinship-questions --root . run --follow-ups --actor researcher`
+  to work that queue. A blocked question stays visible; do not mark it answered
+  merely because a source was unavailable. Recheck the full graph separately.
+- Represent the historical event or relationship, not the date someone reported
+  it. Use the person's own record where available; attach testimony as a source
+  with its classification. A record about one person may support another
+  person's timeline if the link and evidentiary limits are explicit. Merge near
+  duplicate cards only when the evidence supports one event; keep distinct
+  events and contradictory dates separate. Keep relationship-only notices in
+  graph evidence rather than duplicating them as life events.
+- Preserve the living-person publication boundary: approved names and
+  relationships only. Omit detailed timeline records, photographs and home
+  addresses for living or potentially living people. Public availability alone
+  does not establish identity, permission to republish, or current ownership.
+
+## Explorer and study conventions
+
+- Default to **Whole tree**. Keep **Close family** scoped to immediate family,
+  and **Ancestors** following parent links from the selected person; keep
+  family-reported links distinguishable from records and keep a sourced-only
+  option. Marriage and sibling links must not enter the bloodline traversal.
+  Calculate cousin degree and removal from evidenced parent paths, never from
+  surname or proximity. Retain disconnected candidates without attaching them
+  to an unsupported generation.
+- In top-down layouts, put the focal person above both branches; maternal on
+  the left and paternal on the right. Align generations and sibling groups
+  without drawing sibling lines across unrelated families. Link couples
+  horizontally and avoid adding junction nodes unless needed to disambiguate
+  separate unions. Check label overlap. Keep the compact tree and the
+  lifetime-span view separate.
+- Place **Names** and other plot filters above the plot; preserve the legend
+  below it. Use an accessible share icon, deep links that restore selection
+  without a full reload, and divider-operated trays without duplicate toolbar
+  buttons. Keep equivalent keyboard and touch interactions. If adding a
+  viewport PNG, capture the active viewport and any visible approved details,
+  not hidden or unreviewed records.
+- Individual details timelines run earliest to latest. Draw specifics from
+  reviewed records, link inline source IDs with the same styling as citation
+  tags, and group/deduplicate location labels without losing distinct places.
+  Original scans are optional links or on-demand details, not a prerequisite
+  to loading the plot. Put caveats by the relevant record or chart rather than
+  adding broad disclaimers.
+- When editing the explorer, run `poetry run python -m scripts.website --check`,
+  `npm run build --prefix web` and the relevant `npm run test:browser --prefix web`
+  tests. Treat explorer conventions as acceptance criteria, not a claim that
+  every feature is deployed. Verify CI on the final PR head and the resulting
+  Pages output separately.
 
 For repository tooling, follow [development](docs/development.md) and
 [signed releases](docs/releases.md). Apply settings through
@@ -11,7 +78,7 @@ For repository tooling, follow [development](docs/development.md) and
 `--apply` is supplied. Signing setup and publication require their own explicit
 destination and authorization. Preserve the existing `v0.0.1` tag.
 Run the locked hooks and `python -m scripts.ci events` before delivery. README
-generators own their navigation; use `kinship-study contents --check` to validate
+generators own their navigation; use `poetry run kinship-study contents --check` to validate
 every root and nested README. Test success is separate from research completion.
 
 The React and Plotly explorer lives under `web/`. Run `python -m scripts.website`

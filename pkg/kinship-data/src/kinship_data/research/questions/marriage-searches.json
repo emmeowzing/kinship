@@ -106,5 +106,29 @@
     "locator": "Wayne County marriages, county-original catalog",
     "coverage": "Catalog identified; the image collection requests sign-in.",
     "finding": "County original unavailable in the reviewed public path. A local Palmyra record is possible only if issued there."
+  },
+  {
+    "people": [
+      "elizabeth-dayworker",
+      "leonard"
+    ],
+    "searched_on": "2026-12-08",
+    "disposition": "index-match",
+    "source": "https://archive.org/details/New_York_State_Marriage_Index_1891/page/n197/mode/1up",
+    "locator": "1891 statewide marriage index, image n197, right-hand column (Elizabeth Dayworker)",
+    "coverage": "Inspected the public index image and matched the reciprocal entry by date, place and certificate number.",
+    "finding": "Elizabeth Dayworker and Leonard Fackler, July 24, 1891, Albion, Orleans County, New York, certificate no. 12672. Original certificate not inspected."
+  },
+  {
+    "people": [
+      "elizabeth-dayworker",
+      "leonard"
+    ],
+    "searched_on": "2026-12-08",
+    "disposition": "index-match",
+    "source": "https://archive.org/details/New_York_State_Marriage_Index_1891/page/n250/mode/1up",
+    "locator": "1891 statewide marriage index, image n250, right-hand column (Leonard Fackler)",
+    "coverage": "Inspected the public index image and matched the reciprocal entry by date, place and certificate number.",
+    "finding": "Elizabeth Dayworker and Leonard Fackler, July 24, 1891, Albion, Orleans County, New York, certificate no. 12672. Original certificate not inspected."
   }
 ]

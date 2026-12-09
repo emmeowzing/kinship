@@ -1,15 +1,19 @@
 /* The corporate footer is shared visually; every site serves the same pinned mark locally. */
+:root {
+  --lv-shell-gutter: max(1rem, 4vw);
+  --lv-shell-max: 72rem;
+}
 footer.lavenvale-footer {
   display: block;
   margin-top: clamp(1.8rem, 5vw, 3.5rem);
-  padding: 0 max(1rem, 4vw);
+  padding: 0 var(--lv-shell-gutter);
   border-top: 1px solid #d9cbe5;
   background: #f4edf8;
   color: #33253d;
   font-size: .92rem;
 }
 .lavenvale-footer__inner {
-  max-width: 72rem;
+  max-width: var(--lv-shell-max);
   margin-inline: auto;
   padding-block: clamp(1.2rem, 4vw, 2rem);
   display: grid;

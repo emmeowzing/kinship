@@ -13,9 +13,10 @@ from pathlib import Path
 
 from attrs import evolve, frozen
 from cattrs import Converter
-from kinship.compiler.timeline import unique_life_events
+from kinship.compiler.timeline import chronological_life_events
 from kinship.domain.events import LifeEvent, Lifespan
 from kinship.graph.hierarchy import hierarchy_levels
+from kinship.graph.inference import infer_relationships
 from kinship.graph.topology import Topology, load_topology, validate_topology
 from kinship.research.inventory import profiles, source_urls
 from kinship.storage.paths import data_root
@@ -102,6 +103,38 @@ def source_edges(topology: Topology) -> tuple[WebEdge, ...]:
         for member in group.members
     )
     return tuple(edges)
+
+
+def inferred_edges(topology: Topology, eligible: frozenset[str], sources: frozenset[str]) -> tuple[WebEdge, ...]:
+    """
+    Export derived leads separately from original source edges and layout constraints.
+
+    Args:
+        topology (Topology): Validated reviewed archive.
+        eligible (frozenset[str]): People whose evidence can appear in public without additional approval.
+        sources (frozenset[str]): Valid registered citation identifiers.
+
+    Returns:
+        tuple[WebEdge, ...]: Inferred edges with the rule and exact supporting claim selectors.
+    """
+    labels = {
+        "two-shared-recorded-parents": "Shares two recorded parents",
+        "reviewed-shared-biological-parent": "Shared biological parent from reviewed sibling evidence",
+    }
+    return tuple(
+        WebEdge(
+            f"derived/{lead.rule}/{lead.a}/{lead.b}",
+            lead.a,
+            lead.b,
+            lead.kind,
+            "inferred",
+            labels[lead.rule],
+            "Derived lead, not an original record. Supporting claims: " + "; ".join(lead.premises),
+            "",
+            lead.sources,
+        )
+        for lead in infer_relationships(topology, eligible, sources)
+    )
 
 
 def quote(value: str) -> str:
@@ -195,7 +228,7 @@ def registered_sources(text: str) -> tuple[Source, ...]:
 
 def public_files(root: Path) -> tuple[str, ...]:
     """
-    Allowlist tracked archive and explanatory documents, excluding runtime or history journals.
+    Allowlist tracked family records and study assets, never repository or developer guides.
 
     Args:
         root (Path): Existing Git workspace.
@@ -209,9 +242,11 @@ def public_files(root: Path) -> tuple[str, ...]:
             path
             for path in tracked
             if path
-            and (path == "README.md" or path.startswith((f"{ARCHIVE}/", "studies/", "docs/")))
+            and path.startswith((f"{ARCHIVE}/", "studies/"))
+            and not path.startswith(("studies/land-records/", f"{ARCHIVE}/research/follow-up-reviews/"))
+            and path != f"{ARCHIVE}/research/scope.md"
+            and Path(path).suffix not in {".py", ".jsonl"}
             and "/questions/" not in path
-            and not path.endswith(".jsonl")
             and (root / path).is_file()
             and not (root / path).is_symlink()
         )
@@ -279,8 +314,14 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
     reviewed = profiles(root)
     timelines = Codec(dict[str, tuple[LifeEvent, ...]]).read(archive_root / "timelines.json")
     lifespans = Codec(dict[str, Lifespan]).read(archive_root / "studies/lifetimes/lifespans.json")
-    edges = source_edges(topology)
-    points = positions(topology, edges)
+    recorded_edges = source_edges(topology)
+    points = positions(topology, recorded_edges)
+    inferred = inferred_edges(
+        topology,
+        frozenset(person_id for person_id, profile in reviewed.items() if profile.search_allowed),
+        frozenset(source.id for source in sources),
+    )
+    edges = recorded_edges + inferred
     people: list[WebPerson] = []
 
     # Apply the public scope at this boundary even if an input later gains extra fields.
@@ -301,7 +342,7 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
             WebPerson(
                 person,
                 profile,
-                unique_life_events(timelines.get(person.id, ())) if historical else (),
+                chronological_life_events(timelines.get(person.id, ())) if historical else (),
                 lifespans.get(person.id) if historical else None,
                 points[person.id],
             )
@@ -309,7 +350,8 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
 
     files = public_files(root)
     output.mkdir(parents=True, exist_ok=True)
-    (output / "documents").mkdir(exist_ok=True)
+    document_root = output / "documents"
+    document_root.mkdir(exist_ok=True)
     documents: list[Document] = []
     hashes = {path: digest(root / path) for path in files if path.endswith((".json", ".md", ".csv", ".sha256"))}
     for path in files:
@@ -321,6 +363,11 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
         (output / filename).write_bytes(content)
         heading = re.search(r"^# (.+)$", content.decode(), re.M)
         documents.append(Document(path, heading[1] if heading else Path(path).stem, f"data/{filename}", identity))
+    # Rebuilds must not serve a previously generated document that has left the allowlist.
+    retained_documents = {Path(document.url).name for document in documents}
+    for artifact in document_root.iterdir():
+        if artifact.is_file() and re.fullmatch(r"[0-9a-f]{64}\.md", artifact.name) and artifact.name not in retained_documents:
+            artifact.unlink()
     payload = WebArchive(
         1,
         repository,
@@ -340,5 +387,11 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
     validate_value(plain, WebArchive)
     (output / "archive.json").write_text(json.dumps(plain, ensure_ascii=True, separators=(",", ":")) + "\n")
     (output / "schema.json").write_text(json.dumps(schema_for(WebArchive), indent=2) + "\n")
-    LOGGER.info("Exported %d people, %d source edges and %d documents", len(people), len(edges), len(documents))
+    LOGGER.info(
+        "Exported %d people, %d source edges, %d inferred leads and %d documents",
+        len(people),
+        len(recorded_edges),
+        len(inferred),
+        len(documents),
+    )
     return payload

@@ -122,7 +122,10 @@ test('complete history groups retain every observation, privacy boundary and dat
   assert.equal(new Set(selected.map(event => event.person_id)).size, archive.people.length);
   assert.ok(selected.some(event => event.id.startsWith('travel:')));
   assert.ok(selected.some(event => event.id.startsWith('lifespan:')));
-  assert.ok(selected.some(event => event.window.kind === 'before'));
+  const janet = selected.find(event => event.person_id === 'janet-barry' && event.record.date === '2021-08-01');
+  assert.ok(janet?.references?.some(reference =>
+    reference.record.date === 'Before 2021' && reference.record.context_for === janet.record.date));
+  assert.ok(!selected.some(event => event.person_id === 'janet-barry' && event.record.date === 'Before 2021'));
   const before = JSON.stringify(archive.history);
   const filtered = selectHistory(archive.history, index.people, 'Roger', 'maternal-misso-paolini');
   assert.ok(filtered.length > 0 && filtered.length < selected.length);
@@ -308,12 +311,30 @@ test('map controls reserve only their actual rectangle', () => {
 test('Ancestors includes existing parent testimony unless explicitly filtered to sourced links', () => {
   const view = selectView(archive, index, 'tree-proband', 'ancestors', '');
   const ids = new Set(view.people.map(row => row.person.id));
-  for (const id of ['tree-proband', 'maternal-link', 'doyle-start', 'roger', 'janet-barry']) assert.ok(ids.has(id), id);
-  for (const id of ['lindsey-doyle', 'scott-miller', 'leonard']) assert.ok(!ids.has(id), id);
+  for (const id of ['tree-proband', 'maternal-link', 'doyle-start', 'roger', 'janet-barry',
+    'earl-james-doyle', 'john-m-doyle', 'frances-e-doyle', 'ivan-barry', 'pauline-lewis',
+    'john-misso', 'antina-paolini', 'john-fackler', 'pearl-allis', 'clement-allis', 'ida-mead',
+    'oliver-allis', 'hettie-coy', 'james-allis', 'sarah-wheeler', 'thomas-allis', 'elizabeth-allis']) {
+    assert.ok(ids.has(id), id);
+  }
+  for (const id of ['lindsey-doyle', 'scott-miller', 'leonard', 'frances-father', 'elijah-allis', 'lydia-warren']) {
+    assert.ok(!ids.has(id), id);
+  }
   assert.equal(view.households.length, 0);
   assert.deepEqual(new Set(view.edges.filter(edge => edge.b === 'tree-proband').map(edge => edge.status)), new Set(['family-reported']));
   assert.ok(view.edges.every(edge => edge.kind === 'parent-child' || edge.kind === 'biological-parent-child'));
   assert.deepEqual(selectView(archive, index, 'tree-proband', 'ancestors', '', false).people.map(row => row.person.id), ['tree-proband']);
+
+  const earlLink = view.edges.filter(edge => edge.a === 'earl-james-doyle' && edge.b === 'doyle-start');
+  assert.deepEqual(earlLink.map(edge => [edge.kind, edge.status]), [['parent-child', 'family-reported']]);
+  assert.deepEqual(new Set(traceAncestry(archive, 'earl-james-doyle').people),
+    new Set(['earl-james-doyle', 'john-m-doyle', 'frances-e-doyle']));
+  const citedAllis = [...traceAncestry(archive, 'grandmother-link').people];
+  assert.ok(citedAllis.includes('thomas-allis'));
+  assert.ok(!citedAllis.includes('elijah-allis'));
+  const pearlLink = view.edges.find(edge => edge.a === 'clement-allis' && edge.b === 'pearl-allis');
+  assert.equal(pearlLink?.status, 'documented');
+  assert.deepEqual(new Set(pearlLink?.sources), new Set(['S16', 'S25']));
 
   const legacy = readRoute('#view=tree&person=tree-proband&scope=ancestors&details=1&reported=0');
   assert.equal(legacy.ancestryEvidence, 'sourced');

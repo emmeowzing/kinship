@@ -230,10 +230,11 @@
     ],
     "search_allowed": true,
     "reason": "",
-    "summary": "Born in Medina in 1927; married Joseph Piazza in 1946 and raised her family in Brooklyn. Died in 2020.",
+    "summary": "Born April 12, 1927, in Medina; married Joseph Piazza in 1946 and raised her family in Brooklyn. Died in 2020.",
     "sources": [
       "S04",
-      "S13"
+      "S13",
+      "S150"
     ],
     "obituary_status": "matched",
     "obituaries": [
@@ -4177,13 +4178,14 @@
     ],
     "search_allowed": true,
     "reason": "",
-    "summary": "Born in Holley in April 1919; documented with her parents in Barre and with John and their children in Albion. Died in Medina in October 2001.",
+    "summary": "Born April 18, 1919, in Holley; documented with her parents in Barre and with John and their children in Albion. Died in Medina in October 2001.",
     "sources": [
       "S09",
       "S11",
       "S12",
       "S16",
-      "S25"
+      "S25",
+      "S149"
     ],
     "obituary_status": "matched",
     "obituaries": [
