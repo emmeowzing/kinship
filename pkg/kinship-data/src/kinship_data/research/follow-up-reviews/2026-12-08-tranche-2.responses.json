@@ -1,0 +1,117 @@
+[
+    {
+        "person_id": "seth-allis",
+        "question_id": "profile-followup.d133667a6fc7521097ad3195bc4f1ab4b641a08a23dc74191907fb71e2130e12",
+        "context_digest": "15811dfe26578dc0edf0bc78a06e0b2b6f6a921ee5242819ee8c72aa9c8ef503",
+        "question_digest": "a88204160a954dce613c23c5eceb1ee437cdbba955ac7324c60640a83aa677e5",
+        "status": "partial",
+        "findings": "Read the original Clarendon directory and verified Seth A. Allis, Holley post office, road 31, 140 sheep, and a 187-acre farm entry indicating owned or leased acreage, not title.",
+        "evidence": [
+            {
+                "reference": "research/follow-up-reviews/2026-12-08-tranche-2.md",
+                "detail": "Dated review with source locators, coverage, findings and unresolved work.",
+                "sha256": "7eea36327548a6d6ff16e6382fc0d091af67693f4bfa3994ce71c1a3cecbebda"
+            }
+        ],
+        "coverage": "Inspected printed directory page 138 and its explanatory legend; 1886 newspaper column not read.",
+        "next_step": "Read the October 21, 1886 Brockport Republic p. 2, col. 4 on the confirmed microfilm run.",
+        "rationale": "",
+        "expected_revision": 0
+    },
+    {
+        "person_id": "hettie-coy",
+        "question_id": "profile-followup.cd16d77de02362b7e8e97b5da446d08ab573b8239584ce55ee4ef844dc747613",
+        "context_digest": "fd7efd8cc739ba450460f1df3bb161ed65013664ea98b0cd31d42fb75de87f52",
+        "question_digest": "218cf4d485800daa8cca83a06b5d00c433e6715ca7dffb6a68b76051a4fe1a28",
+        "status": "blocked",
+        "findings": "Confirmed the archival route for the specific 1924 notice. The online issue did not yield a readable image.",
+        "evidence": [
+            {
+                "reference": "research/follow-up-reviews/2026-12-08-tranche-2.md",
+                "detail": "Dated review with source locators, coverage, findings and unresolved work.",
+                "sha256": "7eea36327548a6d6ff16e6382fc0d091af67693f4bfa3994ce71c1a3cecbebda"
+            },
+            {
+                "reference": "S39",
+                "detail": "Retained source behind the starting evidence or locator.",
+                "sha256": "2f2bc7332fa472cdd609a994af200d1643903deaaac1aa3abe17269cd7b17d4d"
+            }
+        ],
+        "coverage": "Verified the publication and microfilm catalog and checked the indexed date, page, column and name variant; the original notice was not read.",
+        "next_step": "Inspect May 1, 1924, p. 5, col. 3 on microfilm.",
+        "rationale": "",
+        "expected_revision": 0
+    },
+    {
+        "person_id": "james-allis",
+        "question_id": "profile-followup.c53f61b79764eee67fd99975f9a34e181551dea418ccc5a24b36ccba990f3b02",
+        "context_digest": "8f9bc928c1f83bdcb1fdc2ed3735deae6bc47c75d09201dea299e9e0c142f3b4",
+        "question_digest": "5aeb5428afb7047ac171cc489739fe2e5a56a85fdda67de618d5aeed195b1eaf",
+        "status": "blocked",
+        "findings": "Located the microfilm coverage for the two cited notices. The date conflict remains unresolved without both originals.",
+        "evidence": [
+            {
+                "reference": "research/follow-up-reviews/2026-12-08-tranche-2.md",
+                "detail": "Dated review with source locators, coverage, findings and unresolved work.",
+                "sha256": "7eea36327548a6d6ff16e6382fc0d091af67693f4bfa3994ce71c1a3cecbebda"
+            },
+            {
+                "reference": "S39",
+                "detail": "Retained source behind the starting evidence or locator.",
+                "sha256": "2f2bc7332fa472cdd609a994af200d1643903deaaac1aa3abe17269cd7b17d4d"
+            }
+        ],
+        "coverage": "Checked both index locators against the series holdings; neither original page was readable online.",
+        "next_step": "Inspect both May 3, 1888 columns on microfilm and compare their date wording with the original burial register.",
+        "rationale": "",
+        "expected_revision": 0
+    },
+    {
+        "person_id": "jean-catherine-doyle",
+        "question_id": "profile-followup.af7be223ef182c736a2eb944baa329c4e9357e3c01dd50ce978443b33975931e",
+        "context_digest": "7735e61512635bfe37e49d9238600b3d2f0b9b70070d1b4e7fb1a0ed2e3b053e",
+        "question_digest": "937ee2bec2f74e11d27a667ec20ff7a84ca1a5cbd35cfee1d1fe6e5474811ca5",
+        "status": "blocked",
+        "findings": "Located the archived 1932 state death-index volume but did not verify an individual entry, notice or burial register.",
+        "evidence": [
+            {
+                "reference": "research/follow-up-reviews/2026-12-08-tranche-2.md",
+                "detail": "Dated review with source locators, coverage, findings and unresolved work.",
+                "sha256": "7eea36327548a6d6ff16e6382fc0d091af67693f4bfa3994ce71c1a3cecbebda"
+            },
+            {
+                "reference": "S69",
+                "detail": "Retained source behind the starting evidence or locator.",
+                "sha256": "39f892c971132247cabdc0151bc6aa26ea5037a8e41f6c84d2eabbf1d98d0bec"
+            }
+        ],
+        "coverage": "Checked the cemetery source and official 1932 collection route; index interface did not return a verifiable result.",
+        "next_step": "Browse the original death-index volume for a certificate locator; compare the original burial register and late December 1932 newspapers.",
+        "rationale": "",
+        "expected_revision": 0
+    },
+    {
+        "person_id": "helen-m-fackler",
+        "question_id": "profile-followup.d64dd1a6e5ad9d5c658f2b8c082596567ab1a508071aab1f1e9347beca637e16",
+        "context_digest": "2a38e5e1ba2964f07edac47737eb93e7ec48513b5c7c09b33d63efc1ea58ac3f",
+        "question_digest": "56f2d856e21d8916f8f1df2f6713f35ac7106a1d16dcdcc37324ddf755309fd1",
+        "status": "partial",
+        "findings": "Located the federal original census reel and confirmed the correct district on sheet 5B, before the target household; the 1934 index OCR was not conclusive.",
+        "evidence": [
+            {
+                "reference": "research/follow-up-reviews/2026-12-08-tranche-2.md",
+                "detail": "Dated review with source locators, coverage, findings and unresolved work.",
+                "sha256": "7eea36327548a6d6ff16e6382fc0d091af67693f4bfa3994ce71c1a3cecbebda"
+            },
+            {
+                "reference": "S48",
+                "detail": "Retained source behind the starting evidence or locator.",
+                "sha256": "37b380b2d0ef175ec93102b06c337fa340e5e82888ede8279b4b812334b6213f"
+            }
+        ],
+        "coverage": "Checked the supplied transcriptions, one original federal census sheet, and 1934 index OCR; did not inspect the household or death notice.",
+        "next_step": "Find Shelby ED 37-29 visit 205 on the reel and Shelby 1915 District 1 page 27; read the original November 1934 notice.",
+        "rationale": "",
+        "expected_revision": 0
+    }
+]
