@@ -451,7 +451,9 @@
       "kind": "muster-out",
       "identity": "matched",
       "evidence": "original",
-      "sources": ["S115"],
+      "sources": [
+        "S115"
+      ],
       "input": "sources/ny-tenth-infantry-barry.png",
       "note": "Official published individual roster. June 30 muster-out differs from S89's July 3 discharge; no prior duty station inferred."
     },
@@ -464,7 +466,9 @@
       "kind": "birth",
       "identity": "matched",
       "evidence": "compiled",
-      "sources": ["S75"],
+      "sources": [
+        "S75"
+      ],
       "input": "timelines.json#sarah-collier",
       "note": "Compiled cemetery birthplace; original English record uninspected. S74 gives an earlier birth year."
     },
@@ -477,7 +481,9 @@
       "kind": "work",
       "identity": "matched",
       "evidence": "transcription",
-      "sources": ["S74"],
+      "sources": [
+        "S74"
+      ],
       "input": "timelines.json#frederick-francis-blissett",
       "note": "Carlton census household 111-D2 lists a farmer; original uninspected and no ownership implied."
     },
@@ -490,7 +496,9 @@
       "kind": "residence",
       "identity": "matched",
       "evidence": "transcription",
-      "sources": ["S74"],
+      "sources": [
+        "S74"
+      ],
       "input": "timelines.json#sarah-collier",
       "note": "Carlton census household 111-D2; original uninspected."
     },
@@ -3539,32 +3547,34 @@
     {
       "id": "clement-allis-clarence-visit-202",
       "person_id": "clement-allis",
-      "place_id": "clarence",
+      "place_id": "clarendon",
       "date": "1906-09-27",
       "role": "presence",
       "kind": "visit",
       "identity": "matched",
-      "evidence": "transcription",
+      "evidence": "original",
       "sources": [
-        "S20"
+        "S20",
+        "S151"
       ],
       "input": "research/people.json#clement-allis",
-      "note": "Indexed contemporary marriage notice names Clarence; exact venue unknown."
+      "note": "Contemporary notice places the wedding at Ida’s parents’ home in Clarendon; exact site unknown."
     },
     {
       "id": "ida-mead-clarence-visit-203",
       "person_id": "ida-mead",
-      "place_id": "clarence",
+      "place_id": "clarendon",
       "date": "1906-09-27",
       "role": "presence",
       "kind": "visit",
       "identity": "matched",
-      "evidence": "transcription",
+      "evidence": "original",
       "sources": [
-        "S20"
+        "S20",
+        "S151"
       ],
       "input": "research/people.json#ida-mead",
-      "note": "Indexed contemporary marriage notice names Clarence; exact venue unknown."
+      "note": "Contemporary notice places the wedding at Ida’s parents’ home in Clarendon; exact site unknown."
     },
     {
       "id": "byron-barry-phoenix-residence-204",
@@ -4178,7 +4188,9 @@
       "date": "1873 (reported in 1900)",
       "kind": "reported-immigration",
       "identity": "matched",
-      "sources": ["S74"],
+      "sources": [
+        "S74"
+      ],
       "input": "research/travel.json#frederick-blissett-1900-reported-1873",
       "note": "Endpoints show birthplace and destination-country context; exact route, intermediate countries, port and ship remain unknown."
     },
@@ -4190,7 +4202,9 @@
       "date": "1873 (reported in 1900)",
       "kind": "reported-immigration",
       "identity": "matched",
-      "sources": ["S74"],
+      "sources": [
+        "S74"
+      ],
       "input": "research/travel.json#sarah-collier-1900-reported-1873",
       "note": "Reported immigration year; no shared sailing with Frederick or direct physical route is inferred."
     },
