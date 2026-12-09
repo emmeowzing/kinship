@@ -18,6 +18,7 @@ import { relationshipDisplayKinds, relationshipStyle, relationshipStyles } from 
 import { unplacedResearchLeads } from './treeGeometry';
 import './directory-features.css';
 import './workspace-trays.css';
+import './plot-actions.css';
 import { WorkspaceTrayHandle } from './WorkspaceTray';
 import type { CSSProperties } from 'react';
 import type { Route } from './routes';
@@ -261,8 +262,8 @@ export function App({ archive }: { archive: WebArchive }) {
       </aside>
       <main id="main-content" tabIndex={-1} className={isLibrary ? 'library-main' : isTimeline ? 'history-main' : 'explorer-main'}>
         <div className="view-heading"><div><span className="eyebrow">{isLibrary ? 'FOLLOW THE EVIDENCE' : isTimeline ? 'CONNECTED THROUGH TIME' : 'CONNECTED ACROSS GENERATIONS'}</span><h1>{isLibrary ? 'The records library' : isTimeline ? 'The family timeline' : 'The family tree'}</h1></div>
-          <button className="quiet-button share-button" aria-label="Share" title={copied ? 'Link copied' : 'Share'}
-            onClick={() => void share()}>{copied ? <Check size={17} /> : <Share2 size={17} />}</button>
+          {!isTree && <button type="button" className="quiet-button share-button" aria-label="Share" title={copied ? 'Link copied' : 'Share'}
+            onClick={() => void share()}>{copied ? <Check size={17} aria-hidden="true" /> : <Share2 size={17} aria-hidden="true" />}</button>}
           <span className="share-status-sr" role="status" aria-atomic="true">{copied ? 'Link copied' : ''}</span></div>
         {isLibrary ? <DocumentReader key={route.doc} path={route.doc} archive={archive} anchor={route.anchor} />
           : isTimeline ? <Timeline archive={archive} index={index} groups={groups} route={route} /> : <>
@@ -301,10 +302,14 @@ export function App({ archive }: { archive: WebArchive }) {
                 <button type="button" disabled={!hiddenLinks.length} onClick={() => navigate({ hiddenLinks: [] })}>Show all relationships</button>
               </fieldset>
             </details>}
-            <button type="button" className="branch-select plot-export" aria-label="Download PNG" title="Download PNG"
-              disabled={exporting} onClick={() => void downloadPng()} data-viewport-export-ignore>
-              <Download size={15} aria-hidden="true" />
-            </button>
+            <div className="plot-actions" role="group" aria-label="Plot actions" data-viewport-export-ignore>
+              <button type="button" className="branch-select plot-action plot-export" aria-label="Download PNG" title="Download PNG"
+                disabled={exporting} onClick={() => void downloadPng()}>
+                <Download size={15} aria-hidden="true" />
+              </button>
+              <button type="button" className="branch-select plot-action" aria-label="Share" title={copied ? 'Link copied' : 'Share'}
+                onClick={() => void share()}>{copied ? <Check size={15} aria-hidden="true" /> : <Share2 size={15} aria-hidden="true" />}</button>
+            </div>
             {exporting && <span role="status" className="share-status-sr" data-viewport-export-ignore>Preparing PNG…</span>}
             {exportFailed && <span role="alert" className="plot-export-error" data-viewport-export-ignore>
               Couldn’t prepare the PNG. Try again.
