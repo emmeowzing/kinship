@@ -1,6 +1,6 @@
 # Anna Bernice Misso Piazza
 
-S04 gives April 12, 1927 in Medina and November 7, 2020, identifies her parents, and names her spouse Joseph Piazza. The obituary and memorial photos are linked in S04.
+S04 gives April 12, 1927 in Medina and November 7, 2020, identifies her parents, and names her spouse Joseph Piazza. The obituary and memorial photos are linked in S04. The [1927 state birth index](https://archive.org/details/New_York_State_Birth_Index_1927/page/n1057/mode/1up) independently records Anna B. Misso’s date and place, with certificate no. 30461; it does not name parents.
 
 
 <!-- RESEARCH_START -->
@@ -17,7 +17,7 @@ S04 gives April 12, 1927 in Medina and November 7, 2020, identifies her parents,
 
 ### Anna Bernice Misso Piazza
 
-Born in Medina in 1927; married Joseph Piazza in 1946 and raised her family in Brooklyn. Died in 2020. [S04](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419) [S13](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ny/orleans-county/ed/37-27/m-t0627-02713-00597.jpg)
+Born April 12, 1927, in Medina; married Joseph Piazza in 1946 and raised her family in Brooklyn. Died in 2020. [S04](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419) [S13](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ny/orleans-county/ed/37-27/m-t0627-02713-00597.jpg) [S150](https://archive.org/details/New_York_State_Birth_Index_1927/page/n1057/mode/1up)
 
 Own obituary: **matched**.
 
@@ -25,7 +25,7 @@ Own obituary: **matched**.
 
 Next records: Search dated local newspaper issues and civil/church records, checking relatives and locality before accepting a match.
 
-Breadcrumb endpoint: Born in Medina in 1927; married Joseph Piazza in 1946 and raised her family in Brooklyn. Died in 2020.
+Breadcrumb endpoint: Born April 12, 1927, in Medina; married Joseph Piazza in 1946 and raised her family in Brooklyn. Died in 2020.
 
 Research remains open; this is not an exhausted trail.
 
@@ -40,7 +40,7 @@ Research remains open; this is not an exhausted trail.
 
 | Date | Event | Evidence and related lives |
 | --- | --- | --- |
-| 1927-04-12 | Born in Medina. | [S04](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419); [John Misso](../README.md), [Antina Paolini](../README.md) |
+| 1927-04-12 | Born in Medina. | [S150](https://archive.org/details/New_York_State_Birth_Index_1927/page/n1057/mode/1up), [S04](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419); The state birth index lists Anna B. Misso, Medina, certificate no. 30461. The obituary (S04) confirms the date and place and separately identifies her parents. The certificate was not examined; the index does not name parents.; [John Misso](../README.md), [Antina Paolini](../README.md) |
 | 1940 | Age 13 in the John and Antina Misso household in Medina. | [S13](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ny/orleans-county/ed/37-27/m-t0627-02713-00597.jpg); [John Misso](../README.md), [Antina Paolini](../README.md) |
 | 1946 | Married Joseph Piazza. | [S04](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419) |
 | 2020-11-07 | Died at age 93. | [S04](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419) |

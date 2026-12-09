@@ -162,7 +162,7 @@ Identity evidence: documented. Branch: maternal-misso-paolini.
 
 [Profile and timeline](../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1887-john-misso-and-c1900-antina-paolini/anna-bernice-misso-piazza/README.md)
 
-Sources: [S04](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419), [S13](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ny/orleans-county/ed/37-27/m-t0627-02713-00597.jpg).
+Sources: [S04](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419), [S13](https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ny/orleans-county/ed/37-27/m-t0627-02713-00597.jpg), [S150](https://archive.org/details/New_York_State_Birth_Index_1927/page/n1057/mode/1up).
 
 - [Anna Bernice Piazza obituary](https://www.dignitymemorial.com/obituaries/manahawkin-nj/anna-piazza-9893419): matched; Maiden name, parents John and Antina, Medina birth and siblings agree.
 
@@ -2878,7 +2878,7 @@ Identity evidence: documented. Branch: maternal-misso-paolini.
 
 [Profile and timeline](../../pkg/kinship-data/src/kinship_data/trees/maternal-misso-paolini/c1798-thomas-wells-allis-and-elizabeth/c1825-james-c-allis-and-sarah-e-wheeler/oliver-j-allis-and-hettie-e-coy/c1886-clement-allis-and-c1890-ida-mead/c1914-john-edward-fackler-and-1919-pearl-allis/README.md)
 
-Sources: [S09](https://www.newcomerrochester.com/obituaries/bonnie-stremich), [S11](https://westsidenewsny.com/pastarchives/OldSite/westside/news/2001/1029/deaths.html), [S12](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156625%2F43290879-New_York-156625-0013.jpg/full/2200,/0/default.jpg), [S16](https://orleans.nygenweb.net/census/ba1930a.htm), [S25](https://archive.org/details/newyorkcensus00reel1634/page/n702/mode/1up).
+Sources: [S09](https://www.newcomerrochester.com/obituaries/bonnie-stremich), [S11](https://westsidenewsny.com/pastarchives/OldSite/westside/news/2001/1029/deaths.html), [S12](https://1950census.archives.gov/iiif/2/1950census%2F43290879-New_York%2F43290879-New_York-156625%2F43290879-New_York-156625-0013.jpg/full/2200,/0/default.jpg), [S149](https://archive.org/details/New_York_State_Birth_Index_1919/page/n19/mode/1up), [S16](https://orleans.nygenweb.net/census/ba1930a.htm), [S25](https://archive.org/details/newyorkcensus00reel1634/page/n702/mode/1up).
 
 - [Pearl I. Fackler death notice](https://westsidenewsny.com/pastarchives/OldSite/westside/news/2001/1029/deaths.html): matched; Holley birth, spouse and family cluster agree.
 
