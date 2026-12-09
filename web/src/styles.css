@@ -867,11 +867,12 @@ button:hover {
   isolation: isolate;
   flex: 1;
   min-height: 0;
-  padding: 28px clamp(18px, 3vw, 50px) 60px;
+  padding: 0 clamp(18px, 3vw, 50px) 60px;
   scrollbar-width: thin;
 }
 .history-intro {
   max-width: 720px;
+  padding-top: 28px;
   margin: 0 auto 36px;
   text-align: center;
 }
