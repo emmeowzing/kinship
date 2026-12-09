@@ -20,7 +20,16 @@
   border-left: 1px solid var(--line);
   min-height: 0;
 }
-.timeline-details-content { padding: 25px 20px; overflow: auto; overflow-wrap: anywhere; }
+.timeline-details-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 25px 20px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.timeline-details-content > :not(.timeline-minimap) { flex-shrink: 0; }
 .timeline-details-content h2 { font-size: calc(24px * var(--display-text-scale)); margin: 12px 0; }
 .timeline-details-content p { font-size: .83rem; line-height: 1.55; }
 .view-heading .share-button {
