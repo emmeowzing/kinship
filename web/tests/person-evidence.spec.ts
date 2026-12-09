@@ -6,9 +6,11 @@ test('Oliver’s grouped places, inline source chip and external follow-up locat
   const ny = details.getByRole('region', { name: 'Places in the records' }).getByRole('group', { name: 'New York' });
   await expect(ny.getByRole('listitem')).toHaveText(['Gorham, Ontario County', 'Hopewell, Ontario County', 'Hartland', 'Kendall']);
   const inline = details.getByRole('paragraph').filter({ hasText: 'lists Oliver among' }).getByRole('link', { name: 'View source S22', exact: true }).first();
-  const standalone = details.locator('.source-chips').getByRole('link', { name: 'View source S22', exact: true });
+  const standalone = details.locator('.source-chips').getByRole('link', { name: /^View source (?!S22$)/ }).first();
   await expect(inline).toHaveClass('source-chip');
-  await expect(inline).toHaveAttribute('href', (await standalone.getAttribute('href')) ?? '#missing');
+  await expect(inline).toHaveAttribute('href', /anchor=source-S22$/);
+  await expect(details.locator('.source-chips').getByRole('link', { name: 'View source S22', exact: true })).toHaveCount(0);
+  await expect(standalone).toBeVisible();
   for (const property of ['font-size', 'background-color', 'border-radius']) {
     await expect(inline).toHaveCSS(property, await standalone.evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), property));
   }

@@ -10,6 +10,7 @@ import { followupSources } from './followupSources';
 import { PlaceTags } from './PlaceTags';
 import { CousinPanel } from './CousinPanel';
 import { sourceHref } from './sourceReferences';
+import { personStory } from './personStory';
 import { routeHref } from './routes';
 import type { Route } from './routes';
 
@@ -19,6 +20,8 @@ type Props = { row: WebPerson; archive: WebArchive; index: Index; route: Route; 
 export function Details({ row, archive, index, route, hidden, onClose }: Props) {
   const [timelineOptions, setTimelineOptions] = useState(defaultTimelineRecordPreferences);
   const tab = route.tab;
+  const narrative = tab === 'overview' ? personStory(row.profile.summary ?? '', row.lifespan?.note ?? '',
+    row.profile.sources ?? [], row.lifespan?.sources ?? [], new Set(index.sources.keys())) : undefined;
   const edges = useMemo(() => personEdges(archive, index, row.person.id), [archive, index, row]);
   const citations = [...new Set([
     ...(row.profile.sources ?? []), ...(row.lifespan?.sources ?? []),
@@ -45,9 +48,11 @@ export function Details({ row, archive, index, route, hidden, onClose }: Props) 
     <div className="detail-body" role="tabpanel" aria-label={tabs.find(item => item.id === tab)?.label}>
       {tab === 'overview' && <>
         {!row.profile.search_allowed && <p className="scope-note">Biographical details are intentionally omitted.</p>}
-        <h3>The recorded story</h3><p><SourceText text={row.profile.summary ?? ''} archive={archive} /></p>{sourceChips(row.profile.sources ?? [])}
+        {narrative && <><h3>The recorded story</h3><p><SourceText text={narrative.story.text} archive={archive} /></p>
+          {sourceChips(narrative.story.citations)}</>}
         <PlaceTags places={row.profile.places ?? []} />
-        {!!row.lifespan?.note && <><h3>About these dates</h3><p><SourceText text={row.lifespan.note} archive={archive} /></p></>}
+        {narrative?.dates && <><h3>About these dates</h3><p><SourceText text={narrative.dates.text} archive={archive} /></p>
+          {sourceChips(narrative.dates.citations)}</>}
         {!!row.profile.next_steps?.length && <><h3>Still to discover</h3><ul>{row.profile.next_steps.map(step => <li key={step}>
           <SourceText text={step} archive={archive} />{followupSources(row.person.id, step).map(source =>
             <span key={source.href}> <a className="source-chip followup-source" href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a></span>)}
