@@ -174,6 +174,27 @@ def test_export_retains_every_identity_and_excludes_restricted_life_details(tmp_
         row = next(row for row in payload.people if row.person.id == person_id)
         assert all(event.event != "Predeceased daughter Janet." for event in row.events)
         assert any("burial" in event.record.event.casefold() for event in payload.history if event.person_id == person_id)
+    notice_only_fragments = ("as a sibling who predeceased him.", "siblings she joins in death.")
+    assert not any(fragment in event.record.event for event in payload.history for fragment in notice_only_fragments)
+    affected = {
+        "william-doyle",
+        "irene-doyle",
+        "stanley-doyle",
+        "edward-doyle",
+        "thomas-doyle",
+        "celeste",
+        "irene",
+        "mildred",
+        "norman",
+        "john-jr",
+        "nelson",
+        "joseph-piazza-sr",
+    }
+    for row in payload.people:
+        if row.person.id in affected:
+            assert row.events
+            assert not any(fragment in event.event for event in row.events for fragment in notice_only_fragments)
+    assert any(event.person_id == "william-doyle" and event.record.date == "1994-07-14" for event in payload.history)
     pearl = [event for event in payload.history if event.person_id == "pearl-allis"]
     assert all(event.record.date != "2026-12-05" for event in pearl)
     historical = next(event for event in pearl if event.id == "timeline:pearl-allis:2")
