@@ -18,13 +18,14 @@ export function isCitedAncestorGap(edge: WebEdge): boolean {
     && supported.has(edge.status) && edge.sources.length > 0;
 }
 
-function indexParents(archive: WebArchive, includeReported: boolean, biologicalOnly = false): ParentMap {
+function indexParents(archive: WebArchive, includeReported: boolean, biologicalOnly = false, includeInferred = false): ParentMap {
   const ids = new Set(archive.people.map(row => row.person.id));
   const parents: ParentMap = new Map();
   for (const edge of archive.edges) {
     if (!parentKinds.has(edge.kind) || (biologicalOnly && edge.kind === 'adoptive-parent-child') || edge.a === edge.b || !ids.has(edge.a) || !ids.has(edge.b)) continue;
     const cited = edge.sources.length > 0 && supported.has(edge.status);
-    if (!cited && !(includeReported && edge.status === 'family-reported')) continue;
+    if (!cited && !(includeReported && edge.status === 'family-reported')
+      && !(includeInferred && edge.status === 'inferred' && edge.id.startsWith('derived/birth-during-recorded-marriage/'))) continue;
     parents.set(edge.b, [...parents.get(edge.b) ?? [], edge]);
   }
   for (const edges of parents.values()) {
@@ -49,9 +50,9 @@ function ancestry(parents: ParentMap, start: string): Ancestry {
 }
 
 /** Trace display evidence without fabricating a parent between cited generations. */
-export function traceAncestry(archive: WebArchive, root: string, includeReported = false) {
+export function traceAncestry(archive: WebArchive, root: string, includeReported = false, includeInferred = false) {
   // Cousin degrees and removals still use only one individual parent assertion per step.
-  const links = indexParents(archive, includeReported, true);
+  const links = indexParents(archive, includeReported, true, includeInferred);
   const peopleIds = new Set(archive.people.map(row => row.person.id));
   for (const edge of archive.edges) {
     if (!isCitedAncestorGap(edge) || edge.a === edge.b || !peopleIds.has(edge.a) || !peopleIds.has(edge.b)) continue;

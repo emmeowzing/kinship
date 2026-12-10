@@ -90,12 +90,18 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
     // incidental household lines. Dots encode evidence; hue encodes relationship type.
     for (const dimmed of highlight ? [true, false] : [false]) {
       for (const [kind, style] of Object.entries(relationshipStyles)) {
-        for (const dash of ['solid', 'dot', 'dash'] as const) {
+        const variants = [
+          { dash: 'solid', multiple: false }, { dash: 'solid', multiple: true },
+          { dash: 'dot', multiple: false }, { dash: 'dash', multiple: false },
+        ] as const;
+        for (const { dash, multiple } of variants) {
           const x: (number | null)[] = [], y: (number | null)[] = [];
           for (const edge of shownEdges) {
             if (relationshipStyle(edge) !== kind || (highlight && dimmed === highlight.edges.has(edge.id))) continue;
             const edgeDash = isCitedAncestorGap(edge) ? 'dash' : isProvisional(edge) ? 'dot' : 'solid';
-            if (edgeDash !== dash) continue;
+            const multipleMarriageSources = edgeDash === 'solid'
+              && (edge.kind === 'spouse' || edge.kind === 'former-spouse') && new Set(edge.sources).size > 1;
+            if (edgeDash !== dash || multipleMarriageSources !== multiple) continue;
             const path = paths.get(edge.id);
             if (!path) continue;
             x.push(...path.map(point => point.x), null);
@@ -103,7 +109,7 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
           }
           if (!x.length) continue;
           traces.push({ type: 'scatter', mode: 'lines', x, y, line: {
-            color: dimmed ? '#cec7d1' : style.color, width: highlight && !dimmed ? 2.4 : 1.4,
+            color: dimmed ? '#cec7d1' : style.color, width: highlight && !dimmed ? 2.4 : multiple && !dimmed ? 2.0 : 1.4,
             dash,
           }, hoverinfo: 'skip', name: dash === 'dash' ? 'Cited link across generations' : style.label });
         }

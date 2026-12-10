@@ -43,8 +43,12 @@ personal details to prompts, generated artifacts or commits.
 
 - Default to **Whole tree**. Keep **Close family** scoped to immediate family,
   and **Ancestors** following parent links from the selected person; keep
-  family-reported links distinguishable from records and keep a sourced-only
-  option. Marriage and sibling links must not enter the bloodline traversal.
+  family-reported and inferred links distinguishable from records; keep a
+  sourced-only option. Show marriages and direct children of ancestors as
+  context, without traversing through spouses or children as ancestors. One
+  sourced record can establish a wedding link. A second parent inferred from
+  a dated marriage requires the entire supported birth window within the union
+  and no conflicting parent or competing marriage evidence.
   Calculate cousin degree and removal from evidenced parent paths, never from
   surname or proximity. Retain disconnected candidates without attaching them
   to an unsupported generation.

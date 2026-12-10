@@ -90,10 +90,19 @@ test('hiding ancestry lines leaves the direct ancestor graph in place', async ({
   await expect(plot).toHaveClass(/js-plotly-plot/);
   const before = await plot.getAttribute('aria-label');
   expect(Number(before?.match(/showing (\d+) people/)?.[1])).toBeGreaterThan(1);
+  const countLinks = async () => Number((await page.locator('.map-count').textContent())?.match(/(\d+) source links/)?.[1]);
+  const edgeNames = () => plot.evaluate(element => {
+    const chart = element as HTMLElement & { data: { mode?: string; name?: string }[] };
+    return chart.data.flatMap(trace => trace.mode === 'lines' ? [trace.name] : []);
+  });
+  const originalLinks = await countLinks();
+  await expect.poll(edgeNames).toContain('Spouses / partners');
   await page.locator('.relationship-display summary').click();
   await page.getByRole('checkbox', { name: 'Ancestry', exact: true }).uncheck();
   await expect(page).toHaveURL(/hide-links=ancestry/);
-  await expect(page.locator('.map-count')).toContainText('0 source links');
+  await expect.poll(countLinks).toBeLessThan(originalLinks);
+  expect(await countLinks()).toBeGreaterThan(0);
+  await expect.poll(edgeNames).toContain('Spouses / partners');
   await expect(plot).toHaveAttribute('aria-label', before!);
-  await expect(page.getByRole('button', { name: 'Browse relationships' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Browse relationships' })).toBeEnabled();
 });

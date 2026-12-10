@@ -114,9 +114,13 @@ def test_export_retains_every_identity_and_excludes_restricted_life_details(tmp_
     assert {row.person.id for row in payload.people} == {person.id for person in topology.people}
     recorded = source_edges(topology)
     assert payload.edges[: len(recorded)] == recorded
-    inferred = payload.edges[len(recorded) :]
+    derived = payload.edges[len(recorded) :]
     allowed = {row.person.id for row in payload.people if row.profile.search_allowed}
-    assert all(edge.status == "inferred" and edge.sources and {edge.a, edge.b} <= allowed for edge in inferred)
+    assert all(edge.sources and {edge.a, edge.b} <= allowed for edge in derived)
+    marriage = next(edge for edge in derived if {edge.a, edge.b} == {"elizabeth-allis", "thomas-allis"})
+    assert (marriage.kind, marriage.status, marriage.date) == ("spouse", "transcription-supported", "1824-11-18")
+    assert "timelines.json#/thomas-allis/3" in marriage.basis
+    assert all(edge.status == "inferred" or edge.kind == "spouse" for edge in derived)
     assert len({edge.id for edge in payload.edges}) == len(payload.edges)
     assert len({(row.position.x, row.position.y) for row in payload.people}) == len(payload.people)
     levels = hierarchy_levels(topology, "tree-proband").levels
