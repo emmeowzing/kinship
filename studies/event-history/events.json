@@ -1348,6 +1348,33 @@
     "input": "studies/lifetimes/lifespans.json#pearl-allis/death_year"
   },
   {
+    "id": "timeline:earl-james-doyle:8",
+    "person": {
+      "id": "earl-james-doyle",
+      "name": "Earl James Doyle",
+      "branch": "paternal-doyle",
+      "folder": "trees/paternal-doyle/c1886-john-m-doyle-and-c1894-frances-e-doyle/1926-earl-james-doyle",
+      "status": "documented"
+    },
+    "record": {
+      "date": "By 1999",
+      "event": "Retired as a letter carrier for the Albion Post Office.",
+      "status": "recorded",
+      "sources": [
+        "S152"
+      ],
+      "basis": "The obituary gives no service or retirement dates.",
+      "related": [],
+      "context_for": ""
+    },
+    "window": {
+      "start": null,
+      "end": 2000.0,
+      "kind": "by"
+    },
+    "input": "timelines.json#earl-james-doyle/8"
+  },
+  {
     "id": "timeline:earl-james-doyle:3",
     "person": {
       "id": "earl-james-doyle",
@@ -1358,13 +1385,16 @@
     },
     "record": {
       "date": "1999-11-24",
-      "event": "Died; the VA-derived burial listing gives November 24, 1999.",
+      "event": "Died at age 73 at Medina Memorial Health Care System.",
       "status": "recorded",
       "sources": [
-        "S07"
+        "S07",
+        "S152"
       ],
-      "basis": "This is the death date; the listing does not supply a burial date.",
-      "related": [],
+      "basis": "The contemporary obituary agrees with the burial listing on the death date. It names Janet Doyle as his wife of 35 years.",
+      "related": [
+        "janet-barry"
+      ],
       "context_for": ""
     },
     "window": {

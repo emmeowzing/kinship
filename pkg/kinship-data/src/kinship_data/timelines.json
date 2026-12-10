@@ -738,12 +738,16 @@
     },
     {
       "date": "1999-11-24",
-      "event": "Died; the VA-derived burial listing gives November 24, 1999.",
+      "event": "Died at age 73 at Medina Memorial Health Care System.",
       "status": "recorded",
       "sources": [
-        "S07"
+        "S07",
+        "S152"
       ],
-      "basis": "This is the death date; the listing does not supply a burial date."
+      "basis": "The contemporary obituary agrees with the burial listing on the death date. It names Janet Doyle as his wife of 35 years.",
+      "related": [
+        "janet-barry"
+      ]
     },
     {
       "date": "1940s (World War II)",
@@ -779,6 +783,15 @@
         "S69"
       ],
       "basis": "Compiled cemetery entry; individual burial register and grave marker not yet inspected. Interment date and exact grave coordinates are not supplied."
+    },
+    {
+      "date": "By 1999",
+      "event": "Retired as a letter carrier for the Albion Post Office.",
+      "status": "recorded",
+      "sources": [
+        "S152"
+      ],
+      "basis": "The obituary gives no service or retirement dates."
     }
   ],
   "john-m-doyle": [
