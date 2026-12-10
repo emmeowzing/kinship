@@ -8,7 +8,8 @@ test('Sarah’s death has one card, its old permalink still works, and the confl
   await expect(page.locator('.history-event').filter({ hasText: 'Death at Carlton, New York' })).toHaveCount(1);
   await card.getByText('Additional source observations (1)').click();
   await expect(card).toContainText('Death year in the lifespan register.');
-  await expect(card.locator('.event-evidence').getByRole('link', { name: 'S75', exact: true }).first()).toBeVisible();
+  await expect(card.locator('.source-chips a').filter({ hasText: 'S75' })).toHaveCount(1);
+  await expect(card.locator('.source-chips a').filter({ hasText: 'S74' })).toHaveCount(1);
   await expect(page.getByText('Birth year range in the lifespan register.', { exact: true })).toBeVisible();
   await expect(page.getByText('This observation is not available in the current timeline view.')).toHaveCount(0);
 });
