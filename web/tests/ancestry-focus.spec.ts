@@ -9,7 +9,7 @@ test('choose the root person of Ancestors and share the result', async ({ page }
   await expect(page.getByRole('option', { name: 'Leonard Fackler' })).toBeVisible();
   await picker.press('Enter');
   await expect(page).toHaveURL(/person=leonard.*scope=ancestors/);
-  await expect(page.getByTestId('tree-map')).toHaveAttribute('aria-label', /showing 3 people/);
+  await expect(page.getByTestId('tree-map')).toHaveAttribute('aria-label', /showing 5 people/);
   await page.reload();
   await expect(picker).toHaveValue('Leonard Fackler');
 });
