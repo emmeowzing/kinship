@@ -13,6 +13,7 @@ from pathlib import Path
 
 from attrs import evolve, frozen
 from cattrs import Converter
+from kinship.compiler.spousal_parentage import infer_spousal_parentage, recorded_marriages
 from kinship.compiler.timeline import chronological_life_events
 from kinship.domain.events import LifeEvent, Lifespan
 from kinship.graph.hierarchy import hierarchy_levels
@@ -105,7 +106,13 @@ def source_edges(topology: Topology) -> tuple[WebEdge, ...]:
     return tuple(edges)
 
 
-def inferred_edges(topology: Topology, eligible: frozenset[str], sources: frozenset[str]) -> tuple[WebEdge, ...]:
+def inferred_edges(
+    topology: Topology,
+    eligible: frozenset[str],
+    sources: frozenset[str],
+    timelines: dict[str, tuple[LifeEvent, ...]],
+    lifespans: dict[str, Lifespan],
+) -> tuple[WebEdge, ...]:
     """
     Export derived leads separately from original source edges and layout constraints.
 
@@ -113,11 +120,16 @@ def inferred_edges(topology: Topology, eligible: frozenset[str], sources: frozen
         topology (Topology): Validated reviewed archive.
         eligible (frozenset[str]): People whose evidence can appear in public without additional approval.
         sources (frozenset[str]): Valid registered citation identifiers.
+        timelines (dict[str, tuple[LifeEvent, ...]]): Original reviewed life records.
+        lifespans (dict[str, Lifespan]): Registered birth and death bounds.
 
     Returns:
         tuple[WebEdge, ...]: Inferred edges with the rule and exact supporting claim selectors.
     """
+    reviewed = infer_relationships(topology, eligible, sources)
+    spousal = infer_spousal_parentage(topology, eligible, sources, timelines, lifespans, reviewed)
     labels = {
+        "birth-during-recorded-marriage": "Possible parent: birth during a recorded marriage",
         "two-shared-recorded-parents": "Shares two recorded parents",
         "reviewed-shared-biological-parent": "Shared biological parent from reviewed sibling evidence",
     }
@@ -133,7 +145,52 @@ def inferred_edges(topology: Topology, eligible: frozenset[str], sources: frozen
             "",
             lead.sources,
         )
-        for lead in infer_relationships(topology, eligible, sources)
+        for lead in reviewed + spousal
+    )
+
+
+def marriage_edges(
+    topology: Topology,
+    eligible: frozenset[str],
+    sources: frozenset[str],
+    timelines: dict[str, tuple[LifeEvent, ...]],
+) -> tuple[WebEdge, ...]:
+    """
+    Project explicit one-sided timeline observations as cited marriages.
+
+    Args:
+        topology (Topology): Existing graph, including explicit marriage relationships.
+        eligible (frozenset[str]): Identities approved for this audience.
+        sources (frozenset[str]): Registered citations.
+        timelines (dict[str, tuple[LifeEvent, ...]]): Reviewed timeline records.
+
+    Returns:
+        tuple[WebEdge, ...]: One edge per otherwise-unrepresented couple with a consistent recorded wedding date.
+    """
+    existing = {
+        frozenset((claim.relationship.a, claim.relationship.b))
+        for claim in topology.relationships
+        if claim.relationship.kind in {"spouse", "former-spouse"}
+    }
+    grouped: dict[tuple[str, str], list[tuple[LifeEvent, str]]] = {}
+    for first, second, event, selector in recorded_marriages(eligible, sources, timelines):
+        a, b = sorted((first, second))
+        if frozenset((a, b)) not in existing:
+            grouped.setdefault((a, b), []).append((event, selector))
+    return tuple(
+        WebEdge(
+            f"derived/recorded-marriage/{a}/{b}",
+            a,
+            b,
+            "spouse",
+            "transcription-supported",
+            "Marriage",
+            "Recorded marriage. Supporting timeline observations: " + "; ".join(sorted(selector for _, selector in records)),
+            records[0][0].date,
+            tuple(sorted({source for event, _ in records for source in event.sources})),
+        )
+        for (a, b), records in sorted(grouped.items())
+        if len({event.date for event, _ in records}) == 1
     )
 
 
@@ -314,12 +371,16 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
     reviewed = profiles(root)
     timelines = Codec(dict[str, tuple[LifeEvent, ...]]).read(archive_root / "timelines.json")
     lifespans = Codec(dict[str, Lifespan]).read(archive_root / "studies/lifetimes/lifespans.json")
-    recorded_edges = source_edges(topology)
+    eligible = frozenset(person_id for person_id, profile in reviewed.items() if profile.search_allowed)
+    supported_sources = frozenset(source.id for source in sources)
+    recorded_edges = source_edges(topology) + marriage_edges(topology, eligible, supported_sources, timelines)
     points = positions(topology, recorded_edges)
     inferred = inferred_edges(
         topology,
-        frozenset(person_id for person_id, profile in reviewed.items() if profile.search_allowed),
-        frozenset(source.id for source in sources),
+        eligible,
+        supported_sources,
+        timelines,
+        lifespans,
     )
     edges = recorded_edges + inferred
     people: list[WebPerson] = []

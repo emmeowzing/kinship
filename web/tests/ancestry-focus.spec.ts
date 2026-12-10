@@ -106,8 +106,9 @@ test('the direct-linked Ancestors view includes the proband’s parent paths and
     return chart.data?.find(trace => trace.customdata?.includes('tree-proband'))?.customdata ?? [];
   });
   await expect.poll(plottedPeople).toEqual(expect.arrayContaining(['tree-proband', 'maternal-link', 'doyle-start', 'roger', 'janet-barry']));
-  expect(await plottedPeople()).not.toContain('lindsey-doyle');
-  expect(await plottedPeople()).not.toContain('leonard');
+  expect(await plottedPeople()).toContain('john-doyle-uncle');
+  expect(await plottedPeople()).toContain('james-wooldridge-sr');
+  expect(await plottedPeople()).not.toContain('scott-miller');
   await expect(page.getByText('Provisional / family reported', { exact: true })).toBeVisible();
 
   if (isMobile) await page.getByRole('separator', { name: 'Resize person details' }).tap();
