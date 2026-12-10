@@ -716,6 +716,11 @@
               "path": "sources/nara-1940-ny-orleans-37-4-doyle.jpg",
               "description": "Original 1940 census page listing Earl as son of John and Frances"
             }
+          ],
+          "sources": [
+            "S07",
+            "S14",
+            "S152"
           ]
         },
         {
@@ -828,7 +833,8 @@
           "status": "documented",
           "detail": "1935-2021; nurse's aide",
           "sources": [
-            "S38"
+            "S38",
+            "S152"
           ]
         },
         {

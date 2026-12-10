@@ -1185,7 +1185,7 @@
     ],
     "search_allowed": true,
     "reason": "",
-    "summary": "World War II U.S. Army veteran, PFC, in the VA-derived burial listing. His family recalls guarding German prisoners of war in or around New York City; no unit, camp or assignment dates are confirmed. He died November 24, 1999 and was buried at Mount Albion on an unstated date. The likely 1950 farm-helper entry retains its age discrepancy.",
+    "summary": "World War II U.S. Army veteran, PFC, in the VA-derived burial listing; no unit or camp is confirmed. His 1999 obituary identifies him as a retired Albion post office letter carrier and names Janet Doyle as his wife of 35 years. He died November 24, 1999. The funeral notice announced interment at Mount Albion, where the burial index lists him.",
     "sources": [
       "S05",
       "S07",
@@ -1193,16 +1193,26 @@
       "S93",
       "S101",
       "S109",
-      "S110"
+      "S110",
+      "S152"
     ],
-    "obituary_status": "not-located",
-    "obituaries": [],
+    "obituary_status": "matched",
+    "obituaries": [
+      {
+        "url": "https://orleanshub.com/lee-whedon-announces-completion-of-newspaper-digitization-project/",
+        "source_id": "S152",
+        "title": "Medina Journal Register, November 25, 1999, “Earl James Doyle” (clipping inspected; link is to collection information)",
+        "match": "Full name, age, death date, Albion locality and burial agree with the existing records.",
+        "status": "matched"
+      }
+    ],
     "next_steps": [
       "Obtain discharge/unit information before selecting POW guard-company orders or camp records in RG 389. No camp or guard posting is yet independently matched.",
       "Find an original discharge document or securely matched personnel record to identify Earl's unit and assignment. The completed AAD Earl/Earle and New York 1926 searches yielded no secure match; do not assign the Texas Earl or Niagara James E. record without a family bridge.",
-      "Search Albion/Medina papers November 24-December 8, 1999; compare military service and burial records."
+      "Find the civil marriage record for Earl and Janet. The 1999 obituary reports 35 years of marriage, suggesting about 1964; search adjacent years as coverage permits.",
+      "[Newspaper collection information](https://orleanshub.com/lee-whedon-announces-completion-of-newspaper-digitization-project/): locate the full November 25, 1999 issue or page to complete the clipping citation."
     ],
-    "breadcrumb": "World War II U.S. Army veteran, PFC, in the VA-derived burial listing. His family recalls guarding German prisoners of war in or around New York City; no unit, camp or assignment dates are confirmed. He died November 24, 1999 and was buried at Mount Albion on an unstated date. The likely 1950 farm-helper entry retains its age discrepancy. Next: Find an original discharge document or securely matched personnel record to identify Earl's unit and assignment. The completed AAD Earl/Earle and New York 1926 searches yielded no secure match; do not assign the Texas Earl or Niagara James E. record without a family bridge. Search Albion/Medina papers November 24-December 8, 1999; compare military service and burial records."
+    "breadcrumb": "World War II U.S. Army veteran, PFC, in the VA-derived burial listing; no unit or camp is confirmed. His 1999 obituary identifies him as a retired Albion post office letter carrier and names Janet Doyle as his wife of 35 years. He died November 24, 1999. The funeral notice announced interment at Mount Albion, where the burial index lists him. Next: Find the civil marriage record for Earl and Janet. The 1999 obituary reports 35 years of marriage, suggesting about 1964; search adjacent years as coverage permits."
   },
   {
     "person_id": "edna-allis",
