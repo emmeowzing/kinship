@@ -3,6 +3,7 @@ import type { Data, Layout, PlotlyHTMLElement, PlotMouseEvent } from 'plotly.js'
 import Plotly from 'plotly.js-basic-dist-min';
 import { Crosshair, Expand, Minus, Network, Plus } from 'lucide-react';
 import { lifeLabel, plotText } from './model';
+import { isCitedAncestorGap } from './kinship';
 import { branchColor, plotColors } from './theme';
 import type { selectView } from './model';
 import { labelLines, readableLabels } from './labels';
@@ -42,6 +43,7 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
   const { paths: allPaths, points } = useMemo(() => treeGeometry(people, view.households, view.edges), [people, view]);
   const shownEdges = useMemo(() => view.edges.filter(edge => matchesRelationshipDisplay(edge, hiddenLinks)
     && allPaths.has(edge.id)), [view.edges, hiddenLinks, allPaths]);
+  const hasHighlightedGap = highlight && shownEdges.some(edge => highlight.edges.has(edge.id) && isCitedAncestorGap(edge));
   const paths = useMemo(() => new Map(shownEdges.map(edge => [edge.id, allPaths.get(edge.id)!])), [shownEdges, allPaths]);
   const households = useMemo(() => {
     const connected = new Set(shownEdges.flatMap(edge => [edge.a, edge.b]));
@@ -88,11 +90,12 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
     // incidental household lines. Dots encode evidence; hue encodes relationship type.
     for (const dimmed of highlight ? [true, false] : [false]) {
       for (const [kind, style] of Object.entries(relationshipStyles)) {
-        for (const provisional of [false, true]) {
+        for (const dash of ['solid', 'dot', 'dash'] as const) {
           const x: (number | null)[] = [], y: (number | null)[] = [];
           for (const edge of shownEdges) {
-            if (relationshipStyle(edge) !== kind || isProvisional(edge) !== provisional
-              || (highlight && dimmed === highlight.edges.has(edge.id))) continue;
+            if (relationshipStyle(edge) !== kind || (highlight && dimmed === highlight.edges.has(edge.id))) continue;
+            const edgeDash = isCitedAncestorGap(edge) ? 'dash' : isProvisional(edge) ? 'dot' : 'solid';
+            if (edgeDash !== dash) continue;
             const path = paths.get(edge.id);
             if (!path) continue;
             x.push(...path.map(point => point.x), null);
@@ -101,8 +104,8 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
           if (!x.length) continue;
           traces.push({ type: 'scatter', mode: 'lines', x, y, line: {
             color: dimmed ? '#cec7d1' : style.color, width: highlight && !dimmed ? 2.4 : 1.4,
-            dash: provisional ? 'dot' : 'solid',
-          }, hoverinfo: 'skip', name: style.label });
+            dash,
+          }, hoverinfo: 'skip', name: dash === 'dash' ? 'Cited link across generations' : style.label });
         }
       }
     }
@@ -347,7 +350,7 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
     : (card?.ids.flatMap(id => entries.has(id) ? [entries.get(id)!] : []) ?? []);
   return <div className="map-frame">
     <div ref={element} className="tree-plot" data-testid="tree-map" role="img" tabIndex={0} onKeyDown={event => { if (event.key === 'Escape') { if (cardState.current) closeCard(); else onClear(); } }}
-      aria-label={`Family tree showing ${people.length} people. ${highlight ? 'Selected ancestral line highlighted. ' : ''}Use the people list or Browse relationships to navigate with a keyboard.`} />
+      aria-label={`Family tree showing ${people.length} people. ${highlight ? 'Selected ancestral line highlighted. ' : ''}${hasHighlightedGap ? 'Dashed links skip generations without identifying intermediate parents. ' : ''}Use the people list or Browse relationships to navigate with a keyboard.`} />
     {failure && <p role="alert" className="map-error">{failure}</p>}
     {!people.length && !unplacedSelection && <div className="map-empty">No people in this view. Choose another branch or search the full archive.</div>}
     <div className="camera-controls" aria-label="Map controls">
@@ -367,7 +370,7 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
       pinned={card.pinned} browsing={Boolean(card.browsing)}
       left={card.x + 10} top={card.y + 10}
       onChoose={chooseRelationship} onHold={holdCard} onLeave={leaveCard} onClose={closeCard} />}
-    <div className="map-tip">{highlight ? 'Direct ancestors in color · Select blank space to clear' : 'Drag to explore · Scroll or pinch to zoom · Select a person or line'}</div>
+    <div className="map-tip">{highlight ? `Ancestors in color · ${hasHighlightedGap ? 'Dashed links skip generations · ' : ''}Select blank space to clear` : 'Drag to explore · Scroll or pinch to zoom · Select a person or line'}</div>
     <div className="map-count">{view.people.length} people <span>/ {paths.size} source links</span>{view.people.length !== people.length && <span> / {view.people.length - people.length} unplaced</span>}</div>
   </div>;
 }
