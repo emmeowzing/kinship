@@ -45,3 +45,11 @@ Checked December 9, 2026. The [Hawaii Bureau of Conveyances](https://dlnr.hawaii
 | Before 1976 | [Public Reference Room and copy guidance](https://dlnr.hawaii.gov/boc/general-public/) | In-person research or written copy request with fees; bring the book/page locator when known. Earliest searchable volume and per-index coverage were not verified. |
 
 This is one verified custodian route across five geographic rows, not five tested portals or five complete indexes. No anonymous API or bulk download was verified. Manual only; no account, payment, person search, or adapter test was performed. Do not substitute county assessment or GIS records for recorded conveyances.
+
+### Pre-statehood Māhele records (separate archival route)
+
+The [Hawaiʻi State Archives Land Commission Awards index](https://digitalarchives.hawaii.gov/item/ark:70111/52wl) is an open finding aid, reference **HSA05.2.3.3-001** (ARK **70111/52wl**). The catalog exposes PDF and text download links. This confirms access to the catalog and the listed formats; the files themselves were not imported or tested.
+
+The [University of Hawaiʻi at Mānoa retrieval guide](https://guides.library.manoa.hawaii.edu/c.php?g=1100889&p=8028147) distinguishes four records: the register, testimony, the award if granted, and the royal patent if obtained. Record the award number, original record type, and archive or volume/page locator separately. A catalog hit or testimony is not an award, and absence from the Kīpuka map is not proof no record exists. The university's [Papakilo scan guide](https://guides.library.manoa.hawaii.edu/c.php?g=1100889&p=8042446) documents lookup by award number; the retrieval guide also identifies microfilm as a fallback.
+
+This route documents historical claims and awards. It does not establish modern parcel coverage or current title, and is not a second statewide recorder. No award lookup, family match, source download, or automated adapter was performed in this pass.
