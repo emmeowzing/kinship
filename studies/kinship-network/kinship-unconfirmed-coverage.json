@@ -13725,6 +13725,7 @@
           "S109",
           "S110",
           "S14",
+          "S152",
           "S93"
         ],
         "reasons": []
@@ -16220,10 +16221,12 @@
       },
       "family.json#branches/paternal-doyle/people/earl-james-doyle": {
         "status": "documented",
-        "sources": [],
-        "reasons": [
-          "No cited source"
-        ]
+        "sources": [
+          "S07",
+          "S14",
+          "S152"
+        ],
+        "reasons": []
       },
       "family.json#branches/paternal-doyle/people/edward-barry-infant": {
         "status": "transcription-supported",
@@ -16260,11 +16263,10 @@
       "family.json#branches/paternal-doyle/people/janet-barry": {
         "status": "documented",
         "sources": [
+          "S152",
           "S38"
         ],
-        "reasons": [
-          "One cited source"
-        ]
+        "reasons": []
       },
       "family.json#branches/paternal-doyle/people/jay-doyle": {
         "status": "documented",
@@ -19023,10 +19025,10 @@
   },
   "review_policy": "All registered identities and source edges are retained. Highlights identify explicit uncertainty or fewer than two distinct citations. Person counts use profile citations. Multiple citations do not establish independent corroboration; unmarked records are context.",
   "input_sha256": {
-    "family.json": "767f0490f5c9cc8bb18b6b9c80eb6f3a0f534f85db1afefcb08f1fa192cecd2a",
+    "family.json": "2c4e1a17e8a25748b64c3b2f1af83ca48075ec9ed191ca7d95ee5df62384a644",
     "studies/network-overrides.json": "53f66abdb3fefd39d4edeea04196a0774a5d9efa2d81d6ef306eba63d0ff383f",
     "studies/fackler-leads/relationships.json": "7c0e7230640a83516401146cc8580ac74269c8ab8cdb236a077f7729ba3d7a55",
-    "research/people.json": "2fb9b20c233805efa30d528ee5da17ea7c990aa685ceaff59eb8f8460ddccb3a",
+    "research/people.json": "2443b270d725cce1b444ffa7775b87977caa3c2c52cdca0b288cf46b80032236",
     "studies/lifetimes/lifespans.json": "ff659dd915670dc10fa3697ef62d92018cc950f46567e2428ab51a65d5f14552"
   }
 }
