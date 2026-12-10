@@ -21,7 +21,7 @@ import './directory-features.css';
 import './workspace-trays.css';
 import './plot-actions.css';
 import { WorkspaceTrayHandle } from './WorkspaceTray';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, MouseEvent } from 'react';
 import type { Route } from './routes';
 
 const TreeMap = lazy(() => import('./TreeMap').then(module => ({ default: module.TreeMap })));
@@ -56,6 +56,8 @@ function DocumentReader({ path, archive, anchor }: { path: string; archive: WebA
 export function App({ archive }: { archive: WebArchive }) {
   const [defaultDetails] = useState(() => window.matchMedia('(min-width: 1001px)').matches);
   const [route, setRoute] = useState(() => readRoute(window.location.hash, defaultDetails));
+  const [initialPlotHref] = useState(() => route.view === 'library' ? DEFAULT_TREE_HREF : window.location.hash || DEFAULT_TREE_HREF);
+  const [plotReset, setPlotReset] = useState(0);
   const { scope, branch, labels, query, details: detailsOpen, sort, lifeFilter, cousins, reported, ancestryEvidence, hiddenLinks } = route;
   const [filtersExpanded, setFiltersExpanded] = useState(() => Boolean(lifeFilter || cousins || reported));
   const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 700px)').matches);
@@ -181,6 +183,21 @@ export function App({ archive }: { archive: WebArchive }) {
     setFocus(0);
     navigate({ ...(scope === 'all' ? { person: proband.person.id } : {}), highlighted: false, details: false, tab: 'overview' });
   }, [detailsOpen, ancestryHighlight, navigate, proband.person.id, scope]);
+  const resetPlot = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (isLibrary || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const initial = readRoute(initialPlotHref, defaultDetails);
+    if (window.location.hash !== initialPlotHref) window.location.hash = initialPlotHref;
+    setRoute(initial);
+    setFocus(0);
+    setCopied(false);
+    setDirectoryVisible(!compact);
+    setTimelineDetailsOpen(window.innerWidth > 1000);
+    setTrayWidths({ left: 260, right: compact ? 270 : 320 });
+    setFiltersExpanded(Boolean(initial.lifeFilter || initial.cousins || initial.reported));
+    if (relationshipMenu.current) relationshipMenu.current.open = false;
+    setPlotReset(value => value + 1);
+  };
   const downloadPng = async () => {
     if (!workspace.current || exporting) return;
     const viewToCapture = workspace.current;
@@ -206,7 +223,7 @@ export function App({ archive }: { archive: WebArchive }) {
   return <div className={isTree ? 'app-shell tree-shell' : 'app-shell'}>
     <a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus(); }}>Skip to main content</a>
     <header className="app-header"><div className="app-header__inner">
-      <a className="brand" href={DEFAULT_TREE_HREF} aria-label="Kinship home"><span className="brand-mark"><TreePine size={24} strokeWidth={1.5} /></span><span>Kinship<small>THE FAMILY ARCHIVE</small></span></a>
+      <a className="brand" href={isLibrary ? DEFAULT_TREE_HREF : initialPlotHref} onClick={resetPlot} aria-label={isLibrary ? "Kinship home" : "Reset Kinship view"}><span className="brand-mark"><TreePine size={24} strokeWidth={1.5} /></span><span>Kinship<small>THE FAMILY ARCHIVE</small></span></a>
       <nav aria-label="Main navigation"><a className={isTree ? 'active' : ''} aria-current={isTree ? 'page' : undefined} href={link({ view: 'tree', query: '' })}><GitBranch size={17} />Family tree</a>
         <a className={isLibrary ? 'active' : ''} aria-current={isLibrary ? 'page' : undefined} href={link({ view: 'library', doc: `${archiveDirectory}/research/README.md`, anchor: '', query: '' })}><Library size={17} />Records library</a>
         <a className={isTimeline ? 'active' : ''} aria-current={isTimeline ? 'page' : undefined} href={link({ view: 'timeline', query: '', branch: '', event: '', year: '' })}><CalendarDays size={17} />Timeline</a></nav>
@@ -267,7 +284,7 @@ export function App({ archive }: { archive: WebArchive }) {
             onClick={() => void share()}>{copied ? <Check size={17} aria-hidden="true" /> : <Share2 size={17} aria-hidden="true" />}</button>}
           <span className="share-status-sr" role="status" aria-atomic="true">{copied ? 'Link copied' : ''}</span></div>
         {isLibrary ? <DocumentReader key={route.doc} path={route.doc} archive={archive} anchor={route.anchor} />
-          : isTimeline ? <Timeline archive={archive} index={index} groups={groups} route={route} /> : <>
+          : isTimeline ? <Timeline key={plotReset} archive={archive} index={index} groups={groups} route={route} /> : <>
           <div className="map-toolbar">
             <div className="scope-control" role="group" aria-label="Tree view">{([['nearby', 'Close family'], ['ancestors', 'Ancestors'], ['all', 'Whole tree']] as const).map(([id, label]) =>
               <a key={id} aria-current={scope === id ? 'true' : undefined} href={link({ scope: id, depth: 1 })} onClick={() => setFocus(0)}>{label}</a>)}</div>
@@ -317,7 +334,7 @@ export function App({ archive }: { archive: WebArchive }) {
             </span>}
           </div>
           <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{selectedUnplaced ? ' · Unplaced research lead. No family relationship has been established.' : scope === 'nearby' ? ' and immediate family' : scope === 'ancestors' ? ' and recorded ancestry' : ' in the complete archive'}</span></div>
-          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap view={view} unplaced={unplaced} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} hiddenLinks={hiddenLinks} viewKey={`${scope}:${branch}:${scope === 'all' ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : ''}`} /></Suspense>
+          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap key={plotReset} view={view} unplaced={unplaced} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} hiddenLinks={hiddenLinks} viewKey={`${scope}:${branch}:${scope === 'all' ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : ''}`} /></Suspense>
           {scope === 'ancestors' && !branch && view.people.length === 1 && <p className="directory-hint">
             No direct parent path is available for this person{ancestryEvidence === 'recorded' ? '.' : ' from cited records. Choose Sources & family reports to also show provisional links.'}
           </p>}
