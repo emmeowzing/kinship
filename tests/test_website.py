@@ -171,7 +171,9 @@ def test_export_retains_every_identity_and_excludes_restricted_life_details(tmp_
     assert context.record.date == "Before 2021"
     assert context.record.sources == janet_death.record.sources == ["S38"]
     earl_death = next(event for event in payload.history if event.person_id == "earl-james-doyle" and event.record.date == "1999-11-24")
-    assert earl_death.record.sources == ["S07"]
+    assert earl_death.record.sources == ["S07", "S152"]
+    assert "Medina Memorial" in earl_death.record.event
+    assert "janet-barry" in earl_death.record.related
     for person_id in ("ivan-barry", "pauline-lewis"):
         row = next(row for row in payload.people if row.person.id == person_id)
         assert all(event.event != "Predeceased daughter Janet." for event in row.events)
