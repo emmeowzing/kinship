@@ -15,6 +15,7 @@ from attrs import evolve, frozen
 from cattrs import Converter
 from kinship.analysis.geography import load_geography
 from kinship.analysis.history import date_window
+from kinship.compiler.sibling_ancestry import SiblingReview, infer_sibling_ancestry
 from kinship.compiler.spousal_parentage import infer_spousal_parentage, recorded_marriages
 from kinship.compiler.timeline import chronological_life_events
 from kinship.domain.events import LifeEvent, Lifespan
@@ -115,6 +116,7 @@ def inferred_edges(
     sources: frozenset[str],
     timelines: dict[str, tuple[LifeEvent, ...]],
     lifespans: dict[str, Lifespan],
+    sibling_reviews: tuple[SiblingReview, ...] = (),
 ) -> tuple[WebEdge, ...]:
     """
     Export derived leads separately from original source edges and layout constraints.
@@ -125,14 +127,17 @@ def inferred_edges(
         sources (frozenset[str]): Valid registered citation identifiers.
         timelines (dict[str, tuple[LifeEvent, ...]]): Original reviewed life records.
         lifespans (dict[str, Lifespan]): Registered birth and death bounds.
+        sibling_reviews (tuple[SiblingReview, ...]): Reviewed source assertions about shared parents.
 
     Returns:
         tuple[WebEdge, ...]: Inferred edges with the rule and exact supporting claim selectors.
     """
     reviewed = infer_relationships(topology, eligible, sources)
-    spousal = infer_spousal_parentage(topology, eligible, sources, timelines, lifespans, reviewed)
+    siblings = infer_sibling_ancestry(topology, eligible, sources, sibling_reviews)
+    spousal = infer_spousal_parentage(topology, eligible, sources, timelines, lifespans, reviewed + siblings)
     labels = {
         "birth-during-recorded-marriage": "Possible parent: birth during a recorded marriage",
+        "reviewed-sibling-ancestry": "Possible parent: reviewed shared-parent evidence",
         "two-shared-recorded-parents": "Shares two recorded parents",
         "reviewed-shared-biological-parent": "Shared biological parent from reviewed sibling evidence",
     }
@@ -148,7 +153,7 @@ def inferred_edges(
             "",
             lead.sources,
         )
-        for lead in reviewed + spousal
+        for lead in reviewed + siblings + spousal
     )
 
 
@@ -378,12 +383,14 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
     supported_sources = frozenset(source.id for source in sources)
     recorded_edges = source_edges(topology) + marriage_edges(topology, eligible, supported_sources, timelines)
     points = positions(topology, recorded_edges)
+    sibling_review_path = archive_root / "studies/sibling-reviews.json"
     inferred = inferred_edges(
         topology,
         eligible,
         supported_sources,
         timelines,
         lifespans,
+        Codec(tuple[SiblingReview, ...]).read(sibling_review_path) if sibling_review_path.is_file() else (),
     )
     edges = recorded_edges + inferred
     people: list[WebPerson] = []

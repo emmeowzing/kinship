@@ -1,0 +1,97 @@
+"""Define research eligibility without loosening public publication scope."""
+
+from __future__ import annotations
+
+from datetime import date
+from typing import TYPE_CHECKING
+
+from kinship_questions.exceptions import QuestionError
+from kinship_questions.workflow.context import evidence_digest
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from kinship_questions.workflow.context import PersonContext
+
+VITAL_QUESTIONS = frozenset({"vital.birth-date", "vital.birth-place", "family.father", "family.mother", "family.marriages"})
+OLDER_QUESTIONS = frozenset({"life.public-office", "work.occupations", "military.service"})
+
+
+def years_before(day: date, years: int) -> date:
+    """Subtract whole calendar years, clamping Feb. 29 to Feb. 28."""
+    try:
+        return day.replace(year=day.year - years)
+    except ValueError:
+        return day.replace(year=day.year - years, day=28)
+
+
+def possibly_underage(person: PersonContext, today: date) -> bool:
+    """Protect recent birth years, including age ranges that might include a minor."""
+    lifespan = person.payload.get("lifespan")
+    if not isinstance(lifespan, dict):
+        return False
+    death = lifespan.get("death_year")
+    if type(death) is int and not lifespan.get("estimated_death") and death < years_before(today, 18).year:
+        return False
+    bounds = lifespan.get("birth_year_range")
+    last_year = bounds[-1] if isinstance(bounds, (list, tuple)) and bounds else lifespan.get("birth_year")
+    # A year equal to the boundary cannot establish that the eighteenth birthday has passed.
+    return type(last_year) is int and last_year >= years_before(today, 18).year
+
+
+def standard_research(person: PersonContext) -> bool:
+    """Keep restricted profiles and possible minors out of normal questionnaire output."""
+    return person.profile.search_allowed and not possibly_underage(person, date.today())
+
+
+def verified_adult(person: PersonContext, root: Path, today: date) -> bool:
+    """Require a cited, non-estimated birth endpoint that is at least 18 years old."""
+    lifespan = person.payload.get("lifespan")
+    if not isinstance(lifespan, dict) or lifespan.get("estimated_birth"):
+        return False
+    year = lifespan.get("birth_year")
+    bounds = lifespan.get("birth_year_range")
+    if bounds is not None:
+        if (
+            not isinstance(bounds, (list, tuple))
+            or len(bounds) != 2
+            or any(type(bound) is not int for bound in bounds)
+            or not 1 <= bounds[0] <= bounds[1] <= 9999
+            or year is not None
+        ):
+            return False
+        year = bounds[1]
+    if type(year) is not int or not 1 <= year <= 9999:
+        return False
+    # A year-only source allows any birthday through December 31 of that year.
+    if date(year, 12, 31) > years_before(today, 18):
+        return False
+    source_ids = lifespan.get("sources")
+    if not isinstance(source_ids, (list, tuple)) or not source_ids:
+        return False
+    try:
+        for source in source_ids:
+            if not isinstance(source, str) or not source.startswith("S") or not source[1:].isdigit():
+                return False
+            evidence_digest(root, source)
+    except (OSError, QuestionError):
+        return False
+    return True
+
+
+def private_questions(
+    person: PersonContext,
+    today: date,
+    root: Path,
+    *,
+    event_from: date | None = None,
+    event_through: date | None = None,
+    related_adults_confirmed: bool = True,
+) -> frozenset[str]:
+    """Allow only explicitly scoped questions for verified adults, not evidence ingestion."""
+    if person.profile.search_allowed or not verified_adult(person, root, today):
+        return frozenset()
+    vital = VITAL_QUESTIONS if related_adults_confirmed else frozenset({"vital.birth-date", "vital.birth-place"})
+    if event_from is not None and event_through is not None and event_from <= event_through < years_before(today, 10):
+        return vital | OLDER_QUESTIONS
+    return vital

@@ -458,6 +458,27 @@ test('extended tree places parents above, children below, and peers on the match
   assert.equal(position.get('test-grandchild')?.y, rows[level - 2]);
 });
 
+test('Extended ancestry traces a reviewed shared parent, but sourced ancestry does not', () => {
+  const root = 'example-child';
+  const parent = 'example-parent';
+  const grandparent = 'example-grandparent';
+  const inferred: WebEdge = {
+    id: 'derived/reviewed-sibling-ancestry/example-parent/example-child',
+    a: parent, b: root, kind: 'parent-child', status: 'inferred',
+    label: 'Possible parent', basis: 'Synthetic test fixture only', date: '', sources: ['S00'],
+  };
+  const recorded: WebEdge = { ...inferred, id: 'fixture/known-parent', a: grandparent, b: parent, status: 'documented' };
+  const people = [root, parent, grandparent].map((id, y) => ({
+    ...archive.people[0], person: { ...archive.people[0].person, id, name: id }, position: { x: 0, y },
+  }));
+  const fixture = { ...archive, people, edges: [inferred, recorded], households: [] };
+  const index = indexArchive(fixture);
+  const extended = selectView(fixture, index, root, 'ancestors', '', true);
+  assert.ok(extended.edges.some(edge => edge.id === inferred.id));
+  assert.ok(extended.people.some(row => row.person.id === grandparent));
+  assert.ok(!selectView(fixture, index, root, 'ancestors', '', false).edges.some(edge => edge.id === inferred.id));
+  assert.ok(!traceAncestry(fixture, root, true).edges.has(inferred.id));
+});
 
 test('locality routes, sources and date bounds do not create private or unobserved places', () => {
   const location = '#view=timeline&person=tree-proband&scope=all&locality-by=death&locality=lockport';

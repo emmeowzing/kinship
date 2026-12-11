@@ -19,6 +19,7 @@ from kinship_questions.workflow.birth import BIRTH_QUESTION
 from kinship_questions.workflow.context import Context, digest, evidence_digest, load_context
 from kinship_questions.workflow.followups import FOLLOWUP_PREFIX, profile_followup, profile_followups
 from kinship_questions.workflow.pdfs import PDF_QUESTION
+from kinship_questions.workflow.privacy import standard_research
 
 if TYPE_CHECKING:
     pass
@@ -67,14 +68,23 @@ class State:
             and (person not in self.context.peripheral or question.id == PDF_QUESTION or self.owners.get(question.id) == person)
         )
 
-    def unresolved(self) -> tuple[Key, ...]:
+    def research_pairs(self) -> tuple[Key, ...]:
+        """Return only work that may be presented to an ordinary researcher."""
+        eligible = {person_id for person_id, person in self.context.people.items() if standard_research(person)}
+        return tuple(key for key in self.pairs() if key[0] in eligible)
+
+    def unresolved(self, *, research_only: bool = False) -> tuple[Key, ...]:
         """
         Rotate unfinished work by last committed revision to avoid starving nodes.
+
+        Args:
+            research_only (bool): Omit subjects outside the ordinary research scope.
 
         Returns:
             tuple[Key, ...]: All missing, stale or unfinished pairs, oldest updates first.
         """
-        pairs = [key for key in self.pairs() if key not in self.current or self.latest[key].response.status not in RESOLVED]
+        active = self.research_pairs() if research_only else self.pairs()
+        pairs = [key for key in active if key not in self.current or self.latest[key].response.status not in RESOLVED]
         return tuple(sorted(pairs, key=lambda key: self.latest[key].sequence if key in self.latest else 0))
 
     def progress(self, *, follow_ups_only: bool = False) -> Progress:
