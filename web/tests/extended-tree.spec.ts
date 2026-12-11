@@ -12,7 +12,7 @@ test('Extended tree is shareable and does not change the default core graph', as
   await extended.click();
   await expect(page).toHaveURL(/scope=extended/);
   await expect(extended).toHaveAttribute('aria-current', 'true');
-  await expect(title).toHaveAttribute('aria-label', new RegExp(`showing ${count + 2} people`));
+  await expect(title).toHaveAttribute('aria-label', new RegExp(`showing ${count + 4} people`));
   await page.reload();
   await expect(extended).toHaveAttribute('aria-current', 'true');
   await core.click();
