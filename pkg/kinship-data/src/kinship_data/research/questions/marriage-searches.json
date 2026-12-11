@@ -130,5 +130,29 @@
     "locator": "1891 statewide marriage index, image n250, right-hand column (Leonard Fackler)",
     "coverage": "Inspected the public index image and matched the reciprocal entry by date, place and certificate number.",
     "finding": "Elizabeth Dayworker and Leonard Fackler, July 24, 1891, Albion, Orleans County, New York, certificate no. 12672. Original certificate not inspected."
+  },
+  {
+    "people": [
+      "jonathan-jr",
+      "mary-cook"
+    ],
+    "searched_on": "2026-12-11",
+    "disposition": "index-match",
+    "source": "https://archive.org/details/New_York_State_Marriage_Index_1903/page/n298/mode/1up",
+    "locator": "New York State Marriage Index 1903, printed p. 294, scan n298, Fackler entry",
+    "coverage": "Visually inspected both reciprocal surname entries in the public scan; date, locality and certificate number match.",
+    "finding": "John P. Fackler and Maria W. Koch are indexed separately on June 25, 1903 at Shelby Ctr., New York, with identical certificate number 12513. The underlying certificate was not inspected."
+  },
+  {
+    "people": [
+      "jonathan-jr",
+      "mary-cook"
+    ],
+    "searched_on": "2026-12-11",
+    "disposition": "index-match",
+    "source": "https://archive.org/details/New_York_State_Marriage_Index_1903/page/n529/mode/1up",
+    "locator": "New York State Marriage Index 1903, printed p. 521, scan n529, Koch entry",
+    "coverage": "Visually inspected both reciprocal surname entries in the public scan; date, locality and certificate number match.",
+    "finding": "John P. Fackler and Maria W. Koch are indexed separately on June 25, 1903 at Shelby Ctr., New York, with identical certificate number 12513. The underlying certificate was not inspected."
   }
 ]
