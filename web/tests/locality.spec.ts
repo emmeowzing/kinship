@@ -1,0 +1,38 @@
+import { expect, test } from '@playwright/test';
+
+test('tree locality is shareable and dims nonmatches without removing connecting context', async ({ page }) => {
+  await page.goto('/#view=tree&person=tree-proband&scope=all&details=0');
+  const plot = page.getByTestId('tree-map');
+  const plotted = plot.locator('.scatterlayer .point');
+  await expect.poll(() => plotted.count()).toBeGreaterThan(100);
+  const nodeCount = await plotted.count();
+  const paths = plot.locator('.scatterlayer .js-line');
+  const edgeCount = await paths.count();
+  expect(edgeCount).toBeGreaterThan(0);
+  await page.getByRole('combobox', { name: 'Color by' }).selectOption('death');
+  await page.getByRole('combobox', { name: 'Tree locality' }).selectOption('lockport');
+  await expect(page).toHaveURL(/locality-by=death&locality=lockport/);
+  await expect(plot.locator('.scatterlayer .point[style*="206, 199, 209"]').first()).toBeAttached();
+  await expect(plotted).toHaveCount(nodeCount);
+  await expect(paths).toHaveCount(edgeCount);
+  await page.getByRole('link', { name: 'Reset Kinship view' }).press('Enter');
+  await expect(page.getByRole('combobox', { name: 'Color by' })).toHaveValue('');
+  await expect(page).not.toHaveURL(/locality-by/);
+});
+
+test('timeline locality filters actual cited cards, resets, and updates the minimap counts', async ({ page, hasTouch }) => {
+  await page.goto('/#view=timeline&person=tree-proband&scope=all&locality-by=death&locality=lockport');
+  const cards = page.locator('.history-event');
+  await expect(page.getByRole('combobox', { name: 'Timeline locality' })).toHaveValue('lockport');
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText('Otto');
+  if (hasTouch) await page.getByRole('button', { name: 'Open timeline details' }).click();
+  await expect(page.getByLabel('Timeline details', { exact: true })).toContainText('1 observation across 1 date group');
+  const minimap = page.getByRole('slider', { name: 'Timeline scroll position' });
+  await expect(minimap.locator('[data-minimap-card]')).toHaveCount(1);
+  if (hasTouch) await page.getByRole('button', { name: 'Close timeline details' }).click();
+  await page.getByRole('combobox', { name: 'Timeline locality' }).selectOption('');
+  await expect.poll(() => cards.count()).toBeGreaterThan(1);
+  await page.getByRole('link', { name: 'Reset Kinship view' }).press('Enter');
+  await expect(cards).toHaveCount(1);
+});

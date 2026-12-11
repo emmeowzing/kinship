@@ -181,3 +181,16 @@ HTTPS enforcement belongs to Pages once its custom-domain certificate is ready.
 Versions are pinned in `web/package.json` and `web/package-lock.json`. TypeScript
 6.0.3 is the newest stable line accepted by the pinned typescript-eslint peer
 contract; TypeScript 7 is deferred until that integration supports it.
+
+
+### Locality controls
+
+Tree color and timeline locality filters read the reviewed geography observations,
+not the general places listed on each profile. The URL keeps both the basis
+(`locality-by=birth|death|residence`) and optional place ID (`locality`).
+Unmatched and withheld places stay neutral. Without a place selection, a
+person with several recorded places uses a separate color, with each place
+named on hover. Selecting a locality emphasizes its matching nodes without
+removing anyone or any connection. In the timeline a location selection
+narrows the cards to observations of the same type with matching date bounds
+and citations; it does not assign unrelated events to a person's locality.
