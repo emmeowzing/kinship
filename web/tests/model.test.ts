@@ -317,12 +317,15 @@ test('Ancestors includes existing parent testimony unless explicitly filtered to
     'oliver-allis', 'hettie-coy', 'james-allis', 'sarah-wheeler', 'thomas-allis', 'elizabeth-allis']) {
     assert.ok(ids.has(id), id);
   }
-  for (const id of ['lindsey-doyle', 'scott-miller', 'leonard', 'frances-father', 'elijah-allis', 'lydia-warren']) {
+  assert.ok(ids.has('john-doyle-uncle'), 'a direct child of Janet appears as context');
+  for (const id of ['lindsey-doyle', 'scott-miller', 'frances-father', 'elijah-allis', 'lydia-warren']) {
     assert.ok(!ids.has(id), id);
   }
   assert.equal(view.households.length, 0);
   assert.deepEqual(new Set(view.edges.filter(edge => edge.b === 'tree-proband').map(edge => edge.status)), new Set(['family-reported']));
-  assert.ok(view.edges.every(edge => edge.kind === 'parent-child' || edge.kind === 'biological-parent-child'));
+  assert.ok(view.edges.some(edge => edge.kind === 'spouse' && edge.a === 'earl-james-doyle' && edge.b === 'janet-barry'));
+  assert.ok(view.edges.some(edge => edge.kind === 'spouse' && edge.a === 'clement-allis' && edge.b === 'ida-mead'));
+  assert.ok(!traceAncestry(archive, 'tree-proband', true).people.has('john-doyle-uncle'));
   assert.deepEqual(selectView(archive, index, 'tree-proband', 'ancestors', '', false).people.map(row => row.person.id), ['tree-proband']);
 
   const earlLink = view.edges.filter(edge => edge.a === 'earl-james-doyle' && edge.b === 'doyle-start');
@@ -341,6 +344,20 @@ test('Ancestors includes existing parent testimony unless explicitly filtered to
   assert.equal(legacy.reported, false);
   assert.deepEqual(readRoute(routeHref(legacy)), legacy);
   assert.equal(readRoute('#view=tree&person=tree-proband&scope=ancestors&details=1').ancestryEvidence, 'recorded');
+});
+
+test('Ancestors renders an inferred parent in the broad view, but never as sourced or highlighted bloodline', () => {
+  const inferred: WebEdge = {
+    id: 'derived/birth-during-recorded-marriage/james-wooldridge-sr/john-doyle-uncle',
+    a: 'james-wooldridge-sr', b: 'john-doyle-uncle', kind: 'biological-parent-child', status: 'inferred',
+    label: 'Possible parent', basis: 'Synthetic test fixture only', date: '', sources: ['S38'],
+  };
+  const sample = { ...archive, edges: [...archive.edges, inferred] };
+  const sampleIndex = indexArchive(sample);
+  assert.ok(selectView(sample, sampleIndex, inferred.b, 'ancestors', '').edges.some(edge => edge.id === inferred.id));
+  assert.ok(!selectView(sample, sampleIndex, inferred.b, 'ancestors', '', false).edges.some(edge => edge.id === inferred.id));
+  assert.ok(!traceAncestry(sample, inferred.b, true).edges.has(inferred.id));
+  assert.ok(isProvisional(inferred));
 });
 
 test('Sadie’s cited grandparent link highlights only the known lineage and does not count as a parent step', () => {
