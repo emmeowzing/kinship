@@ -2,6 +2,21 @@ import { expect, test } from '@playwright/test';
 
 const timeline = '/#view=timeline&person=tree-proband&scope=all';
 
+test('timeline shares the tree canvas without losing event colors', async ({ page }) => {
+  await page.goto('/');
+  const plot = page.getByTestId('tree-map').locator('rect.bg').first();
+  await expect(plot).toBeVisible();
+  const canvas = await plot.evaluate(node => getComputedStyle(node).fill);
+  expect(canvas).toBe('rgb(255, 255, 255)');
+
+  await page.goto(timeline);
+  const reader = page.getByLabel('Complete family timeline');
+  await expect(reader).toHaveCSS('background-color', canvas);
+  await expect(reader.locator('.history-year-label').first()).toHaveCSS('background-color', canvas);
+  await expect(reader.locator('.history-event[data-event-category="birth"]').first())
+    .toHaveCSS('background-color', 'rgb(239, 245, 238)');
+});
+
 test('timeline year headers pin, push off, and leave direct links readable', async ({ page }) => {
   await page.goto(timeline);
   const reader = page.getByLabel('Complete family timeline');

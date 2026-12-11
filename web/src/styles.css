@@ -863,6 +863,7 @@ button:hover {
   border-bottom: 1px solid var(--line);
 }
 .history-reader {
+  background: var(--timeline-canvas);
   overflow: auto;
   isolation: isolate;
   flex: 1;
@@ -901,7 +902,7 @@ button:hover {
   text-align: center;
   margin: 0;
   padding: 4px 0;
-  background: var(--lv-canvas);
+  background: var(--timeline-canvas);
 }
 .history-year-label a {
   display: inline-block;

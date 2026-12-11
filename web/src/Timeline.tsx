@@ -1,4 +1,4 @@
-import { branchColor } from './theme';
+import { branchColor, plotColors } from './theme';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link as LinkIcon } from 'lucide-react';
 import type { CSSProperties } from 'react';
@@ -42,6 +42,7 @@ export function Timeline({ archive, index, groups, route }: Props) {
     <TimelineCategoryFilter hidden={hidden ?? []}
       onChange={hiddenTimelineCategories => { window.location.hash = routeHref(route, { hiddenTimelineCategories }); }} />
     <div className="history-reader" ref={reader} tabIndex={0} aria-label="Complete family timeline"
+      style={{ '--timeline-canvas': plotColors.canvas } as CSSProperties}
       onClick={event => {
         if (!route.event || !(event.target instanceof Element) ||
             event.target.closest('.history-year-label, .history-event, a, button, input, select, textarea, label, summary')) return;
