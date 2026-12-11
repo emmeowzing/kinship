@@ -29,7 +29,7 @@
     "pkg/kinship-data/src/kinship_data/studies/lifetimes/lifespans.json": "ff659dd915670dc10fa3697ef62d92018cc950f46567e2428ab51a65d5f14552",
     "pkg/kinship-data/src/kinship_data/studies/network-overrides.json": "53f66abdb3fefd39d4edeea04196a0774a5d9efa2d81d6ef306eba63d0ff383f",
     "pkg/kinship-data/src/kinship_data/studies/fackler-leads/relationships.json": "7c0e7230640a83516401146cc8580ac74269c8ab8cdb236a077f7729ba3d7a55",
-    "pkg/kinship-data/src/kinship_data/sources/README.md": "047962fb13ea8e66e229ce2bec3cce063dfe4f6aba33ac7a0d2eff9dc8479e11",
+    "pkg/kinship-data/src/kinship_data/sources/README.md": "57084cdba671537aa78b878ed3375b5dd1122f8d0df5a83aa913397d4f05f7f2",
     "pkg/kinship/src/kinship/analysis/history.py": "d2ac6c11e0cb732f7c47a2c3a2929201e55ff945ab61b81e69d23a018915abb1",
     "pkg/kinship/src/kinship/research/models.py": "b35ea762cdd116072646c93505620314958e92383e3154bfde5e552ccac0fee0",
     "pkg/kinship/src/kinship/storage/json.py": "c3332ae1fa6c13f90bf90e20241f39cd8b476c384742ce7f26ff3e059b89c0bd",
