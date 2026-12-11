@@ -129,3 +129,22 @@ test('minimap cards show the same names and category icons as the filtered timel
   await expect(page.locator(`.history-event[data-event-category="${type}"]`)).toHaveCount(0);
   await expect(slider.locator(`[data-minimap-category="${type}"]`)).toHaveCount(0);
 });
+
+test('the minimap displays the current year and updates it while scrolling', async ({ page, hasTouch }) => {
+  await page.goto('/#view=timeline');
+  if (hasTouch) await page.getByRole('button', { name: 'Open timeline details' }).click();
+  const reader = page.getByLabel('Complete family timeline');
+  const slider = page.getByRole('slider', { name: 'Timeline scroll position' });
+  await expect(slider).toBeEnabled();
+  const badge = slider.locator('[data-active-minimap-year] text');
+  await expect(badge).toBeVisible();
+  await expect(badge).toHaveText(await reader.locator('.history-year-label a').first().innerText());
+
+  const later = await reader.evaluate(node => {
+    const year = node.querySelectorAll('.history-year')[6];
+    node.scrollTop += year.getBoundingClientRect().top - node.getBoundingClientRect().top + 2;
+    return year.querySelector('.history-year-label a')!.textContent!.trim();
+  });
+  await expect(badge).toBeVisible();
+  await expect(badge).toHaveText(later);
+});
