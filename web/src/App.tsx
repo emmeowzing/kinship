@@ -1,10 +1,11 @@
+import { withExtendedTree } from './extendedTree';
 import { AncestorPicker } from './AncestorPicker';
 import { RelationshipLegend } from './TreeRelationshipCard';
 import "./lavenvale-footer.css";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, CalendarDays, Check, ChevronDown, Download, FileJson, GitBranch, Library, Search, Share2, SlidersHorizontal, TreePine, Users } from 'lucide-react';
 import type { WebArchive } from './archive.generated';
-import { archiveDirectory, branchNames, indexArchive, lifeLabel, searchPeople, selectView } from './model';
+import { archiveDirectory, branchNames, indexArchive, isWideTree, lifeLabel, searchPeople, selectView } from './model';
 import { Details } from './Details';
 import { Markdown } from './Markdown';
 import { Timeline } from './Timeline';
@@ -53,12 +54,14 @@ function DocumentReader({ path, archive, anchor }: { path: string; archive: WebA
 }
 
 /** Compose independent search, graph navigation and source-document reading views. */
-export function App({ archive }: { archive: WebArchive }) {
+export function App({ archive: coreArchive }: { archive: WebArchive }) {
   const [defaultDetails] = useState(() => window.matchMedia('(min-width: 1001px)').matches);
   const [route, setRoute] = useState(() => readRoute(window.location.hash, defaultDetails));
   const [initialPlotHref] = useState(() => route.view === 'library' ? DEFAULT_TREE_HREF : window.location.hash || DEFAULT_TREE_HREF);
   const [plotReset, setPlotReset] = useState(0);
   const { scope, branch, labels, query, details: detailsOpen, sort, lifeFilter, cousins, reported, ancestryEvidence, hiddenLinks } = route;
+  const archive = useMemo(() => scope === "extended" && route.view === "tree" ? withExtendedTree(coreArchive) : coreArchive,
+    [coreArchive, route.view, scope]);
   const [filtersExpanded, setFiltersExpanded] = useState(() => Boolean(lifeFilter || cousins || reported));
   const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 700px)').matches);
   const [directoryVisible, setDirectoryVisible] = useState(!compact);
@@ -88,7 +91,7 @@ export function App({ archive }: { archive: WebArchive }) {
   const [exporting, setExporting] = useState(false);
   const [exportFailed, setExportFailed] = useState(false);
   const proband = index.people.get('tree-proband') ?? archive.people[0];
-  const ancestryHighlight = useMemo(() => scope === 'all' && (route.highlighted || selectedId !== proband.person.id)
+  const ancestryHighlight = useMemo(() => isWideTree(scope) && (route.highlighted || selectedId !== proband.person.id)
     ? traceAncestry(archive, selectedId, reported) : undefined, [archive, scope, route.highlighted, selectedId, proband.person.id, reported]);
   const ancestryRoots = useMemo(() => [...archive.people].sort((a, b) =>
     a.person.name.localeCompare(b.person.name) || a.person.id.localeCompare(b.person.id)), [archive.people]);
@@ -114,7 +117,7 @@ export function App({ archive }: { archive: WebArchive }) {
   const resize = (side: 'left' | 'right', width: number) =>
     setTrayWidths(previous => ({ ...previous, [side]: width }));
   const branches = [...new Set(archive.people.map(row => row.person.branch))];
-  const link = (changes: Partial<Route>) => routeHref(route, changes.person && changes.view === 'tree' && scope === 'all'
+  const link = (changes: Partial<Route>) => routeHref(route, changes.person && changes.view === 'tree' && isWideTree(scope)
     ? { highlighted: true, ...changes } : changes);
 
   // URL state owns navigation; typing replaces the current entry instead of flooding browser history.
@@ -175,13 +178,13 @@ export function App({ archive }: { archive: WebArchive }) {
   }, []);
 
   const selectPerson = useCallback((id: string) => {
-    navigate({ view: 'tree', person: id, tab: 'overview', details: true, branch: '', query: '', highlighted: scope === 'all' });
+    navigate({ view: 'tree', person: id, tab: 'overview', details: true, branch: '', query: '', highlighted: isWideTree(scope) });
     if (compact) setDirectoryVisible(false);
   }, [compact, navigate, scope]);
   const clearMapSelection = useCallback(() => {
     if (!detailsOpen && !ancestryHighlight) return;
     setFocus(0);
-    navigate({ ...(scope === 'all' ? { person: proband.person.id } : {}), highlighted: false, details: false, tab: 'overview' });
+    navigate({ ...(isWideTree(scope) ? { person: proband.person.id } : {}), highlighted: false, details: false, tab: 'overview' });
   }, [detailsOpen, ancestryHighlight, navigate, proband.person.id, scope]);
   const resetPlot = (event: MouseEvent<HTMLAnchorElement>) => {
     if (isLibrary || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -286,9 +289,10 @@ export function App({ archive }: { archive: WebArchive }) {
         {isLibrary ? <DocumentReader key={route.doc} path={route.doc} archive={archive} anchor={route.anchor} />
           : isTimeline ? <Timeline key={plotReset} archive={archive} index={index} groups={groups} route={route} /> : <>
           <div className="map-toolbar">
-            <div className="scope-control" role="group" aria-label="Tree view">{([['nearby', 'Close family'], ['ancestors', 'Ancestors'], ['all', 'Whole tree']] as const).map(([id, label]) =>
+            <div className="scope-control" role="group" aria-label="Tree view">{([['nearby', 'Close family'], ['ancestors', 'Ancestors'], ['all', 'Whole tree'], ['extended', 'Extended tree']] as const).map(([id, label]) =>
               <a key={id} aria-current={scope === id ? 'true' : undefined} href={link({ scope: id, depth: 1 })} onClick={() => setFocus(0)}>{label}</a>)}</div>
-            {scope !== 'all' && <AncestorPicker label={scope === 'ancestors' ? 'Ancestor root' : 'Close family root'} people={ancestryRoots} selected={selectedId}
+            {scope === 'extended' && <span className="scope-note">Up to three reviewed links beyond each endpoint.</span>}
+            {!isWideTree(scope) && <AncestorPicker label={scope === 'ancestors' ? 'Ancestor root' : 'Close family root'} people={ancestryRoots} selected={selectedId}
               onSelect={person => { setFocus(0); navigate({ person, branch: '', query: '', tab: 'overview' }); }} />}
             {scope === 'ancestors' && <label className="branch-select"><SlidersHorizontal size={15} aria-hidden="true" />
               <select aria-label="Ancestor evidence" value={ancestryEvidence}
@@ -333,8 +337,8 @@ export function App({ archive }: { archive: WebArchive }) {
               Couldn’t prepare the PNG. Try again.
             </span>}
           </div>
-          <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{selectedUnplaced ? ' · Unplaced research lead. No family relationship has been established.' : scope === 'nearby' ? ' and immediate family' : scope === 'ancestors' ? ' and ancestry with nearby family' : ' in the complete archive'}</span></div>
-          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap key={plotReset} view={view} unplaced={unplaced} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} hiddenLinks={hiddenLinks} viewKey={`${scope}:${branch}:${scope === 'all' ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : ''}`} /></Suspense>
+          <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{selectedUnplaced ? ' · Unplaced research lead. No family relationship has been established.' : scope === 'nearby' ? ' and immediate family' : scope === 'ancestors' ? ' and ancestry with nearby family' : scope === 'extended' ? ' in the extended archive' : ' in the complete archive'}</span></div>
+          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap key={plotReset} view={view} unplaced={unplaced} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} hiddenLinks={hiddenLinks} viewKey={`${scope}:${branch}:${isWideTree(scope) ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : ''}`} /></Suspense>
           {scope === 'ancestors' && !branch && view.people.length === 1 && <p className="directory-hint">
             No direct parent path is available for this person{ancestryEvidence === 'recorded' ? '.' : ' from cited records. Choose the broader evidence filter to also show provisional links.'}
           </p>}

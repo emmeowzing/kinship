@@ -1,3 +1,4 @@
+import { isWideTree } from './model.ts';
 import type { Scope } from './model';
 import type { LifeFilter, PeopleSort } from './directory';
 import { parseHiddenRelationshipKinds } from './treeRelationships.ts';
@@ -8,7 +9,7 @@ import type { TimelineCategory } from './timelineCategories.ts';
 export const DEFAULT_TREE_HREF = '#view=tree&person=tree-proband&scope=all';
 
 export const detailTabs = ['overview', 'family', 'timeline', 'sources'] as const;
-export const treeScopes = ['all', 'nearby', 'ancestors'] as const satisfies readonly Scope[];
+export const treeScopes = ['all', 'nearby', 'ancestors', 'extended'] as const satisfies readonly Scope[];
 export const viewNames = ['tree', 'library', 'timeline'] as const;
 export type DetailTab = typeof detailTabs[number];
 export type ViewName = typeof viewNames[number];
@@ -80,7 +81,7 @@ export function routeHref(route: Route, changes: Partial<Route> = {}): string {
   if (next.cousins) params.set('cousins', next.cousins);
   if (next.reported) params.set('reported', '1');
   if (next.ancestryEvidence === 'sourced') params.set('ancestry', 'sourced');
-  if (next.highlighted && next.view === 'tree' && next.scope === 'all') params.set('highlight', '1');
+  if (next.highlighted && next.view === 'tree' && isWideTree(next.scope)) params.set('highlight', '1');
   if (next.view === 'library') {
     if (next.doc) params.set('doc', next.doc);
     if (next.anchor) params.set('anchor', next.anchor);

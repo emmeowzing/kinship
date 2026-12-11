@@ -25,6 +25,7 @@ from kinship.storage.schema import Codec, schema_for, validate_value
 from kinship.storage.serialization import CONVERTER
 
 from scripts.ci.common import digest, repository_name
+from scripts.website.extended import build_extended
 from scripts.website.history import public_history
 from scripts.website.layout import align_households
 from scripts.website.models import Document, Point, Source, TimelineDetail, WebArchive, WebEdge, WebHousehold, WebPerson
@@ -443,6 +444,7 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
         tuple(documents),
         files,
         hashes,
+        build_extended(archive_root / "research/extended-tree.json", tuple(people), supported_sources),
     )
     plain = CONVERTER.unstructure(payload)
     validate_value(plain, WebArchive)
