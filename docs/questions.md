@@ -392,19 +392,14 @@ restricted people and people whose reviewed birth-year range could put them
 under 18. The append-only journal and aggregate status keep their original scope
 dispositions without claiming completed research.
 
-For an existing, independently confirmed adult, keep only their existing person
-ID and a date when they were confirmed to be 18+ in a private file outside the
-checkout. Never pull records to determine whether an unknown-age person is an
-adult. An owner-only file (mode 0600 or stricter) has this form, using synthetic
-values:
-
-```json
-{"person_id": "example-adult", "confirmed_adult_on": "2024-01-01"}
-```
+Eligibility is automatic at 18 if an existing, cited, non-estimated birth date
+range establishes it. A year-only endpoint is conservatively bounded at
+December 31 of its latest possible year. Unknown or ambiguous age does not
+qualify; do not pull records to determine whether someone is an adult. No
+opt-in, age assertion, or override flag exists. For a synthetic person ID:
 
 ```sh
-poetry run kinship-questions --root . private-plan --person example-adult \\
-  --adult-review ~/private-kinship/adult-review.json
+poetry run kinship-questions --root . private-plan --person example-adult
 ```
 
 The command lists eligible question IDs without querying external sources or
@@ -418,8 +413,8 @@ Optional older public office, occupation or military service research requires
 a specific `--question` and both `--event-from YYYY-MM-DD` and
 `--event-through YYYY-MM-DD`. The latest possible event date must be strictly
 before the ten-year cutoff. If a specific living participant is proposed for a
-relationship question, use `--related-person` and `--related-adult-review`; the
-participant must be confirmed separately. Do not seek information about unnamed
+relationship question, pass their existing ID with `--related-person`; the
+same age check applies independently to that person. Do not seek information about unnamed
 participants until their eligibility is established from evidence already held. Omit undated events,
 private or current addresses, contacts, and sensitive details regardless of age.
 Keep findings out of the tracked journal and public exporter. Public scope

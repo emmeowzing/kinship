@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-import json
 from datetime import date
-from stat import S_ISREG
 from typing import TYPE_CHECKING
+
+from kinship_questions.exceptions import QuestionError
+from kinship_questions.workflow.context import evidence_digest
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -43,36 +44,52 @@ def standard_research(person: PersonContext) -> bool:
     return person.profile.search_allowed and not possibly_underage(person, date.today())
 
 
-def adult_review(path: Path, checkout: Path, person_id: str, today: date) -> bool:
-    """Read an explicit owner-private prior adult review, never an age-discovery source."""
-    source = path.resolve(strict=True)
-    if source.is_relative_to(checkout.resolve()) or any(
-        (parent / ".git").is_file() or (parent / ".git" / "HEAD").is_file() for parent in source.parents
-    ):
-        raise ValueError("Adult review must be stored outside the checkout")
-    metadata = source.stat()
-    if not S_ISREG(metadata.st_mode) or metadata.st_mode & 0o077:
-        raise ValueError("Adult review must be a private regular file (permissions 0600 or stricter)")
-    payload = json.loads(source.read_text())
-    if not isinstance(payload, dict) or set(payload) != {"person_id", "confirmed_adult_on"}:
-        raise ValueError("Adult review needs only person_id and confirmed_adult_on")
-    if payload["person_id"] != person_id or not isinstance(payload["confirmed_adult_on"], str):
+def verified_adult(person: PersonContext, root: Path, today: date) -> bool:
+    """Require a cited, non-estimated birth endpoint that is at least 18 years old."""
+    lifespan = person.payload.get("lifespan")
+    if not isinstance(lifespan, dict) or lifespan.get("estimated_birth"):
         return False
-    reviewed = date.fromisoformat(payload["confirmed_adult_on"])
-    return reviewed.isoformat() == payload["confirmed_adult_on"] and reviewed <= today
+    year = lifespan.get("birth_year")
+    bounds = lifespan.get("birth_year_range")
+    if bounds is not None:
+        if (
+            not isinstance(bounds, (list, tuple))
+            or len(bounds) != 2
+            or any(type(bound) is not int for bound in bounds)
+            or not 1 <= bounds[0] <= bounds[1] <= 9999
+            or year is not None
+        ):
+            return False
+        year = bounds[1]
+    if type(year) is not int or not 1 <= year <= 9999:
+        return False
+    # A year-only source allows any birthday through December 31 of that year.
+    if date(year, 12, 31) > years_before(today, 18):
+        return False
+    source_ids = lifespan.get("sources")
+    if not isinstance(source_ids, (list, tuple)) or not source_ids:
+        return False
+    try:
+        for source in source_ids:
+            if not isinstance(source, str) or not source.startswith("S") or not source[1:].isdigit():
+                return False
+            evidence_digest(root, source)
+    except (OSError, QuestionError):
+        return False
+    return True
 
 
 def private_questions(
     person: PersonContext,
     today: date,
+    root: Path,
     *,
-    reviewed_adult: bool,
     event_from: date | None = None,
     event_through: date | None = None,
     related_adults_confirmed: bool = True,
 ) -> frozenset[str]:
     """Allow only explicitly scoped questions for verified adults, not evidence ingestion."""
-    if person.profile.search_allowed or not reviewed_adult or possibly_underage(person, today):
+    if person.profile.search_allowed or not verified_adult(person, root, today):
         return frozenset()
     vital = VITAL_QUESTIONS if related_adults_confirmed else frozenset({"vital.birth-date", "vital.birth-place"})
     if event_from is not None and event_through is not None and event_from <= event_through < years_before(today, 10):
