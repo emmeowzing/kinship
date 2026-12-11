@@ -29,7 +29,14 @@ test('timeline locality filters actual cited cards, resets, and updates the mini
   if (hasTouch) await page.getByRole('button', { name: 'Open timeline details' }).click();
   await expect(page.getByLabel('Timeline details', { exact: true })).toContainText('1 observation across 1 date group');
   const minimap = page.getByRole('slider', { name: 'Timeline scroll position' });
-  await expect(minimap.locator('[data-minimap-card]')).toHaveCount(1);
+  // The minimap mirrors a moving slice of the reader. On narrow screens the
+  // timeline introduction can fill the first viewport before this sole card.
+  await page.getByLabel('Complete family timeline', { exact: true }).evaluate(reader => {
+    reader.scrollTop = reader.scrollHeight;
+  });
+  const mark = minimap.locator('[data-minimap-card]');
+  await expect(mark).toHaveCount(1);
+  await expect(mark).toHaveAttribute('data-minimap-event', await cards.first().getAttribute('id') ?? '');
   if (hasTouch) await page.getByRole('button', { name: 'Close timeline details' }).click();
   await page.getByRole('combobox', { name: 'Timeline locality', exact: true }).selectOption('');
   await expect.poll(() => cards.count()).toBeGreaterThan(1);
