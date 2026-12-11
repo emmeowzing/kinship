@@ -16,7 +16,7 @@ import type { RelationshipDisplayKind } from './treeRelationships';
 
 type View = ReturnType<typeof selectView>;
 type Highlight = { people: ReadonlySet<string>; edges: ReadonlySet<string> };
-type Props = { view: View; unplaced: ReadonlySet<string>; selected: string; onSelect: (id: string) => void; onClear: () => void;
+type Props = { view: View; unplaced: ReadonlySet<string>; extendedPersonIds: ReadonlySet<string>; selected: string; onSelect: (id: string) => void; onClear: () => void;
   highlight?: Highlight; active: boolean; focus: number; viewKey: string; labels: boolean; hiddenLinks: readonly RelationshipDisplayKind[] };
 type PlotAxis = { _offset: number; d2p: (value: number) => number };
 type Chart = PlotlyHTMLElement & { removeAllListeners: (name: string) => void };
@@ -28,7 +28,7 @@ const cardDismissGrace = 850;
 const config = { responsive: true, scrollZoom: true, displayModeBar: false, displaylogo: false, doubleClick: 'reset' as const };
 
 /** Own Plotly's imperative lifecycle and retain camera state across detail-only selections. */
-export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight, active, focus, viewKey, labels, hiddenLinks }: Props) {
+export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect, onClear, highlight, active, focus, viewKey, labels, hiddenLinks }: Props) {
   const element = useRef<HTMLDivElement>(null);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const clear = useRef(onClear), select = useRef(onSelect);
@@ -128,13 +128,17 @@ export function TreeMap({ view, unplaced, selected, onSelect, onClear, highlight
       hoverinfo: 'text',
       marker: {
         size: people.map(row => active && row.person.id === selected ? 24 : 14),
-        color: people.map(row => highlight && !highlight.people.has(row.person.id) ? '#b2aab7' : branchColor(row.person.branch)),
+        color: people.map(({ person }) => {
+          const dimmed = highlight && !highlight.people.has(person.id);
+          if (extendedPersonIds.has(person.id)) return dimmed ? plotColors.extendedPersonDimmed : plotColors.extendedPerson;
+          return dimmed ? '#b2aab7' : branchColor(person.branch);
+        }),
         symbol: people.map(row => row.person.status === 'unresolved' ? 'circle-open' : 'circle'),
         line: { color: plotColors.canvas, width: 2 },
       },
     });
     return traces;
-  }, [people, shownEdges, households, selected, paths, labels, highlight, active]);
+  }, [people, shownEdges, households, selected, paths, labels, highlight, active, extendedPersonIds]);
   const layout = useMemo((): Partial<Layout> => ({
     autosize: true, showlegend: false, dragmode: 'pan', hovermode: 'closest',
     uirevision: viewKey, margin: { l: 34, r: 34, t: 30, b: 60 },
