@@ -431,3 +431,28 @@ test('reviewed peripheral evidence can connect previously missing family members
     && edge.sources.includes('S160')));
   assert.equal(expanded.people.find(row => row.person.id === 'carmelo-cusimano')?.lifespan?.death_year ?? null, null);
 });
+
+test('extended tree places parents above, children below, and peers on the matching core row', () => {
+  const seed = archive.people.find(row => row.person.id === 'edna-allis')!;
+  const people = ['test-parent', 'test-child', 'test-sibling', 'test-spouse', 'test-grandchild'].map(id =>
+    ({ ...seed, person: { ...seed.person, id } }));
+  const edge = (a: string, b: string, kind: WebEdge['kind'] = 'parent-child'): WebEdge => ({
+    id: `extended/${kind}/${a}/${b}`, a, b, kind, status: 'documented',
+    sources: ['S160'], date: '', label: '', basis: 'fixture',
+  });
+  const fixture: WebArchive = {
+    ...archive, extended: { people, edges: [
+      edge('test-parent', seed.person.id), edge(seed.person.id, 'test-child'),
+      edge('test-child', 'test-grandchild'), edge('test-child', 'test-sibling', 'sibling'),
+      edge(seed.person.id, 'test-spouse', 'spouse'),
+    ] },
+  };
+  const rows = [...new Set(archive.people.map(row => row.position.y))].sort((a, b) => a - b);
+  const level = rows.indexOf(seed.position.y);
+  const position = new Map(withExtendedTree(fixture).people.map(row => [row.person.id, row.position]));
+  assert.equal(position.get('test-parent')?.y, rows[level + 1]);
+  assert.equal(position.get('test-child')?.y, rows[level - 1]);
+  assert.equal(position.get('test-sibling')?.y, rows[level - 1]);
+  assert.equal(position.get('test-spouse')?.y, rows[level]);
+  assert.equal(position.get('test-grandchild')?.y, rows[level - 2]);
+});
