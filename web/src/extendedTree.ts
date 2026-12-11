@@ -1,0 +1,56 @@
+import type { WebArchive, WebEdge, WebPerson } from './archive.generated';
+
+const depthLimit = 3;
+
+/** Overlay only reviewed peripheral people reachable within three links of a core endpoint. */
+export function withExtendedTree(archive: WebArchive): WebArchive {
+  if (!archive.extended?.people.length) return archive;
+  const base = new Map(archive.people.map(row => [row.person.id, row]));
+  const peripheral = new Map(archive.extended.people.map(row => [row.person.id, row]));
+  const hasParent = new Set<string>(), hasChild = new Set<string>();
+  for (const edge of archive.edges) {
+    if (edge.kind !== 'parent-child' && edge.kind !== 'biological-parent-child' && edge.kind !== 'adoptive-parent-child') continue;
+    if (!base.has(edge.a) || !base.has(edge.b)) continue;
+    if (edge.status !== 'documented' && edge.status !== 'transcription-supported') continue;
+    hasChild.add(edge.a);
+    hasParent.add(edge.b);
+  }
+  const adjacent = new Map<string, WebEdge[]>();
+  for (const edge of [...archive.extended.edges].sort((a, b) => a.id.localeCompare(b.id))) {
+    if (!edge.sources.length || !['documented', 'transcription-supported'].includes(edge.status)) continue;
+    for (const id of [edge.a, edge.b]) {
+      const incident = adjacent.get(id) ?? [];
+      incident.push(edge);
+      adjacent.set(id, incident);
+    }
+  }
+  const queue: { row: WebPerson; depth: number }[] = archive.people
+    .filter(({ person: { id } }) => adjacent.has(id) && (!hasParent.has(id) || !hasChild.has(id)))
+    .sort((a, b) => a.person.id.localeCompare(b.person.id))
+    .map(row => ({ row, depth: 0 }));
+  const added = new Map<string, WebPerson>();
+  const drawn = [...archive.people.map(row => row.position), ...archive.households.map(row => row.position)];
+  for (let cursor = 0; cursor < queue.length; cursor++) {
+    const { row, depth } = queue[cursor];
+    if (depth >= depthLimit) continue;
+    for (const edge of adjacent.get(row.person.id) ?? []) {
+      const id = edge.a === row.person.id ? edge.b : edge.a;
+      const person = peripheral.get(id);
+      if (!person || added.has(id)) continue;
+      const direction = edge.kind !== 'parent-child' ? 0 : (edge.a === id ? -1 : 1);
+      const y = row.position.y + 160 * direction;
+      let x = row.position.x;
+      for (let offset = 0; drawn.some(p => Math.abs(p.y - y) < 80 && Math.abs(p.x - x) < 165); offset++) {
+        x = row.position.x + (offset % 2 === 0 ? 1 : -1) * Math.ceil((offset + 1) / 2) * 185;
+      }
+      const position = { x, y };
+      const placed = { ...person, position };
+      drawn.push(position);
+      added.set(id, placed);
+      queue.push({ row: placed, depth: depth + 1 });
+    }
+  }
+  const usable = (id: string) => base.has(id) || added.has(id);
+  const evidence = [...new Set([...adjacent.values()].flat())].filter(edge => usable(edge.a) && usable(edge.b));
+  return { ...archive, people: [...archive.people, ...added.values()], edges: [...archive.edges, ...evidence] };
+}

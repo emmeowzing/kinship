@@ -1,7 +1,8 @@
 import { traceAncestry } from './kinship.ts';
 import type { WebArchive, WebEdge, WebPerson } from './archive.generated';
 
-export type Scope = 'nearby' | 'ancestors' | 'all';
+export type Scope = 'nearby' | 'ancestors' | 'all' | 'extended';
+export const isWideTree = (scope: Scope): boolean => scope === 'all' || scope === 'extended';
 export type Index = ReturnType<typeof indexArchive>;
 export const archiveDirectory = 'pkg/kinship-data/src/kinship_data';
 export const sourceDocument = `${archiveDirectory}/sources/README.md`;
@@ -99,7 +100,7 @@ export function selectView(archive: WebArchive, index: Index, selected: string, 
       }
     }
   }
-  const ids = (lineage ? contextIds : undefined) ?? (scope === 'all' ? new Set(index.people.keys()) : closeFamily(archive, index, selected));
+  const ids = (lineage ? contextIds : undefined) ?? (isWideTree(scope) ? new Set(index.people.keys()) : closeFamily(archive, index, selected));
   const people = archive.people.filter(row => ids.has(row.person.id) && (!branch || row.person.branch === branch));
   const visible = new Set(people.map(row => row.person.id));
   // A household or other relationship is not evidence of a biological parent link.
@@ -110,7 +111,7 @@ export function selectView(archive: WebArchive, index: Index, selected: string, 
     && (!lineage || contextEdges.has(edge.id))
     && (scope !== 'nearby' || (immediateEvidence.has(edge.status)
       && (immediateParents.has(edge.kind) || immediatePeers.has(edge.kind) || edge.kind === 'lineage')) || edge.kind === 'membership'));
-  if (scope === 'all') return { people, households, edges };
+  if (isWideTree(scope)) return { people, households, edges };
 
   // Compact an induced neighborhood without changing its generation order or source claims.
   const rows = new Map<number, { id: string; x: number }[]>();

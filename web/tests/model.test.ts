@@ -1,3 +1,4 @@
+import { withExtendedTree } from '../src/extendedTree.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -391,4 +392,38 @@ test('display ancestry can traverse a cited two-generation gap but excludes weak
   const ancestry = traceAncestry({ ...archive, people, edges }, 'root', true);
   assert.deepEqual([...ancestry.people], ['root', 'older', 'oldest']);
   assert.deepEqual([...ancestry.edges], ['great-grandparent', 'parent']);
+});
+
+test('the extended tree keeps core positions and caps deduplicated evidence at three hops', () => {
+  const seed = archive.people.find(row => row.person.id === 'edna-allis')!;
+  const people = ['one', 'two', 'three', 'four'].map(id => ({ ...seed, person: { ...seed.person, id } }));
+  const edge = (a: string, b: string): WebEdge => ({
+    id: `extended/${a}/${b}`, a, b, kind: 'parent-child', status: 'documented',
+    sources: ['S160'], date: '', label: '', basis: 'fixture',
+  });
+  const fixture: WebArchive = {
+    ...archive, extended: { people, edges: [
+      edge('edna-allis', 'one'), edge('one', 'two'), edge('two', 'three'),
+      edge('three', 'four'),
+    ] },
+  };
+  const expanded = withExtendedTree(fixture);
+  assert.deepEqual(expanded.people.slice(0, archive.people.length), archive.people);
+  assert.deepEqual(expanded.people.slice(archive.people.length).map(row => row.person.id), ['one', 'two', 'three']);
+  assert.ok(!expanded.edges.some(row => row.a === 'four' || row.b === 'four'));
+  assert.deepEqual(readRoute(routeHref(readRoute(''), { scope: 'extended' })).scope, 'extended');
+  assert.deepEqual(readRoute('').scope, 'all');
+});
+
+test('reviewed peripheral evidence can connect previously missing family members', () => {
+  const expanded = withExtendedTree(archive);
+  for (const id of ['barbara-j-ostrowski', 'carmelo-cusimano']) {
+    assert.ok(!index.people.has(id));
+    assert.equal(expanded.people.filter(row => row.person.id === id).length, 1);
+  }
+  assert.ok(expanded.edges.some(edge => edge.a === 'edna-allis' && edge.b === 'barbara-j-ostrowski'
+    && edge.sources.includes('S160')));
+  assert.ok(expanded.edges.some(edge => edge.a === 'carmelo-cusimano' && edge.b === 'barbara-j-ostrowski'
+    && edge.sources.includes('S160')));
+  assert.equal(expanded.people.find(row => row.person.id === 'carmelo-cusimano')?.lifespan?.death_year ?? null, null);
 });

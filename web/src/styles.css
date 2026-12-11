@@ -375,6 +375,8 @@ button:hover {
 }
 .scope-control {
   display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   padding: 3px;
   border: 1px solid var(--line);
   border-radius: 7px;

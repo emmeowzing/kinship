@@ -296,3 +296,13 @@ branch expansion until parentage or another blood relationship is established.
 See the [scope decisions](pkg/kinship-data/src/kinship_data/research/scope.md).
 
 See the separate [Albion Fackler research cluster](studies/fackler-leads/README.md) for the first pass.
+
+### Extended tree
+
+Whole tree remains the canonical graph, with its existing filters and coordinates.
+Extended tree overlays reviewed deceased collateral people by traversing at most
+three direct, sourced links beyond core endpoints. Record each identity, death or
+deceased-by source, relation and exact evidence locator in the supplemental
+archive, not an unreviewed result or duplicate profile. Missing proof leaves
+branches unchanged. Review newly visible paths as leads; do not turn co-parentage
+or a path into a new marriage or parentage claim.

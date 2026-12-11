@@ -1,0 +1,40 @@
+{
+  "people": [
+    {
+      "id": "barbara-j-ostrowski",
+      "name": "Barbara J. Ostrowski",
+      "branch": "maternal-misso-paolini",
+      "deceased_by_year": 2015,
+      "source": "S160",
+      "locator": "The published obituary reports that Barbara was born in Albion in 1947 and died in 2015. It identifies Carmelo Cusimano and Edna (Allis) Cusimano as her parents.",
+      "birth_year": 1947,
+      "death_year": 2015
+    },
+    {
+      "id": "carmelo-cusimano",
+      "name": "Carmelo Cusimano",
+      "branch": "maternal-misso-paolini",
+      "deceased_by_year": 2015,
+      "source": "S160",
+      "locator": "Barbara J. Ostrowski's 2015 obituary names Carmelo as her late father. His exact death date is not established here."
+    }
+  ],
+  "links": [
+    {
+      "a": "edna-allis",
+      "b": "barbara-j-ostrowski",
+      "kind": "parent-child",
+      "status": "documented",
+      "source": "S160",
+      "locator": "Obituary biographical paragraph identifies Edna (Allis) Cusimano as Barbara's mother."
+    },
+    {
+      "a": "carmelo-cusimano",
+      "b": "barbara-j-ostrowski",
+      "kind": "parent-child",
+      "status": "documented",
+      "source": "S160",
+      "locator": "Obituary biographical paragraph identifies Carmelo Cusimano as Barbara's father."
+    }
+  ]
+}

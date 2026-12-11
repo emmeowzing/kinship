@@ -37,7 +37,7 @@ for (const name of viewNames) {
   switch (name) {
     case 'tree':
       for (const scope of treeScopes) {
-        routes.push({ kind: 'tree', href: view({ view: name, scope }), expected: { all: 'Whole tree', nearby: 'Close family', ancestors: 'Ancestors' }[scope] });
+        routes.push({ kind: 'tree', href: view({ view: name, scope }), expected: { all: 'Whole tree', nearby: 'Close family', ancestors: 'Ancestors', extended: 'Extended tree' }[scope] });
       }
       for (const { person } of archive.people) {
         routes.push({ kind: 'person', href: view({ view: name, person: person.id, scope: 'nearby', details: true }), expected: person.name });

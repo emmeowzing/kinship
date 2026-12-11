@@ -187,6 +187,20 @@ class TimelineDetail:
 
 
 @frozen
+class ExtendedArchive:
+    """
+    Keep approved collateral evidence separate from the core archive and plots.
+
+    Attributes:
+        people (tuple[WebPerson, ...]): Additional, independently identified deceased people.
+        edges (tuple[WebEdge, ...]): Documented links to these peripheral identities.
+    """
+
+    people: tuple[WebPerson, ...]
+    edges: tuple[WebEdge, ...]
+
+
+@frozen
 class WebArchive:
     """
     Describe the complete static tree, its documents and source-bound provenance.
@@ -205,6 +219,7 @@ class WebArchive:
         documents (tuple[Document, ...]): Allowlisted document index; content is loaded on demand.
         files (tuple[str, ...]): Tracked, public archive paths available through source links.
         input_sha256 (dict[str, str]): Reviewed input hashes for rebuild/freshness checks.
+        extended (ExtendedArchive | None): Reviewed additions reserved for Extended tree.
     """
 
     version: int
@@ -220,3 +235,4 @@ class WebArchive:
     documents: tuple[Document, ...]
     files: tuple[str, ...]
     input_sha256: dict[str, str]
+    extended: ExtendedArchive | None = None
