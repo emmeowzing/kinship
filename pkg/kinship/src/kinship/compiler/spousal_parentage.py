@@ -168,9 +168,9 @@ def infer_spousal_parentage(
             if (window := _bounds(event.date)) is not None:
                 ends[pair].append((window, tuple(event.sources), f"timelines.json#/{person}/{index}"))
 
-    prior_children = {lead.b for lead in earlier if lead.kind == "biological-parent-child"}
+    prior_children = {lead.b for lead in earlier if lead.kind in RECORDED_PARENTS}
     for lead in earlier:
-        if lead.kind == "biological-parent-child":
+        if lead.kind in RECORDED_PARENTS:
             descendants[lead.a].add(lead.b)
 
     proposals: dict[str, InferredRelationship] = {}
