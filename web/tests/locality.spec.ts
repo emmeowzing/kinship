@@ -21,7 +21,8 @@ test('tree locality is shareable and dims nonmatches without removing connecting
 });
 
 test('timeline locality filters actual cited cards, resets, and updates the minimap counts', async ({ page, hasTouch }) => {
-  await page.goto('/#view=timeline&person=tree-proband&scope=all&locality-by=death&locality=lockport');
+  const loaded = '/#view=timeline&person=tree-proband&scope=all&locality-by=death&locality=lockport';
+  await page.goto(loaded);
   const cards = page.locator('.history-event');
   await expect(page.getByRole('combobox', { name: 'Timeline locality', exact: true })).toHaveValue('lockport');
   await expect(cards).toHaveCount(1);
@@ -37,9 +38,16 @@ test('timeline locality filters actual cited cards, resets, and updates the mini
   const mark = minimap.locator('[data-minimap-card]');
   await expect(mark).toHaveCount(1);
   await expect(mark).toHaveAttribute('data-minimap-event', await cards.first().getAttribute('id') ?? '');
-  if (hasTouch) await page.getByRole('button', { name: 'Close timeline details' }).click();
+  if (hasTouch) {
+    await page.getByRole('separator', { name: 'Resize timeline details', exact: true }).press('Escape');
+    await expect(page.getByLabel('Timeline details', { exact: true })).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Open timeline details', exact: true })).toBeVisible();
+  }
   await page.getByRole('combobox', { name: 'Timeline locality', exact: true }).selectOption('');
+  await expect(page).not.toHaveURL(/&locality=lockport/);
   await expect.poll(() => cards.count()).toBeGreaterThan(1);
   await page.getByRole('link', { name: 'Reset Kinship view' }).press('Enter');
+  await expect(page).toHaveURL(route => route.hash === loaded.slice(1));
+  await expect(page.getByRole('combobox', { name: 'Timeline locality', exact: true })).toHaveValue('lockport');
   await expect(cards).toHaveCount(1);
 });
