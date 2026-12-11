@@ -77,6 +77,9 @@ class State:
         """
         Rotate unfinished work by last committed revision to avoid starving nodes.
 
+        Args:
+            research_only (bool): Omit subjects outside the ordinary research scope.
+
         Returns:
             tuple[Key, ...]: All missing, stale or unfinished pairs, oldest updates first.
         """
