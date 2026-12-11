@@ -51,7 +51,13 @@
   white-space: nowrap;
 }
 .timeline-minimap-spine { stroke: var(--line); stroke-width: 1; }
-.timeline-minimap-year { fill: var(--soft); stroke: var(--line); stroke-width: .6; }
+.timeline-minimap-year { fill: var(--paper); stroke: var(--lv-primary); stroke-width: .7; }
+.timeline-minimap-year-label text {
+  fill: var(--lv-ink);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
 .timeline-minimap-window {
   box-sizing: border-box;
   min-width: 0;

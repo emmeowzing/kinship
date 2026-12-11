@@ -7,12 +7,21 @@ import './timeline-minimap.css';
 
 type Box = { x: number; y: number; width: number; height: number };
 type Card = Box & { id: string; name: string; category: TimelineCategory; fill: string; accent: string; selected: boolean };
-type Band = { key: string; top: number; height: number; spineX: number; label: Box; cards: Card[] };
+type Band = { key: string; title: string; top: number; height: number; spineX: number; label: Box; cards: Card[] };
 type Geometry = { contentHeight: number; contentWidth: number; visibleHeight: number;
   trackHeight: number; trackWidth: number; background: string; bands: Band[] };
 const initial: Geometry = { contentHeight: 0, contentWidth: 0, visibleHeight: 0,
   trackHeight: 0, trackWidth: 0, background: '', bands: [] };
 const clamp = (value: number, high: number) => Math.max(0, Math.min(value, high));
+const yearBadgeHeight = 14;
+
+function MinimapYear({ title, x, y, width }: { title: string; x: number; y: number; width: number }) {
+  return <g className="timeline-minimap-year-label">
+    <rect x={x - width / 2} y={y} width={width} height={yearBadgeHeight}
+      rx="3" className="timeline-minimap-year" />
+    <text x={x} y={y + 10} textAnchor="middle">{title}</text>
+  </g>;
+}
 
 /** Mirror the filtered reader's layout and public card headings, not its evidence or body text. */
 export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivElement | null> }) {
@@ -61,6 +70,7 @@ export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivEle
         });
         return {
           key: section.getAttribute('aria-labelledby')?.replace(/^year-/, '') ?? '',
+          title: label?.textContent?.trim() ?? '',
           top: sectionBox.y, height: sectionBox.height,
           spineX: sectionBox.x + (Number.isFinite(spineOffset) ? spineOffset : sectionBox.width / 2),
           // Measure the badge, but use its natural position rather than its sticky offset.
@@ -68,9 +78,11 @@ export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivEle
           cards,
         };
       });
+      const readerStyle = getComputedStyle(main);
       setGeometry({ contentHeight: main.scrollHeight, contentWidth: main.clientWidth, visibleHeight: main.clientHeight,
         trackHeight: rail.clientHeight, trackWidth: rail.clientWidth,
-        background: getComputedStyle(main).getPropertyValue('--lv-canvas').trim(), bands });
+        background: readerStyle.getPropertyValue('--timeline-canvas').trim()
+          || readerStyle.getPropertyValue('--lv-canvas').trim(), bands });
       setScrollTop(main.scrollTop);
     }
     function schedule() {
@@ -118,7 +130,19 @@ export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivEle
   const y = (position: number) => (position - previewStart) * scaleY;
   const enabled = maxScroll > 0 && travel > 0 && bands.length > 0;
   const percentage = maxScroll > 0 ? Math.round(100 * clamp(scrollTop, maxScroll) / maxScroll) : 0;
-  const nearby = bands.find(band => band.top + band.height > scrollTop)?.key;
+  const activeBand = bands.find(band => band.top + band.height > scrollTop);
+  const nearby = activeBand?.key;
+  const badgeWidth = (title: string) => Math.min(trackWidth - 4, Math.max(36, title.length * 6 + 10));
+  const visibleLabels: { band: Band; left: number; top: number; width: number }[] = [];
+  let nextLabelTop = yearBadgeHeight + 7;
+  for (const band of previewBands) {
+    const top = y(band.label.y);
+    const width = badgeWidth(band.title);
+    if (band.key === nearby || !band.title || width < 32 || top < nextLabelTop || top + yearBadgeHeight > trackHeight) continue;
+    const left = Math.max(width / 2 + 2, Math.min(trackWidth - width / 2 - 2, band.spineX * scaleX));
+    visibleLabels.push({ band, left, top, width });
+    nextLabelTop = top + yearBadgeHeight + 3;
+  }
   const positionText = nearby === 'undated' ? `${percentage}% · undated records`
     : nearby ? `${percentage}% · around ${nearby}` : `${percentage}%`;
 
@@ -170,11 +194,9 @@ export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivEle
       onPointerCancel={end} onLostPointerCapture={end} onKeyDown={keyboard}>
       <svg aria-hidden="true" viewBox={`0 0 ${Math.max(1, trackWidth)} ${Math.max(1, trackHeight)}`}
         style={{ background: background || undefined }}>
-        {previewBands.map(({ key, top, height, spineX, label, cards }) => <g key={key} data-minimap-year={key}>
+        {previewBands.map(({ key, top, height, spineX, cards }) => <g key={key} data-minimap-year={key}>
           <line x1={spineX * scaleX} x2={spineX * scaleX} y1={y(top)} y2={y(top + height)}
             className="timeline-minimap-spine" />
-          <rect x={label.x * scaleX} y={y(label.y)} width={label.width * scaleX}
-            height={label.height * scaleY} rx="3" className="timeline-minimap-year" />
           {cards.filter(card => card.y < previewEnd && card.y + card.height > previewStart).map(card =>
             <g key={card.id} data-minimap-card="" data-minimap-event={card.id} data-minimap-category={card.category}>
               <line x1={spineX * scaleX} x2={(card.x > spineX ? card.x : card.x + card.width) * scaleX}
@@ -195,6 +217,11 @@ export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivEle
                 </foreignObject>}
             </g>)}
         </g>)}
+        {visibleLabels.map(({ band, left, top, width }) =>
+          <MinimapYear key={band.key} title={band.title} x={left} y={top} width={width} />)}
+        {activeBand?.title && trackWidth >= 36 && <g data-active-minimap-year={activeBand.key}>
+          <MinimapYear title={activeBand.title} x={trackWidth / 2} y={3} width={badgeWidth(activeBand.title)} />
+        </g>}
       </svg>
       {bands.length > 0 && <span className="timeline-minimap-window" aria-hidden="true"
         style={{ top: thumbTop, height: thumbHeight }} />}
