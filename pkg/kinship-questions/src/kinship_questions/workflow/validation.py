@@ -13,6 +13,7 @@ from kinship_questions.exceptions import QuestionError
 from kinship_questions.workflow.birth import BIRTH_QUESTION, validate_birth_coverage
 from kinship_questions.workflow.context import Context, digest, evidence_digest
 from kinship_questions.workflow.pdfs import PDF_QUESTION, validate_pdf_coverage
+from kinship_questions.workflow.privacy import standard_research
 
 if TYPE_CHECKING:
     pass
@@ -48,6 +49,8 @@ def validate_response(response: Response, context: Context, question: Question, 
     restricted = not person.profile.search_allowed and question.scope == "historical"
     if restricted and response.status not in {"pending", "blocked", "scope-limited"}:
         raise QuestionError("Historical research is outside this person's recorded scope")
+    if current and not standard_research(person) and response.status not in {"pending", "blocked", "scope-limited"}:
+        raise QuestionError("Private adult research cannot be stored in the tracked questionnaire journal")
     if response.status == "scope-limited":
         if not restricted or response.rationale != person.profile.reason:
             raise QuestionError("Scope-limited requires the exact existing restriction reason")

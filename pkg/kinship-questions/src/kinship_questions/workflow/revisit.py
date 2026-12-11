@@ -59,7 +59,7 @@ class RevisitPlan:
     by_previous_status: dict[str, int]
 
 
-def plan_revisit(root: Path, person: str | None = None, question: str | None = None) -> RevisitPlan:
+def plan_revisit(root: Path, person: str | None = None, question: str | None = None, *, research_only: bool = False) -> RevisitPlan:
     """
     Recheck input bindings without promoting unknown history or mutating the journal.
 
@@ -67,6 +67,7 @@ def plan_revisit(root: Path, person: str | None = None, question: str | None = N
         root (Path): Existing archive or repository.
         person (str | None): Optional exact identity selector.
         question (str | None): Optional exact obligation selector.
+        research_only (bool): Omit restricted subjects from the ordinary CLI review.
 
     Returns:
         RevisitPlan: Stable proposals limited to untouched pending rows and unchanged research restrictions.
@@ -88,7 +89,8 @@ def plan_revisit(root: Path, person: str | None = None, question: str | None = N
 
     # Rebinding a context does not review new historical evidence. Only explicit
     # input policy and never-reviewed initialization rows have narrow safe cases.
-    for key in state.pairs():
+    pairs = state.research_pairs() if research_only else state.pairs()
+    for key in pairs:
         if (
             key in state.current
             or key not in state.latest

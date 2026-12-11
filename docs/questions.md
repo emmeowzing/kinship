@@ -384,3 +384,38 @@ Use a pinned original PDF URL, verified digest when downloaded, and original
 page locators. Retain a relevant excerpt where helpful, rather than duplicating
 an oversized multihundred-page volume. Never add a same-name person or an
 unverified relationship from an OCR match. Keep name-only scopes protected.
+
+## Private adult research planning
+
+Normal questionnaire work, question packets, history and the couple docket omit
+restricted people and people whose reviewed birth-year range could put them
+under 18. The append-only journal and aggregate status keep their original scope
+dispositions without claiming completed research.
+
+Eligibility is automatic at 18 if an existing, cited, non-estimated birth date
+range establishes it. A year-only endpoint is conservatively bounded at
+December 31 of its latest possible year. Unknown or ambiguous age does not
+qualify; do not pull records to determine whether someone is an adult. No
+opt-in, age assertion, or override flag exists. For a synthetic person ID:
+
+```sh
+poetry run kinship-questions --root . private-plan --person example-adult
+```
+
+The command lists eligible question IDs without querying external sources or
+writing the archive. Birth, parentage and marriage events may be researched in
+openly accessible sources for confirmed adults. Confirm every living participant
+is an adult before retaining a relationship; do not pull or list anyone under
+18, including in a related person's record. A marriage record does not establish
+current marital status.
+
+Optional older public office, occupation or military service research requires
+a specific `--question` and both `--event-from YYYY-MM-DD` and
+`--event-through YYYY-MM-DD`. The latest possible event date must be strictly
+before the ten-year cutoff. If a specific living participant is proposed for a
+relationship question, pass their existing ID with `--related-person`; the
+same age check applies independently to that person. Do not seek information about unnamed
+participants until their eligibility is established from evidence already held. Omit undated events,
+private or current addresses, contacts, and sensitive details regardless of age.
+Keep findings out of the tracked journal and public exporter. Public scope
+remains limited to approved names and relationships.
