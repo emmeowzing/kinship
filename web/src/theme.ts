@@ -7,6 +7,8 @@ export const plotColors = {
   recorded: '#8b67ae',
   provisional: '#76508f',
   household: '#634079',
+  extendedPerson: '#b65b24',
+  extendedPersonDimmed: '#d2a98b',
 };
 
 export const branchColors: Record<string, string> = {

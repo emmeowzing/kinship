@@ -1,9 +1,15 @@
 import type { WebArchive, WebEdge, WebPerson } from './archive.generated';
 
-const depthLimit = 3;
+export const defaultExtendedDepth = 3;
+export const extendedDepthOptions = [1, 2, 3, 4, 5, 6] as const;
 
-/** Overlay only reviewed peripheral people reachable within three links of a core endpoint. */
-export function withExtendedTree(archive: WebArchive): WebArchive {
+export function readExtendedDepth(value: number) {
+  return extendedDepthOptions.find(depth => depth === value) ?? defaultExtendedDepth;
+}
+
+/** Overlay only reviewed peripheral people reachable within the chosen depth of a core endpoint. */
+export function withExtendedTree(archive: WebArchive, limit = defaultExtendedDepth): WebArchive {
+  const depthLimit = readExtendedDepth(limit);
   if (!archive.extended?.people.length) return archive;
   const base = new Map(archive.people.map(row => [row.person.id, row]));
   const peripheral = new Map(archive.extended.people.map(row => [row.person.id, row]));
