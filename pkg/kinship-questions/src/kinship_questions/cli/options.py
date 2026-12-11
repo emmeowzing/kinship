@@ -38,6 +38,11 @@ class Options(argparse.Namespace):
     output: Path | None
     check: bool
     follow_ups: bool
+    adult_review: Path
+    related_person: str | None
+    related_adult_review: Path | None
+    event_from: str | None
+    event_through: str | None
 
 
 def emit(value: object) -> None:

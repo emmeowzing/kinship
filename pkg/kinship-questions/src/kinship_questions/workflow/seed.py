@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     pass
 
 from kinship_questions.workflow.mutations import synchronize
+from kinship_questions.workflow.privacy import standard_research
 from kinship_questions.workflow.state import load_state
 from kinship_questions.workflow.validation import validate_response
 
@@ -70,6 +71,8 @@ def seed_retained(root: Path) -> int:
                 if previous.actor != "kinship-questions:sync" or key not in state.current:
                     continue
                 restricted = not person.profile.search_allowed and question.scope == "historical"
+                if not restricted and not standard_research(person):
+                    continue
                 if question != defaults.get(question.id) and not restricted:
                     continue
                 status: str = "answered"

@@ -14,6 +14,7 @@ if TYPE_CHECKING:
 from kinship_questions.cli.commands.catalog import catalog_command, catalog_history_command, catalog_put_command, schema_command
 from kinship_questions.cli.commands.evidence import evidence_command, record_command
 from kinship_questions.cli.commands.marriage import marriage_command
+from kinship_questions.cli.commands.private import private_plan_command
 from kinship_questions.cli.commands.progress import history_command, list_command, seed_command, show_command, status_command, sync_command
 from kinship_questions.cli.commands.revisit import revisit_command
 from kinship_questions.cli.commands.run import run_command
@@ -67,6 +68,15 @@ def build_parser() -> argparse.ArgumentParser:
     listing.add_argument(
         "--status", choices=["missing", "stale", "pending", "partial", "blocked", "answered", "dead-end", "not-applicable", "scope-limited"]
     )
+    private = commands.add_parser("private-plan", help="List scoped questions for a privately confirmed adult; never writes")
+    private.add_argument("--person", required=True)
+    private.add_argument("--adult-review", type=Path, required=True)
+    private.add_argument("--question")
+    private.add_argument("--related-person", help="Existing ID of an explicitly proposed living participant")
+    private.add_argument("--related-adult-review", type=Path)
+    private.add_argument("--event-from", help="Earliest possible date of the historical event in YYYY-MM-DD")
+    private.add_argument("--event-through", help="Latest possible date of the historical event in YYYY-MM-DD")
+    private.set_defaults(handler=private_plan_command)
     marriages = commands.add_parser("marriages", help="List required couple-level public marriage-record searches")
     marriages.add_argument("--check", action="store_true", help="Exit 1 until all couples have a bounded disposition")
     marriages.set_defaults(handler=marriage_command)

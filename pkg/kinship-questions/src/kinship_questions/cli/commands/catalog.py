@@ -35,13 +35,15 @@ def catalog_command(options: Options) -> int:
 
     from kinship_questions.storage.catalog import read_catalog, read_personal
     from kinship_questions.workflow.context import load_context
+    from kinship_questions.workflow.privacy import standard_research
 
     root = root_for(options)
     if options.person is None:
         questions = read_catalog(root)
     else:
-        if options.person not in load_context(root).people:
-            raise ValueError("Person-specific questions require an existing independent person")
+        subject = load_context(root).people.get(options.person)
+        if subject is None or not standard_research(subject):
+            raise ValueError("Person-specific questions require an eligible independent person")
         questions = tuple(question for group in read_personal(root) if group.person_id == options.person for question in group.questions)
     emit(CONVERTER.unstructure(questions))
     return 0
