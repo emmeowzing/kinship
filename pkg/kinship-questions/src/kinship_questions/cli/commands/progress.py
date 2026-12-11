@@ -105,7 +105,7 @@ def list_command(options: Options) -> int:
     if not 1 <= options.limit <= 1000 or options.offset < 0:
         raise ValueError("limit must be 1-1000 and offset nonnegative")
     rows = []
-    for key in state.pairs():
+    for key in state.research_pairs():
         record = state.latest.get(key)
         status = "missing" if record is None else "stale" if key not in state.current else record.response.status
         if (
@@ -147,11 +147,11 @@ def show_command(options: Options) -> int:
     state = load_state(root_for(options))
     if options.person is not None or options.question is not None:
         key = (options.person, options.question)
-        if options.person is None or options.question is None or key not in state.pairs():
+        if options.person is None or options.question is None or key not in state.research_pairs():
             raise ValueError("show requires one known --person and --question pair")
         emit(question_view(state, (options.person, options.question)))
-    elif state.unresolved():
-        emit(question_view(state, state.unresolved()[0]))
+    elif state.unresolved(research_only=True):
+        emit(question_view(state, state.unresolved(research_only=True)[0]))
     else:
         emit({"type": "complete", "progress": CONVERTER.unstructure(state.progress())})
     return 0
@@ -172,14 +172,18 @@ def history_command(options: Options) -> int:
     """
     from kinship.storage.serialization import CONVERTER
 
-    from kinship_questions.storage.journal import read_journal
+    from kinship_questions.workflow.privacy import standard_research
+    from kinship_questions.workflow.state import load_state
 
     if not 1 <= options.limit <= 1000 or options.offset < 0:
         raise ValueError("limit must be 1-1000 and offset nonnegative")
+    state = load_state(root_for(options))
+    eligible = {person_id for person_id, person in state.context.people.items() if standard_research(person)}
     rows = [
         row
-        for row in reversed(read_journal(root_for(options)))
-        if (options.person is None or row.response.person_id == options.person)
+        for row in reversed(state.history)
+        if row.response.person_id in eligible
+        and (options.person is None or row.response.person_id == options.person)
         and (options.question is None or row.response.question_id == options.question)
     ]
     emit({"matches": len(rows), "items": CONVERTER.unstructure(rows[options.offset : options.offset + options.limit])})

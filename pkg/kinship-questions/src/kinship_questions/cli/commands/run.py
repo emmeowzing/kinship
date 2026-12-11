@@ -50,8 +50,11 @@ def run_command(options: Options) -> int:
         if state.progress().by_status.get("missing", 0):
             synchronize(root)
             state = load_state(root)
-        unresolved = state.unresolved()
+        unresolved = state.unresolved(research_only=True)
         if not unresolved:
+            if state.unresolved():
+                emit({"type": "incomplete", "next": "scope-review", "progress": CONVERTER.unstructure(state.progress())})
+                return 1
             docket = marriage_docket(root)
             if not docket["complete"]:
                 emit({"type": "incomplete", "next": "marriages", "marriage_research": docket})
