@@ -1,0 +1,78 @@
+[
+  {
+    "context_digest": "d601e4938c047339afe2146a84d50314254018cde916b9f9436d9cd87130c65c",
+    "coverage": "1906 New York marriage index n14 and n684, both right columns, compared with the S151 primary newspaper.",
+    "evidence": [
+      {
+        "detail": "1906 New York marriage index n14 and n684, both right columns, compared with the S151 primary newspaper.",
+        "reference": "research/follow-up-reviews/2026-12-11-historical-pdf-allis-mead-dayworker.md",
+        "sha256": "b57f0e1ed813f33845324687c1933e526835ce8304de0e97da304a00c3657857"
+      }
+    ],
+    "expected_revision": 0,
+    "findings": "Reciprocal index records show September 20, 1906, Barre, certificate 21070. S151 instead points to September 27 in Clarendon. No exact ceremony date selected.",
+    "next_step": "Find the original civil certificate no. 21070 and any surviving church register; keep place and date alternatives.",
+    "person_id": "clement-allis",
+    "question_digest": "a47a10843e809bd563b7883031171b0831459eff41770d446710e50e1a3dffbf",
+    "question_id": "research.historical-pdfs",
+    "rationale": "",
+    "status": "partial"
+  },
+  {
+    "context_digest": "fa07470fcae7a416d23ffb4f375b9d9656c5e297bdb5023284f2f51672e6bb1e",
+    "coverage": "1906 New York marriage index n14 and n684, both right columns, compared with the S151 primary newspaper.",
+    "evidence": [
+      {
+        "detail": "1906 New York marriage index n14 and n684, both right columns, compared with the S151 primary newspaper.",
+        "reference": "research/follow-up-reviews/2026-12-11-historical-pdf-allis-mead-dayworker.md",
+        "sha256": "b57f0e1ed813f33845324687c1933e526835ce8304de0e97da304a00c3657857"
+      }
+    ],
+    "expected_revision": 0,
+    "findings": "Reciprocal index records show September 20, 1906, Barre, certificate 21070. S151 instead points to September 27 in Clarendon. No exact ceremony date selected.",
+    "next_step": "Find the original civil certificate no. 21070 and any surviving church register; keep place and date alternatives.",
+    "person_id": "ida-mead",
+    "question_digest": "a47a10843e809bd563b7883031171b0831459eff41770d446710e50e1a3dffbf",
+    "question_id": "research.historical-pdfs",
+    "rationale": "",
+    "status": "partial"
+  },
+  {
+    "context_digest": "7bd4da311251897a4e3b4aca66f299bb7eaba80f0c90698377734cda2a48af2f",
+    "coverage": "1891 New York marriage index n250 rechecked; corresponding n197 was previously reviewed and timed out on this pass.",
+    "evidence": [
+      {
+        "detail": "1891 New York marriage index n250 rechecked; corresponding n197 was previously reviewed and timed out on this pass.",
+        "reference": "research/follow-up-reviews/2026-12-11-historical-pdf-allis-mead-dayworker.md",
+        "sha256": "b57f0e1ed813f33845324687c1933e526835ce8304de0e97da304a00c3657857"
+      }
+    ],
+    "expected_revision": 0,
+    "findings": "Certificate 12672 matches the prior reciprocal index evidence: July 24, 1891, Albion. No birth or parentage established by the index.",
+    "next_step": "Inspect the original marriage certificate and seek independent evidence bridging Elizabeth to the Ontario census candidate.",
+    "person_id": "leonard",
+    "question_digest": "a47a10843e809bd563b7883031171b0831459eff41770d446710e50e1a3dffbf",
+    "question_id": "research.historical-pdfs",
+    "rationale": "",
+    "status": "partial"
+  },
+  {
+    "context_digest": "d9fe99659a41d4343853c4efbb2eecee613423a74b779b8ac00eb21c91445385",
+    "coverage": "1891 New York marriage index n250 rechecked; corresponding n197 was previously reviewed and timed out on this pass.",
+    "evidence": [
+      {
+        "detail": "1891 New York marriage index n250 rechecked; corresponding n197 was previously reviewed and timed out on this pass.",
+        "reference": "research/follow-up-reviews/2026-12-11-historical-pdf-allis-mead-dayworker.md",
+        "sha256": "b57f0e1ed813f33845324687c1933e526835ce8304de0e97da304a00c3657857"
+      }
+    ],
+    "expected_revision": 0,
+    "findings": "Certificate 12672 matches the prior reciprocal index evidence: July 24, 1891, Albion. No birth or parentage established by the index.",
+    "next_step": "Inspect the original marriage certificate and seek independent evidence bridging Elizabeth to the Ontario census candidate.",
+    "person_id": "elizabeth-dayworker",
+    "question_digest": "a47a10843e809bd563b7883031171b0831459eff41770d446710e50e1a3dffbf",
+    "question_id": "research.historical-pdfs",
+    "rationale": "",
+    "status": "partial"
+  }
+]
