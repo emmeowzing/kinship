@@ -53,3 +53,15 @@ The [Hawaiʻi State Archives Land Commission Awards index](https://digitalarchiv
 The [University of Hawaiʻi at Mānoa retrieval guide](https://guides.library.manoa.hawaii.edu/c.php?g=1100889&p=8028147) distinguishes four records: the register, testimony, the award if granted, and the royal patent if obtained. Record the award number, original record type, and archive or volume/page locator separately. A catalog hit or testimony is not an award, and absence from the Kīpuka map is not proof no record exists. The university's [Papakilo scan guide](https://guides.library.manoa.hawaii.edu/c.php?g=1100889&p=8042446) documents lookup by award number; the retrieval guide also identifies microfilm as a fallback.
 
 This route documents historical claims and awards. It does not establish modern parcel coverage or current title, and is not a second statewide recorder. No award lookup, family match, source download, or automated adapter was performed in this pass.
+
+## Alaska: 34 recording districts, two offices
+
+Checked December 10, 2026. The [Alaska DNR Recorder's Office](https://dnr.alaska.gov/ssd/recoff/) administers 34 recording districts served by two offices. Use the state's [district and office directory](https://dnr.alaska.gov/ssd/recoff/distlist) and [community directory](https://dnr.alaska.gov/ssd/recoff/info/districts) to choose the recording jurisdiction. Census boroughs and census areas are distinct from recording districts. No Census-to-district spatial join has been made.
+
+| Purpose | Official source | Coverage and limits |
+| --- | --- | --- |
+| Geographic routing | [District map](https://dnr.alaska.gov/ssd/recoff/findyourdistrict) and [DNR polygon layer](https://arcgis.dnr.alaska.gov/arcgis/rest/services/OpenData/Administrative_RecordingDistricts/MapServer/0) | Published map and layer metadata verified. The layer describes district boundaries, not parcels, deeds, or title. Feature download and county-equivalent intersections were not verified. |
+| Statewide computerized index | [Recorder search menu](https://dnr.alaska.gov/ssd/recoff/) and [index terminology](https://dnr.alaska.gov/ssd/recoff/Terminology) | The agency describes grantor/grantee, date, document number, and book/page lookups by district or statewide. Pre-July 1996 legal-description indexing is a courtesy index. A date cutoff for the earliest statewide grantor/grantee coverage was not established. |
+| Historical book indexes | [Historic Book Search](https://dnr.alaska.gov/ssd/recoff/Search/HistBookMenu) | District selector and publisher notice verified; historic images are added as digitization proceeds. No district-specific volume coverage or document retrieval was tested. |
+
+One statewide custodian and 34 documented district routes, not 34 tested portals. Use manual lookup pending a documented deed API or bulk interface. Do not treat UCC filings, cadastral maps, or recorder index entries as proof of current title. No personal queries, document downloads, copy orders, or fees in this pass.
