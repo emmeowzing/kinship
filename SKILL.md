@@ -27,6 +27,13 @@ personal details to prompts, generated artifacts or commits.
   for a bounded view, then `poetry run kinship-questions --root . run --follow-ups --actor researcher`
   to work that queue. A blocked question stays visible; do not mark it answered
   merely because a source was unavailable. Recheck the full graph separately.
+- Run independent historical record-collection batches in parallel when working
+  locally. Give each worker a distinct person/question/source batch, bound the
+  worker count by local capacity and each archive's published limits, and honor
+  `Retry-After` and access restrictions. Checkpoint each batch so a stalled or
+  rate-limited source does not stop unrelated work. Have workers stage citations
+  and outcomes separately; use a single writer to review, deduplicate and record
+  them in the shared question journal. Never start duplicate runs on one batch.
 - Represent the historical event or relationship, not the date someone reported
   it. Use the person's own record where available; attach testimony as a source
   with its classification. A record about one person may support another
