@@ -83,8 +83,12 @@ def build_extended(path: Path, core: tuple[WebPerson, ...], sources: frozenset[s
     edges = []
     for row in inputs.people:
         if (
-            row.id in known or re.fullmatch(r"[a-z0-9][a-z0-9-]*", row.id) is None or not row.name.strip()
-            or row.branch not in branches or row.source not in sources or not row.locator.strip()
+            row.id in known
+            or re.fullmatch(r"[a-z0-9][a-z0-9-]*", row.id) is None
+            or not row.name.strip()
+            or row.branch not in branches
+            or row.source not in sources
+            or not row.locator.strip()
             or not 1 <= row.deceased_by_year <= 9999
             or (row.death_year is not None and not 1 <= row.death_year <= row.deceased_by_year)
             or (row.birth_year is not None and not 1 <= row.birth_year <= (row.death_year or row.deceased_by_year))
@@ -105,14 +109,27 @@ def build_extended(path: Path, core: tuple[WebPerson, ...], sources: frozenset[s
     for link in inputs.links:
         key = (link.a, link.b, link.kind) if link.kind == "parent-child" else (*sorted((link.a, link.b)), link.kind)
         if (
-            link.a not in known or link.b not in known or link.a == link.b
-            or {link.a, link.b} <= core_ids or key in seen
-            or link.source not in sources or not link.locator.strip()
+            link.a not in known
+            or link.b not in known
+            or link.a == link.b
+            or {link.a, link.b} <= core_ids
+            or key in seen
+            or link.source not in sources
+            or not link.locator.strip()
         ):
             raise ValueError(f"Invalid reviewed peripheral link: {link.a}, {link.b}")
         seen.add(key)
         edges.append(
-            WebEdge(f"extended/{link.kind}/{link.a}/{link.b}", link.a, link.b, link.kind, link.status,
-                    "Peripheral relationship", link.locator, "", (link.source,))
+            WebEdge(
+                f"extended/{link.kind}/{link.a}/{link.b}",
+                link.a,
+                link.b,
+                link.kind,
+                link.status,
+                "Peripheral relationship",
+                link.locator,
+                "",
+                (link.source,),
+            )
         )
     return ExtendedArchive(tuple(people), tuple(edges))
