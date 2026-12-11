@@ -36,6 +36,22 @@
       "locator": "The funeral-home obituary gives March 12, 1944, and January 7, 2022, as his birth and death dates, and names his late wife Catherine.",
       "death_year": 2022,
       "birth_year": 1944
+    },
+    {
+      "id": "anthony-massaro-father",
+      "name": "Anthony Massaro",
+      "branch": "maternal-misso-paolini",
+      "deceased_by_year": 2022,
+      "source": "S161",
+      "locator": "Named as Anthony M. Massaro's late father in his 2022 obituary. Exact dates are not established."
+    },
+    {
+      "id": "alice-monacelli-massaro",
+      "name": "Alice Monacelli Massaro",
+      "branch": "maternal-misso-paolini",
+      "deceased_by_year": 2022,
+      "source": "S161",
+      "locator": "Named as Anthony M. Massaro's late mother in his 2022 obituary. Exact dates are not established."
     }
   ],
   "links": [
@@ -70,6 +86,30 @@
       "status": "documented",
       "source": "S161",
       "locator": "Anthony's obituary identifies Catherine Cusimano Massaro as his late wife. No marriage date is stated."
+    },
+    {
+      "a": "anthony-massaro-father",
+      "b": "anthony-m-massaro",
+      "kind": "parent-child",
+      "status": "documented",
+      "source": "S161",
+      "locator": "The obituary opening names the late Anthony Massaro as the younger Anthony's father."
+    },
+    {
+      "a": "alice-monacelli-massaro",
+      "b": "anthony-m-massaro",
+      "kind": "parent-child",
+      "status": "documented",
+      "source": "S161",
+      "locator": "The obituary opening names the late Alice Monacelli Massaro as the younger Anthony's mother."
+    },
+    {
+      "a": "edna-allis",
+      "b": "carmelo-cusimano",
+      "kind": "spouse",
+      "status": "transcription-supported",
+      "source": "S96",
+      "locator": "The cemetery transcription lists Edna E. Allis Cusimano as the wife of Carmello J.; the pairing agrees with their identification as Barbara's parents in S160. No marriage date is stated."
     }
   ]
 }
