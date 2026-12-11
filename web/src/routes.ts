@@ -1,3 +1,4 @@
+import { defaultExtendedDepth, readExtendedDepth } from './extendedTree.ts';
 import { isWideTree } from './model.ts';
 import type { Scope } from './model';
 import type { LifeFilter, PeopleSort } from './directory';
@@ -19,7 +20,7 @@ function isOneOf<T extends string>(options: readonly T[], value: string | null):
 }
 export type Route = {
   view: ViewName; person: string; doc: string; anchor: string; tab: DetailTab;
-  scope: Scope; branch: string; depth: number; labels: boolean; details: boolean;
+  scope: Scope; branch: string; depth: number; extendedDepth: number; labels: boolean; details: boolean;
   query: string; event: string; year: string;
   sort: PeopleSort; lifeFilter: LifeFilter; cousins: string; reported: boolean; highlighted: boolean;
   ancestryEvidence: 'recorded' | 'sourced';
@@ -47,6 +48,7 @@ export function readRoute(hash: string, defaultDetails = false): Route {
     tab: isOneOf(detailTabs, tab) ? tab : 'overview',
     scope: isOneOf(treeScopes, scope) ? scope : !params.has('person') ? 'all' : 'nearby', branch: params.get('branch') ?? '',
     depth: Number.isInteger(depth) && depth >= 1 && depth <= 3 ? depth : 1,
+    extendedDepth: readExtendedDepth(Number(params.get('extended-depth'))),
     labels: params.get('labels') !== '0',
     details: params.has('details') ? params.get('details') !== '0' : (!isDefaultTree && params.has('person')) || defaultDetails,
     query: params.get('q') ?? '', event: params.get('event') ?? '',
@@ -71,6 +73,7 @@ export function routeHref(route: Route, changes: Partial<Route> = {}): string {
   params.set('scope', next.scope);
   if (next.branch) params.set('branch', next.branch);
   if (next.depth !== 1) params.set('depth', String(next.depth));
+  if (next.scope === 'extended' && next.extendedDepth !== defaultExtendedDepth) params.set('extended-depth', String(next.extendedDepth));
   if (!next.labels) params.set('labels', '0');
   if (next.hiddenLinks.length) params.set('hide-links', parseHiddenRelationshipKinds(next.hiddenLinks.join(',')).join(','));
   if (!next.details) params.set('details', '0');

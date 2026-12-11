@@ -7167,12 +7167,13 @@
     },
     "record": {
       "date": "1925-08-20",
-      "event": "Birth reported in the cited record.",
-      "status": "inferred",
+      "event": "Born in Clarendon, Orleans County, New York.",
+      "status": "recorded",
       "sources": [
+        "S166",
         "S96"
       ],
-      "basis": "Cemetery compilation names both parents and spouse; census-derived birth year has lower precision.",
+      "basis": "The state birth index records Edna E. Allis, August 20, 1925, Clarendon, certificate no. 68774. The date matches the cemetery compilation; the original birth certificate has not been inspected.",
       "related": [],
       "context_for": ""
     },

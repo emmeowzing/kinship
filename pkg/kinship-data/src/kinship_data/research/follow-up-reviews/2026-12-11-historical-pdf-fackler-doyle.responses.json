@@ -1,0 +1,40 @@
+[
+  {
+    "context_digest": "d0a40e60501c5b4817056d94044769b2635083fa88a7ab9f1187c1139d10029f",
+    "coverage": "New York State Birth Index 1913: original leaf n380, printed 374 right column, Fackler within Fackine/Facteau; adjacent n379/n381 bracket the section.",
+    "evidence": [
+      {
+        "detail": "New York State Birth Index 1913: original leaf n380, printed 374 right column, Fackler within Fackine/Facteau; adjacent n379/n381 bracket the section.",
+        "reference": "research/follow-up-reviews/2026-12-11-historical-pdf-fackler-doyle.md",
+        "sha256": "3fd387487741e990a68c6f9f91072c07d796332a1cead769409da8ab78ae4f77"
+      }
+    ],
+    "expected_revision": 0,
+    "findings": "John E. Fackler, July 6, 1913, Shelby, certificate 42419. Strong candidate for John Edward given initials, locality, census age range and known family, but the index names no parents. Differs from the working c1914 estimate.",
+    "next_step": "Inspect the original Shelby birth certificate and compare it with the 1915 household; continue the John/Pearl marriage search.",
+    "person_id": "john-fackler",
+    "question_digest": "a47a10843e809bd563b7883031171b0831459eff41770d446710e50e1a3dffbf",
+    "question_id": "research.historical-pdfs",
+    "rationale": "",
+    "status": "partial"
+  },
+  {
+    "context_digest": "ae372c40cd83d86d4393325002c7c70919c29c8808233eea5ee683c953a41bbd",
+    "coverage": "New York State Death Index 1928: original Doyle leaves n323\u2013324, exact entry right column of n323, printed 318.",
+    "evidence": [
+      {
+        "detail": "New York State Death Index 1928: original Doyle leaves n323\u2013324, exact entry right column of n323, printed 318.",
+        "reference": "research/follow-up-reviews/2026-12-11-historical-pdf-fackler-doyle.md",
+        "sha256": "3fd387487741e990a68c6f9f91072c07d796332a1cead769409da8ab78ae4f77"
+      }
+    ],
+    "expected_revision": 0,
+    "findings": "John F. Doyle, February 4, 1928, Albion, certificate 12154. Name, place and death year fit S69; the index neither provides a birth year nor establishes parents. Do not turn the incompatible cemetery transcription 1817 into 1917 without evidence.",
+    "next_step": "Inspect original death certificate 12154 and the Albion burial register for age and family.",
+    "person_id": "john-f-doyle",
+    "question_digest": "a47a10843e809bd563b7883031171b0831459eff41770d446710e50e1a3dffbf",
+    "question_id": "research.historical-pdfs",
+    "rationale": "",
+    "status": "partial"
+  }
+]
