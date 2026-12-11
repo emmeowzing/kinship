@@ -2,7 +2,7 @@
 
 `pkg/kinship-questions` applies one catalog to every independent identity in the
 family graph, including disconnected candidates and people in shared households.
-Its current catalog has 85 shared questions, including official business registries,
+Its current catalog has 86 shared questions, including official business registries,
 international jurisdictions, historical medical records, military assignments,
 political activity, political affiliation and organizational records.
 The catalog is extensible; it cannot enumerate every conceivable
@@ -367,3 +367,20 @@ addresses, certificate numbers, or other extraneous personal information.
 The existing historical `vital.baptism` question also requires a civil birth and contemporary newspaper search. Its ID is retained; answers to the earlier definition remain in history but must be reviewed against the expanded criteria. An unchanged, previously reviewed scope-limited disposition stays current for a living or otherwise name-only profile; its reviewed scope is not transformed into search evidence. The receipt must cite the retained profile, with unchanged cited profile bytes and restriction reason; unrelated graph edits do not require researching a protected person.
 
 The CLI provides five coverage headings, from civil registrations at the applicable jurisdiction levels through religious registers and contemporary newspapers. For a resolved result, use one line per heading in the format `Heading: searched - specific repository, dates, variants, and result`, `Heading: not created - supported historical reason` or `Heading: not applicable - supported jurisdictional reason`. Cite reviewed evidence separately. A certificate scan, an index-only entry, a contemporary announcement and a later obituary are not interchangeable. If an applicable collection cannot be searched, document the access limit and next step as partial or blocked, not absence. The CLI checks the coverage format and evidence references; a person still has to evaluate what the records establish.
+
+### Historical PDF archive review
+
+Run `poetry run kinship-questions --root . list --question research.historical-pdfs --details --limit 300`
+to see one obligation per core and reviewed Extended tree person. Do not treat pending or generated
+rows as searched. Use Internet Archive's digitized New York State indexes for
+New York leads and the relevant jurisdiction's original PDF or scanned collections
+for other places. Record catalog, name variants, geographic and date coverage,
+and exact scanned page locations. OCR locates pages; it cannot prove that a
+person does not appear. Document blocked access as blocked or partial, not absence.
+
+A closed historical PDF response must document the catalog search, the visual
+page review (or why no eligible source scan exists), and the identity decision.
+Use a pinned original PDF URL, verified digest when downloaded, and original
+page locators. Retain a relevant excerpt where helpful, rather than duplicating
+an oversized multihundred-page volume. Never add a same-name person or an
+unverified relationship from an OCR match. Keep name-only scopes protected.

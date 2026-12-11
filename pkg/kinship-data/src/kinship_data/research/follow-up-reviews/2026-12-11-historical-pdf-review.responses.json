@@ -1,0 +1,97 @@
+[
+  {
+    "context_digest": "3dbf72f86568888f805b228541bfc49e96857161576938cd4df4ee66f1838ddf",
+    "coverage": "1964 B600 n237 and reciprocal Doyle lookups in 1963-1964.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-11-historical-pdf-review.md",
+        "detail": "1964 B600 n237 and reciprocal Doyle lookups in 1963-1964.",
+        "sha256": "02ff140fe6e1f714ae9428252d01b446aa19d7ff048c4dce6f87b679a91b30c1"
+      }
+    ],
+    "expected_revision": 0,
+    "findings": "No matching Barry-Doyle marriage in the bounded 1964 B600 window; similar-name entry has a different spouse.",
+    "next_step": "Search 1965 and western New York newspapers for the pair.",
+    "person_id": "janet-barry",
+    "question_digest": "a47a10843e809bd563b7883031171b0831459eff41770d446710e50e1a3dffbf",
+    "question_id": "research.historical-pdfs",
+    "rationale": "",
+    "status": "partial"
+  },
+  {
+    "context_digest": "f1d2af5cae5f8aea7392f8f5fb302fb9fa4411d2849dd4e3151c970c47a81844",
+    "coverage": "1963 D400 n619-n620 and 1964 D400 n661.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-11-historical-pdf-review.md",
+        "detail": "1963 D400 n619-n620 and 1964 D400 n661.",
+        "sha256": "02ff140fe6e1f714ae9428252d01b446aa19d7ff048c4dce6f87b679a91b30c1"
+      }
+    ],
+    "expected_revision": 0,
+    "findings": "No matched marriage entry in the bounded Earl/Doyle surname and given-name window.",
+    "next_step": "Search 1965 and local newspaper wedding notices.",
+    "person_id": "earl-james-doyle",
+    "question_digest": "a47a10843e809bd563b7883031171b0831459eff41770d446710e50e1a3dffbf",
+    "question_id": "research.historical-pdfs",
+    "rationale": "",
+    "status": "partial"
+  },
+  {
+    "context_digest": "9eec2e20f8296f2cc24682799722e9a9a34cecbcff9371a962727f97e6fd9dff",
+    "coverage": "1911 bride n587 and groom n169-n175, certificate 13917.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-11-historical-pdf-review.md",
+        "detail": "1911 bride n587 and groom n169-n175, certificate 13917.",
+        "sha256": "02ff140fe6e1f714ae9428252d01b446aa19d7ff048c4dce6f87b679a91b30c1"
+      }
+    ],
+    "expected_revision": 0,
+    "findings": "Verified reciprocal 1911 Palmyra bride index; no other Pratt relationship established.",
+    "next_step": "Inspect underlying county certificate and corroborate birthplace and parents.",
+    "person_id": "frances-e-doyle",
+    "question_digest": "a47a10843e809bd563b7883031171b0831459eff41770d446710e50e1a3dffbf",
+    "question_id": "research.historical-pdfs",
+    "rationale": "",
+    "status": "partial"
+  },
+  {
+    "context_digest": "e4cb9f1052cdd6d05a5a4db2d3762ddad1bc4be0ba91fd16ff7de62c0fd860a0",
+    "coverage": "1911 groom n169-n175 and bride n587, certificate 13917.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-11-historical-pdf-review.md",
+        "detail": "1911 groom n169-n175 and bride n587, certificate 13917.",
+        "sha256": "02ff140fe6e1f714ae9428252d01b446aa19d7ff048c4dce6f87b679a91b30c1"
+      }
+    ],
+    "expected_revision": 0,
+    "findings": "Verified groom's 1911 Palmyra marriage-index entry; no other identity found in neighboring leaves.",
+    "next_step": "Inspect underlying county certificate and Palmyra newspapers.",
+    "person_id": "john-m-doyle",
+    "question_digest": "a47a10843e809bd563b7883031171b0831459eff41770d446710e50e1a3dffbf",
+    "question_id": "research.historical-pdfs",
+    "rationale": "",
+    "status": "partial"
+  },
+  {
+    "context_digest": "85ddbdb3a5d0cbe6a6f250e0583ae3b3a78d7f3a656555ca776e644d80c7c281",
+    "coverage": "Genoa Tribune, March 8, 1912, PDF page 5; name, industry and locality agree.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-11-historical-pdf-review.md",
+        "detail": "Genoa Tribune, March 8, 1912, PDF page 5; name, industry and locality agree.",
+        "sha256": "02ff140fe6e1f714ae9428252d01b446aa19d7ff048c4dce6f87b679a91b30c1"
+      }
+    ],
+    "expected_revision": 0,
+    "findings": "Contemporary local newspaper reports crop observations in the Medina fruit-growing region.",
+    "next_step": "Search additional New York horticultural and local newspaper PDFs.",
+    "person_id": "clark-allis",
+    "question_digest": "a47a10843e809bd563b7883031171b0831459eff41770d446710e50e1a3dffbf",
+    "question_id": "research.historical-pdfs",
+    "rationale": "",
+    "status": "partial"
+  }
+]

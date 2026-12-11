@@ -12,6 +12,7 @@ from kinship_questions.domain.models import RESOLVED, Question, Response
 from kinship_questions.exceptions import QuestionError
 from kinship_questions.workflow.birth import BIRTH_QUESTION, validate_birth_coverage
 from kinship_questions.workflow.context import Context, digest, evidence_digest
+from kinship_questions.workflow.pdfs import PDF_QUESTION, validate_pdf_coverage
 
 if TYPE_CHECKING:
     pass
@@ -58,6 +59,8 @@ def validate_response(response: Response, context: Context, question: Question, 
         raise QuestionError("Unfinished work and documented dead ends require a concrete next step")
     if question.id == BIRTH_QUESTION and response.status in RESOLVED and response.status != "scope-limited":
         validate_birth_coverage(response.coverage)
+    if question.id == PDF_QUESTION and response.status in RESOLVED and response.status != "scope-limited":
+        validate_pdf_coverage(response.coverage, response.status)
     references = [item.reference for item in response.evidence]
     if len(references) != len(set(references)):
         raise QuestionError("Duplicate evidence references in one response")

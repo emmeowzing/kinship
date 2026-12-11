@@ -593,5 +593,12 @@
     "prompt": "Has every reviewed document been followed for relevant facts and actionable clues about every person it mentions, including people outside the connected family tree?",
     "criteria": "Retain the source and inspected locator or coverage, each relevant person's independent ID or unresolved candidate assessment, supported claims, and the target question and next record for every actionable clue. Route military, occupation, institution, migration, marriage, death and relationship clues to the mentioned person's own work, not only the document subject. Follow directly or indirectly connected people, associates and disconnected candidates, and repeat for newly found documents. Reuse existing person/question/source obligations and retain both parent and child work; queuing a lead does not complete its search. Distinguish actual searches, pending work, access failures and identity uncertainty. Preserve source disagreements, namesake separation, living-person limits and the later-life-spouse exception. A document summary alone cannot establish completed recursive coverage.",
     "scope": "historical"
+  },
+  {
+    "id": "research.historical-pdfs",
+    "topic": "research",
+    "prompt": "Which archived historical PDFs contain evidence for this person or their family connections?",
+    "criteria": "Use the person's documented place, life window, name variants and relatives to search relevant public PDF collections. Start with New York State's digitized records on Internet Archive for New York leads; follow county, town, church, newspapers, directories, census, probate and other appropriate sources. Inspect the relevant original pages, including adjacent entries where useful; OCR is a locator, never proof of a match or absence. Record what collection, queries, year range and pages were checked, with exact PDF or scan URLs and page locators. Cite the retained PDF, excerpt or archive record and explain the independent identifiers that resolve or distinguish the person. Keep incomplete or access-limited searches open and preserve name-only restrictions.",
+    "scope": "historical"
   }
 ]

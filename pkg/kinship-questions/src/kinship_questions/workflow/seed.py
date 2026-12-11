@@ -56,6 +56,8 @@ def seed_retained(root: Path) -> int:
         }
         changes: list[Response] = []
         for person_id, person in state.context.people.items():
+            if person_id in state.context.peripheral:
+                continue  # Historical PDF searches require actual review, not profile import.
             reference = f"research/people.json#/{indexes[person_id]}"
             evidence = Evidence(
                 reference, "Existing reviewed profile, its recorded identity scope and next steps.", evidence_digest(archive, reference)

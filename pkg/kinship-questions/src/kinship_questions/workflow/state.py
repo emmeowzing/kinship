@@ -18,6 +18,7 @@ from kinship_questions.storage.journal import read_journal
 from kinship_questions.workflow.birth import BIRTH_QUESTION
 from kinship_questions.workflow.context import Context, digest, evidence_digest, load_context
 from kinship_questions.workflow.followups import FOLLOWUP_PREFIX, profile_followup, profile_followups
+from kinship_questions.workflow.pdfs import PDF_QUESTION
 
 if TYPE_CHECKING:
     pass
@@ -63,6 +64,7 @@ class State:
             for person in self.context.people
             for question in self.questions
             if self.owners.get(question.id, person) == person
+            and (person not in self.context.peripheral or question.id == PDF_QUESTION or self.owners.get(question.id) == person)
         )
 
     def unresolved(self) -> tuple[Key, ...]:

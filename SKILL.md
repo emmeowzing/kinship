@@ -179,7 +179,7 @@ possible matches and approved name-only limits for current relatives.
 
 # Open research questions
 
-The common [questionnaire](docs/questions.md) tracks 85 shared questions for every
+The common [questionnaire](docs/questions.md) tracks 86 shared questions for every
 independent person, including disconnected candidates. Use
 `kinship-questions --root . next` or `show` to read a current task and its retained
 context, then insert reviewed findings with `record` or the blocking `run`
