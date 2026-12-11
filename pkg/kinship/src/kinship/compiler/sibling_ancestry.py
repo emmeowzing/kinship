@@ -105,9 +105,7 @@ def infer_sibling_ancestry(
         for claim in sorted(claims, key=lambda item: item.input):
             root = claim.relationship.b
             # Unweighted shortest proof, with stable ordering independent of topology traversal.
-            queue: deque[tuple[str, tuple[str, ...], tuple[str, ...]]] = deque(
-                [(root, tuple(claim.relationship.sources), (claim.input,))]
-            )
+            queue: deque[tuple[str, tuple[str, ...], tuple[str, ...]]] = deque([(root, tuple(claim.relationship.sources), (claim.input,))])
             seen = {root}
             while queue:
                 child, citations, premises = queue.popleft()
