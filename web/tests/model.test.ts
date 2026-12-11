@@ -1,3 +1,4 @@
+import { localityColor, localityIndex, matchesLocalityEvent, personLocalities } from '../src/locality.ts';
 import { withExtendedTree } from '../src/extendedTree.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -477,4 +478,23 @@ test('Extended ancestry traces a reviewed shared parent, but sourced ancestry do
   assert.ok(extended.people.some(row => row.person.id === grandparent));
   assert.ok(!selectView(fixture, index, root, 'ancestors', '', false).edges.some(edge => edge.id === inferred.id));
   assert.ok(!traceAncestry(fixture, root, true).edges.has(inferred.id));
+});
+
+test('locality routes, sources and date bounds do not create private or unobserved places', () => {
+  const location = '#view=timeline&person=tree-proband&scope=all&locality-by=death&locality=lockport';
+  const route = readRoute(location);
+  assert.deepEqual(readRoute(routeHref(route)), route);
+  assert.equal(readRoute('#locality-by=burial&locality=lockport').localityPlace, '');
+  assert.equal(readRoute('#locality-by=death&locality=not%20a%20place').localityPlace, '');
+  const observations = archive.localities ?? [];
+  assert.ok(observations.length > 0);
+  assert.ok(observations.every(row => index.people.get(row.person_id)?.profile.search_allowed && row.sources.length));
+  const deaths = localityIndex(observations, 'death');
+  const otto = deaths.byPerson.get('otto') ?? [];
+  assert.deepEqual(personLocalities(otto).map(([id]) => id), ['lockport']);
+  const cards = archive.history.filter(event => event.person_id === 'otto');
+  assert.equal(cards.filter(event => matchesLocalityEvent(event, otto, 'lockport')).length, 1);
+  assert.ok(cards.every(event => !matchesLocalityEvent(event, otto, 'medina')));
+  assert.equal(localityColor('lockport'), localityColor('lockport'));
+  assert.notEqual(localityColor('lockport'), localityColor('medina'));
 });
