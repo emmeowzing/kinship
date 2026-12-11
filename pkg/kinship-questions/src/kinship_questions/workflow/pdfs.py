@@ -22,6 +22,9 @@ def validate_pdf_coverage(coverage: str, status: str) -> None:
         coverage (str): One line per required coverage section.
         status (str): A resolved historical disposition other than scope-limited.
 
+    Returns:
+        None: Coverage is complete and consistent with the disposition.
+
     Raises:
         QuestionError: The evidence scope is incomplete, malformed or inconsistent.
     """
