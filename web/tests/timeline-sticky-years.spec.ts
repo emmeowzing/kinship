@@ -4,10 +4,12 @@ const timeline = '/#view=timeline&person=tree-proband&scope=all';
 
 test('timeline shares the tree canvas without losing event colors', async ({ page }) => {
   await page.goto('/');
-  const plot = page.getByTestId('tree-map').locator('rect.bg').first();
-  await expect(plot).toBeVisible();
-  const canvas = await plot.evaluate(node => getComputedStyle(node).fill);
-  expect(canvas).toBe('rgb(255, 255, 255)');
+  const plot = page.getByTestId('tree-map');
+  const canvas = 'rgb(255, 255, 255)';
+  await expect.poll(() => plot.evaluate(node => {
+    const layout = (node as HTMLElement & { _fullLayout?: { paper_bgcolor?: string; plot_bgcolor?: string } })._fullLayout;
+    return [layout?.paper_bgcolor, layout?.plot_bgcolor];
+  })).toEqual(['#ffffff', '#ffffff']);
 
   await page.goto(timeline);
   const reader = page.getByLabel('Complete family timeline');
