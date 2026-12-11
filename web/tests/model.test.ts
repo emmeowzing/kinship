@@ -394,7 +394,7 @@ test('display ancestry can traverse a cited two-generation gap but excludes weak
   assert.deepEqual([...ancestry.edges], ['great-grandparent', 'parent']);
 });
 
-test('the extended tree keeps core positions and caps deduplicated evidence at three hops', () => {
+test('the extended tree preserves core positions, defaults to three links and supports other depths', () => {
   const seed = archive.people.find(row => row.person.id === 'edna-allis')!;
   const people = ['one', 'two', 'three', 'four'].map(id => ({ ...seed, person: { ...seed.person, id } }));
   const edge = (a: string, b: string): WebEdge => ({
@@ -411,6 +411,10 @@ test('the extended tree keeps core positions and caps deduplicated evidence at t
   assert.deepEqual(expanded.people.slice(0, archive.people.length), archive.people);
   assert.deepEqual(expanded.people.slice(archive.people.length).map(row => row.person.id), ['one', 'two', 'three']);
   assert.ok(!expanded.edges.some(row => row.a === 'four' || row.b === 'four'));
+  assert.deepEqual(withExtendedTree(fixture, 1).people.slice(archive.people.length).map(row => row.person.id), ['one']);
+  assert.deepEqual(withExtendedTree(fixture, 4).people.slice(archive.people.length).map(row => row.person.id), ['one', 'two', 'three', 'four']);
+  assert.equal(readRoute(routeHref(readRoute(''), { scope: 'extended', extendedDepth: 4 })).extendedDepth, 4);
+  for (const value of ['0', '-1', '7', 'NaN', '2.5']) assert.equal(readRoute(`#scope=extended&extended-depth=${value}`).extendedDepth, 3);
   assert.deepEqual(readRoute(routeHref(readRoute(''), { scope: 'extended' })).scope, 'extended');
   assert.deepEqual(readRoute('').scope, 'all');
 });
@@ -426,4 +430,29 @@ test('reviewed peripheral evidence can connect previously missing family members
   assert.ok(expanded.edges.some(edge => edge.a === 'carmelo-cusimano' && edge.b === 'barbara-j-ostrowski'
     && edge.sources.includes('S160')));
   assert.equal(expanded.people.find(row => row.person.id === 'carmelo-cusimano')?.lifespan?.death_year ?? null, null);
+});
+
+test('extended tree places parents above, children below, and peers on the matching core row', () => {
+  const seed = archive.people.find(row => row.person.id === 'edna-allis')!;
+  const people = ['test-parent', 'test-child', 'test-sibling', 'test-spouse', 'test-grandchild'].map(id =>
+    ({ ...seed, person: { ...seed.person, id } }));
+  const edge = (a: string, b: string, kind: WebEdge['kind'] = 'parent-child'): WebEdge => ({
+    id: `extended/${kind}/${a}/${b}`, a, b, kind, status: 'documented',
+    sources: ['S160'], date: '', label: '', basis: 'fixture',
+  });
+  const fixture: WebArchive = {
+    ...archive, extended: { people, edges: [
+      edge('test-parent', seed.person.id), edge(seed.person.id, 'test-child'),
+      edge('test-child', 'test-grandchild'), edge('test-child', 'test-sibling', 'sibling'),
+      edge(seed.person.id, 'test-spouse', 'spouse'),
+    ] },
+  };
+  const rows = [...new Set(archive.people.map(row => row.position.y))].sort((a, b) => a - b);
+  const level = rows.indexOf(seed.position.y);
+  const position = new Map(withExtendedTree(fixture).people.map(row => [row.person.id, row.position]));
+  assert.equal(position.get('test-parent')?.y, rows[level + 1]);
+  assert.equal(position.get('test-child')?.y, rows[level - 1]);
+  assert.equal(position.get('test-sibling')?.y, rows[level - 1]);
+  assert.equal(position.get('test-spouse')?.y, rows[level]);
+  assert.equal(position.get('test-grandchild')?.y, rows[level - 2]);
 });
