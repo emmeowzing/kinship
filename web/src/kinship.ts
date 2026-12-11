@@ -18,6 +18,13 @@ export function isCitedAncestorGap(edge: WebEdge): boolean {
     && supported.has(edge.status) && edge.sources.length > 0;
 }
 
+// Limit ancestry inference to the compiler's explicitly reviewed parent rules.
+export function isInferredParent(edge: WebEdge): boolean {
+  return edge.status === 'inferred' && edge.sources.length > 0
+    && (edge.id.startsWith('derived/birth-during-recorded-marriage/')
+      || edge.id.startsWith('derived/reviewed-sibling-ancestry/'));
+}
+
 function indexParents(archive: WebArchive, includeReported: boolean, biologicalOnly = false, includeInferred = false): ParentMap {
   const ids = new Set(archive.people.map(row => row.person.id));
   const parents: ParentMap = new Map();
@@ -25,7 +32,7 @@ function indexParents(archive: WebArchive, includeReported: boolean, biologicalO
     if (!parentKinds.has(edge.kind) || (biologicalOnly && edge.kind === 'adoptive-parent-child') || edge.a === edge.b || !ids.has(edge.a) || !ids.has(edge.b)) continue;
     const cited = edge.sources.length > 0 && supported.has(edge.status);
     if (!cited && !(includeReported && edge.status === 'family-reported')
-      && !(includeInferred && edge.status === 'inferred' && edge.id.startsWith('derived/birth-during-recorded-marriage/'))) continue;
+      && !(includeInferred && isInferredParent(edge))) continue;
     parents.set(edge.b, [...parents.get(edge.b) ?? [], edge]);
   }
   for (const edges of parents.values()) {

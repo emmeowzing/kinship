@@ -1,4 +1,4 @@
-import { traceAncestry } from './kinship.ts';
+import { isInferredParent, traceAncestry } from './kinship.ts';
 import type { WebArchive, WebEdge, WebPerson } from './archive.generated';
 
 export type Scope = 'nearby' | 'ancestors' | 'all' | 'extended';
@@ -91,7 +91,7 @@ export function selectView(archive: WebArchive, index: Index, selected: string, 
       if (!index.people.has(edge.a) || !index.people.has(edge.b)) continue;
       const eligible = (strictEvidence.has(edge.status) && edge.sources.length > 0)
         || (includeReportedAncestors && (edge.status === 'family-reported'
-          || (edge.status === 'inferred' && edge.id.startsWith('derived/birth-during-recorded-marriage/'))));
+          || isInferredParent(edge)));
       if (!eligible) continue;
       // Context is one hop from the ancestor set, never a new traversal.
       if ((marriageKinds.has(edge.kind) && (lineage.people.has(edge.a) || lineage.people.has(edge.b)))
