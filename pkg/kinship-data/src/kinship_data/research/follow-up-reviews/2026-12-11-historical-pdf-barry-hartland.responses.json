@@ -1,0 +1,21 @@
+[
+  {
+    "context_digest": "ab12caa674e47f7536e0429efb252bdf1fb9200ad69782d522824e5811675ed6",
+    "coverage": "1938 NY death index n52 printed p52 right column, visually matched David L. and compared adjacent David Barry.",
+    "evidence": [
+      {
+        "reference": "research/follow-up-reviews/2026-12-11-historical-pdf-barry-hartland.md",
+        "sha256": "b664917f7339d7cec0492930a58218c0928e3d26950cd158ad29f408b3a3f1c2",
+        "detail": "Original scan of 1938 index n52, right column, and local identity cross-check."
+      }
+    ],
+    "expected_revision": 0,
+    "findings": "David L. Barry, 10 October 1938, Hartland, certificate 61429, strong index match. Adjacent David Barry in Cohoes is not the same man. Underlying certificate not inspected.",
+    "next_step": "Inspect certificate 61429 or an October 1938 western New York newspaper notice; no additional parent or cause claim from this index.",
+    "person_id": "david-laverne-barry",
+    "question_digest": "a47a10843e809bd563b7883031171b0831459eff41770d446710e50e1a3dffbf",
+    "question_id": "research.historical-pdfs",
+    "rationale": "",
+    "status": "partial"
+  }
+]
