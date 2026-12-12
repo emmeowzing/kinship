@@ -14,8 +14,8 @@ from pathlib import Path
 from attrs import evolve, frozen
 from cattrs import Converter
 from kinship.analysis.geography import load_geography
-from kinship.analysis.work import load_work
 from kinship.analysis.history import date_window
+from kinship.analysis.work import load_work
 from kinship.compiler.sibling_ancestry import SiblingReview, infer_sibling_ancestry
 from kinship.compiler.spousal_parentage import infer_spousal_parentage, recorded_marriages
 from kinship.compiler.timeline import chronological_life_events
@@ -27,12 +27,23 @@ from kinship.research.inventory import profiles, source_urls
 from kinship.storage.paths import data_root
 from kinship.storage.schema import Codec, schema_for, validate_value
 from kinship.storage.serialization import CONVERTER
-
 from scripts.ci.common import digest, repository_name
 from scripts.website.extended import build_extended
 from scripts.website.history import public_history
 from scripts.website.layout import align_households
-from scripts.website.models import Document, Point, Source, TimelineDetail, WebArchive, WebEdge, WebHousehold, WebLocality, WebPerson, WebWork
+
+from scripts.website.models import (
+    Document,
+    Point,
+    Source,
+    TimelineDetail,
+    WebArchive,
+    WebEdge,
+    WebHousehold,
+    WebLocality,
+    WebPerson,
+    WebWork,
+)
 
 LOGGER = logging.getLogger(__name__)
 ARCHIVE = "pkg/kinship-data/src/kinship_data"
@@ -455,10 +466,7 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
     work = tuple(
         WebWork(row.person_id, row.kind, row.category, row.role, row.sources)
         for row in load_work(archive_root)
-        if row.person_id in eligible
-        and row.status == "supported"
-        and row.sources
-        and set(row.sources) <= supported_sources
+        if row.person_id in eligible and row.status == "supported" and row.sources and set(row.sources) <= supported_sources
     )
     payload = WebArchive(
         1,

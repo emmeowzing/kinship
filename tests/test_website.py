@@ -16,10 +16,10 @@ from kinship.domain.types import EvidenceStatus
 from kinship.graph.hierarchy import hierarchy_levels
 from kinship.graph.topology import Household, RelationshipClaim, Topology, load_topology
 from kinship.validation.outputs import maintained_markdown, markdown_links
-
 from scripts.ci.events import route
-from scripts.website.export import export_archive, registered_sources, source_edges
 from scripts.website.layout import align_households
+
+from scripts.website.export import export_archive, registered_sources, source_edges
 from scripts.website.models import Point
 
 
