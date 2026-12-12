@@ -13,14 +13,15 @@ import { labelLines, readableLabels } from './labels';
 import { treeGeometry } from './treeGeometry';
 import type { PlotPoint } from './treeGeometry';
 import { TreeRelationshipCard } from './TreeRelationshipCard';
-import { isProvisional, matchesRelationshipDisplay, nearbyRelationships, relationshipStyle, relationshipStyles } from './treeRelationships';
+import { isProvisional, matchesRelationshipDisplay, matchesRelationshipEvidence, nearbyRelationships, relationshipStyle, relationshipStyles } from './treeRelationships';
 
-import type { RelationshipDisplayKind } from './treeRelationships';
+import type { RelationshipDisplayKind, RelationshipEvidenceKind } from './treeRelationships';
 
 type View = ReturnType<typeof selectView>;
 type Highlight = { people: ReadonlySet<string>; edges: ReadonlySet<string> };
 type Props = { view: View; unplaced: ReadonlySet<string>; extendedPersonIds: ReadonlySet<string>; selected: string; onSelect: (id: string) => void; onClear: () => void;
   highlight?: Highlight; active: boolean; focus: number; viewKey: string; labels: boolean; hiddenLinks: readonly RelationshipDisplayKind[];
+  hiddenEvidence: readonly RelationshipEvidenceKind[]; showAncestorShortcuts: boolean;
   localityMode: LocalityMode; localityPlace: string; localityObservations: ReturnType<typeof localityIndex>['byPerson'];
   workLayer: boolean; work: ReturnType<typeof indexWork> };
 type PlotAxis = { _offset: number; d2p: (value: number) => number };
@@ -33,7 +34,7 @@ const cardDismissGrace = 850;
 const config = { responsive: true, scrollZoom: true, displayModeBar: false, displaylogo: false, doubleClick: 'reset' as const };
 
 /** Own Plotly's imperative lifecycle and retain camera state across detail-only selections. */
-export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect, onClear, highlight, active, focus, viewKey, labels, hiddenLinks, localityMode, localityPlace, localityObservations, workLayer, work }: Props) {
+export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect, onClear, highlight, active, focus, viewKey, labels, hiddenLinks, hiddenEvidence, showAncestorShortcuts, localityMode, localityPlace, localityObservations, workLayer, work }: Props) {
   const element = useRef<HTMLDivElement>(null);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const clear = useRef(onClear), select = useRef(onSelect);
@@ -43,17 +44,21 @@ export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect,
   const [failure, setFailure] = useState('');
   const people = useMemo(() => view.people.filter(row => !unplaced.has(row.person.id)), [view, unplaced]);
   const unplacedSelection = unplaced.has(selected);
-  // Display filtering happens after scope traversal, layout and path construction.
+  // Use only plotted evidence to decide whether a shortcut is redundant.
   // Hidden relationships do not remove parent nodes or reflow other curves.
-  const { paths: allPaths, points } = useMemo(() => treeGeometry(people, view.households, view.edges), [people, view]);
-  const shownEdges = useMemo(() => view.edges.filter(edge => matchesRelationshipDisplay(edge, hiddenLinks)
-    && allPaths.has(edge.id)), [view.edges, hiddenLinks, allPaths]);
+  const eligibleEdges = useMemo(() => view.edges.filter(edge => matchesRelationshipDisplay(edge, hiddenLinks)
+    && matchesRelationshipEvidence(edge, hiddenEvidence)), [view.edges, hiddenLinks, hiddenEvidence]);
+  const { paths: allPaths, points } = useMemo(
+    () => treeGeometry(people, view.households, eligibleEdges, showAncestorShortcuts),
+    [people, view.households, eligibleEdges, showAncestorShortcuts],
+  );
+  const shownEdges = useMemo(() => eligibleEdges.filter(edge => allPaths.has(edge.id)), [eligibleEdges, allPaths]);
   const hasHighlightedGap = highlight && shownEdges.some(edge => highlight.edges.has(edge.id) && isCitedAncestorGap(edge));
   const paths = useMemo(() => new Map(shownEdges.map(edge => [edge.id, allPaths.get(edge.id)!])), [shownEdges, allPaths]);
   const households = useMemo(() => {
     const connected = new Set(shownEdges.flatMap(edge => [edge.a, edge.b]));
-    return hiddenLinks.length ? view.households.filter(group => connected.has(group.id)) : view.households;
-  }, [view.households, shownEdges, hiddenLinks.length]);
+    return hiddenLinks.length || hiddenEvidence.length ? view.households.filter(group => connected.has(group.id)) : view.households;
+  }, [view.households, shownEdges, hiddenLinks.length, hiddenEvidence.length]);
   const names = useMemo(() => new Map(people.map(row => [row.person.id, row.person.name])), [people]);
   const entries = useMemo(() => new Map(shownEdges.map(edge =>
     [edge.id, { edge, from: names.get(edge.a) ?? 'Household connector',
