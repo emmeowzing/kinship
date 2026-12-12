@@ -313,8 +313,9 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
               Extension depth
               <select aria-label="Extension depth" value={extendedDepth} onChange={event => {
                 setFocus(0);
-                navigate({ extendedDepth: readExtendedDepth(Number(event.target.value)) });
+                navigate({ extendedDepth: readExtendedDepth(event.target.value) });
               }}>
+                <option value="all">Show all</option>
                 {extendedDepthOptions.map(depth => <option key={depth} value={depth}>{depth}</option>)}
               </select><ChevronDown size={14} aria-hidden="true" />
             </label>}
