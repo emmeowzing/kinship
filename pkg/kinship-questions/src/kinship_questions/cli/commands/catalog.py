@@ -141,7 +141,7 @@ def jurisdiction_plan_command(options: Options) -> int:
     from kinship.storage.serialization import CONVERTER
     from kinship_questions.domain.jurisdictions import compile_registry, load_registry
 
-    index = compile_registry(load_registry(root_for(options)))
+    index = compile_registry(load_registry())
     rows = index.plan(options.reference, options.year)
     emit(
         {

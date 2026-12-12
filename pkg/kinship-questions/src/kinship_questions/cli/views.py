@@ -58,7 +58,7 @@ def question_view(state: State, key: Key, *, progress: Progress | None = None) -
         "progress": CONVERTER.unstructure(state.progress() if progress is None else progress),
     }
     if question.scope == "historical" and standard_research(person):
-        registry = load_registry(state.context.root)
+        registry = load_registry()
         index = compile_registry(registry)
         packet["jurisdiction_research"] = {
             "instruction": (

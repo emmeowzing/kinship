@@ -11,7 +11,7 @@ from kinship_questions.domain.jurisdictions import RECORD_TYPES, JurisdictionReg
 
 def test_registry_compiles_every_record_type_at_every_reviewed_level() -> None:
     """Plan actual government tiers without matching same-name nodes or assuming coverage."""
-    registry = load_registry(Path(__file__).resolve().parents[1])
+    registry = load_registry()
     index = compile_registry(registry)
     assert Codec(JurisdictionRegistry).decode(CONVERTER.unstructure(registry)) == registry
     assert schema_for(JurisdictionRegistry)["$ref"] == "#/$defs/JurisdictionRegistry"
@@ -31,7 +31,7 @@ def test_registry_compiles_every_record_type_at_every_reviewed_level() -> None:
 
 def test_invalid_jurisdiction_script_bindings_fail_closed() -> None:
     """Unknown adapters, duplicate jurisdictions and escaping paths cannot become runnable targets."""
-    registry = load_registry(Path(__file__).resolve().parents[1])
+    registry = load_registry()
     with pytest.raises(ValueError, match="unknown adapter"):
         compile_registry(evolve(registry, adapters=()))
     with pytest.raises(ValueError, match="Invalid jurisdiction"):

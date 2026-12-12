@@ -6,7 +6,7 @@ import json
 import re
 import unicodedata
 from importlib.resources import files
-from pathlib import Path, PurePosixPath
+from pathlib import PurePosixPath
 from typing import Literal, cast, get_args
 from urllib.parse import urlsplit
 
@@ -169,11 +169,7 @@ def compile_registry(registry: JurisdictionRegistry) -> JurisdictionIndex:
     return JurisdictionIndex(paths, scripts)
 
 
-def load_registry(root: Path) -> JurisdictionRegistry:
-    """Read an archive-owned overlay or the package starter registry; never fetch records."""
-    path = root / "research/jurisdictions.json"
-    default = files("kinship_questions").joinpath("jurisdictions.json")
-    if path.is_file():
-        return Codec(JurisdictionRegistry).read(path)
-    with default.open(encoding="utf-8") as stream:
+def load_registry() -> JurisdictionRegistry:
+    """Read the project's single packaged jurisdiction registry without external access."""
+    with files("kinship_questions").joinpath("jurisdictions.json").open(encoding="utf-8") as stream:
         return Codec(JurisdictionRegistry).decode(json.load(stream))
