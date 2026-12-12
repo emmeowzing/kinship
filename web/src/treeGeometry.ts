@@ -1,4 +1,5 @@
 import type { WebEdge, WebPerson } from './archive.generated';
+import { impliedAncestryEdges } from './kinship.ts';
 
 export type PlotPoint = { x: number; y: number };
 type PlotHousehold = { id: string; position: PlotPoint; members: string[] };
@@ -26,7 +27,9 @@ export function treeGeometry(people: WebPerson[], households: PlotHousehold[], e
   const levels = [...rows.keys()].sort((a, b) => a - b);
   const clearances = new Map(levels.map((y, i) => [y, (levels[i + 1] ?? y + 129) - y]));
   const paths = new Map<string, PlotPoint[]>();
+  const implied = impliedAncestryEdges(people, edges);
   for (const edge of edges) {
+    if (implied.has(edge.id)) continue;
     const a = points.get(edge.a), b = points.get(edge.b);
     if (!a || !b) continue;
     const lo = Math.min(a.x, b.x), hi = Math.max(a.x, b.x);
@@ -48,5 +51,5 @@ export function treeGeometry(people: WebPerson[], households: PlotHousehold[], e
     });
     paths.set(edge.id, [a, ...arc, b]);
   }
-  return { paths, points };
+  return { paths, points, implied };
 }

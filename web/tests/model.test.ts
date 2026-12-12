@@ -269,10 +269,10 @@ test('tree routes same-generation links around intervening people and keeps adja
   assert.ok(unplaced.some(row => row.person.id === 'lynde-ellis-1815'));
   assert.ok(view.people.some(row => row.person.id === 'lynde-ellis-1815'));
   const people = view.people.filter(row => !unplaced.includes(row));
-  const { points, paths } = treeGeometry(people, view.households, view.edges);
+  const { points, paths, implied } = treeGeometry(people, view.households, view.edges);
   assert.equal(points.has('lynde-ellis-1815'), false);
   for (const { id, a, b } of view.edges) {
-    if (points.has(a) && points.has(b)) {
+    if (points.has(a) && points.has(b) && !implied.has(id)) {
       assert.equal(paths.get(id)?.[0], points.get(a));
       assert.equal(paths.get(id)?.at(-1), points.get(b));
     }
@@ -283,6 +283,41 @@ test('tree routes same-generation links around intervening people and keeps adja
   assert.ok(arc.slice(1, -1).every(point => point.y > points.get(spouse.a)!.y));
   const adjacent = view.edges.find(edge => edge.kind === 'spouse' && edge.a === 'leonard' && edge.b === 'elizabeth-dayworker')!;
   assert.equal(paths.get(adjacent.id)?.length, 2);
+});
+
+test('the plot prefers a cited two-step parent chain but preserves the explicit source claim', () => {
+  const rows = (['grandparent', 'parent', 'child', 'older'] as const).map((id, x): WebPerson => ({
+    ...archive.people[0], person: { ...archive.people[0].person, id, status: 'documented' }, position: { x, y: x * 160 },
+  }));
+  const edge = (id: string, a: string, b: string, kind: WebEdge['kind'] = 'parent-child'): WebEdge => ({
+    id, a, b, kind, status: 'documented', sources: ['S06'], label: '', basis: '', date: '',
+  });
+  const upper = edge('upper', 'grandparent', 'parent');
+  const lower = { ...edge('lower', 'parent', 'child', 'biological-parent-child'), status: 'transcription-supported' as const };
+  const gap = edge('grandparent-claim', 'grandparent', 'child', 'grandparent-grandchild');
+  const older = edge('earliest', 'older', 'grandparent');
+  const greatGap = edge('great-claim', 'older', 'child', 'great-grandparent-great-grandchild');
+  const wrongDegree = edge('wrong-degree', 'older', 'child', 'grandparent-grandchild');
+  const all = [upper, lower, gap, older, greatGap, wrongDegree];
+  const geometry = treeGeometry(rows, [], all);
+  assert.deepEqual([...geometry.implied], [gap.id, greatGap.id]);
+  assert.ok(geometry.paths.has(wrongDegree.id));
+  assert.ok(geometry.paths.has(upper.id) && geometry.paths.has(lower.id) && !geometry.paths.has(gap.id));
+  const fixture = { ...archive, people: rows, households: [], edges: all };
+  assert.ok(personEdges(fixture, indexArchive(fixture), 'child').some(row => row.id === gap.id));
+
+  for (const weak of [
+    { ...lower, status: 'family-reported' }, { ...lower, status: 'inferred' },
+    { ...lower, status: 'unresolved' }, { ...lower, sources: [] },
+    { ...lower, kind: 'adoptive-parent-child' }, { ...lower, kind: 'lineage' },
+    { ...lower, a: 'child', b: 'parent' },
+  ]) {
+    assert.ok(treeGeometry(rows, [], [upper, weak, gap]).paths.has(gap.id));
+  }
+  assert.ok(treeGeometry(rows.filter(row => row.person.id !== 'parent'), [], all).paths.has(gap.id));
+  const uncertain = rows.map(row => row.person.id === 'parent'
+    ? { ...row, person: { ...row.person, status: 'unresolved' as const } } : row);
+  assert.ok(treeGeometry(uncertain, [], all).paths.has(gap.id));
 });
 
 test('relationship colors do not turn household membership or research into kinship, and curves are hittable', () => {
