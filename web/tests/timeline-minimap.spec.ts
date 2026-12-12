@@ -17,8 +17,13 @@ test('the timeline minimap follows scrolling, pointer navigation, filters and re
   const readerColors = await reader.locator('.history-event').evaluateAll(nodes =>
     [...new Set(nodes.map(node => getComputedStyle(node).backgroundColor))]);
   expect(initialColors.every(color => color !== null && readerColors.includes(color))).toBe(true);
-  const columns = await marks.evaluateAll(nodes => [...new Set(nodes.map(node => node.getAttribute('x')))]);
-  expect(columns).toHaveLength(hasTouch ? 1 : 2);
+  const columns = () => marks.evaluateAll(nodes => [...new Set(nodes.map(node => node.getAttribute('x')))]);
+  if (hasTouch) expect(await columns()).toHaveLength(1);
+  else {
+    // Advance past the first years if the visible slice starts with single-event groups.
+    await reader.evaluate(node => { node.scrollTop = node.clientHeight; });
+    await expect.poll(async () => (await columns()).length).toBe(2);
+  }
 
   const progress = () => reader.evaluate(node => node.scrollTop / Math.max(1, node.scrollHeight - node.clientHeight));
   await reader.evaluate(node => { node.scrollTop = (node.scrollHeight - node.clientHeight) * .35; });

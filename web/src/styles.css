@@ -875,18 +875,11 @@ button:hover {
 }
 .history-intro {
   max-width: 720px;
-  padding-top: 28px;
-  margin: 0 auto 36px;
+  padding: 12px 0;
+  margin: 0 auto;
   text-align: center;
 }
-.history-intro h2 {
-  color: var(--lv-plum);
-  font-size: calc(28px * var(--display-text-scale));
-  margin: 14px 0;
-}
-.history-intro > a {
-  font-size: 0.85rem;
-}
+.history-intro p { margin: 0; }
 .history-year {
   position: relative;
 }

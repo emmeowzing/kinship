@@ -119,7 +119,10 @@ export function TimelineMinimap({ workspace }: { workspace: RefObject<HTMLDivEle
   const maxScroll = Math.max(0, contentHeight - visibleHeight);
   // On long timelines, preview a moving slice so cards don't collapse into hairlines.
   // The viewport still travels the full rail and represents the visible reader exactly.
-  const thumbHeight = Math.min(trackHeight, Math.max(trackHeight * .42, trackHeight * visibleHeight / Math.max(contentHeight, 1)));
+  // Keep some surrounding records on the map even when the controls leave
+  // only a short reader viewport. Scale the thumb with the same geometry.
+  const previewHeight = Math.max(visibleHeight / .32, 640);
+  const thumbHeight = trackHeight * visibleHeight / Math.max(visibleHeight, Math.min(contentHeight, previewHeight), 1);
   const travel = Math.max(0, trackHeight - thumbHeight);
   const thumbTop = maxScroll > 0 ? travel * clamp(scrollTop, maxScroll) / maxScroll : 0;
   const scaleY = thumbHeight / Math.max(1, visibleHeight);

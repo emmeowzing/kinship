@@ -54,11 +54,8 @@ export function Timeline({ archive, index, groups, route, filters, availableCate
         window.dispatchEvent(new HashChangeEvent('hashchange'));
       }}>
     <div className="history-intro">
-      <p className="eyebrow">ONE FAMILY HISTORY</p>
-      <h2>Lives across generations</h2>
-      <p>{count} timeline entries across {new Set(groups.flatMap(group => group.events.map(event => event.person_id))).size} people.</p>
-      <p className="quiet-note">Newest first, with undated records below. Dates and evidence limits retain their original wording.
-        Spacing follows the text, not elapsed time. Open date bounds are grouped by their stated limit.</p>
+      <p className="quiet-note">Newest first, undated last. Spacing follows the text, not elapsed time.
+        Open date bounds are grouped by their stated limit.</p>
     </div>
     {!found && <p role="status" className="scope-note">This observation is not available in the current timeline view.</p>}
     {!count && <p className="empty-search" role="status">{hidden?.length
