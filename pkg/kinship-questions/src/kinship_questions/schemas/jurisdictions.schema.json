@@ -1,0 +1,179 @@
+{
+  "$defs": {
+    "Adapter": {
+      "additionalProperties": false,
+      "properties": {
+        "access": {
+          "enum": [
+            "public-api",
+            "public-form",
+            "public-file",
+            "offline-only",
+            "restricted"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "limits": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "records": {
+          "items": {
+            "enum": [
+              "civil-birth",
+              "civil-marriage",
+              "civil-death",
+              "religious",
+              "census-household",
+              "land-tax",
+              "probate-notarial",
+              "court-prison",
+              "business-work",
+              "school",
+              "medical-institutional",
+              "poor-relief",
+              "military",
+              "consular",
+              "migration-citizenship",
+              "press-directories",
+              "cemetery",
+              "personal-papers"
+            ]
+          },
+          "type": "array"
+        },
+        "source": {
+          "type": "string"
+        },
+        "stages": {
+          "items": {
+            "enum": [
+              "discover",
+              "query",
+              "pull",
+              "parse",
+              "interpret"
+            ]
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "path",
+        "stages",
+        "records",
+        "source",
+        "access",
+        "limits"
+      ],
+      "title": "Adapter",
+      "type": "object"
+    },
+    "Jurisdiction": {
+      "additionalProperties": false,
+      "properties": {
+        "adapters": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "children": {
+          "items": {
+            "$ref": "#/$defs/Jurisdiction"
+          },
+          "type": "array"
+        },
+        "from_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "country",
+            "historical-polity",
+            "regional",
+            "district",
+            "local",
+            "parish",
+            "special"
+          ]
+        },
+        "local_type": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "through_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "local_type"
+      ],
+      "title": "Jurisdiction",
+      "type": "object"
+    },
+    "JurisdictionRegistry": {
+      "additionalProperties": false,
+      "properties": {
+        "adapters": {
+          "items": {
+            "$ref": "#/$defs/Adapter"
+          },
+          "type": "array"
+        },
+        "roots": {
+          "items": {
+            "$ref": "#/$defs/Jurisdiction"
+          },
+          "type": "array"
+        },
+        "version": {
+          "enum": [
+            1
+          ]
+        }
+      },
+      "required": [
+        "version",
+        "roots"
+      ],
+      "title": "JurisdictionRegistry",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/JurisdictionRegistry",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

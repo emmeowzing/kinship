@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "roots": [
+    {
+      "id": "us",
+      "name": "United States",
+      "kind": "country",
+      "local_type": "federal",
+      "aliases": [
+        "USA",
+        "U.S."
+      ],
+      "children": [
+        {
+          "id": "us-ny",
+          "name": "New York",
+          "kind": "regional",
+          "local_type": "state",
+          "adapters": [
+            "ny-death-soda"
+          ],
+          "children": [
+            {
+              "id": "us-ny-orleans",
+              "name": "Orleans County",
+              "kind": "district",
+              "local_type": "county",
+              "children": [
+                {
+                  "id": "us-ny-orleans-albion-town",
+                  "name": "Albion",
+                  "kind": "local",
+                  "local_type": "town",
+                  "aliases": [
+                    "Town of Albion"
+                  ]
+                },
+                {
+                  "id": "us-ny-orleans-albion-village",
+                  "name": "Albion",
+                  "kind": "local",
+                  "local_type": "village",
+                  "aliases": [
+                    "Village of Albion"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "us-ma",
+          "name": "Massachusetts",
+          "kind": "regional",
+          "local_type": "commonwealth",
+          "children": [
+            {
+              "id": "us-ma-suffolk",
+              "name": "Suffolk County",
+              "kind": "district",
+              "local_type": "county / registry district",
+              "adapters": [
+                "suffolk-book-page"
+              ],
+              "children": [
+                {
+                  "id": "us-ma-suffolk-chelsea",
+                  "name": "Chelsea",
+                  "kind": "local",
+                  "local_type": "city"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca",
+      "name": "Canada",
+      "kind": "country",
+      "local_type": "federal"
+    },
+    {
+      "id": "it",
+      "name": "Italia",
+      "kind": "country",
+      "local_type": "state",
+      "aliases": [
+        "Italy"
+      ],
+      "children": [
+        {
+          "id": "it-abruzzo",
+          "name": "Abruzzo",
+          "kind": "regional",
+          "local_type": "regione",
+          "from_year": 1970,
+          "children": [
+            {
+              "id": "it-pescara",
+              "name": "Pescara",
+              "kind": "district",
+              "local_type": "provincia",
+              "from_year": 1927,
+              "aliases": [
+                "Provincia di Pescara"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de",
+      "name": "Deutschland",
+      "kind": "country",
+      "local_type": "federal",
+      "aliases": [
+        "Germany"
+      ],
+      "children": [
+        {
+          "id": "de-bayern",
+          "name": "Bayern",
+          "kind": "regional",
+          "local_type": "Land",
+          "aliases": [
+            "Bavaria"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fr",
+      "name": "France",
+      "kind": "country",
+      "local_type": "republic"
+    },
+    {
+      "id": "gb",
+      "name": "United Kingdom",
+      "kind": "country",
+      "local_type": "state",
+      "aliases": [
+        "UK"
+      ],
+      "children": [
+        {
+          "id": "gb-eng",
+          "name": "England",
+          "kind": "regional",
+          "local_type": "constituent country",
+          "children": [
+            {
+              "id": "gb-eng-wil",
+              "name": "Wiltshire",
+              "kind": "district",
+              "local_type": "county"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "adapters": [
+    {
+      "id": "ny-death-soda",
+      "path": "pkg/kinship/src/kinship/research/vitals/ny_death.py",
+      "stages": [
+        "query",
+        "pull",
+        "parse"
+      ],
+      "records": [
+        "civil-death"
+      ],
+      "source": "https://health.data.ny.gov/resource/vafa-pf2s.json",
+      "access": "public-api",
+      "limits": "Exact surname and eligible published year only; bounded pages. Index matches are leads, not certificates or identity proof."
+    },
+    {
+      "id": "suffolk-book-page",
+      "path": "studies/land-records/adapters/suffolk.py",
+      "stages": [
+        "query",
+        "pull",
+        "parse"
+      ],
+      "records": [
+        "land-tax"
+      ],
+      "source": "https://www.masslandrecords.com/Suffolk/D/Default.aspx",
+      "access": "public-form",
+      "limits": "Known book and page through the public UI only; no bulk queries, sign-in, or access-wall bypass. Verify the deed independently."
+    }
+  ]
+}

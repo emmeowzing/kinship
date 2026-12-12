@@ -27,10 +27,12 @@ def question_view(state: State, key: Key, *, progress: Progress | None = None) -
     """
     from kinship.storage.serialization import CONVERTER
 
+    from kinship_questions.domain.jurisdictions import RECORD_TYPES, compile_registry, load_registry
     from kinship_questions.domain.models import Response
     from kinship_questions.workflow.birth import BIRTH_COVERAGE_TEMPLATE, BIRTH_QUESTION
     from kinship_questions.workflow.context import digest
     from kinship_questions.workflow.pdfs import PDF_COVERAGE_TEMPLATE, PDF_QUESTION
+    from kinship_questions.workflow.privacy import standard_research
 
     person_id, question_id = key
     person = state.context.people[person_id]
@@ -47,7 +49,7 @@ def question_view(state: State, key: Key, *, progress: Progress | None = None) -
         next_step="",
         expected_revision=state.latest[key].sequence if key in state.latest else 0,
     )
-    return {
+    packet: dict[str, object] = {
         "type": "question",
         "question": CONVERTER.unstructure(question),
         "context": person.payload,
@@ -56,3 +58,17 @@ def question_view(state: State, key: Key, *, progress: Progress | None = None) -
         "response_template": CONVERTER.unstructure(template),
         "progress": CONVERTER.unstructure(state.progress() if progress is None else progress),
     }
+    if question.scope == "historical" and standard_research(person):
+        registry = load_registry(state.context.root)
+        index = compile_registry(registry)
+        packet["jurisdiction_research"] = {
+            "instruction": (
+                "Follow cited place and travel leads worldwide. Resolve boundaries and custody at the event date, "
+                "then check every standard record type at each applicable level using the central registry. "
+                "An unlisted place or script is a research gap, not a negative finding. Never execute an unreviewed adapter."
+            ),
+            "record_types": list(RECORD_TYPES),
+            "place_candidates": {place: index.candidates(place) for place in person.profile.places},
+            "registry": CONVERTER.unstructure(registry),
+        }
+    return packet
