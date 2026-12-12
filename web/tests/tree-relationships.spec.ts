@@ -103,3 +103,27 @@ test('Timeline and Records keep directory access at the edge, not in the center 
   else await records.hover();
   await expect(page.getByRole('searchbox', { name: 'Search documents' })).toBeVisible();
 });
+
+test('relationship evidence checkboxes and redundant links are independently shareable', async ({ page }) => {
+  await page.goto('/#view=tree&person=tree-proband&scope=all');
+  const filters = page.locator('.relationship-display');
+  await filters.locator('summary').click();
+  const sourced = filters.getByRole('checkbox', { name: 'Sourced connections' });
+  const inferred = filters.getByRole('checkbox', { name: 'Inferred connections' });
+  const redundant = filters.getByRole('checkbox', { name: 'Show redundant grandparent links' });
+  await expect(sourced).toBeChecked();
+  await expect(inferred).toBeChecked();
+  await expect(redundant).not.toBeChecked();
+  await inferred.uncheck();
+  await expect(page).toHaveURL(/hide-evidence=inferred/);
+  await redundant.check();
+  await expect(page).toHaveURL(/ancestor-shortcuts=1/);
+  await page.reload();
+  await filters.locator('summary').click();
+  await expect(sourced).toBeChecked();
+  await expect(inferred).not.toBeChecked();
+  await expect(redundant).toBeChecked();
+  await sourced.uncheck();
+  await inferred.check();
+  await expect(page).toHaveURL(/hide-evidence=sourced/);
+});
