@@ -5,8 +5,8 @@ import type { ExtendedDepth } from './extendedTree.ts';
 import { isWideTree } from './model.ts';
 import type { Scope } from './model';
 import type { LifeFilter, PeopleSort } from './directory';
-import { parseHiddenRelationshipKinds } from './treeRelationships.ts';
-import type { RelationshipDisplayKind } from './treeRelationships';
+import { parseHiddenRelationshipEvidence, parseHiddenRelationshipKinds } from './treeRelationships.ts';
+import type { RelationshipDisplayKind, RelationshipEvidenceKind } from './treeRelationships';
 import { parseHiddenTimelineCategories } from './timelineCategories.ts';
 import type { TimelineCategory } from './timelineCategories.ts';
 
@@ -28,6 +28,8 @@ export type Route = {
   sort: PeopleSort; lifeFilter: LifeFilter; cousins: string; reported: boolean; highlighted: boolean;
   ancestryEvidence: 'recorded' | 'sourced';
   hiddenLinks: RelationshipDisplayKind[];
+  hiddenEvidence: RelationshipEvidenceKind[];
+  showAncestorShortcuts: boolean;
   localityMode?: LocalityMode;
   workLayer?: boolean;
   localityPlace?: string;
@@ -70,6 +72,8 @@ export function readRoute(hash: string, defaultDetails = false): Route {
     localityMode: readLocalityMode(params.get('locality-by')),
     localityPlace: readLocalityMode(params.get('locality-by')) ? readLocalityPlace(params.get('locality')) : '',
     hiddenLinks: parseHiddenRelationshipKinds(params.get('hide-links')),
+    hiddenEvidence: parseHiddenRelationshipEvidence(params.get('hide-evidence')),
+    showAncestorShortcuts: params.get('ancestor-shortcuts') === '1',
     hiddenTimelineCategories: params.has('hide-events') ? parseHiddenTimelineCategories(params.get('hide-events')) : undefined,
   };
 }
@@ -85,6 +89,8 @@ export function routeHref(route: Route, changes: Partial<Route> = {}): string {
   if (next.scope === 'extended' && next.extendedDepth !== defaultExtendedDepth) params.set('extended-depth', String(next.extendedDepth));
   if (!next.labels) params.set('labels', '0');
   if (next.hiddenLinks.length) params.set('hide-links', parseHiddenRelationshipKinds(next.hiddenLinks.join(',')).join(','));
+  if (next.hiddenEvidence.length) params.set('hide-evidence', parseHiddenRelationshipEvidence(next.hiddenEvidence.join(',')).join(','));
+  if (next.showAncestorShortcuts) params.set('ancestor-shortcuts', '1');
   if (!next.details) params.set('details', '0');
   else if (changes.details === true || (route.person === 'tree-proband' && next.person === 'tree-proband' && next.view === 'tree')) params.set('details', '1');
   if (next.query) params.set('q', next.query);
