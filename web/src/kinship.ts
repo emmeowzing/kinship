@@ -25,7 +25,7 @@ export function isInferredParent(edge: WebEdge): boolean {
       || edge.id.startsWith('derived/reviewed-sibling-ancestry/'));
 }
 
-function indexParents(archive: WebArchive, includeReported: boolean, biologicalOnly = false, includeInferred = false): ParentMap {
+function indexParents(archive: Pick<WebArchive, 'people' | 'edges'>, includeReported: boolean, biologicalOnly = false, includeInferred = false): ParentMap {
   const ids = new Set(archive.people.map(row => row.person.id));
   const parents: ParentMap = new Map();
   for (const edge of archive.edges) {
@@ -40,6 +40,27 @@ function indexParents(archive: WebArchive, includeReported: boolean, biologicalO
       || a.a.localeCompare(b.a) || a.id.localeCompare(b.id));
   }
   return parents;
+}
+
+/** Keep a plot shortcut only until the visible, cited parent steps support that same degree. */
+export function impliedAncestryEdges(people: WebArchive['people'], edges: WebEdge[]): Set<string> {
+  const gaps = edges.filter(edge => edge.a !== edge.b && (isCitedAncestorGap(edge)
+    || (edge.status === 'family-reported'
+      && (edge.kind === 'grandparent-grandchild' || edge.kind === 'great-grandparent-great-grandchild'))));
+  if (!gaps.length) return new Set();
+  const identified = people.filter(row => row.person.status !== 'unresolved');
+  const ids = new Set(identified.map(row => row.person.id));
+  // Neither a household nor a social, reported, inferred or uncited link proves a blood chain.
+  const parents = indexParents({ people: identified, edges }, false, true);
+  const reaches = (current: string, ancestor: string, steps: number, visited: ReadonlySet<string>): boolean => {
+    if (current === ancestor) return steps === 0;
+    if (steps === 0) return false;
+    const next = new Set([...visited, current]);
+    return (parents.get(current) ?? []).some(edge => !next.has(edge.a) && reaches(edge.a, ancestor, steps - 1, next));
+  };
+  return new Set(gaps.filter(edge => ids.has(edge.a) && ids.has(edge.b) && reaches(
+    edge.b, edge.a, edge.kind === 'grandparent-grandchild' ? 2 : 3, new Set(),
+  )).map(edge => edge.id));
 }
 
 function ancestry(parents: ParentMap, start: string): Ancestry {

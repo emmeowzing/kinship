@@ -12,6 +12,22 @@ export const relationshipStyles = {
 export type RelationshipDisplayKind = keyof typeof relationshipStyles;
 export const relationshipDisplayKinds = Object.keys(relationshipStyles) as RelationshipDisplayKind[];
 
+export const relationshipEvidenceKinds = ['sourced', 'inferred'] as const;
+export type RelationshipEvidenceKind = typeof relationshipEvidenceKinds[number];
+
+export function parseHiddenRelationshipEvidence(value: string | null): RelationshipEvidenceKind[] {
+  const requested = new Set(value?.split(','));
+  return relationshipEvidenceKinds.filter(kind => requested.has(kind));
+}
+
+export function matchesRelationshipEvidence(edge: WebEdge, hidden: readonly RelationshipEvidenceKind[]): boolean {
+  // Membership is a layout connector, not a supported or inferred claim.
+  if (!hidden.length || edge.kind === 'membership') return true;
+  if (edge.status === 'inferred') return !hidden.includes('inferred');
+  return !!edge.sources.length && ['documented', 'transcription-supported'].includes(edge.status)
+    && !hidden.includes('sourced');
+}
+
 /** Canonical URL order with only known display kinds; an omitted parameter hides nothing. */
 export function parseHiddenRelationshipKinds(value: string | null): RelationshipDisplayKind[] {
   const requested = new Set(value?.split(','));
