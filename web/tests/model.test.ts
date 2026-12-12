@@ -7,7 +7,7 @@ import { indexArchive, lifeLabel, personEdges, plotText, resolveLink, searchPeop
 import type { WebArchive } from '../src/archive.generated';
 import { readableLabels } from '../src/labels.ts';
 import { treeGeometry, unplacedResearchLeads } from '../src/treeGeometry.ts';
-import { isProvisional, nearbyRelationships, relationshipLabel, relationshipStyle } from '../src/treeRelationships.ts';
+import { isProvisional, matchesRelationshipEvidence, nearbyRelationships, relationshipLabel, relationshipStyle } from '../src/treeRelationships.ts';
 import { sourceHref, sourceParts } from '../src/sourceReferences.ts';
 import { DEFAULT_TREE_HREF, readRoute, routeHref } from '../src/routes.ts';
 import { filterLifeDates, lifespanWindow, sortDirectory } from '../src/directory.ts';
@@ -302,6 +302,7 @@ test('the plot prefers a cited two-step parent chain but preserves the explicit 
   const geometry = treeGeometry(rows, [], all);
   assert.deepEqual([...geometry.implied], [gap.id, greatGap.id]);
   assert.ok(geometry.paths.has(wrongDegree.id));
+  assert.ok(treeGeometry(rows, [], all, true).paths.has(gap.id));
   assert.ok(geometry.paths.has(upper.id) && geometry.paths.has(lower.id) && !geometry.paths.has(gap.id));
   const fixture = { ...archive, people: rows, households: [], edges: all };
   assert.ok(personEdges(fixture, indexArchive(fixture), 'child').some(row => row.id === gap.id));
@@ -532,4 +533,19 @@ test('locality routes, sources and date bounds do not create private or unobserv
   assert.ok(cards.every(event => !matchesLocalityEvent(event, otto, 'medina')));
   assert.equal(localityColor('lockport'), localityColor('lockport'));
   assert.notEqual(localityColor('lockport'), localityColor('medina'));
+});
+
+test('relationship evidence controls are independent, shareable, and default to both enabled', () => {
+  const sourced = archive.edges.find(edge => edge.sources.length && edge.status === 'documented')!;
+  const inferred = { ...sourced, status: 'inferred' };
+  const reported = { ...sourced, status: 'family-reported' };
+  assert.deepEqual(readRoute('').hiddenEvidence, []);
+  assert.equal(readRoute('').showAncestorShortcuts, false);
+  assert.ok([sourced, inferred, reported].every(edge => matchesRelationshipEvidence(edge, [])));
+  assert.deepEqual([sourced, inferred, reported].filter(edge => matchesRelationshipEvidence(edge, ['inferred'])), [sourced]);
+  assert.deepEqual([sourced, inferred, reported].filter(edge => matchesRelationshipEvidence(edge, ['sourced'])), [inferred]);
+  assert.ok(![sourced, inferred, reported].some(edge => matchesRelationshipEvidence(edge, ['sourced', 'inferred'])));
+  const url = routeHref(readRoute(''), { hiddenEvidence: ['inferred'], showAncestorShortcuts: true });
+  assert.deepEqual(readRoute(url).hiddenEvidence, ['inferred']);
+  assert.equal(readRoute(url).showAncestorShortcuts, true);
 });
