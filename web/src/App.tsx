@@ -20,7 +20,7 @@ import { filterLifeDates, lifespanSortLabel, sortDirectory, sortNames } from './
 import type { LifeFilter, PeopleSort } from './directory';
 import { cousinLabel, cousinOptions, cousinsOf, matchesCousin, traceAncestry } from './kinship';
 import { branchColor, plotColors } from './theme';
-import { relationshipDisplayKinds, relationshipStyle, relationshipStyles } from './treeRelationships';
+import { relationshipDisplayKinds, relationshipEvidenceKinds, relationshipStyle, relationshipStyles } from './treeRelationships';
 import { unplacedResearchLeads } from './treeGeometry';
 import './directory-features.css';
 import './workspace-trays.css';
@@ -63,7 +63,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
   const [route, setRoute] = useState(() => readRoute(window.location.hash, defaultDetails));
   const [initialPlotHref] = useState(() => route.view === 'library' ? DEFAULT_TREE_HREF : window.location.hash || DEFAULT_TREE_HREF);
   const [plotReset, setPlotReset] = useState(0);
-  const { scope, branch, labels, query, extendedDepth, details: detailsOpen, sort, lifeFilter, cousins, reported, ancestryEvidence, hiddenLinks } = route;
+  const { scope, branch, labels, query, extendedDepth, details: detailsOpen, sort, lifeFilter, cousins, reported, ancestryEvidence, hiddenLinks, hiddenEvidence, showAncestorShortcuts } = route;
   const archive = useMemo(() => scope === "extended" && route.view === "tree" ? withExtendedTree(coreArchive, extendedDepth) : coreArchive,
     [coreArchive, route.view, scope, extendedDepth]);
   const extendedPersonIds = useMemo(() => {
@@ -93,7 +93,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
     const available = new Set(view.edges.map(relationshipStyle));
     return relationshipDisplayKinds.filter(kind => available.has(kind));
   }, [view.edges]);
-  const filtersHidden = relationshipKinds.filter(kind => hiddenLinks.includes(kind)).length;
+  const filtersHidden = relationshipKinds.filter(kind => hiddenLinks.includes(kind)).length + hiddenEvidence.length;
   const relationshipMenu = useRef<HTMLDetailsElement>(null);
   const workspace = useRef<HTMLDivElement>(null);
   const [exporting, setExporting] = useState(false);
@@ -372,7 +372,21 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
                   }} />
                   <span>{relationshipStyles[kind].label}</span>
                 </label>)}
-                <button type="button" disabled={!hiddenLinks.length} onClick={() => navigate({ hiddenLinks: [] })}>Show all relationships</button>
+                <p><strong>Show by evidence</strong></p>
+                {relationshipEvidenceKinds.map(kind => <label key={kind}>
+                  <input type="checkbox" checked={!hiddenEvidence.includes(kind)} onChange={event => {
+                    const next = new Set(hiddenEvidence);
+                    if (event.target.checked) next.delete(kind); else next.add(kind);
+                    navigate({ hiddenEvidence: relationshipEvidenceKinds.filter(option => next.has(option)) });
+                  }} />
+                  <span>{kind === 'sourced' ? 'Sourced connections' : 'Inferred connections'}</span>
+                </label>)}
+                <label><input type="checkbox" checked={showAncestorShortcuts}
+                  onChange={event => navigate({ showAncestorShortcuts: event.target.checked })} />
+                  <span>Show redundant grandparent links</span>
+                </label>
+                <button type="button" disabled={!hiddenLinks.length && !hiddenEvidence.length}
+                  onClick={() => navigate({ hiddenLinks: [], hiddenEvidence: [] })}>Show all relationships</button>
               </fieldset>
             </details>}
             <div className="plot-actions" role="group" aria-label="Plot actions" data-viewport-export-ignore>
@@ -389,7 +403,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
             </span>}
           </div>
           <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{selectedUnplaced ? ' · Unplaced research lead. No family relationship has been established.' : scope === 'nearby' ? ' and immediate family' : scope === 'ancestors' ? ' and ancestry with nearby family' : scope === 'extended' ? ' in the extended archive' : ' in the complete archive'}</span></div>
-          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap key={plotReset} view={view} unplaced={unplaced} extendedPersonIds={extendedPersonIds} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} hiddenLinks={hiddenLinks} localityMode={localityMode} localityPlace={localityPlace} localityObservations={localities.byPerson} workLayer={route.workLayer ?? false} work={work} viewKey={`${scope}:${branch}:${isWideTree(scope) ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : scope === 'extended' ? extendedDepth : ''}`} /></Suspense>
+          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap key={plotReset} view={view} unplaced={unplaced} extendedPersonIds={extendedPersonIds} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} hiddenLinks={hiddenLinks} hiddenEvidence={hiddenEvidence} showAncestorShortcuts={showAncestorShortcuts} localityMode={localityMode} localityPlace={localityPlace} localityObservations={localities.byPerson} workLayer={route.workLayer ?? false} work={work} viewKey={`${scope}:${branch}:${isWideTree(scope) ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : scope === 'extended' ? extendedDepth : ''}`} /></Suspense>
           {scope === 'ancestors' && !branch && view.people.length === 1 && <p className="directory-hint">
             No direct parent path is available for this person{ancestryEvidence === 'recorded' ? '.' : ' from cited records. Choose the broader evidence filter to also show provisional links.'}
           </p>}
