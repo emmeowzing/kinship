@@ -395,27 +395,32 @@ test('display ancestry can traverse a cited two-generation gap but excludes weak
   assert.deepEqual([...ancestry.edges], ['great-grandparent', 'parent']);
 });
 
-test('the extended tree preserves core positions, defaults to three links and supports other depths', () => {
+test('the extended tree preserves core positions and defaults to every reachable reviewed link', () => {
   const seed = archive.people.find(row => row.person.id === 'edna-allis')!;
-  const people = ['one', 'two', 'three', 'four'].map(id => ({ ...seed, person: { ...seed.person, id } }));
+  const ids = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+  const people = [...ids, 'disconnected'].map(id => ({ ...seed, person: { ...seed.person, id } }));
   const edge = (a: string, b: string): WebEdge => ({
     id: `extended/${a}/${b}`, a, b, kind: 'parent-child', status: 'documented',
     sources: ['S160'], date: '', label: '', basis: 'fixture',
   });
   const fixture: WebArchive = {
     ...archive, extended: { people, edges: [
-      edge('edna-allis', 'one'), edge('one', 'two'), edge('two', 'three'),
-      edge('three', 'four'),
+      ...ids.map((id, i) => edge(ids[i - 1] ?? 'edna-allis', id)), edge('eight', 'one'),
     ] },
   };
   const expanded = withExtendedTree(fixture);
   assert.deepEqual(expanded.people.slice(0, archive.people.length), archive.people);
-  assert.deepEqual(expanded.people.slice(archive.people.length).map(row => row.person.id), ['one', 'two', 'three']);
-  assert.ok(!expanded.edges.some(row => row.a === 'four' || row.b === 'four'));
-  assert.deepEqual(withExtendedTree(fixture, 1).people.slice(archive.people.length).map(row => row.person.id), ['one']);
-  assert.deepEqual(withExtendedTree(fixture, 4).people.slice(archive.people.length).map(row => row.person.id), ['one', 'two', 'three', 'four']);
+  // The cycle closes within the reviewed branch and does not add duplicate nodes.
+  assert.deepEqual(expanded.people.slice(archive.people.length).map(row => row.person.id).sort(), [...ids].sort());
+  const linear = { ...fixture, extended: { people, edges: ids.map((id, i) => edge(ids[i - 1] ?? 'edna-allis', id)) } };
+  assert.deepEqual(withExtendedTree(linear).people.slice(archive.people.length).map(row => row.person.id), ids);
+  for (const depth of [1, 3, 6] as const) {
+    assert.deepEqual(withExtendedTree(linear, depth).people.slice(archive.people.length).map(row => row.person.id), ids.slice(0, depth));
+  }
   assert.equal(readRoute(routeHref(readRoute(''), { scope: 'extended', extendedDepth: 4 })).extendedDepth, 4);
-  for (const value of ['0', '-1', '7', 'NaN', '2.5']) assert.equal(readRoute(`#scope=extended&extended-depth=${value}`).extendedDepth, 3);
+  for (const value of ['all', '0', '-1', '7', 'NaN', '2.5']) assert.equal(readRoute(`#scope=extended&extended-depth=${value}`).extendedDepth, 'all');
+  assert.doesNotMatch(routeHref(readRoute('#scope=extended&extended-depth=1'), { extendedDepth: 'all' }), /extended-depth=/);
+  assert.equal(readRoute('#scope=extended').extendedDepth, 'all');
   assert.deepEqual(readRoute(routeHref(readRoute(''), { scope: 'extended' })).scope, 'extended');
   assert.deepEqual(readRoute('').scope, 'all');
 });
