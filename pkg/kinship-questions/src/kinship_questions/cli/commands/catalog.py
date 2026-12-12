@@ -32,6 +32,7 @@ def catalog_command(options: Options) -> int:
         ValueError: The selected person is absent from the archive.
     """
     from kinship.storage.serialization import CONVERTER
+
     from kinship_questions.storage.catalog import read_catalog, read_personal
     from kinship_questions.workflow.context import load_context
     from kinship_questions.workflow.privacy import standard_research
@@ -59,6 +60,7 @@ def catalog_put_command(options: Options) -> int:
         int: Zero after persisting valid catalog changes and pending obligations.
     """
     from kinship.storage.schema import Codec
+
     from kinship_questions.domain.models import Question
     from kinship_questions.workflow.mutations import put_personal_questions, put_questions
 
@@ -84,6 +86,7 @@ def catalog_history_command(options: Options) -> int:
     """
     from kinship.storage.schema import Codec
     from kinship.storage.serialization import CONVERTER
+
     from kinship_questions.domain.models import Question
 
     if not 1 <= options.limit <= 1000 or options.offset < 0:
@@ -111,6 +114,7 @@ def schema_command(options: Options) -> int:
         ValueError: Check mode is requested without an explicit file.
     """
     from kinship.storage.schema import schema_for
+
     from kinship_questions.domain.jurisdictions import JurisdictionRegistry
     from kinship_questions.domain.models import PersonalQuestions, Question, Record, Response
     from kinship_questions.storage.journal import atomic_write
@@ -139,6 +143,7 @@ def schema_command(options: Options) -> int:
 def jurisdiction_plan_command(options: Options) -> int:
     """Print the centralized checklist for an explicit place without any network activity."""
     from kinship.storage.serialization import CONVERTER
+
     from kinship_questions.domain.jurisdictions import compile_registry, load_registry
 
     index = compile_registry(load_registry())
