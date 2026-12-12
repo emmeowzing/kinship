@@ -330,7 +330,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
               </select><ChevronDown size={14} aria-hidden="true" /></label>}
             <label className="branch-select"><SlidersHorizontal size={15} /><select aria-label="Family branch" value={branch} onChange={event => navigate({ branch: event.target.value })}><option value="">All branches</option>{branches.map(id => <option key={id} value={id}>{branchNames[id] ?? id}</option>)}</select><ChevronDown size={14} /></label>
             <label className="branch-select map-names"><input type="checkbox" checked={labels} onChange={event => navigate({ labels: event.target.checked })} /> Names</label>
-            <label><input type="checkbox" checked={route.workLayer ?? false}
+            <label className="branch-select map-names"><input type="checkbox" checked={route.workLayer ?? false}
               onChange={event => navigate({ workLayer: event.currentTarget.checked })} /> Life's work</label>
             <LocalityControls mode={localityMode} place={localityPlace} places={localities.places}
               onChange={(localityMode, localityPlace) => navigate({ localityMode, localityPlace })} />
