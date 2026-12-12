@@ -225,6 +225,17 @@ class WebLocality:
 
 
 @frozen
+class WebWork:
+    """A supported work or service observation selected for the public archive."""
+
+    person_id: str
+    kind: str
+    category: str
+    role: str
+    sources: tuple[str, ...]
+
+
+@frozen
 class WebArchive:
     """
     Describe the complete static tree, its documents and source-bound provenance.
@@ -245,6 +256,7 @@ class WebArchive:
         input_sha256 (dict[str, str]): Reviewed input hashes for rebuild/freshness checks.
         extended (ExtendedArchive | None): Reviewed additions reserved for Extended tree.
         localities (tuple[WebLocality, ...]): Matched, cited historical presence locations.
+        work (tuple[WebWork, ...]): Supported work and service observations for historical people.
     """
 
     version: int
@@ -262,3 +274,4 @@ class WebArchive:
     input_sha256: dict[str, str]
     extended: ExtendedArchive | None = None
     localities: tuple[WebLocality, ...] = ()
+    work: tuple[WebWork, ...] = ()
