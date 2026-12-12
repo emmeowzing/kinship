@@ -1,15 +1,15 @@
 import type { WebArchive, WebEdge, WebPerson } from './archive.generated';
 
-export const defaultExtendedDepth = 3;
 export const extendedDepthOptions = [1, 2, 3, 4, 5, 6] as const;
+export type ExtendedDepth = typeof extendedDepthOptions[number] | 'all';
+export const defaultExtendedDepth = 'all' satisfies ExtendedDepth;
 
-export function readExtendedDepth(value: number) {
-  return extendedDepthOptions.find(depth => depth === value) ?? defaultExtendedDepth;
+export function readExtendedDepth(value: string | number | null): ExtendedDepth {
+  return extendedDepthOptions.find(depth => String(depth) === String(value)) ?? defaultExtendedDepth;
 }
 
 /** Overlay only reviewed peripheral people reachable within the chosen depth of a core endpoint. */
-export function withExtendedTree(archive: WebArchive, limit = defaultExtendedDepth): WebArchive {
-  const depthLimit = readExtendedDepth(limit);
+export function withExtendedTree(archive: WebArchive, limit: ExtendedDepth = defaultExtendedDepth): WebArchive {
   if (!archive.extended?.people.length) return archive;
   const base = new Map(archive.people.map(row => [row.person.id, row]));
   const peripheral = new Map(archive.extended.people.map(row => [row.person.id, row]));
@@ -49,7 +49,7 @@ export function withExtendedTree(archive: WebArchive, limit = defaultExtendedDep
   const placedRanks = new Map<string, number>();
   for (let cursor = 0; cursor < queue.length; cursor++) {
     const { row, depth } = queue[cursor];
-    if (depth >= depthLimit) continue;
+    if (limit !== 'all' && depth >= limit) continue;
     for (const edge of adjacent.get(row.person.id) ?? []) {
       const id = edge.a === row.person.id ? edge.b : edge.a;
       const person = peripheral.get(id);

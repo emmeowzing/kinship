@@ -41,6 +41,7 @@ class Options(argparse.Namespace):
     related_person: str | None
     event_from: str | None
     event_through: str | None
+    year: int | None
 
 
 def emit(value: object) -> None:

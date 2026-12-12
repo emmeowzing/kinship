@@ -117,6 +117,10 @@ def test_export_retains_every_identity_and_excludes_restricted_life_details(tmp_
     derived = payload.edges[len(recorded) :]
     allowed = {row.person.id for row in payload.people if row.profile.search_allowed}
     assert all(edge.sources and {edge.a, edge.b} <= allowed for edge in derived)
+    assert payload.work
+    public_source_ids = {source.id for source in payload.sources}
+    assert all(row.person_id in allowed and row.sources and set(row.sources) <= public_source_ids for row in payload.work)
+    assert any(row.person_id == "bonnie" and row.category == "Care work" for row in payload.work)
     marriage = next(edge for edge in derived if {edge.a, edge.b} == {"elizabeth-allis", "thomas-allis"})
     assert (marriage.kind, marriage.status, marriage.date) == ("spouse", "transcription-supported", "1824-11-18")
     assert "timelines.json#/thomas-allis/3" in marriage.basis
