@@ -29,6 +29,7 @@ export type Route = {
   ancestryEvidence: 'recorded' | 'sourced';
   hiddenLinks: RelationshipDisplayKind[];
   localityMode?: LocalityMode;
+  workLayer?: boolean;
   localityPlace?: string;
   hiddenTimelineCategories?: TimelineCategory[];
 };
@@ -65,6 +66,7 @@ export function readRoute(hash: string, defaultDetails = false): Route {
     ancestryEvidence: params.get('ancestry') === 'sourced' || (scope === 'ancestors' && params.get('reported') === '0')
       ? 'sourced' : 'recorded',
     highlighted: params.get('highlight') === '1',
+    workLayer: params.get('work') === '1',
     localityMode: readLocalityMode(params.get('locality-by')),
     localityPlace: readLocalityMode(params.get('locality-by')) ? readLocalityPlace(params.get('locality')) : '',
     hiddenLinks: parseHiddenRelationshipKinds(params.get('hide-links')),
@@ -92,6 +94,7 @@ export function routeHref(route: Route, changes: Partial<Route> = {}): string {
   if (next.reported) params.set('reported', '1');
   if (next.ancestryEvidence === 'sourced') params.set('ancestry', 'sourced');
   if (next.highlighted && next.view === 'tree' && isWideTree(next.scope)) params.set('highlight', '1');
+  if (next.view === 'tree' && next.workLayer) params.set('work', '1');
   if (next.view !== 'library' && next.localityMode) {
     params.set('locality-by', next.localityMode);
     if (next.localityPlace) params.set('locality', next.localityPlace);

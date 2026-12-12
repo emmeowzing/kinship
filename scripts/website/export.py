@@ -15,6 +15,7 @@ from attrs import evolve, frozen
 from cattrs import Converter
 from kinship.analysis.geography import load_geography
 from kinship.analysis.history import date_window
+from kinship.analysis.work import load_work
 from kinship.compiler.sibling_ancestry import SiblingReview, infer_sibling_ancestry
 from kinship.compiler.spousal_parentage import infer_spousal_parentage, recorded_marriages
 from kinship.compiler.timeline import chronological_life_events
@@ -31,7 +32,18 @@ from scripts.ci.common import digest, repository_name
 from scripts.website.extended import build_extended
 from scripts.website.history import public_history
 from scripts.website.layout import align_households
-from scripts.website.models import Document, Point, Source, TimelineDetail, WebArchive, WebEdge, WebHousehold, WebLocality, WebPerson
+from scripts.website.models import (
+    Document,
+    Point,
+    Source,
+    TimelineDetail,
+    WebArchive,
+    WebEdge,
+    WebHousehold,
+    WebLocality,
+    WebPerson,
+    WebWork,
+)
 
 LOGGER = logging.getLogger(__name__)
 ARCHIVE = "pkg/kinship-data/src/kinship_data"
@@ -451,6 +463,11 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
         and row.sources
         and set(row.sources) <= supported_sources
     )
+    work = tuple(
+        WebWork(row.person_id, row.kind, row.category, row.role, row.sources)
+        for row in load_work(archive_root)
+        if row.person_id in eligible and row.status == "supported" and row.sources and set(row.sources) <= supported_sources
+    )
     payload = WebArchive(
         1,
         repository,
@@ -467,6 +484,7 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
         hashes,
         build_extended(archive_root / "research/extended-tree.json", tuple(people), supported_sources),
         localities,
+        work,
     )
     plain = CONVERTER.unstructure(payload)
     validate_value(plain, WebArchive)
