@@ -1,4 +1,5 @@
 import { LocalityControls } from './LocalityControls';
+import { indexWork, workColors } from './workLayer';
 import { localityColor, localityIndex, matchesLocalityEvent, multipleLocalitiesColor, unknownLocalityColor } from './locality';
 import { timelineCategory } from './timelineCategories';
 import { extendedDepthOptions, readExtendedDepth, withExtendedTree } from './extendedTree';
@@ -113,6 +114,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
   const isTree = route.view === 'tree';
   const documents = archive.documents.filter(doc => `${doc.title} ${doc.path}`.toLowerCase().includes(query.toLowerCase()));
   const localityMode = route.localityMode ?? '';
+  const work = useMemo(() => indexWork(archive.work ?? []), [archive.work]);
   const localities = useMemo(() => localityIndex(archive.localities ?? [], localityMode), [archive.localities, localityMode]);
   const localityPlace = localities.places.some(([id]) => id === route.localityPlace) ? route.localityPlace ?? '' : '';
   const history = useMemo(() => selectHistory(archive.history, index.people, query, branch).filter(event => {
@@ -313,8 +315,9 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
               Extension depth
               <select aria-label="Extension depth" value={extendedDepth} onChange={event => {
                 setFocus(0);
-                navigate({ extendedDepth: readExtendedDepth(Number(event.target.value)) });
+                navigate({ extendedDepth: readExtendedDepth(event.target.value) });
               }}>
+                <option value="all">Show all</option>
                 {extendedDepthOptions.map(depth => <option key={depth} value={depth}>{depth}</option>)}
               </select><ChevronDown size={14} aria-hidden="true" />
             </label>}
@@ -327,6 +330,8 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
               </select><ChevronDown size={14} aria-hidden="true" /></label>}
             <label className="branch-select"><SlidersHorizontal size={15} /><select aria-label="Family branch" value={branch} onChange={event => navigate({ branch: event.target.value })}><option value="">All branches</option>{branches.map(id => <option key={id} value={id}>{branchNames[id] ?? id}</option>)}</select><ChevronDown size={14} /></label>
             <label className="branch-select map-names"><input type="checkbox" checked={labels} onChange={event => navigate({ labels: event.target.checked })} /> Names</label>
+            <label><input type="checkbox" checked={route.workLayer ?? false}
+              onChange={event => navigate({ workLayer: event.currentTarget.checked })} /> Life's work</label>
             <LocalityControls mode={localityMode} place={localityPlace} places={localities.places}
               onChange={(localityMode, localityPlace) => navigate({ localityMode, localityPlace })} />
             {relationshipKinds.length > 0 && <details ref={relationshipMenu} className="relationship-display"
@@ -380,7 +385,7 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
             </span>}
           </div>
           <div className="selection-strip"><span><Users size={15} /><strong>{selected.person.name}</strong>{selectedUnplaced ? ' · Unplaced research lead. No family relationship has been established.' : scope === 'nearby' ? ' and immediate family' : scope === 'ancestors' ? ' and ancestry with nearby family' : scope === 'extended' ? ' in the extended archive' : ' in the complete archive'}</span></div>
-          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap key={plotReset} view={view} unplaced={unplaced} extendedPersonIds={extendedPersonIds} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} hiddenLinks={hiddenLinks} hiddenEvidence={hiddenEvidence} showAncestorShortcuts={showAncestorShortcuts} localityMode={localityMode} localityPlace={localityPlace} localityObservations={localities.byPerson} viewKey={`${scope}:${branch}:${isWideTree(scope) ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : scope === 'extended' ? extendedDepth : ''}`} /></Suspense>
+          <Suspense fallback={<div className="map-frame map-loading" role="status">Opening the family map...</div>}><TreeMap key={plotReset} view={view} unplaced={unplaced} extendedPersonIds={extendedPersonIds} selected={selectedId} onSelect={selectPerson} onClear={clearMapSelection} highlight={selectedUnplaced ? undefined : ancestryHighlight} active={detailsOpen || Boolean(ancestryHighlight)} focus={focus} labels={labels} hiddenLinks={hiddenLinks} hiddenEvidence={hiddenEvidence} showAncestorShortcuts={showAncestorShortcuts} localityMode={localityMode} localityPlace={localityPlace} localityObservations={localities.byPerson} workLayer={route.workLayer ?? false} work={work} viewKey={`${scope}:${branch}:${isWideTree(scope) ? '' : selectedId}:${scope === 'ancestors' ? ancestryEvidence : scope === 'extended' ? extendedDepth : ''}`} /></Suspense>
           {scope === 'ancestors' && !branch && view.people.length === 1 && <p className="directory-hint">
             No direct parent path is available for this person{ancestryEvidence === 'recorded' ? '.' : ' from cited records. Choose the broader evidence filter to also show provisional links.'}
           </p>}
@@ -389,6 +394,12 @@ export function App({ archive: coreArchive }: { archive: WebArchive }) {
             <span><i style={{ background: multipleLocalitiesColor }} />Multiple or differing recorded places</span>
             {localityPlace && <span><i style={{ background: localityColor(localityPlace) }} />{localities.places.find(([id]) => id === localityPlace)?.[1]} · other nodes dimmed, connections retained</span>}
           </> : <><span><i style={{ background: branchColor('maternal-misso-paolini') }} />Misso & Paolini</span><span><i style={{ background: branchColor('paternal-doyle') }} />Doyle & Barry</span>{scope === 'extended' && <span><i style={{ background: plotColors.extendedPerson }} />Extended family</span>}</>}<RelationshipLegend /><span><i className="uncertain-line" />Provisional / family reported</span></div>
+          {route.workLayer && <div className="map-legend" role="group" aria-label="Life's work outline colors">
+            <strong>Life's work (node outlines)</strong>
+            {Object.entries(workColors).map(([label, color]) => <span key={label}>
+              <i aria-hidden="true" style={{ background: 'transparent', border: `2px solid ${color}` }} />{label}</span>)}
+            <span>No colored outline: no public documented work shown</span>
+          </div>}
           <div className="map-footnote">Names appear where space permits; zoom in or hover to read more. Layout is for navigation; source details explain each relationship.</div>
         </>}
       </main>
