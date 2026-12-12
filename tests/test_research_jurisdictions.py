@@ -17,8 +17,6 @@ def test_registry_compiles_every_record_type_at_every_reviewed_level() -> None:
     assert schema_for(JurisdictionRegistry)["$ref"] == "#/$defs/JurisdictionRegistry"
     assert index.candidates("Albion") == ("us-ny-orleans-albion-town", "us-ny-orleans-albion-village")
     assert index.candidates("  BAVARIA ") == ("de-bayern",)
-    assert index.candidates("Pescara", 1900) == ()
-    assert index.candidates("Pescara", 2000) == ("it-pescara",)
     checks = index.plan("us-ny-orleans-albion-town", 1900)
     assert len(checks) == len(RECORD_TYPES) * 4
     assert {row.record for row in checks if row.place == "us-ny-orleans"} == set(RECORD_TYPES)
@@ -38,3 +36,16 @@ def test_invalid_jurisdiction_script_bindings_fail_closed() -> None:
         compile_registry(evolve(registry, roots=(*registry.roots, registry.roots[0])))
     with pytest.raises(ValueError, match="script metadata"):
         compile_registry(evolve(registry, adapters=(evolve(registry.adapters[0], path="../outside.py"), *registry.adapters[1:])))
+
+
+def test_pescara_uses_the_event_era_authority_path() -> None:
+    """The province predates the operating regional government."""
+    index = compile_registry(load_registry())
+    assert index.candidates("Provincia di Pescara", 1926) == ()
+    for year in (1927, 1950, 1969):
+        assert index.candidates("Provincia di Pescara", year) == ("it-pescara-1927-1969",)
+        assert {row.place for row in index.plan("it-pescara-1927-1969", year)} == {"it", "it-pescara-1927-1969"}
+    for year in (1970, 2000):
+        assert index.candidates("Provincia di Pescara", year) == ("it-pescara",)
+        assert {row.place for row in index.plan("it-pescara", year)} == {"it", "it-abruzzo", "it-pescara"}
+    assert index.candidates("Pescara") == ("it-pescara", "it-pescara-1927-1969")

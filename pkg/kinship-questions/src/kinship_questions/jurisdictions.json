@@ -91,6 +91,17 @@
       ],
       "children": [
         {
+          "id": "it-pescara-1927-1969",
+          "name": "Pescara",
+          "kind": "district",
+          "local_type": "provincia",
+          "from_year": 1927,
+          "aliases": [
+            "Provincia di Pescara"
+          ],
+          "through_year": 1969
+        },
+        {
           "id": "it-abruzzo",
           "name": "Abruzzo",
           "kind": "regional",
@@ -102,7 +113,7 @@
               "name": "Pescara",
               "kind": "district",
               "local_type": "provincia",
-              "from_year": 1927,
+              "from_year": 1970,
               "aliases": [
                 "Provincia di Pescara"
               ]
