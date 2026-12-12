@@ -11,9 +11,16 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     pass
 
-from kinship_questions.cli.commands.catalog import catalog_command, catalog_history_command, catalog_put_command, schema_command
+from kinship_questions.cli.commands.catalog import (
+    catalog_command,
+    catalog_history_command,
+    catalog_put_command,
+    jurisdiction_plan_command,
+    schema_command,
+)
 from kinship_questions.cli.commands.evidence import evidence_command, record_command
 from kinship_questions.cli.commands.marriage import marriage_command
+from kinship_questions.cli.commands.private import private_plan_command
 from kinship_questions.cli.commands.progress import history_command, list_command, seed_command, show_command, status_command, sync_command
 from kinship_questions.cli.commands.revisit import revisit_command
 from kinship_questions.cli.commands.run import run_command
@@ -67,6 +74,13 @@ def build_parser() -> argparse.ArgumentParser:
     listing.add_argument(
         "--status", choices=["missing", "stale", "pending", "partial", "blocked", "answered", "dead-end", "not-applicable", "scope-limited"]
     )
+    private = commands.add_parser("private-plan", help="List scoped questions for a privately confirmed adult; never writes")
+    private.add_argument("--person", required=True)
+    private.add_argument("--question")
+    private.add_argument("--related-person", help="Existing ID of an explicitly proposed living participant")
+    private.add_argument("--event-from", help="Earliest possible date of the historical event in YYYY-MM-DD")
+    private.add_argument("--event-through", help="Latest possible date of the historical event in YYYY-MM-DD")
+    private.set_defaults(handler=private_plan_command)
     marriages = commands.add_parser("marriages", help="List required couple-level public marriage-record searches")
     marriages.add_argument("--check", action="store_true", help="Exit 1 until all couples have a bounded disposition")
     marriages.set_defaults(handler=marriage_command)
@@ -104,8 +118,12 @@ def build_parser() -> argparse.ArgumentParser:
     catalog_put.add_argument("--input", type=Path, required=True)
     catalog_put.add_argument("--person", help="Assign additional questions only to this person; shared obligations remain")
     catalog_put.set_defaults(handler=catalog_put_command)
+    jurisdictions = commands.add_parser("jurisdiction-plan", help="Compile an explicit historical jurisdiction and record checklist")
+    jurisdictions.add_argument("--place", dest="reference", required=True, help="Reviewed jurisdiction ID")
+    jurisdictions.add_argument("--year", type=int, help="Known event year; omit to keep date uncertainty")
+    jurisdictions.set_defaults(handler=jurisdiction_plan_command)
     schema = commands.add_parser("schema", help="Generate or check a model-derived schema")
-    schema.add_argument("--kind", choices=["catalog", "personal", "responses", "record"], required=True)
+    schema.add_argument("--kind", choices=["catalog", "personal", "responses", "record", "jurisdictions"], required=True)
     schema.add_argument("--output", type=Path)
     schema.add_argument("--check", action="store_true")
     schema.set_defaults(handler=schema_command)

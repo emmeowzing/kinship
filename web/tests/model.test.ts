@@ -1,3 +1,4 @@
+import { localityColor, localityIndex, matchesLocalityEvent, personLocalities } from '../src/locality.ts';
 import { withExtendedTree } from '../src/extendedTree.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -394,27 +395,32 @@ test('display ancestry can traverse a cited two-generation gap but excludes weak
   assert.deepEqual([...ancestry.edges], ['great-grandparent', 'parent']);
 });
 
-test('the extended tree preserves core positions, defaults to three links and supports other depths', () => {
+test('the extended tree preserves core positions and defaults to every reachable reviewed link', () => {
   const seed = archive.people.find(row => row.person.id === 'edna-allis')!;
-  const people = ['one', 'two', 'three', 'four'].map(id => ({ ...seed, person: { ...seed.person, id } }));
+  const ids = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+  const people = [...ids, 'disconnected'].map(id => ({ ...seed, person: { ...seed.person, id } }));
   const edge = (a: string, b: string): WebEdge => ({
     id: `extended/${a}/${b}`, a, b, kind: 'parent-child', status: 'documented',
     sources: ['S160'], date: '', label: '', basis: 'fixture',
   });
   const fixture: WebArchive = {
     ...archive, extended: { people, edges: [
-      edge('edna-allis', 'one'), edge('one', 'two'), edge('two', 'three'),
-      edge('three', 'four'),
+      ...ids.map((id, i) => edge(ids[i - 1] ?? 'edna-allis', id)), edge('eight', 'one'),
     ] },
   };
   const expanded = withExtendedTree(fixture);
   assert.deepEqual(expanded.people.slice(0, archive.people.length), archive.people);
-  assert.deepEqual(expanded.people.slice(archive.people.length).map(row => row.person.id), ['one', 'two', 'three']);
-  assert.ok(!expanded.edges.some(row => row.a === 'four' || row.b === 'four'));
-  assert.deepEqual(withExtendedTree(fixture, 1).people.slice(archive.people.length).map(row => row.person.id), ['one']);
-  assert.deepEqual(withExtendedTree(fixture, 4).people.slice(archive.people.length).map(row => row.person.id), ['one', 'two', 'three', 'four']);
+  // The cycle closes within the reviewed branch and does not add duplicate nodes.
+  assert.deepEqual(expanded.people.slice(archive.people.length).map(row => row.person.id).sort(), [...ids].sort());
+  const linear = { ...fixture, extended: { people, edges: ids.map((id, i) => edge(ids[i - 1] ?? 'edna-allis', id)) } };
+  assert.deepEqual(withExtendedTree(linear).people.slice(archive.people.length).map(row => row.person.id), ids);
+  for (const depth of [1, 3, 6] as const) {
+    assert.deepEqual(withExtendedTree(linear, depth).people.slice(archive.people.length).map(row => row.person.id), ids.slice(0, depth));
+  }
   assert.equal(readRoute(routeHref(readRoute(''), { scope: 'extended', extendedDepth: 4 })).extendedDepth, 4);
-  for (const value of ['0', '-1', '7', 'NaN', '2.5']) assert.equal(readRoute(`#scope=extended&extended-depth=${value}`).extendedDepth, 3);
+  for (const value of ['all', '0', '-1', '7', 'NaN', '2.5']) assert.equal(readRoute(`#scope=extended&extended-depth=${value}`).extendedDepth, 'all');
+  assert.doesNotMatch(routeHref(readRoute('#scope=extended&extended-depth=1'), { extendedDepth: 'all' }), /extended-depth=/);
+  assert.equal(readRoute('#scope=extended').extendedDepth, 'all');
   assert.deepEqual(readRoute(routeHref(readRoute(''), { scope: 'extended' })).scope, 'extended');
   assert.deepEqual(readRoute('').scope, 'all');
 });
@@ -455,4 +461,45 @@ test('extended tree places parents above, children below, and peers on the match
   assert.equal(position.get('test-sibling')?.y, rows[level - 1]);
   assert.equal(position.get('test-spouse')?.y, rows[level]);
   assert.equal(position.get('test-grandchild')?.y, rows[level - 2]);
+});
+
+test('Extended ancestry traces a reviewed shared parent, but sourced ancestry does not', () => {
+  const root = 'example-child';
+  const parent = 'example-parent';
+  const grandparent = 'example-grandparent';
+  const inferred: WebEdge = {
+    id: 'derived/reviewed-sibling-ancestry/example-parent/example-child',
+    a: parent, b: root, kind: 'parent-child', status: 'inferred',
+    label: 'Possible parent', basis: 'Synthetic test fixture only', date: '', sources: ['S00'],
+  };
+  const recorded: WebEdge = { ...inferred, id: 'fixture/known-parent', a: grandparent, b: parent, status: 'documented' };
+  const people = [root, parent, grandparent].map((id, y) => ({
+    ...archive.people[0], person: { ...archive.people[0].person, id, name: id }, position: { x: 0, y },
+  }));
+  const fixture = { ...archive, people, edges: [inferred, recorded], households: [] };
+  const index = indexArchive(fixture);
+  const extended = selectView(fixture, index, root, 'ancestors', '', true);
+  assert.ok(extended.edges.some(edge => edge.id === inferred.id));
+  assert.ok(extended.people.some(row => row.person.id === grandparent));
+  assert.ok(!selectView(fixture, index, root, 'ancestors', '', false).edges.some(edge => edge.id === inferred.id));
+  assert.ok(!traceAncestry(fixture, root, true).edges.has(inferred.id));
+});
+
+test('locality routes, sources and date bounds do not create private or unobserved places', () => {
+  const location = '#view=timeline&person=tree-proband&scope=all&locality-by=death&locality=lockport';
+  const route = readRoute(location);
+  assert.deepEqual(readRoute(routeHref(route)), route);
+  assert.equal(readRoute('#locality-by=burial&locality=lockport').localityPlace, '');
+  assert.equal(readRoute('#locality-by=death&locality=not%20a%20place').localityPlace, '');
+  const observations = archive.localities ?? [];
+  assert.ok(observations.length > 0);
+  assert.ok(observations.every(row => index.people.get(row.person_id)?.profile.search_allowed && row.sources.length));
+  const deaths = localityIndex(observations, 'death');
+  const otto = deaths.byPerson.get('otto') ?? [];
+  assert.deepEqual(personLocalities(otto).map(([id]) => id), ['lockport']);
+  const cards = archive.history.filter(event => event.person_id === 'otto');
+  assert.equal(cards.filter(event => matchesLocalityEvent(event, otto, 'lockport')).length, 1);
+  assert.ok(cards.every(event => !matchesLocalityEvent(event, otto, 'medina')));
+  assert.equal(localityColor('lockport'), localityColor('lockport'));
+  assert.notEqual(localityColor('lockport'), localityColor('medina'));
 });

@@ -11,11 +11,12 @@ from collections import deque
 from pathlib import Path, PurePosixPath
 from typing import TYPE_CHECKING
 
-from attrs import frozen
+from attrs import field, frozen
 from kinship.domain.events import LifeEvent, Lifespan
 from kinship.domain.people import Person, Profile
 from kinship.graph.topology import load_topology
 from kinship.research.inventory import profiles
+from kinship.research.periphery import PeripheralInputs
 from kinship.storage.json import array, object_map, read_json
 from kinship.storage.paths import data_root
 from kinship.storage.schema import Codec
@@ -93,10 +94,12 @@ class Context:
     Attributes:
         root (Path): Resolved editable archive directory.
         people (dict[str, PersonContext]): All people in deterministic traversal order.
+        peripheral (frozenset[str]): Reviewed identities held outside the Whole tree.
     """
 
     root: Path
     people: dict[str, PersonContext]
+    peripheral: frozenset[str] = field(factory=frozenset)
 
 
 def load_context(root: Path) -> Context:
@@ -156,7 +159,43 @@ def load_context(root: Path) -> Context:
             },
         }
         contexts[person_id] = PersonContext(people[person_id], metadata[person_id], payload, digest(payload))
-    return Context(archive, contexts)
+    peripheral = peripheral_contexts(archive, frozenset(contexts))
+    return Context(archive, {**contexts, **peripheral}, frozenset(peripheral))
+
+
+def peripheral_contexts(archive: Path, core_ids: frozenset[str]) -> dict[str, PersonContext]:
+    """
+    Prepare PDF-review packets from the same retained peripheral inputs as the website.
+
+    Args:
+        archive (Path): Editable archive that owns the optional peripheral register.
+        core_ids (frozenset[str]): Existing Whole tree identities that must not be overwritten.
+
+    Returns:
+        dict[str, PersonContext]: Reviewed peripheral people and their directly recorded links.
+
+    Raises:
+        QuestionError: A peripheral entry duplicates a known person or lacks deceased-source evidence.
+    """
+    path = archive / "research/extended-tree.json"
+    if not path.is_file():
+        return {}
+    inputs = Codec(PeripheralInputs).read(path)
+    contexts: dict[str, PersonContext] = {}
+    for row in sorted(inputs.people, key=lambda item: item.id):
+        if row.id in core_ids or row.id in contexts or not 1 <= row.deceased_by_year <= 9999 or not row.locator.strip():
+            raise QuestionError("Invalid or duplicate reviewed peripheral identity")
+        evidence_digest(archive, row.source)
+        person = Person(row.id, row.name, row.branch, "", "documented")
+        profile = Profile(person_id=row.id, summary=row.locator, sources=(row.source,))
+        payload: dict[str, object] = {
+            "person": CONVERTER.unstructure(person),
+            "profile": CONVERTER.unstructure(profile),
+            "lifespan": {"birth_year": row.birth_year, "death_year": row.death_year, "deceased_by_year": row.deceased_by_year},
+            "relationships": CONVERTER.unstructure(tuple(link for link in inputs.links if row.id in (link.a, link.b))),
+        }
+        contexts[row.id] = PersonContext(person, profile, payload, digest(payload))
+    return contexts
 
 
 def evidence_digest(root: Path, reference: str) -> str:

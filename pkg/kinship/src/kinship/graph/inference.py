@@ -44,7 +44,7 @@ class InferredRelationship:
     Attributes:
         a (str): Parent or first sibling identity.
         b (str): Child or second sibling identity.
-        kind (Literal["biological-parent-child", "sibling"]): Scoped derived relation.
+        kind (Literal["biological-parent-child", "parent-child", "sibling"]): Scoped derived relation.
         rule (str): Identifier for the derivation rule.
         sources (tuple[str, ...]): Registered citations supporting the premises.
         premises (tuple[str, ...]): Exact selectors for all original assertions used.
@@ -52,7 +52,7 @@ class InferredRelationship:
 
     a: str
     b: str
-    kind: Literal["biological-parent-child", "sibling"]
+    kind: Literal["biological-parent-child", "parent-child", "sibling"]
     rule: str
     sources: tuple[str, ...]
     premises: tuple[str, ...]
@@ -61,7 +61,7 @@ class InferredRelationship:
 def _lead(
     a: str,
     b: str,
-    kind: Literal["biological-parent-child", "sibling"],
+    kind: Literal["biological-parent-child", "parent-child", "sibling"],
     rule: str,
     claims: tuple[RelationshipClaim, ...],
     proof: SiblingProof | None = None,
@@ -72,7 +72,7 @@ def _lead(
     Args:
         a (str): Parent or first sibling identity.
         b (str): Child or second sibling identity.
-        kind (Literal["biological-parent-child", "sibling"]): Derived relationship kind.
+        kind (Literal["biological-parent-child", "parent-child", "sibling"]): Derived relationship kind.
         rule (str): Stable derivation rule identifier.
         claims (tuple[RelationshipClaim, ...]): Original reviewed parent assertions.
         proof (SiblingProof | None): Explicit reviewer-supplied biological sibling assertion if required.

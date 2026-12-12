@@ -33,7 +33,7 @@ def revisit_command(options: Options) -> int:
 
     if not 1 <= options.limit <= 1000 or options.offset < 0:
         raise ValueError("limit must be 1-1000 and offset nonnegative")
-    plan = plan_revisit(root_for(options, write=options.output is not None), options.person, options.question)
+    plan = plan_revisit(root_for(options, write=options.output is not None), options.person, options.question, research_only=True)
     if options.output is not None:
         # Never let a proposal export replace maintained source or an earlier review.
         with options.output.open("x", encoding="utf-8") as stream:

@@ -1,3 +1,5 @@
+import { localityColor, multipleLocalitiesColor, personLocalities, unknownLocalityColor } from './locality';
+import type { localityIndex, LocalityMode } from './locality';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Data, Layout, PlotlyHTMLElement, PlotMouseEvent } from 'plotly.js';
 import Plotly from 'plotly.js-basic-dist-min';
@@ -5,6 +7,7 @@ import { Crosshair, Expand, Minus, Network, Plus } from 'lucide-react';
 import { lifeLabel, plotText } from './model';
 import { isCitedAncestorGap } from './kinship';
 import { branchColor, plotColors } from './theme';
+import type { indexWork } from './workLayer';
 import type { selectView } from './model';
 import { labelLines, readableLabels } from './labels';
 import { treeGeometry } from './treeGeometry';
@@ -17,7 +20,9 @@ import type { RelationshipDisplayKind } from './treeRelationships';
 type View = ReturnType<typeof selectView>;
 type Highlight = { people: ReadonlySet<string>; edges: ReadonlySet<string> };
 type Props = { view: View; unplaced: ReadonlySet<string>; extendedPersonIds: ReadonlySet<string>; selected: string; onSelect: (id: string) => void; onClear: () => void;
-  highlight?: Highlight; active: boolean; focus: number; viewKey: string; labels: boolean; hiddenLinks: readonly RelationshipDisplayKind[] };
+  highlight?: Highlight; active: boolean; focus: number; viewKey: string; labels: boolean; hiddenLinks: readonly RelationshipDisplayKind[];
+  localityMode: LocalityMode; localityPlace: string; localityObservations: ReturnType<typeof localityIndex>['byPerson'];
+  workLayer: boolean; work: ReturnType<typeof indexWork> };
 type PlotAxis = { _offset: number; d2p: (value: number) => number };
 type Chart = PlotlyHTMLElement & { removeAllListeners: (name: string) => void };
 type TouchChart = HTMLDivElement & { _fullLayout?: { xaxis: PlotAxis; yaxis: PlotAxis };
@@ -28,7 +33,7 @@ const cardDismissGrace = 850;
 const config = { responsive: true, scrollZoom: true, displayModeBar: false, displaylogo: false, doubleClick: 'reset' as const };
 
 /** Own Plotly's imperative lifecycle and retain camera state across detail-only selections. */
-export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect, onClear, highlight, active, focus, viewKey, labels, hiddenLinks }: Props) {
+export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect, onClear, highlight, active, focus, viewKey, labels, hiddenLinks, localityMode, localityPlace, localityObservations, workLayer, work }: Props) {
   const element = useRef<HTMLDivElement>(null);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const clear = useRef(onClear), select = useRef(onSelect);
@@ -118,27 +123,39 @@ export function TreeMap({ view, unplaced, extendedPersonIds, selected, onSelect,
     traces.push({ type: 'scatter', mode: 'markers', x: households.map(row => row.position.x),
       y: households.map(row => row.position.y), marker: { symbol: 'diamond', size: 6, color: highlight ? '#b2aab7' : plotColors.household },
       text: households.map(() => 'Household connector, not a person'), hoverinfo: 'text' });
+    const byPlace = people.map(({ person }) => personLocalities(localityObservations.get(person.id) ?? []));
+    const byWork = people.map(({ person }) => workLayer ? work.get(person.id) : undefined);
+    const matches = byPlace.map(places => !localityPlace || places.some(([id]) => id === localityPlace));
     traces.push({ type: 'scatter', mode: 'text+markers', cliponaxis: false,
       x: people.map(row => row.position.x), y: people.map(row => row.position.y),
       customdata: people.map(row => row.person.id),
       // Initial names let Plotly reserve label space before collision filtering.
       text: people.map(row => labels ? labelLines(row.person.name).map(plotText).join('<br>') : ''),
-      textposition: 'bottom center', textfont: { size: 14, color: people.map(row => highlight && !highlight.people.has(row.person.id) ? '#716a74' : plotColors.ink), family: 'system-ui, sans-serif' },
-      hovertext: people.map(row => `${plotText(row.person.name)}<br>${plotText(lifeLabel(row))}<br>${plotText(row.person.status.replaceAll('-', ' '))}`),
+      textposition: 'bottom center', textfont: { size: 14, color: people.map((row, i) => !matches[i] || (highlight && !highlight.people.has(row.person.id)) ? '#716a74' : plotColors.ink), family: 'system-ui, sans-serif' },
+      hovertext: people.map((row, i) => `${plotText(row.person.name)}<br>${plotText(lifeLabel(row))}<br>${plotText(row.person.status.replaceAll('-', ' '))}${localityMode ? `<br>${plotText(byPlace[i].map(([, name]) => name).join(' · ') || 'No matched locality')}` : ''}${byWork[i] ? `<br>Life's work: ${plotText(byWork[i].roles.join(' · '))}` : ''}`),
       hoverinfo: 'text',
       marker: {
         size: people.map(row => active && row.person.id === selected ? 24 : 14),
-        color: people.map(({ person }) => {
+        color: people.map(({ person }, i) => {
+          if (localityMode) {
+            if (!matches[i]) return '#cec7d1';
+            if (localityPlace) return localityColor(localityPlace);
+            if (byPlace[i].length > 1) return multipleLocalitiesColor;
+            return byPlace[i].length ? localityColor(byPlace[i][0][0]) : unknownLocalityColor;
+          }
           const dimmed = highlight && !highlight.people.has(person.id);
           if (extendedPersonIds.has(person.id)) return dimmed ? plotColors.extendedPersonDimmed : plotColors.extendedPerson;
           return dimmed ? '#b2aab7' : branchColor(person.branch);
         }),
         symbol: people.map(row => row.person.status === 'unresolved' ? 'circle-open' : 'circle'),
-        line: { color: plotColors.canvas, width: 2 },
+        line: {
+          color: byWork.map((row, i) => row && matches[i] && (!highlight || highlight.people.has(people[i].person.id)) ? row.color : plotColors.canvas),
+          width: byWork.map((row, i) => row && matches[i] && (!highlight || highlight.people.has(people[i].person.id)) ? 4 : 2),
+        },
       },
     });
     return traces;
-  }, [people, shownEdges, households, selected, paths, labels, highlight, active, extendedPersonIds]);
+  }, [people, shownEdges, households, selected, paths, labels, highlight, active, extendedPersonIds, localityMode, localityPlace, localityObservations, workLayer, work]);
   const layout = useMemo((): Partial<Layout> => ({
     autosize: true, showlegend: false, dragmode: 'pan', hovermode: 'closest',
     uirevision: viewKey, margin: { l: 34, r: 34, t: 30, b: 60 },

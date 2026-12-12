@@ -1,5 +1,5 @@
 import { branchColor } from './theme';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link as LinkIcon } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import type { WebArchive } from './archive.generated';
@@ -20,12 +20,8 @@ export function Timeline({ archive, index, groups, route }: Props) {
   const reader = useRef<HTMLDivElement>(null);
   const preserveScroll = useRef(false);
   const hidden = route.hiddenTimelineCategories;
-  const visibleGroups = useMemo(() => !hidden?.length ? groups : groups.flatMap(group => {
-    const events = group.events.filter(event => !hidden.includes(timelineCategory(event.id, event.record.event)));
-    return events.length ? [{ ...group, events }] : [];
-  }), [groups, hidden]);
-  const count = visibleGroups.reduce((sum, group) => sum + group.events.length, 0);
-  const selected = route.event ? visibleGroups.flatMap(group => group.events)
+  const count = groups.reduce((sum, group) => sum + group.events.length, 0);
+  const selected = route.event ? groups.flatMap(group => group.events)
     .find(event => event.id === route.event || event.references?.some(reference => reference.id === route.event)) : undefined;
   const found = !route.event || !!selected;
   useEffect(() => {
@@ -36,7 +32,7 @@ export function Timeline({ archive, index, groups, route }: Props) {
     const id = selected ? `event-${selected.id}` : route.year ? `year-group-${route.year}` : '';
     if (id) document.getElementById(id)?.scrollIntoView({ block: 'start' });
     else reader.current?.scrollTo({ top: 0 });
-  }, [selected, route.event, route.year, groups, visibleGroups]);
+  }, [selected, route.event, route.year, groups]);
   return <>
     <TimelineRecordOptions options={options} onChange={setOptions} />
     <TimelineCategoryFilter hidden={hidden ?? []}
@@ -53,15 +49,15 @@ export function Timeline({ archive, index, groups, route }: Props) {
     <div className="history-intro">
       <p className="eyebrow">ONE FAMILY HISTORY</p>
       <h2>Lives across generations</h2>
-      <p>{count} timeline entries across {new Set(visibleGroups.flatMap(group => group.events.map(event => event.person_id))).size} people.</p>
+      <p>{count} timeline entries across {new Set(groups.flatMap(group => group.events.map(event => event.person_id))).size} people.</p>
       <p className="quiet-note">Newest first, with undated records below. Dates and evidence limits retain their original wording.
         Spacing follows the text, not elapsed time. Open date bounds are grouped by their stated limit.</p>
     </div>
     {!found && <p role="status" className="scope-note">This observation is not available in the current timeline view.</p>}
     {!count && <p className="empty-search" role="status">{hidden?.length
       ? 'No observations match the selected event types. Show more types or adjust the other filters.'
-      : 'No matching observations. Try another name, date or source ID.'}</p>}
-    {visibleGroups.map(group => <section className="history-year" key={group.key} id={`year-group-${group.key}`} aria-labelledby={`year-${group.key}`}>
+      : 'No matching observations. Try another locality, name, date or source ID.'}</p>}
+    {groups.map(group => <section className="history-year" key={group.key} id={`year-group-${group.key}`} aria-labelledby={`year-${group.key}`}>
       <h3 id={`year-${group.key}`} className="history-year-label"><a href={routeHref(route, { year: group.key, event: '' })}>{group.key === 'undated' ? 'Undated records' : group.key}</a></h3>
       <ol className="history-events">{group.events.map(event => {
         const row = index.people.get(event.person_id)!;

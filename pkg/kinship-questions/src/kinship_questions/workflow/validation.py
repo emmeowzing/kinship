@@ -12,6 +12,8 @@ from kinship_questions.domain.models import RESOLVED, Question, Response
 from kinship_questions.exceptions import QuestionError
 from kinship_questions.workflow.birth import BIRTH_QUESTION, validate_birth_coverage
 from kinship_questions.workflow.context import Context, digest, evidence_digest
+from kinship_questions.workflow.pdfs import PDF_QUESTION, validate_pdf_coverage
+from kinship_questions.workflow.privacy import standard_research
 
 if TYPE_CHECKING:
     pass
@@ -47,6 +49,8 @@ def validate_response(response: Response, context: Context, question: Question, 
     restricted = not person.profile.search_allowed and question.scope == "historical"
     if restricted and response.status not in {"pending", "blocked", "scope-limited"}:
         raise QuestionError("Historical research is outside this person's recorded scope")
+    if current and not standard_research(person) and response.status not in {"pending", "blocked", "scope-limited"}:
+        raise QuestionError("Private adult research cannot be stored in the tracked questionnaire journal")
     if response.status == "scope-limited":
         if not restricted or response.rationale != person.profile.reason:
             raise QuestionError("Scope-limited requires the exact existing restriction reason")
@@ -58,6 +62,8 @@ def validate_response(response: Response, context: Context, question: Question, 
         raise QuestionError("Unfinished work and documented dead ends require a concrete next step")
     if question.id == BIRTH_QUESTION and response.status in RESOLVED and response.status != "scope-limited":
         validate_birth_coverage(response.coverage)
+    if question.id == PDF_QUESTION and response.status in RESOLVED and response.status != "scope-limited":
+        validate_pdf_coverage(response.coverage, response.status)
     references = [item.reference for item in response.evidence]
     if len(references) != len(set(references)):
         raise QuestionError("Duplicate evidence references in one response")

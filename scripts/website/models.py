@@ -4,6 +4,8 @@ Own the website's generated JSON and TypeScript contract.
 
 from __future__ import annotations
 
+from typing import Literal
+
 from attrs import frozen
 from kinship.analysis.history import DateWindow
 from kinship.domain.events import LifeEvent, Lifespan
@@ -201,6 +203,39 @@ class ExtendedArchive:
 
 
 @frozen
+class WebLocality:
+    """
+    Retain one public, matched location observation at the precision of its source.
+
+    Attributes:
+        person_id (str): Historical subject identity.
+        place_id (str): Stable reviewed place identifier.
+        name (str): Source-supported, geographically scoped display name.
+        kind (Literal["birth", "death", "residence"]): Meaning of the observed location.
+        window (DateWindow): Date bounds without invented precision.
+        sources (tuple[str, ...]): Registered citations that support the location.
+    """
+
+    person_id: str
+    place_id: str
+    name: str
+    kind: Literal["birth", "death", "residence"]
+    window: DateWindow
+    sources: tuple[str, ...]
+
+
+@frozen
+class WebWork:
+    """A supported work or service observation selected for the public archive."""
+
+    person_id: str
+    kind: str
+    category: str
+    role: str
+    sources: tuple[str, ...]
+
+
+@frozen
 class WebArchive:
     """
     Describe the complete static tree, its documents and source-bound provenance.
@@ -220,6 +255,8 @@ class WebArchive:
         files (tuple[str, ...]): Tracked, public archive paths available through source links.
         input_sha256 (dict[str, str]): Reviewed input hashes for rebuild/freshness checks.
         extended (ExtendedArchive | None): Reviewed additions reserved for Extended tree.
+        localities (tuple[WebLocality, ...]): Matched, cited historical presence locations.
+        work (tuple[WebWork, ...]): Supported work and service observations for historical people.
     """
 
     version: int
@@ -236,3 +273,5 @@ class WebArchive:
     files: tuple[str, ...]
     input_sha256: dict[str, str]
     extended: ExtendedArchive | None = None
+    localities: tuple[WebLocality, ...] = ()
+    work: tuple[WebWork, ...] = ()

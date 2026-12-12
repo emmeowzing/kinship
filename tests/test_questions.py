@@ -552,10 +552,11 @@ def test_revisit_preserves_unknowns_and_manual_findings(archive: Path, capsys: p
     assert main(["--root", str(archive), "revisit", "--limit", "1", "--output", str(output)]) == 0
     view = json.loads(capsys.readouterr().out)
     assert len(view["items"]) == 1
-    assert view["eligible"] == len(plan.responses)
+    visible = tuple(response for response in plan.responses if response.person_id != "child")
+    assert view["eligible"] == len(visible)
     assert read_journal(archive) == original
     assert main(["--root", str(archive), "revisit", "--output", str(output)]) == 2
-    assert Codec(tuple[Response, ...]).read(output) == plan.responses
+    assert Codec(tuple[Response, ...]).read(output) == visible
     assert record_responses(archive, plan.responses, "administrative-revisit") == len(plan.responses)
     current = load_state(archive)
     assert current.history[: len(original)] == original
@@ -791,8 +792,8 @@ def test_personal_cli_uses_archive_owner_and_preserves_privacy(archive: Path, ca
     write_json(input_path, CONVERTER.unstructure((question,)))
     assert main(["--root", str(archive), "catalog", "put", "--person", "child", "--input", str(input_path)]) == 0
     capsys.readouterr()
-    assert main(["--root", str(archive), "catalog", "list", "--person", "child"]) == 0
-    assert json.loads(capsys.readouterr().out) == CONVERTER.unstructure((question,))
+    assert main(["--root", str(archive), "catalog", "list", "--person", "child"]) == 2
+    assert capsys.readouterr().out == ""
     assert main(["--root", str(archive), "catalog", "list", "--person", "parent-a"]) == 0
     assert json.loads(capsys.readouterr().out) == []
     assert main(["--root", str(archive), "catalog", "list", "--person", "missing"]) == 2

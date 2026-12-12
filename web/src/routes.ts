@@ -1,4 +1,7 @@
+import { readLocalityMode, readLocalityPlace } from './locality.ts';
+import type { LocalityMode } from './locality.ts';
 import { defaultExtendedDepth, readExtendedDepth } from './extendedTree.ts';
+import type { ExtendedDepth } from './extendedTree.ts';
 import { isWideTree } from './model.ts';
 import type { Scope } from './model';
 import type { LifeFilter, PeopleSort } from './directory';
@@ -20,11 +23,14 @@ function isOneOf<T extends string>(options: readonly T[], value: string | null):
 }
 export type Route = {
   view: ViewName; person: string; doc: string; anchor: string; tab: DetailTab;
-  scope: Scope; branch: string; depth: number; extendedDepth: number; labels: boolean; details: boolean;
+  scope: Scope; branch: string; depth: number; extendedDepth: ExtendedDepth; labels: boolean; details: boolean;
   query: string; event: string; year: string;
   sort: PeopleSort; lifeFilter: LifeFilter; cousins: string; reported: boolean; highlighted: boolean;
   ancestryEvidence: 'recorded' | 'sourced';
   hiddenLinks: RelationshipDisplayKind[];
+  localityMode?: LocalityMode;
+  workLayer?: boolean;
+  localityPlace?: string;
   hiddenTimelineCategories?: TimelineCategory[];
 };
 
@@ -48,7 +54,7 @@ export function readRoute(hash: string, defaultDetails = false): Route {
     tab: isOneOf(detailTabs, tab) ? tab : 'overview',
     scope: isOneOf(treeScopes, scope) ? scope : !params.has('person') ? 'all' : 'nearby', branch: params.get('branch') ?? '',
     depth: Number.isInteger(depth) && depth >= 1 && depth <= 3 ? depth : 1,
-    extendedDepth: readExtendedDepth(Number(params.get('extended-depth'))),
+    extendedDepth: readExtendedDepth(params.get('extended-depth')),
     labels: params.get('labels') !== '0',
     details: params.has('details') ? params.get('details') !== '0' : (!isDefaultTree && params.has('person')) || defaultDetails,
     query: params.get('q') ?? '', event: params.get('event') ?? '',
@@ -60,6 +66,9 @@ export function readRoute(hash: string, defaultDetails = false): Route {
     ancestryEvidence: params.get('ancestry') === 'sourced' || (scope === 'ancestors' && params.get('reported') === '0')
       ? 'sourced' : 'recorded',
     highlighted: params.get('highlight') === '1',
+    workLayer: params.get('work') === '1',
+    localityMode: readLocalityMode(params.get('locality-by')),
+    localityPlace: readLocalityMode(params.get('locality-by')) ? readLocalityPlace(params.get('locality')) : '',
     hiddenLinks: parseHiddenRelationshipKinds(params.get('hide-links')),
     hiddenTimelineCategories: params.has('hide-events') ? parseHiddenTimelineCategories(params.get('hide-events')) : undefined,
   };
@@ -85,6 +94,11 @@ export function routeHref(route: Route, changes: Partial<Route> = {}): string {
   if (next.reported) params.set('reported', '1');
   if (next.ancestryEvidence === 'sourced') params.set('ancestry', 'sourced');
   if (next.highlighted && next.view === 'tree' && isWideTree(next.scope)) params.set('highlight', '1');
+  if (next.view === 'tree' && next.workLayer) params.set('work', '1');
+  if (next.view !== 'library' && next.localityMode) {
+    params.set('locality-by', next.localityMode);
+    if (next.localityPlace) params.set('locality', next.localityPlace);
+  }
   if (next.view === 'library') {
     if (next.doc) params.set('doc', next.doc);
     if (next.anchor) params.set('anchor', next.anchor);

@@ -219,8 +219,8 @@
   {
     "id": "migration.borders",
     "topic": "migration",
-    "prompt": "Are Canadian routes, land-border crossings or other indirect routes documented?",
-    "criteria": "Retain route-specific records and bounded negative or inaccessible searches.",
+    "prompt": "Which documented border crossings and indirect routes connect this person's places, in any country?",
+    "criteria": "Search the sending, transit and receiving jurisdictions appropriate to the date. Keep same-name routes provisional; log bounded negative and access-limited checks separately.",
     "scope": "historical"
   },
   {
@@ -485,22 +485,22 @@
   {
     "id": "research.jurisdictions",
     "topic": "research",
-    "prompt": "Which countries, historical states, provinces, counties, municipalities and parishes are evidenced or proposed for this person's life?",
-    "criteria": "Inventory every retained place reference, including map observations, original-language spellings and qualified candidate places outside the map. Preserve date-specific borders and repository succession. Distinguish birth, residence, transit, business, military service and document publication; a port or publication place is not an ancestral birthplace. Unknown municipalities remain explicit.",
+    "prompt": "Which present or historical jurisdictions, anywhere in the world, are supported by the evidence for this person's life?",
+    "criteria": "Use the central jurisdiction tree for aliases, levels and time-aware ancestry. Follow evidenced leads beyond the starting country; preserve original spellings, historical borders, successor custody and alternate candidates. Do not infer origin from a surname, publication place or transit port.",
     "scope": "historical"
   },
   {
     "id": "research.record-inventory",
     "topic": "research",
-    "prompt": "Which potentially relevant public-record series exist for every evidenced jurisdiction and period of this person's life?",
-    "criteria": "Review civil and parish registers, censuses and household registers, land and tax, probate and notarial, court and prison, business and occupational, school, hospital and medical, poor-relief and institutional, military, consular, migration, newspapers and personal papers. Record repositories, series, coverage dates, languages and access limits. Separate unsearched, searched without match, unavailable, restricted and genuinely inapplicable categories; a catalog entry is not a person-level search.",
+    "prompt": "What relevant public record series exist at every evidenced jurisdiction level and period for this person?",
+    "criteria": "For each explicit jurisdiction chain use the centralized record-type checklist, from country through the actual regional, district, municipal, parish and specialist repositories. Record custodian, series, language, access and date/coverage bounds. Distinguish not searched, no match within bounds, unavailable, restricted and not applicable. Catalog discovery does not prove a person-level search.",
     "scope": "historical"
   },
   {
     "id": "research.local-repositories",
     "topic": "research",
-    "prompt": "Which national, regional, county, municipal, parish, diocesan and specialist archives hold this person's local records?",
-    "criteria": "Start with official finding aids and follow the actual custody of the relevant record series. Include historical jurisdictions and transferred collections. Record direct catalog/search URLs, identifiers, date coverage and observed access rather than a generic country homepage alone. Do not create accounts, incur fees or contact repositories without separate authorization.",
+    "prompt": "Which repositories worldwide hold or inherited the relevant records for this person?",
+    "criteria": "Follow national, regional, county-equivalent, municipal, parish, diocesan and specialist custody as applicable. Use the central registry and register any new local query, download, parser or interpretation script there with source, access scope and limits. No accounts, fees, outreach or access-wall bypass without separate authority.",
     "scope": "historical"
   },
   {
@@ -592,6 +592,13 @@
     "topic": "research",
     "prompt": "Has every reviewed document been followed for relevant facts and actionable clues about every person it mentions, including people outside the connected family tree?",
     "criteria": "Retain the source and inspected locator or coverage, each relevant person's independent ID or unresolved candidate assessment, supported claims, and the target question and next record for every actionable clue. Route military, occupation, institution, migration, marriage, death and relationship clues to the mentioned person's own work, not only the document subject. Follow directly or indirectly connected people, associates and disconnected candidates, and repeat for newly found documents. Reuse existing person/question/source obligations and retain both parent and child work; queuing a lead does not complete its search. Distinguish actual searches, pending work, access failures and identity uncertainty. Preserve source disagreements, namesake separation, living-person limits and the later-life-spouse exception. A document summary alone cannot establish completed recursive coverage.",
+    "scope": "historical"
+  },
+  {
+    "id": "research.historical-pdfs",
+    "topic": "research",
+    "prompt": "Which archived PDFs or scans worldwide support this person or their family links?",
+    "criteria": "Use documented places, dates, names, native spellings and relatives. Start with New York State's Internet Archive scans only for New York leads; follow the central jurisdiction and record-type registry in every evidenced country and applicable local custody tier. Inspect original pages; OCR is a locator, not proof. Record exact collection, queries, date range, pages and identification evidence. Keep incomplete and access-limited searches open.",
     "scope": "historical"
   }
 ]

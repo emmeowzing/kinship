@@ -13,6 +13,10 @@ from pathlib import Path
 
 from attrs import evolve, frozen
 from cattrs import Converter
+from kinship.analysis.geography import load_geography
+from kinship.analysis.history import date_window
+from kinship.analysis.work import load_work
+from kinship.compiler.sibling_ancestry import SiblingReview, infer_sibling_ancestry
 from kinship.compiler.spousal_parentage import infer_spousal_parentage, recorded_marriages
 from kinship.compiler.timeline import chronological_life_events
 from kinship.domain.events import LifeEvent, Lifespan
@@ -28,7 +32,18 @@ from scripts.ci.common import digest, repository_name
 from scripts.website.extended import build_extended
 from scripts.website.history import public_history
 from scripts.website.layout import align_households
-from scripts.website.models import Document, Point, Source, TimelineDetail, WebArchive, WebEdge, WebHousehold, WebPerson
+from scripts.website.models import (
+    Document,
+    Point,
+    Source,
+    TimelineDetail,
+    WebArchive,
+    WebEdge,
+    WebHousehold,
+    WebLocality,
+    WebPerson,
+    WebWork,
+)
 
 LOGGER = logging.getLogger(__name__)
 ARCHIVE = "pkg/kinship-data/src/kinship_data"
@@ -113,6 +128,7 @@ def inferred_edges(
     sources: frozenset[str],
     timelines: dict[str, tuple[LifeEvent, ...]],
     lifespans: dict[str, Lifespan],
+    sibling_reviews: tuple[SiblingReview, ...] = (),
 ) -> tuple[WebEdge, ...]:
     """
     Export derived leads separately from original source edges and layout constraints.
@@ -123,14 +139,17 @@ def inferred_edges(
         sources (frozenset[str]): Valid registered citation identifiers.
         timelines (dict[str, tuple[LifeEvent, ...]]): Original reviewed life records.
         lifespans (dict[str, Lifespan]): Registered birth and death bounds.
+        sibling_reviews (tuple[SiblingReview, ...]): Reviewed source assertions about shared parents.
 
     Returns:
         tuple[WebEdge, ...]: Inferred edges with the rule and exact supporting claim selectors.
     """
     reviewed = infer_relationships(topology, eligible, sources)
-    spousal = infer_spousal_parentage(topology, eligible, sources, timelines, lifespans, reviewed)
+    siblings = infer_sibling_ancestry(topology, eligible, sources, sibling_reviews)
+    spousal = infer_spousal_parentage(topology, eligible, sources, timelines, lifespans, reviewed + siblings)
     labels = {
         "birth-during-recorded-marriage": "Possible parent: birth during a recorded marriage",
+        "reviewed-sibling-ancestry": "Possible parent: reviewed shared-parent evidence",
         "two-shared-recorded-parents": "Shares two recorded parents",
         "reviewed-shared-biological-parent": "Shared biological parent from reviewed sibling evidence",
     }
@@ -146,7 +165,7 @@ def inferred_edges(
             "",
             lead.sources,
         )
-        for lead in reviewed + spousal
+        for lead in reviewed + siblings + spousal
     )
 
 
@@ -376,12 +395,14 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
     supported_sources = frozenset(source.id for source in sources)
     recorded_edges = source_edges(topology) + marriage_edges(topology, eligible, supported_sources, timelines)
     points = positions(topology, recorded_edges)
+    sibling_review_path = archive_root / "studies/sibling-reviews.json"
     inferred = inferred_edges(
         topology,
         eligible,
         supported_sources,
         timelines,
         lifespans,
+        Codec(tuple[SiblingReview, ...]).read(sibling_review_path) if sibling_review_path.is_file() else (),
     )
     edges = recorded_edges + inferred
     people: list[WebPerson] = []
@@ -430,6 +451,23 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
     for artifact in document_root.iterdir():
         if artifact.is_file() and re.fullmatch(r"[0-9a-f]{64}\.md", artifact.name) and artifact.name not in retained_documents:
             artifact.unlink()
+    geography = load_geography(root)
+    place_names = {place.id: place.name for place in geography.places}
+    localities = tuple(
+        WebLocality(row.person_id, row.place_id, place_names[row.place_id], row.kind, date_window(row.date), row.sources)
+        for row in geography.observations
+        if row.person_id in eligible
+        and row.identity == "matched"
+        and row.role == "presence"
+        and (row.kind == "birth" or row.kind == "death" or row.kind == "residence")
+        and row.sources
+        and set(row.sources) <= supported_sources
+    )
+    work = tuple(
+        WebWork(row.person_id, row.kind, row.category, row.role, row.sources)
+        for row in load_work(archive_root)
+        if row.person_id in eligible and row.status == "supported" and row.sources and set(row.sources) <= supported_sources
+    )
     payload = WebArchive(
         1,
         repository,
@@ -445,6 +483,8 @@ def export_archive(root: Path, output: Path, repository: str, revision: str, dir
         files,
         hashes,
         build_extended(archive_root / "research/extended-tree.json", tuple(people), supported_sources),
+        localities,
+        work,
     )
     plain = CONVERTER.unstructure(payload)
     validate_value(plain, WebArchive)

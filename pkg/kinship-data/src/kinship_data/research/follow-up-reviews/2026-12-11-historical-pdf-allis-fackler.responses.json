@@ -1,0 +1,78 @@
+[
+  {
+    "context_digest": "c9e524f1b81dca8ed3ef1fc64c042ea38149f8642a74211dcbd91874d9caafd0",
+    "coverage": "1919 NY birth index n19, left column.",
+    "evidence": [
+      {
+        "detail": "1919 NY birth index n19, left column.",
+        "reference": "research/follow-up-reviews/2026-12-11-historical-pdf-allis-fackler.md",
+        "sha256": "9bcea18b8143d6227ccea424c53367333f62af65c0f0ec0abce5673d6081c5b3"
+      }
+    ],
+    "expected_revision": 0,
+    "findings": "Rechecked S149: Pearl I. Allis, April 18, 1919, Holley, certificate no. 30479.",
+    "next_step": "Look for a freely available certificate or another contemporary original naming parents.",
+    "person_id": "pearl-allis",
+    "question_digest": "a47a10843e809bd563b7883031171b0831459eff41770d446710e50e1a3dffbf",
+    "question_id": "research.historical-pdfs",
+    "rationale": "",
+    "status": "partial"
+  },
+  {
+    "context_digest": "e2aeaecd4035520706c1a1df66d1e5e0ecdfe169d152fb67062077c295fcc98f",
+    "coverage": "1903 NY marriage index reciprocal surname entries n298 and n529.",
+    "evidence": [
+      {
+        "detail": "1903 NY marriage index reciprocal surname entries n298 and n529.",
+        "reference": "research/follow-up-reviews/2026-12-11-historical-pdf-allis-fackler.md",
+        "sha256": "9bcea18b8143d6227ccea424c53367333f62af65c0f0ec0abce5673d6081c5b3"
+      }
+    ],
+    "expected_revision": 0,
+    "findings": "Confirmed John P. Fackler and Maria W. Koch share June 25, 1903, Shelby Center, certificate 12513.",
+    "next_step": "Inspect the complete local or state marriage certificate; identity is not resolved against the birth-year conflict by this index.",
+    "person_id": "jonathan-jr",
+    "question_digest": "a47a10843e809bd563b7883031171b0831459eff41770d446710e50e1a3dffbf",
+    "question_id": "research.historical-pdfs",
+    "rationale": "",
+    "status": "partial"
+  },
+  {
+    "context_digest": "7457b4225b4ffde99e00d05023c30ed546e4edc850302200c5c792b6dd06f2ce",
+    "coverage": "1903 NY marriage index reciprocal surname entries n298 and n529.",
+    "evidence": [
+      {
+        "detail": "1903 NY marriage index reciprocal surname entries n298 and n529.",
+        "reference": "research/follow-up-reviews/2026-12-11-historical-pdf-allis-fackler.md",
+        "sha256": "9bcea18b8143d6227ccea424c53367333f62af65c0f0ec0abce5673d6081c5b3"
+      }
+    ],
+    "expected_revision": 0,
+    "findings": "Maria W. Koch is the 1903 index form matching John P. Fackler, certificate 12513.",
+    "next_step": "Inspect the complete marriage certificate and look for pre-1881 local or church birth originals.",
+    "person_id": "mary-cook",
+    "question_digest": "a47a10843e809bd563b7883031171b0831459eff41770d446710e50e1a3dffbf",
+    "question_id": "research.historical-pdfs",
+    "rationale": "",
+    "status": "partial"
+  },
+  {
+    "context_digest": "c836f4c73d0a3600a51c21094643966152e11f7c184fa7af823759ea2d153512",
+    "coverage": "1925 NY birth index n18-n21, matched printed page 21 left column.",
+    "evidence": [
+      {
+        "detail": "1925 NY birth index n18-n21, matched printed page 21 left column.",
+        "reference": "research/follow-up-reviews/2026-12-11-historical-pdf-allis-fackler.md",
+        "sha256": "9bcea18b8143d6227ccea424c53367333f62af65c0f0ec0abce5673d6081c5b3"
+      }
+    ],
+    "expected_revision": 0,
+    "findings": "New match: Edna E. Allis, August 20, 1925, Clarendon, certificate no. 68774.",
+    "next_step": "Locate the original birth certificate if available, and inspect the two dated newspaper leads.",
+    "person_id": "edna-allis",
+    "question_digest": "a47a10843e809bd563b7883031171b0831459eff41770d446710e50e1a3dffbf",
+    "question_id": "research.historical-pdfs",
+    "rationale": "",
+    "status": "partial"
+  }
+]

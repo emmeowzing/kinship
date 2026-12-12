@@ -181,3 +181,15 @@ Authoritative references: [attrs type annotations](https://www.attrs.org/en/stab
 Historical place and document records also use generated contracts. The locations
 schema keeps presence, property and document-origin roles separate, and journeys
 require explicit source-supported endpoints. See [study generation](studies.md).
+
+### Reviewed sibling ancestry
+
+`studies/sibling-reviews.json` records a cited, reviewer-scoped sibling claim.
+Set `shared_parent` to an existing identity when only one side is supported;
+omit it only for explicitly verified full siblings. A generic sibling label
+or an unnamed half-sibling does not supply a parent, and step/in-law
+relationships are excluded. Original parent assertions preserve their wording
+and confidence. A supported path can extend across multiple siblings for the
+same parent, but the generated edge remains inferred and retains its source and
+review selectors. The broad Ancestors setting can follow it; Sourced and the
+bloodline highlight do not. Reviews never broaden public profile eligibility.

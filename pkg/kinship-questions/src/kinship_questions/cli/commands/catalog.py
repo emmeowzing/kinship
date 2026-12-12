@@ -35,13 +35,15 @@ def catalog_command(options: Options) -> int:
 
     from kinship_questions.storage.catalog import read_catalog, read_personal
     from kinship_questions.workflow.context import load_context
+    from kinship_questions.workflow.privacy import standard_research
 
     root = root_for(options)
     if options.person is None:
         questions = read_catalog(root)
     else:
-        if options.person not in load_context(root).people:
-            raise ValueError("Person-specific questions require an existing independent person")
+        subject = load_context(root).people.get(options.person)
+        if subject is None or not standard_research(subject):
+            raise ValueError("Person-specific questions require an eligible independent person")
         questions = tuple(question for group in read_personal(root) if group.person_id == options.person for question in group.questions)
     emit(CONVERTER.unstructure(questions))
     return 0
@@ -113,6 +115,7 @@ def schema_command(options: Options) -> int:
     """
     from kinship.storage.schema import schema_for
 
+    from kinship_questions.domain.jurisdictions import JurisdictionRegistry
     from kinship_questions.domain.models import PersonalQuestions, Question, Record, Response
     from kinship_questions.storage.journal import atomic_write
 
@@ -121,6 +124,7 @@ def schema_command(options: Options) -> int:
         "personal": tuple[PersonalQuestions, ...],
         "responses": tuple[Response, ...],
         "record": Record,
+        "jurisdictions": JurisdictionRegistry,
     }
     schema = schema_for(targets[options.kind])
     payload = json.dumps(schema, indent=2, sort_keys=True) + "\n"
@@ -133,4 +137,21 @@ def schema_command(options: Options) -> int:
     else:
         atomic_write(options.output, payload)
         LOGGER.info("Wrote %s schema", options.kind)
+    return 0
+
+
+def jurisdiction_plan_command(options: Options) -> int:
+    """Print the centralized checklist for an explicit place without any network activity."""
+    from kinship.storage.serialization import CONVERTER
+
+    from kinship_questions.domain.jurisdictions import compile_registry, load_registry
+
+    index = compile_registry(load_registry())
+    rows = index.plan(options.reference, options.year)
+    emit(
+        {
+            "checks": CONVERTER.unstructure(rows),
+            "scripts": {key: CONVERTER.unstructure(index.scripts[key]) for key in sorted({key for row in rows for key in row.adapters})},
+        }
+    )
     return 0
