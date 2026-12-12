@@ -11,7 +11,13 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     pass
 
-from kinship_questions.cli.commands.catalog import catalog_command, catalog_history_command, catalog_put_command, schema_command
+from kinship_questions.cli.commands.catalog import (
+    catalog_command,
+    catalog_history_command,
+    catalog_put_command,
+    jurisdiction_plan_command,
+    schema_command,
+)
 from kinship_questions.cli.commands.evidence import evidence_command, record_command
 from kinship_questions.cli.commands.marriage import marriage_command
 from kinship_questions.cli.commands.private import private_plan_command
@@ -112,8 +118,12 @@ def build_parser() -> argparse.ArgumentParser:
     catalog_put.add_argument("--input", type=Path, required=True)
     catalog_put.add_argument("--person", help="Assign additional questions only to this person; shared obligations remain")
     catalog_put.set_defaults(handler=catalog_put_command)
+    jurisdictions = commands.add_parser("jurisdiction-plan", help="Compile an explicit historical jurisdiction and record checklist")
+    jurisdictions.add_argument("--place", dest="reference", required=True, help="Reviewed jurisdiction ID")
+    jurisdictions.add_argument("--year", type=int, help="Known event year; omit to keep date uncertainty")
+    jurisdictions.set_defaults(handler=jurisdiction_plan_command)
     schema = commands.add_parser("schema", help="Generate or check a model-derived schema")
-    schema.add_argument("--kind", choices=["catalog", "personal", "responses", "record"], required=True)
+    schema.add_argument("--kind", choices=["catalog", "personal", "responses", "record", "jurisdictions"], required=True)
     schema.add_argument("--output", type=Path)
     schema.add_argument("--check", action="store_true")
     schema.set_defaults(handler=schema_command)
