@@ -1,21 +1,23 @@
 import { branchColor } from './theme';
 import { useEffect, useRef, useState } from 'react';
 import { Link as LinkIcon } from 'lucide-react';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import type { WebArchive } from './archive.generated';
 import type { Index } from './model';
 import type { HistoryGroup } from './history';
 import { TimelineCategoryFilter, TimelineCategoryLabel } from './TimelineCategoryFilter';
 import { timelineCategory } from './timelineCategories';
+import type { TimelineCategory } from './timelineCategories';
 import { TimelineCardRecord } from './TimelineRecord';
 import { defaultTimelineRecordPreferences, TimelineRecordOptions } from './TimelineRecordOptions';
 import { routeHref } from './routes';
 import type { Route } from './routes';
 
-type Props = { archive: WebArchive; index: Index; groups: HistoryGroup[]; route: Route };
+type Props = { archive: WebArchive; index: Index; groups: HistoryGroup[]; route: Route;
+  filters: ReactNode; availableCategories: ReadonlySet<TimelineCategory> };
 
 /** Render all permitted source observations as a scrollable, addressable chronological reading view. */
-export function Timeline({ archive, index, groups, route }: Props) {
+export function Timeline({ archive, index, groups, route, filters, availableCategories }: Props) {
   const [options, setOptions] = useState(defaultTimelineRecordPreferences);
   const reader = useRef<HTMLDivElement>(null);
   const preserveScroll = useRef(false);
@@ -34,9 +36,13 @@ export function Timeline({ archive, index, groups, route }: Props) {
     else reader.current?.scrollTo({ top: 0 });
   }, [selected, route.event, route.year, groups]);
   return <>
-    <TimelineRecordOptions options={options} onChange={setOptions} />
-    <TimelineCategoryFilter hidden={hidden ?? []}
-      onChange={hiddenTimelineCategories => { window.location.hash = routeHref(route, { hiddenTimelineCategories }); }} />
+    <div className="map-toolbar timeline-toolbar" role="group" aria-label="Timeline filters">
+      {filters}
+      <TimelineCategoryFilter hidden={hidden ?? []} available={availableCategories}
+        onChange={hiddenTimelineCategories => { window.location.hash = routeHref(route, { hiddenTimelineCategories }); }} />
+      <TimelineRecordOptions options={options} onChange={setOptions} disabled={count === 0} />
+      <p className="timeline-result-count quiet-note" aria-live="polite">{count} {count === 1 ? 'observation' : 'observations'} across {groups.length} date {groups.length === 1 ? 'group' : 'groups'}.</p>
+    </div>
     <div className="history-reader" ref={reader} tabIndex={0} aria-label="Complete family timeline"
       onClick={event => {
         if (!route.event || !(event.target instanceof Element) ||

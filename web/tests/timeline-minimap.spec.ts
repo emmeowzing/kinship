@@ -52,9 +52,11 @@ test('the timeline minimap follows scrolling, pointer navigation, filters and re
   await minimap.press('Home');
   await expect(minimap).toHaveAttribute('aria-valuenow', '0');
 
+  if (hasTouch) await minimap.press('Escape');
   const branch = page.getByRole('combobox', { name: 'Timeline family branch' });
-  const selected = await branch.locator('option').nth(1).getAttribute('value');
+  const selected = await branch.locator('option:not(:disabled):not([value=""])').first().getAttribute('value');
   await branch.selectOption(selected!);
+  if (hasTouch) await page.getByRole('button', { name: 'Open timeline details' }).click();
   const filteredYears = await reader.locator('.history-year').evaluateAll(nodes =>
     nodes.map(node => node.id.replace('year-group-', '')));
   await expect.poll(async () => {
@@ -138,6 +140,8 @@ test('the minimap displays the current year and updates it while scrolling', asy
   await expect(slider).toBeEnabled();
   const badge = slider.locator('[data-active-minimap-year] text');
   await expect(badge).toBeVisible();
+  await expect(badge).toHaveCSS('font-size', '13px');
+  await expect(slider.locator('.timeline-minimap-card-label').first()).toHaveCSS('font-size', '12px');
   await expect(badge).toHaveText(await reader.locator('.history-year-label a').first().innerText());
 
   const later = await reader.evaluate(node => {
