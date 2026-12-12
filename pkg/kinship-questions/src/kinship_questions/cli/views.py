@@ -26,7 +26,6 @@ def question_view(state: State, key: Key, *, progress: Progress | None = None) -
         dict[str, object]: Question packet including full-graph progress and previous result.
     """
     from kinship.storage.serialization import CONVERTER
-
     from kinship_questions.domain.jurisdictions import RECORD_TYPES, compile_registry, load_registry
     from kinship_questions.domain.models import Response
     from kinship_questions.workflow.birth import BIRTH_COVERAGE_TEMPLATE, BIRTH_QUESTION

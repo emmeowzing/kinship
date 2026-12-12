@@ -14,10 +14,24 @@ from attrs import field, frozen
 from kinship.storage.schema import Codec
 
 RecordType = Literal[
-    "civil-birth", "civil-marriage", "civil-death", "religious", "census-household", "land-tax",
-    "probate-notarial", "court-prison", "business-work", "school", "medical-institutional",
-    "poor-relief", "military", "consular", "migration-citizenship", "press-directories",
-    "cemetery", "personal-papers",
+    "civil-birth",
+    "civil-marriage",
+    "civil-death",
+    "religious",
+    "census-household",
+    "land-tax",
+    "probate-notarial",
+    "court-prison",
+    "business-work",
+    "school",
+    "medical-institutional",
+    "poor-relief",
+    "military",
+    "consular",
+    "migration-citizenship",
+    "press-directories",
+    "cemetery",
+    "personal-papers",
 ]
 RECORD_TYPES = cast(tuple[RecordType, ...], get_args(RecordType))
 
@@ -78,11 +92,15 @@ class JurisdictionIndex:
     def candidates(self, name: str, year: int | None = None) -> tuple[str, ...]:
         """Return every scoped alias match, retaining ambiguity and original labels."""
         key = normalize(name)
-        return tuple(sorted(
-            place for place, path in self.paths.items()
-            if key and any(key == normalize(alias) for alias in (path[-1].name, *path[-1].aliases))
-            and all(in_window(part, year) for part in path)
-        ))
+        return tuple(
+            sorted(
+                place
+                for place, path in self.paths.items()
+                if key
+                and any(key == normalize(alias) for alias in (path[-1].name, *path[-1].aliases))
+                and all(in_window(part, year) for part in path)
+            )
+        )
 
     def plan(self, place: str, year: int | None = None) -> tuple[RecordCheck, ...]:
         """Expand every record type at every ancestor of an explicitly chosen location."""
@@ -113,8 +131,16 @@ def compile_registry(registry: JurisdictionRegistry) -> JurisdictionIndex:
         path = PurePosixPath(script.path)
         url = urlsplit(script.source)
         if (
-            not script.id or script.id in scripts or path.is_absolute() or ".." in path.parts or not path.suffix
-            or not script.stages or not script.records or url.scheme != "https" or not url.hostname or not script.limits.strip()
+            not script.id
+            or script.id in scripts
+            or path.is_absolute()
+            or ".." in path.parts
+            or not path.suffix
+            or not script.stages
+            or not script.records
+            or url.scheme != "https"
+            or not url.hostname
+            or not script.limits.strip()
         ):
             raise ValueError(f"Invalid jurisdiction script metadata: {script.id}")
         scripts[script.id] = script
@@ -122,8 +148,10 @@ def compile_registry(registry: JurisdictionRegistry) -> JurisdictionIndex:
 
     def visit(node: Jurisdiction, parent: tuple[Jurisdiction, ...]) -> None:
         if (
-            not re.fullmatch(r"[a-z0-9]+(?:[-.:][a-z0-9]+)*", node.id) or node.id in paths
-            or not node.name.strip() or not node.local_type.strip()
+            not re.fullmatch(r"[a-z0-9]+(?:[-.:][a-z0-9]+)*", node.id)
+            or node.id in paths
+            or not node.name.strip()
+            or not node.local_type.strip()
             or (node.from_year is not None and not 1 <= node.from_year <= 9999)
             or (node.through_year is not None and not 1 <= node.through_year <= 9999)
             or (node.from_year or 1) > (node.through_year or 9999)
